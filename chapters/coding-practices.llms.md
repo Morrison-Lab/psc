@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-28 00:48:26 (PST)
+Last modified: 2026-11-29 03:18:12 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -2321,7 +2321,7 @@ Our recommendation above still stands for day-to-day project code, but the essay
 
 ## 46 Coding with R and Python
 
-If you’re using both R and Python, you may wish to check out the [Feather package](https://www.rdocumentation.org/packages/feather/versions/0.3.3) for exchanging data between the two languages [extremely quickly](https://blog.rstudio.com/2016/03/29/feather/).
+If you’re using both R and Python, you may wish to check out the [Feather package](https://cran.r-project.org/package=feather) for exchanging data between the two languages [extremely quickly](https://blog.rstudio.com/2016/03/29/feather/).
 
 ## 47 Repeating analyses with different variations
 
