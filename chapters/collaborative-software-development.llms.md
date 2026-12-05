@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 16:32:53 (PST)
+Last modified: 2026-12-04 16:38:16 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -74,6 +74,7 @@ Better titles that summarize the actual change:
 - A brief description of the problem being solved
 - Links to related issues, such as `Closes #123` or `Related to #456`
 - A before-and-after example that shows the changed behavior
+- When the repository builds a preview site for each PR, a link to the preview of every page the PR changes, at the top of the description, so the reviewer opens the rendered change rather than reading the source diff alone. List every page that a shared file changes, such as an included file or a style sheet. The preview URLs are known as soon as the PR has a number, so add the links then, and open each one once the preview deploys.
 - Possible shortcomings or trade-offs in the current approach
 - For complex PRs, a suggested reading order for the reviewer
 
