@@ -60,6 +60,17 @@ Consider including:
 - Links to related issues,
   such as `Closes #123` or `Related to #456`
 - A before-and-after example that shows the changed behavior
+- When the repository builds a preview site for each PR,
+  a link to the preview of every page the PR changes,
+  at the top of the description,
+  so the reviewer opens the rendered change rather than reading the source diff alone.
+  List every page that a shared file changes,
+  such as an included file or a style sheet.
+  The preview URLs are known as soon as the PR has a number,
+  so add the links then,
+  and open each one once the preview deploys
+  (Ezra, 2026-12-03, on lds#3672:
+  "shouldn't the pr description link to pages affected by" the PR?).
 - Possible shortcomings or trade-offs in the current approach
 - For complex PRs,
   a suggested reading order for the reviewer
