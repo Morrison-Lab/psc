@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 03:18:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 16:32:53 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -600,6 +600,7 @@
 <li><strong>Versions and pins.</strong> Do not retype a dependency’s version in prose or a second config file when a lockfile, <code>DESCRIPTION</code>, or manifest already states it — reference that file, or generate the mention from it.</li>
 <li><strong>Generated lists.</strong> A list of consumers, plugins, or registered items that the source system can enumerate (an API, a directory scan, a registry) should be produced by querying that system, not maintained by hand alongside it.</li>
 <li><strong>Cross-file duplication.</strong> When the same fact must appear in two places (a usage example and a reference doc, a schema and its example), generate the second from the first, or have CI check they agree, rather than trusting two hand-edited copies to stay in sync.</li>
+<li><strong>Datasets that a released package ships.</strong> Load the data from the package, such as <code>ISLR2::Wage</code> in R or <code>ISLP.load_data("Wage")</code> in Python, rather than from a CSV copy committed to the repository. The package records the data’s version, documentation, and source, and a copy drifts from them unnoticed. A committed copy may stay for readers to download, or for code that cannot load the package, such as a JavaScript widget in the browser. The analysis code still loads the package.</li>
 </ul>
 <h3 id="prose-enumerations-count-and-they-are-the-ones-that-rot-unnoticed">Prose enumerations count, and they are the ones that rot unnoticed</h3>
 <p>The “generated lists” bullet reads as being about code, and the rule is easiest to break in a sentence. An enumeration written into documentation — “the rules below (A, B, C, …)” — is a hand-maintained copy of a directory listing, and it has no generator, no test, and no linter behind it. Nothing fails when the directory grows; the sentence simply becomes wrong and stays wrong, while still reading as authoritative.</p>

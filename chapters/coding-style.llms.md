@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:18:12 (PST)
+Last modified: 2026-12-04 16:32:53 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -305,6 +305,7 @@ Avoid hard-coding data that already has a reliable external source of truth — 
 - **Versions and pins.** Do not retype a dependency’s version in prose or a second config file when a lockfile, `DESCRIPTION`, or manifest already states it — reference that file, or generate the mention from it.
 - **Generated lists.** A list of consumers, plugins, or registered items that the source system can enumerate (an API, a directory scan, a registry) should be produced by querying that system, not maintained by hand alongside it.
 - **Cross-file duplication.** When the same fact must appear in two places (a usage example and a reference doc, a schema and its example), generate the second from the first, or have CI check they agree, rather than trusting two hand-edited copies to stay in sync.
+- **Datasets that a released package ships.** Load the data from the package, such as `ISLR2::Wage` in R or `ISLP.load_data("Wage")` in Python, rather than from a CSV copy committed to the repository. The package records the data’s version, documentation, and source, and a copy drifts from them unnoticed. A committed copy may stay for readers to download, or for code that cannot load the package, such as a JavaScript widget in the browser. The analysis code still loads the package.
 
 ### 8.1 Prose enumerations count, and they are the ones that rot unnoticed
 
