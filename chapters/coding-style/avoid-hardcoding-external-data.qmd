@@ -25,10 +25,9 @@ Read or generate it from that source instead of copying a snapshot into the code
   The package records the data's version, documentation, and source,
   and a copy drifts from them unnoticed.
   A committed copy may stay for readers to download,
-  or for code that cannot load the package, such as a JavaScript widget in the browser,
-  but the analysis code still loads the package
-  (Ezra, 2026-12-03, on lds#3625 and lds#3645:
-  "Keep CSVs, chunks load packages").
+  or for code that cannot load the package,
+  such as a JavaScript widget in the browser.
+  The analysis code still loads the package.
 
 ### Prose enumerations count, and they are the ones that rot unnoticed
 
