@@ -69,7 +69,7 @@ Consider including:
   The preview URLs are known as soon as the PR has a number,
   so add the links then,
   and open each one once the preview deploys
-  (Ezra, 2026-12-03, on lds#3672:
+  (Ezra, 2026-12-03, on lds#3655:
   "shouldn't the pr description link to pages affected by" the PR?).
 - Possible shortcomings or trade-offs in the current approach
 - For complex PRs,
