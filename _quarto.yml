@@ -17,6 +17,9 @@ execute:
   freeze: auto
 
 filters:
+  # Turns @mcs:def-function, a label on another lab notes site, into a link
+  # to it (qwt#230); first, so later filters see links, not citations.
+  - cross-site-xrefs.lua
   - div-anchors
   - slidebreak
   - equation-anchors
