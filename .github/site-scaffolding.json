@@ -26,9 +26,9 @@
     {
       "path": "anchor-index.py",
       "source_path": "anchor-index.py",
-      "commit": "8ec9168519369b0d53f10178c873291d68602666",
-      "sha256": "e90142cbbe3c62171c1cf756bd8626cc2624e2230a26f433e8b34e094a52cb91",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/8ec9168519369b0d53f10178c873291d68602666/anchor-index.py"
+      "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
+      "sha256": "4a5918b930035c31bc6ca679378892ce3c69bb0cbab1b1b3a34acbe0dd0d8105",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/anchor-index.py"
     },
     {
       "path": "revealjs-html-links.lua",
@@ -43,6 +43,13 @@
       "commit": "fdb49ba5d1f72f972449d408ac81f2599af7a17f",
       "sha256": "80c7f352f62c2bc10507151b1b66e384e1a0747ed01bcbe6ade585766cc36401",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/fdb49ba5d1f72f972449d408ac81f2599af7a17f/qwt-reveal-toggle.html"
+    },
+    {
+      "path": "cross-site-xrefs.lua",
+      "source_path": "cross-site-xrefs.lua",
+      "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
+      "sha256": "3db92a365b10807a1aaf88a6e07ebac28283002addd9a1d5801e7e410d2e9cdd",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/cross-site-xrefs.lua"
     }
   ]
 }
