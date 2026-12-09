@@ -49,9 +49,10 @@ This holds even for a condition with no nested call,
 such as `is.na(strat)` or a single comparison like `x > 0`,
 because the name is what documents the test.
 
-Naming the condition is a way to write self-documenting code:
-code whose names say what it does,
-so that [comments are left to explain why](#sec-comments).
+Naming the condition makes the code self-documenting:
+its names say what it does,
+so comments are left to explain why,
+as the [Comments](#sec-comments) section later on this page asks.
 An `if()` that tests `single_plot` reads as the question the branch answers.
 An `if()` that tests `sum(lengths(x)) == 1` makes the reader work out that question
 from the expression each time they read it.
