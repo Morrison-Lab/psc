@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:35:56 (PST)
+Last modified: 2026-12-09 02:32:15 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -48,7 +48,7 @@ Robert C. Martin’s *Clean Code* ([Martin 2008](#ref-martin2008cleancode)) prov
 
 ### 2.3 Comments
 
-- **Explain why, not what**: As detailed in [Section 11](#sec-comments), code should explain what it does through expressive naming and clear structure. Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.
+- **Explain why, not what**: As detailed in [Section 11](#sec-comments), code should explain what it does through expressive naming and clear structure. Code written this way is called self-documenting. One technique, covered later on this page, is to [name each `if()` and `while()` condition before testing it](#sec-precompute-conditions). Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.
 - **Do not leave commented-out code**: Rely on version control (Git) to preserve historical code rather than leaving dead blocks in source files.
 
 ### 2.4 The Boy Scout Rule
@@ -215,6 +215,10 @@ The nested-definition rule is a readability and maintainability default, not an 
 ### 5.1 Name `if()` and `while()` conditions before testing them
 
 Compute every `if()` and `while()` condition ahead of the test: assign it to a named logical variable first, then test that name, so the condition inside the parentheses is always a bare name (or a literal, as in `while (TRUE)`). This holds even for a condition with no nested call, such as `is.na(strat)` or a single comparison like `x > 0`, because the name is what documents the test.
+
+Naming the condition makes the code self-documenting: its names say what it does, so comments are left to explain why, as the [Comments](#sec-comments) section later on this page asks. An `if()` that tests `single_plot` reads as the question the branch answers. An `if()` that tests `sum(lengths(x)) == 1` makes the reader work out that question from the expression each time they read it. The name also states what the author meant the expression to compute, so a reviewer can check the expression against it. *Clean Code* calls such names explanatory variables ([Martin 2008](#ref-martin2008cleancode)).
+
+[`lms::bare_condition_linter()`](https://github.com/Morrison-Lab/psc/blob/main/lms/R/bare_condition_linter.R) flags every `if()` or `while()` condition that is not a bare name, `TRUE` or `FALSE`; turn it on with `lms::default_linters(nested_calls = TRUE)`.
 
 ``` r
 # Good: the name states what the test means

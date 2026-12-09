@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 00:35:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-09 02:32:15 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -378,7 +378,7 @@
 </ul>
 <h3 id="comments">Comments</h3>
 <ul>
-<li><strong>Explain why, not what</strong>: As detailed in <a href="#/sec-comments" class="quarto-xref">Section&nbsp;11</a>, code should explain what it does through expressive naming and clear structure. Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.</li>
+<li><strong>Explain why, not what</strong>: As detailed in <a href="#/sec-comments" class="quarto-xref">Section&nbsp;11</a>, code should explain what it does through expressive naming and clear structure. Code written this way is called self-documenting. One technique, covered later on this page, is to <a href="#/sec-precompute-conditions">name each <code>if()</code> and <code>while()</code> condition before testing it</a>. Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.</li>
 <li><strong>Do not leave commented-out code</strong>: Rely on version control (Git) to preserve historical code rather than leaving dead blocks in source files.</li>
 </ul>
 <h3 id="the-boy-scout-rule">The Boy Scout Rule</h3>
@@ -522,6 +522,8 @@
 <p>The nested-definition rule is a readability and maintainability default, not an absolute rule — keep the nesting when flattening it would be more convoluted (a trivial one-argument wrapper, or a closure that genuinely needs the enclosing scope).</p>
 <h3 id="sec-precompute-conditions">Name <code>if()</code> and <code>while()</code> conditions before testing them</h3>
 <p>Compute every <code>if()</code> and <code>while()</code> condition ahead of the test: assign it to a named logical variable first, then test that name, so the condition inside the parentheses is always a bare name (or a literal, as in <code>while (TRUE)</code>). This holds even for a condition with no nested call, such as <code>is.na(strat)</code> or a single comparison like <code>x &gt; 0</code>, because the name is what documents the test.</p>
+<p>Naming the condition makes the code self-documenting: its names say what it does, so comments are left to explain why, as the <a href="#/sec-comments">Comments</a> section later on this page asks. An <code>if()</code> that tests <code>single_plot</code> reads as the question the branch answers. An <code>if()</code> that tests <code>sum(lengths(x)) == 1</code> makes the reader work out that question from the expression each time they read it. The name also states what the author meant the expression to compute, so a reviewer can check the expression against it. <em>Clean Code</em> calls such names explanatory variables <span class="citation" data-cites="martin2008cleancode">(<a href="#/references" role="doc-biblioref" onclick="">Martin 2008</a>)</span>.</p>
+<p><a href="https://github.com/Morrison-Lab/psc/blob/main/lms/R/bare_condition_linter.R"><code>lms::bare_condition_linter()</code></a> flags every <code>if()</code> or <code>while()</code> condition that is not a bare name, <code>TRUE</code> or <code>FALSE</code>; turn it on with <code>lms::default_linters(nested_calls = TRUE)</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># Good: the name states what the test means</span></span>
 <span id="cb7-2"><a aria-label="2"></a>n_plots <span class="ot">&lt;-</span> trace_strat_list <span class="sc">|&gt;</span> <span class="fu">lengths</span>() <span class="sc">|&gt;</span> <span class="fu">sum</span>()</span>
 <span id="cb7-3"><a aria-label="3"></a>single_plot <span class="ot">&lt;-</span> n_plots <span class="sc">==</span> <span class="dv">1</span></span>

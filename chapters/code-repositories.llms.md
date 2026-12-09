@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:35:56 (PST)
+Last modified: 2026-12-09 02:32:15 (PST)
 
 Each study has at least one code repository that typically holds R code, shell scripts with Unix code, and research outputs (results .RDS files, tables, figures). Repositories may also include datasets. This chapter outlines how to organize these files. Adhering to a standard format makes it easier to collaborate across projects.
 
