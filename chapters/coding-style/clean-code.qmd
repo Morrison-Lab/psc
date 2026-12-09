@@ -37,6 +37,8 @@ these core tenets translate directly to scientific computing and R programming:
 - **Explain why, not what**:
   As detailed in @sec-comments,
   code should explain what it does through expressive naming and clear structure.
+  Code written this way is called self-documenting.
+  One technique is to [name each `if()` and `while()` condition before testing it](#sec-precompute-conditions).
   Use comments to document the reasoning,
   statistical rationale,
   edge cases,
