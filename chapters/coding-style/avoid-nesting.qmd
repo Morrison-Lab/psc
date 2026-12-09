@@ -49,6 +49,21 @@ This holds even for a condition with no nested call,
 such as `is.na(strat)` or a single comparison like `x > 0`,
 because the name is what documents the test.
 
+Naming the condition makes the code self-documenting:
+its names say what it does,
+so comments are left to explain why,
+as the [Comments](#sec-comments) section later on this page asks.
+An `if()` that tests `single_plot` reads as the question the branch answers.
+An `if()` that tests `sum(lengths(x)) == 1` makes the reader work out that question
+from the expression each time they read it.
+The name also states what the author meant the expression to compute,
+so a reviewer can check the expression against it.
+*Clean Code* calls such names explanatory variables [@martin2008cleancode].
+
+[`lms::bare_condition_linter()`](https://github.com/Morrison-Lab/psc/blob/main/lms/R/bare_condition_linter.R)
+flags every `if()` or `while()` condition that is not a bare name, `TRUE` or `FALSE`;
+turn it on with `lms::default_linters(nested_calls = TRUE)`.
+
 ```r
 # Good: the name states what the test means
 n_plots <- trace_strat_list |> lengths() |> sum()
