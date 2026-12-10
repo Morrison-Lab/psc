@@ -102,7 +102,7 @@ these core tenets translate directly to scientific computing and R programming:
   empty output from `git status --porcelain` is the whole test,
   since it also lists files the generator created.
   Morrison-Lab/gha's reusable
-  [`check-generated-files`](https://github.com/Morrison-Lab/gha/pull/2382)
+  [`check-generated-files`](https://morrison-lab.github.io/gha/reference/check-generated-files.html)
   workflow runs it for any generator command.
   Where the fact has a recognizable shape,
   such as a date,
