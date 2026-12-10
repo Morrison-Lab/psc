@@ -92,11 +92,14 @@ these core tenets translate directly to scientific computing and R programming:
   with a header comment or a `linguist-generated` line in `.gitattributes`.
 
 - **Check generated files in CI**:
-  Run the generator in CI and fail when the working tree changes,
+  Run the generator in CI,
+  and fail
+  when the working tree changes,
   so a data edit without a rerun,
   or a hand edit to a generated file,
   cannot merge.
-  Empty output from `git status --porcelain` after the generator runs is the whole test,
+  After the generator runs,
+  empty output from `git status --porcelain` is the whole test,
   since it also lists files the generator created.
   Morrison-Lab/gha's reusable
   [`check-generated-files`](https://github.com/Morrison-Lab/gha/pull/2382)
@@ -110,7 +113,8 @@ a course's dates can live in one `data/calendar.yml`.
 A script writes the calendar table,
 a file of dates that the learning-management setup reads,
 and a Quarto variables file that the syllabus prose uses,
-and CI fails when any of them is stale
+and CI fails
+when any of them is stale
 (the design in [Morrison-Lab/csci201#96](https://github.com/Morrison-Lab/csci201/pull/96)).
 Before that design,
 the calendar page,
