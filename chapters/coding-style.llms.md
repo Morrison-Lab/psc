@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 02:32:15 (PST)
+Last modified: 2026-12-09 17:12:37 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -58,6 +58,14 @@ Robert C. Martin’s *Clean Code* ([Martin 2008](#ref-martin2008cleancode)) prov
 ### 2.5 Don’t Repeat Yourself (DRY)
 
 - **Eliminate duplication**: Originating in *The Pragmatic Programmer* ([Hunt and Thomas 1999](#ref-hunt1999pragmatic)) and emphasized in *Clean Code*, the DRY principle states that every piece of knowledge must have a single, unambiguous representation. Duplicate logic is a primary source of bugs and maintenance overhead. When the same transformation or calculation appears in multiple places, extract it into a reusable helper function (see also [Section 15](#sec-package-code-practices)).
+
+- **Give each fact one home**: DRY covers facts as well as logic. A fact your project owns, such as a date, a grading weight, or a configuration setting, belongs in one data file (YAML, CSV, or JSON). Every other place it appears is written from that file by a script, or reads the file itself: a table a page includes, a Quarto variable (`{{< var dates.midterm-1 >}}`), or a file another tool reads. Never type the fact a second time. When the source of truth lies outside your project, read it from there instead (see [Section 8](#sec-avoid-hardcoding-external-data)).
+
+- **Never edit generated files by hand**: Edit the data file or the generator, rerun the generator, and commit its output. Mark each committed generated file as generated, with a header comment or a `linguist-generated` line in `.gitattributes`.
+
+- **Check generated files in CI**: Run the generator in CI, and fail when the working tree changes, so a data edit without a rerun, or a hand edit to a generated file, cannot merge. After the generator runs, empty output from `git status --porcelain` is the whole test, since it also lists files the generator created. Morrison-Lab/gha’s reusable [`check-generated-files`](https://morrison-lab.github.io/gha/reference/check-generated-files.html) workflow runs it for any generator command. Where the fact has a recognizable shape, such as a date, also fail on a copy typed into a page.
+
+For example, a course’s dates can live in one `data/calendar.yml`. A script writes the calendar table, a file of dates that the learning-management setup reads, and a Quarto variables file that the syllabus prose uses, and CI fails when any of them is stale (the design in [Morrison-Lab/csci201#96](https://github.com/Morrison-Lab/csci201/pull/96)). Before that design, the calendar page, the syllabus, and the course-site setup each held a typed copy of the dates, and nothing reported whether they agreed.
 
 ## 3 Function Structure and Documentation
 
