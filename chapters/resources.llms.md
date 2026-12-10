@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 17:12:37 (PST)
+Last modified: 2026-12-10 01:14:50 (PST)
 
 This page collects learning resources for scientific computing. Several chapters keep their own resource lists, so this page points to those lists rather than repeating them:
 
@@ -54,7 +54,12 @@ The [UC Davis DataLab](https://github.com/ucdavisdatalab) provides workshops and
 
 - [UC Davis Julia Users Group Julia Basics Workshop](https://ucjug.github.io/workshop_julia_basics/) - foundational Julia programming
 
-## 5 Open science and reproducibility
+## 5 Resources for LaTeX and Mathematica
+
+- [Getting Started with LaTeX](https://faculty.curgus.wwu.edu/Courses/LaTeX/Getting_Started_with_LaTeX.html) - Branko Curgus’s guide to getting started with LaTeX
+- [MATH 307](https://faculty.curgus.wwu.edu/Courses/307_202610/307.html) - Branko Curgus’s course page for a Mathematica course at Western Washington University (Winter 2026)
+
+## 6 Open science and reproducibility
 
 - [The Open Science Manual](https://arca-dpss.github.io/manual-open-science/) - an open-source guide from the [ARCA group](https://github.com/arca-dpss) at the University of Padova covering programming good practices, version control, and reproducible workflow tools.
 - [Openscapes](https://openscapes.org/) - an open science mentorship and community initiative founded by Dr. Julia Stewart Lowndes, focused on helping research groups transition to data-intensive, reproducible, and collaborative scientific practices through cohort-based Champions programs and shared open tooling.

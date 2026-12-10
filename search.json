@@ -90,11 +90,22 @@
     ]
   },
   {
+    "objectID": "chapters/resources.html#sec-resources-latex-mathematica",
+    "href": "chapters/resources.html#sec-resources-latex-mathematica",
+    "title": "Resources",
+    "section": "5 Resources for LaTeX and Mathematica",
+    "text": "5 Resources for LaTeX and Mathematica\n\nGetting Started with LaTeX - Branko Curgus’s guide to getting started with LaTeX\nMATH 307 - Branko Curgus’s course page for a Mathematica course at Western Washington University (Winter 2026)",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
     "objectID": "chapters/resources.html#sec-resources-open-science",
     "href": "chapters/resources.html#sec-resources-open-science",
     "title": "Resources",
-    "section": "5 Open science and reproducibility",
-    "text": "5 Open science and reproducibility\n\nThe Open Science Manual - an open-source guide from the ARCA group at the University of Padova covering programming good practices, version control, and reproducible workflow tools.\nOpenscapes - an open science mentorship and community initiative founded by Dr. Julia Stewart Lowndes, focused on helping research groups transition to data-intensive, reproducible, and collaborative scientific practices through cohort-based Champions programs and shared open tooling.\n\n\n\n\n\n\n\nNoteSource\n\n\n\n\n\nAdapted from the Resources chapter of the UCD-SERG lab manual, whose R resource lists began in the Benjamin-Chung Lab Manual by Jade Benjamin-Chung and Kunal Mishra.",
+    "section": "6 Open science and reproducibility",
+    "text": "6 Open science and reproducibility\n\nThe Open Science Manual - an open-source guide from the ARCA group at the University of Padova covering programming good practices, version control, and reproducible workflow tools.\nOpenscapes - an open science mentorship and community initiative founded by Dr. Julia Stewart Lowndes, focused on helping research groups transition to data-intensive, reproducible, and collaborative scientific practices through cohort-based Champions programs and shared open tooling.\n\n\n\n\n\n\n\nNoteSource\n\n\n\n\n\nAdapted from the Resources chapter of the UCD-SERG lab manual, whose R resource lists began in the Benjamin-Chung Lab Manual by Jade Benjamin-Chung and Kunal Mishra.",
     "crumbs": [
       "Home",
       "Resources"
