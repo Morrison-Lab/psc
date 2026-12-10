@@ -81,6 +81,13 @@ The [UC Davis DataLab](https://github.com/ucdavisdatalab) provides workshops and
 
 - [UC Davis Julia Users Group Julia Basics Workshop](https://ucjug.github.io/workshop_julia_basics/) - foundational Julia programming
 
+## Resources for LaTeX and Mathematica {#sec-resources-latex-mathematica}
+
+- [Getting Started with LaTeX](https://faculty.curgus.wwu.edu/Courses/LaTeX/Getting_Started_with_LaTeX.html) -
+  Branko Curgus's guide to getting started with LaTeX
+- [MATH 307](https://faculty.curgus.wwu.edu/Courses/307_202610/307.html) -
+  Branko Curgus's course page for a Mathematica course at Western Washington University (Winter 2026)
+
 ## Open science and reproducibility {#sec-resources-open-science}
 
 - [The Open Science Manual](https://arca-dpss.github.io/manual-open-science/) -
