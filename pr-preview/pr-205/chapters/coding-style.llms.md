@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 16:24:38 (PST)
+Last modified: 2026-12-09 16:40:38 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -63,7 +63,7 @@ Robert C. Martin’s *Clean Code* ([Martin 2008](#ref-martin2008cleancode)) prov
 
 - **Never edit generated files by hand**: Edit the data file or the generator, rerun the generator, and commit its output. Mark each committed generated file as generated, with a header comment or a `linguist-generated` line in `.gitattributes`.
 
-- **Check generated files in CI**: Run the generator in CI, and fail when the working tree changes, so a data edit without a rerun, or a hand edit to a generated file, cannot merge. After the generator runs, empty output from `git status --porcelain` is the whole test, since it also lists files the generator created. Morrison-Lab/gha’s reusable [`check-generated-files`](https://github.com/Morrison-Lab/gha/pull/2382) workflow runs it for any generator command. Where the fact has a recognizable shape, such as a date, also fail on a copy typed into a page.
+- **Check generated files in CI**: Run the generator in CI, and fail when the working tree changes, so a data edit without a rerun, or a hand edit to a generated file, cannot merge. After the generator runs, empty output from `git status --porcelain` is the whole test, since it also lists files the generator created. Morrison-Lab/gha’s reusable [`check-generated-files`](https://morrison-lab.github.io/gha/reference/check-generated-files.html) workflow runs it for any generator command. Where the fact has a recognizable shape, such as a date, also fail on a copy typed into a page.
 
 For example, a course’s dates can live in one `data/calendar.yml`. A script writes the calendar table, a file of dates that the learning-management setup reads, and a Quarto variables file that the syllabus prose uses, and CI fails when any of them is stale (the design in [Morrison-Lab/csci201#96](https://github.com/Morrison-Lab/csci201/pull/96)). Before that design, the calendar page, the syllabus, and the course-site setup each held a typed copy of the dates, and nothing reported whether they agreed.
 
