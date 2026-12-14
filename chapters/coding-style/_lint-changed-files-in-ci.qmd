@@ -1,8 +1,10 @@
-A project can fall out of lint compliance
-without any change to its own source code or `.lintr` configuration:
+Whenever the linting rules change,
+any file in the project can fall out of compliance.
+The rules change without any edit to the file itself:
 [`{lintr}`](https://lintr.r-lib.org/) releases sometimes add default linters
 or tighten existing ones,
 so code that passed yesterday can fail after a routine package update.
+A change to the project's own `.lintr` configuration has the same effect.
 
 When a continuous-integration job lints the whole project
 (for example, `lintr::lint_dir()` on every pull request),
