@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 01:14:50 (PST)
+Last modified: 2026-12-14 13:07:11 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -1110,7 +1110,7 @@ jarl check . --fix
 
 ### 19.4 Linting Changed Files vs. the Whole Project in CI
 
-A project can fall out of lint compliance without any change to its own source code or `.lintr` configuration: [`{lintr}`](https://lintr.r-lib.org/) releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update.
+Whenever the linting rules change, any file in the project can fall out of compliance. The rules change without any edit to the file itself: [`{lintr}`](https://lintr.r-lib.org/) releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update. A change to the project’s own `.lintr` configuration has the same effect.
 
 When a continuous-integration job lints the whole project (for example, `lintr::lint_dir()` on every pull request), those newly introduced findings surface on whatever pull request happens to run CI next. That pull request then has to expand into unrelated files just to turn the lint check green, which conflicts with the expectation that a pull request stays scoped to one concern.
 

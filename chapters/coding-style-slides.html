@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 01:14:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-14 13:07:11 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1379,7 +1379,7 @@
 </div>
 </div>
 <h3 id="linting-changed-files-vs.-the-whole-project-in-ci">Linting Changed Files vs.&nbsp;the Whole Project in CI</h3>
-<p>A project can fall out of lint compliance without any change to its own source code or <code>.lintr</code> configuration: <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a> releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update.</p>
+<p>Whenever the linting rules change, any file in the project can fall out of compliance. The rules change without any edit to the file itself: <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a> releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update. A change to the project’s own <code>.lintr</code> configuration has the same effect.</p>
 <p>When a continuous-integration job lints the whole project (for example, <code>lintr::lint_dir()</code> on every pull request), those newly introduced findings surface on whatever pull request happens to run CI next. That pull request then has to expand into unrelated files just to turn the lint check green, which conflicts with the expectation that a pull request stays scoped to one concern.</p>
 <p>In most cases, a better default is to lint <strong>changed files only</strong>, so pre-existing findings elsewhere in the project don’t block unrelated work. <a href="https://github.com/r-lib/actions/blob/v2-branch/examples/lint-changed-files.yaml">r-lib/actions</a> provides a ready-made <code>lint-changed-files</code> example workflow; install it with <code>usethis::use_github_action("lint-changed-files")</code>.</p>
 <p>Whole-project linting still has a place: run it on a schedule or as a manually triggered workflow, so that project-wide drift is still detected and cleaned up deliberately in its own dedicated pull request, rather than as a side effect of someone else’s change.</p>
