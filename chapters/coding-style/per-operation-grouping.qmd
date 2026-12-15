@@ -24,7 +24,8 @@ as long as `f` needs neither the grouping columns nor the `.y` group key.
 where `group_by()` sorts them,
 so the rows can come out in a different order.
 
-[`lms::per_operation_grouping_linter()`](https://github.com/Morrison-Lab/psc/blob/main/lms/R/per_operation_grouping_linter.R)
+`per_operation_grouping_linter()`,
+from the lab's [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) linter package,
 flags a `group_by()` that feeds one verb before a bare `ungroup()`,
 with `|>` or `%>%`.
 It is off by default while existing code is swept;
