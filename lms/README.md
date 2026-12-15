@@ -29,7 +29,7 @@ It exports:
   and condition-class assertions for `testthat` expectations that match `regexp`.
 - `nested_call_linter()` and `bare_condition_linter()` --- the no-nested-calls policy.
   The first flags a call passed straight to another call (name it, or pipe).
-  Inside a data-masking or quoting call (`mutate()`, `filter()`, `quote()`, `with()`, `subset()`, and so on),
+  Inside a data-masking or quoting call (`mutate()`, `filter()`, `reframe()`, `quote()`, `with()`, `subset()`, and so on),
   and for tidyselect helpers, `aes()` and `vars()`, it flags nothing.
   The second flags an `if()` or `while()` condition that is not already a bare name or `TRUE`/`FALSE`,
   as in `while (TRUE)`.

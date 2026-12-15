@@ -60,6 +60,28 @@ test_that("nothing inside a data-masking verb is flagged", {
   lintr::expect_no_lint("bquote(f(g(x)))", nested_call_linter())
 })
 
+test_that("reframe() and the other dplyr data-masking verbs are exempt", {
+  lintr::expect_no_lint(
+    paste(
+      "df |>",
+      "  dplyr::reframe(",
+      "    .by = dplyr::all_of(keys),",
+      "    f(dplyr::pick(dplyr::everything()))",
+      "  )",
+      sep = "\n"
+    ),
+    nested_call_linter()
+  )
+  verbs <- c(
+    "filter_out", "nest_by", "add_count", "add_tally", "slice_min",
+    "slice_max", "slice_sample", "if_any", "if_all", "all_vars", "any_vars"
+  )
+  for (verb in verbs) {
+    code <- paste0(verb, "(df, f(g(x)))")
+    lintr::expect_no_lint(code, nested_call_linter())
+  }
+})
+
 test_that("an empty allow-list flags every nested call", {
   lintr::expect_lint(
     "mutate(df, a = f(g(b)))",
