@@ -18,7 +18,8 @@ and no subsequent operation needs it to persist.
 
 `group_modify()` has no `.by` argument,
 so replace `group_by() |> group_modify(f) |> ungroup()`
-with `reframe(.by = ..., f(pick(everything())))`.
+with `reframe(.by = ..., f(pick(everything())))`,
+as long as `f` needs neither the grouping columns nor the `.y` group key.
 `.by` keeps the groups in order of first appearance,
 where `group_by()` sorts them,
 so the rows can come out in a different order.

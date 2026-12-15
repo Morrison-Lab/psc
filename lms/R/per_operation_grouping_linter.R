@@ -18,17 +18,27 @@
 #'   the dot.
 #' - `group_modify()`, which has no `.by`: use
 #'   `reframe(.by = ..., f(pick(everything())))`.
+#'   `pick()` leaves out the grouping columns and there is no `.y` group key,
+#'   so this works when `f` uses only the group's other columns.
 #'
 #' `group_by()` sorts the groups, while `.by` keeps them in order of first
 #' appearance, so a summary's row order can change.
+#' `.by` also errors on data that is already grouped, which a linter cannot
+#' see; there, `group_by()` replaces the old grouping.
 #'
 #' Both the base pipe (`|>`) and the magrittr pipe (`%>%`) are matched, with
 #' the data piped into `group_by()` or passed as its first argument.
-#' Not flagged: a `group_by()` with `.add` or `.drop`, which `.by` cannot
-#' express; an `ungroup()` given columns, which keeps some grouping; a chain
-#' with no `ungroup()`, where the grouping may be meant to persist; and
-#' nested calls such as `ungroup(mutate(group_by(df, g), ...))`, which
-#' [nested_call_linter()] flags.
+#' Not flagged:
+#' - a `group_by()` with a computed grouping (`group_by(decade = year %/% 10)`)
+#'   or a named argument such as `.add` or `.drop`, which `.by`, a tidy-select
+#'   argument, cannot express;
+#' - a verb that calls `cur_group_id()`, whose numbering follows the group
+#'   order;
+#' - a `group_modify()` with `.keep`, or that uses the `.y` group key;
+#' - an `ungroup()` given columns, which keeps some grouping;
+#' - a chain with no `ungroup()`, where the grouping may be meant to persist;
+#' - nested calls such as `ungroup(mutate(group_by(df, g), ...))`, which
+#'   [nested_call_linter()] flags.
 #'
 #' @param by_verbs Names of verbs whose per-operation grouping argument is
 #'   `.by`.
@@ -117,19 +127,46 @@ per_operation_grouping_xpath <- function(verbs) {
   is_group_by <- call_to("group_by")
   is_ungroup <- call_to("ungroup")
   is_verb <- call_to(verbs)
-  group_by_call <- paste0(
-    "self::expr", is_group_by,
-    "[not(SYMBOL_SUB[text() = '.add' or text() = '.drop'])]"
+  is_selection <- call_to(c(
+    "across", "all_of", "any_of", "starts_with", "ends_with", "contains",
+    "matches", "num_range", "everything", "last_col", "where", "one_of"
+  ))
+  # `.by` is tidy-select: it takes column names and selection helpers, but
+  # cannot compute a grouping (`group_by(decade = year %/% 10)`), and named
+  # arguments (`.add`, `.drop`, or a computed column) have no `.by` form.
+  # The data is the first argument when group_by() heads the chain.
+  not_selectable <- paste0(
+    "not(self::expr[SYMBOL or STR_CONST] or self::expr", is_selection, ")"
   )
-  bare_ungroup <- paste0("expr[2]", is_ungroup, "[count(expr) = 1]")
+  selectable_args <- function(first_arg) {
+    paste0(
+      "[not(SYMBOL_SUB)][not(expr[position() >= ", first_arg, "][",
+      not_selectable, "])]"
+    )
+  }
+  group_by_head <- paste0("self::expr", is_group_by, selectable_args(3))
+  group_by_piped <- paste0("self::expr", is_group_by, selectable_args(2))
+  # ungroup() with no columns; ungroup(.) is the same under %>%.
+  bare_ungroup <- paste0(
+    "expr[2]", is_ungroup,
+    "[count(expr) = 1 or (count(expr) = 2 and expr[2]/SYMBOL[text() = '.'])]"
+  )
   lhs_is_grouped <- paste0(
-    "[preceding-sibling::expr[1][", group_by_call,
-    " or (self::expr", piped, "/expr[2][", group_by_call, "])]]"
+    "[preceding-sibling::expr[1][", group_by_head,
+    " or (self::expr", piped, "/expr[2][", group_by_piped, "])]]"
+  )
+  # cur_group_id() numbers groups in sorted order under group_by() but in
+  # order of appearance under `.by`, so the rewrite would change its values.
+  # group_modify()'s `.keep` and the `.y` group key have no reframe() form.
+  rewrite_keeps_results <- paste0(
+    "[not(.//SYMBOL_FUNCTION_CALL[text() = 'cur_group_id'])]",
+    "[not(expr[1]/SYMBOL_FUNCTION_CALL[text() = 'group_modify'] and ",
+    "(SYMBOL_SUB[text() = '.keep'] or .//SYMBOL[text() = '.y']))]"
   )
   paste0(
     "//expr", piped, "[", bare_ungroup, "]",
     "/expr[1]", piped,
-    "/expr[2]", is_verb, lhs_is_grouped
+    "/expr[2]", is_verb, rewrite_keeps_results, lhs_is_grouped
   )
 }
 

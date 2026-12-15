@@ -41,16 +41,28 @@ The verbs and their replacements:
 the dot.
 \item \code{group_modify()}, which has no \code{.by}: use
 \code{reframe(.by = ..., f(pick(everything())))}.
+\code{pick()} leaves out the grouping columns and there is no \code{.y} group key,
+so this works when \code{f} uses only the group's other columns.
 }
 
 \code{group_by()} sorts the groups, while \code{.by} keeps them in order of first
 appearance, so a summary's row order can change.
+\code{.by} also errors on data that is already grouped, which a linter cannot
+see; there, \code{group_by()} replaces the old grouping.
 
 Both the base pipe (\verb{|>}) and the magrittr pipe (\verb{\%>\%}) are matched, with
 the data piped into \code{group_by()} or passed as its first argument.
-Not flagged: a \code{group_by()} with \code{.add} or \code{.drop}, which \code{.by} cannot
-express; an \code{ungroup()} given columns, which keeps some grouping; a chain
-with no \code{ungroup()}, where the grouping may be meant to persist; and
-nested calls such as \code{ungroup(mutate(group_by(df, g), ...))}, which
+Not flagged:
+\itemize{
+\item a \code{group_by()} with a computed grouping (\code{group_by(decade = year \%/\% 10)})
+or a named argument such as \code{.add} or \code{.drop}, which \code{.by}, a tidy-select
+argument, cannot express;
+\item a verb that calls \code{cur_group_id()}, whose numbering follows the group
+order;
+\item a \code{group_modify()} with \code{.keep}, or that uses the \code{.y} group key;
+\item an \code{ungroup()} given columns, which keeps some grouping;
+\item a chain with no \code{ungroup()}, where the grouping may be meant to persist;
+\item nested calls such as \code{ungroup(mutate(group_by(df, g), ...))}, which
 \code{\link[=nested_call_linter]{nested_call_linter()}} flags.
+}
 }

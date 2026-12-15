@@ -35,6 +35,19 @@ test_that("the magrittr pipe and data as group_by()'s argument match too", {
   )
 })
 
+test_that("selection helpers, strings and ungroup(.) still match", {
+  lintr::expect_lint(
+    "df %>% group_by(across(all_of(v)), \"h\") %>% mutate(y = 1) %>% ungroup(.)", # nolint: line_length_linter.
+    "mutate",
+    per_operation_grouping_linter()
+  )
+  lintr::expect_lint(
+    "group_by(read(f), g) |> summarise(n = n()) |> ungroup()",
+    "summarise",
+    per_operation_grouping_linter()
+  )
+})
+
 test_that("a multi-line chain with comments is flagged at group_by()", {
   code <- paste(
     "out <- df |>",
@@ -101,6 +114,33 @@ test_that("per-operation grouping and persistent grouping are not flagged", {
   )
   lintr::expect_no_lint(
     "df |> group_by(g, .drop = FALSE) |> summarise(n = n()) |> ungroup()",
+    linter
+  )
+  # A computed or named grouping has no tidy-select `.by` form.
+  lintr::expect_no_lint(
+    "df |> group_by(decade = year %/% 10) |> summarise(n = n()) |> ungroup()",
+    linter
+  )
+  lintr::expect_no_lint(
+    "df |> group_by(year %/% 10) |> summarise(n = n()) |> ungroup()",
+    linter
+  )
+  lintr::expect_no_lint(
+    "group_by(read(f), toupper(g)) |> summarise(n = n()) |> ungroup()",
+    linter
+  )
+  # cur_group_id() would number the groups differently under `.by`.
+  lintr::expect_no_lint(
+    "df |> group_by(g) |> mutate(id = cur_group_id()) |> ungroup()",
+    linter
+  )
+  # group_modify() with `.keep` or the `.y` key has no reframe() form.
+  lintr::expect_no_lint(
+    "df |> group_by(g) |> group_modify(f, .keep = TRUE) |> ungroup()",
+    linter
+  )
+  lintr::expect_no_lint(
+    "df |> group_by(g) |> group_modify(~ f(.x, .y)) |> ungroup()",
     linter
   )
   # A verb with no per-operation grouping argument.
