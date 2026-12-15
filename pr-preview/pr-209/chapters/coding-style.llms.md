@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 16:13:26 (PST)
+Last modified: 2026-12-14 16:25:59 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -887,7 +887,7 @@ Use `snake_case` for all variable and function names. Avoid using `.` in names (
 
 **Uppercase acronyms are allowed** in `snake_case` names (e.g., `prep_IDs_data`, `calculate_BMI_score`). This is enforced via a custom `object_name_linter` regex pattern in the example `.lintr.R` configuration.
 
-**Backticked notation names are allowed** for an object that holds a named quantity from the math, such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``. Write the name as the formula writes it, in backticks, so the code reads like the derivation. The `lms` linters accept a name of the form `` `Name(arguments)` ``, where the name starts with a letter and the arguments are non-empty.
+**Backticked notation names are allowed** for an object that holds a named quantity from the math, such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The `lms` linters accept a name of the form `` `Name(arguments)` ``, where the name starts with a letter and the arguments contain no parentheses and are not blank.
 
 Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable `vaxcov_1718`, try naming it `vaccination_coverage_2017_18`. Similarly, `flu_res` could be named `absentee_flu_residuals`, making your code more readable and explicit.
 
