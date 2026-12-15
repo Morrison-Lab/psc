@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-14 13:07:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-14 16:40:34 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1082,6 +1082,7 @@
 
 <p>Use <code>snake_case</code> for all variable and function names. Avoid using <code>.</code> in names (as in base R’s <code>read.csv()</code>), as this goes against best practices in modern R and other languages. Modern packages like <code>readr::read_csv()</code> follow this convention.</p>
 <p><strong>Uppercase acronyms are allowed</strong> in <code>snake_case</code> names (e.g., <code>prep_IDs_data</code>, <code>calculate_BMI_score</code>). This is enforced via a custom <code>object_name_linter</code> regex pattern in the example <code>.lintr.R</code> configuration.</p>
+<p><strong>Backticked notation names are allowed</strong> for an object that holds a named quantity from the math, such as <code>`Pr(y)`</code> or <code>`Pr(x1 | y)`</code>. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The <code>lms</code> linters accept a name of the form <code>`Name(arguments)`</code>, where the name starts with a letter and the arguments contain no parentheses and are not blank.</p>
 <p>Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable <code>vaxcov_1718</code>, try naming it <code>vaccination_coverage_2017_18</code>. Similarly, <code>flu_res</code> could be named <code>absentee_flu_residuals</code>, making your code more readable and explicit.</p>
 <p>Base R allows <code>.</code> in variable names and functions (such as <code>read.csv()</code>), but this goes against best practices for variable naming in many other coding languages. For consistency’s sake, <code>snake_case</code> has been adopted across languages, and modern packages and functions typically use it (i.e.&nbsp;<code>readr::read_csv()</code>). As a very general rule of thumb, if a package you’re using doesn’t use <code>snake_case</code>, there may be an updated version or more modern package that <em>does</em>, bringing with it the variety of performance improvements and bug fixes inherent in more mature and modern software.</p>
 </section>
@@ -1293,7 +1294,7 @@
 <p><strong>Key linters to enable:</strong></p>
 <ul>
 <li><code>pipe_consistency_linter(pipe = "|&gt;")</code>: Enforces use of native pipe <code>|&gt;</code> instead of <code>%&gt;%</code></li>
-<li><code>object_name_linter()</code>: Enforces <code>snake_case</code> with custom regex allowing uppercase acronyms</li>
+<li><code>object_name_linter()</code>: Enforces <code>snake_case</code> with custom regexes allowing uppercase acronyms and backticked math notation such as <code>`Pr(y)`</code></li>
 <li><code>undesirable_function_linter()</code>: Prohibits base messaging functions and <code>library()</code> in package code</li>
 <li><code>redundant_equals_linter()</code>: Catches redundant <code>= TRUE</code> when <code>TRUE</code> is the default</li>
 </ul>

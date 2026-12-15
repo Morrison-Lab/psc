@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 13:07:11 (PST)
+Last modified: 2026-12-14 16:40:34 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -887,6 +887,8 @@ Use `snake_case` for all variable and function names. Avoid using `.` in names (
 
 **Uppercase acronyms are allowed** in `snake_case` names (e.g., `prep_IDs_data`, `calculate_BMI_score`). This is enforced via a custom `object_name_linter` regex pattern in the example `.lintr.R` configuration.
 
+**Backticked notation names are allowed** for an object that holds a named quantity from the math, such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The `lms` linters accept a name of the form `` `Name(arguments)` ``, where the name starts with a letter and the arguments contain no parentheses and are not blank.
+
 Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable `vaxcov_1718`, try naming it `vaccination_coverage_2017_18`. Similarly, `flu_res` could be named `absentee_flu_residuals`, making your code more readable and explicit.
 
 Base R allows `.` in variable names and functions (such as `read.csv()`), but this goes against best practices for variable naming in many other coding languages. For consistency’s sake, `snake_case` has been adopted across languages, and modern packages and functions typically use it (i.e. `readr::read_csv()`). As a very general rule of thumb, if a package you’re using doesn’t use `snake_case`, there may be an updated version or more modern package that *does*, bringing with it the variety of performance improvements and bug fixes inherent in more mature and modern software.
@@ -1050,7 +1052,7 @@ We recommend a custom `.lintr.R` configuration file in each repository to enforc
 **Key linters to enable:**
 
 - `pipe_consistency_linter(pipe = "|>")`: Enforces use of native pipe `|>` instead of `%>%`
-- `object_name_linter()`: Enforces `snake_case` with custom regex allowing uppercase acronyms
+- `object_name_linter()`: Enforces `snake_case` with custom regexes allowing uppercase acronyms and backticked math notation such as `` `Pr(y)` ``
 - `undesirable_function_linter()`: Prohibits base messaging functions and `library()` in package code
 - `redundant_equals_linter()`: Catches redundant `= TRUE` when `TRUE` is the default
 
