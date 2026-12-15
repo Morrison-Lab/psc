@@ -109,9 +109,11 @@ This is enforced via a custom `object_name_linter` regex pattern in the example 
 
 **Backticked notation names are allowed** for an object that holds a named quantity from the math,
 such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``.
-Write the name as the formula writes it, in backticks, so the code reads like the derivation.
+Use the name as it appears in the formula, in backticks.
+Then the code reads like the derivation.
 The `lms` linters accept a name of the form `` `Name(arguments)` ``,
-where the name starts with a letter and the arguments are non-empty.
+where the name starts with a letter
+and the arguments contain no parentheses and are not blank.
 
 Try to make your variable names both more expressive and more explicit.
 Being a bit more verbose is useful and easy in the age of autocompletion!

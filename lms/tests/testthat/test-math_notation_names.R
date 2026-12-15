@@ -23,11 +23,18 @@ test_that("default_linters accepts them too", {
     text = "`Pr(y)` <- 1\n",
     linters = lms::default_linters()
   )
-  expect_false(any(vapply(lints, \(l) l$linter == "object_name_linter", logical(1))))
+  linters_hit <- vapply(lints, \(l) l$linter, character(1))
+  expect_false("object_name_linter" %in% linters_hit)
 })
 
 test_that("ordinary bad names still fail", {
   expect_length(lint_names("BadName <- 1\n"), 1)
   expect_length(lint_names("`my var` <- 1\n"), 1)
   expect_length(lint_names("`Pr()` <- 1\n"), 1)
+})
+
+test_that("the argument boundary is pinned", {
+  expect_length(lint_names("`Pr(f(x))` <- 1\n"), 1)
+  expect_length(lint_names("`Pr( )` <- 1\n"), 1)
+  expect_length(lint_names("`Pr(x)(y)` <- 1\n"), 1)
 })
