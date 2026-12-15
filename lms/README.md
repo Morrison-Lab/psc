@@ -19,7 +19,8 @@ It exports:
 - `default_linters()` --- the canonical linter set:
   `lintr::linters_with_defaults()` plus the lab's rules.
   Those rules are `|>` pipe consistency,
-  snake_case-with-acronyms object names,
+  snake_case-with-acronyms object names
+  (plus backticked math notation names such as `` `Pr(y)` ``),
   `cli::`-oriented undesirable functions,
   the tidyverse replacements for `data.frame()`, `read.csv()`, `rbind()`, `cbind()`, `gsub()`,
   and the other function-name swaps in the coding-style chapter's list
