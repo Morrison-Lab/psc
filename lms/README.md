@@ -29,7 +29,7 @@ It exports:
   and condition-class assertions for `testthat` expectations that match `regexp`.
 - `nested_call_linter()` and `bare_condition_linter()` --- the no-nested-calls policy.
   The first flags a call passed straight to another call (name it, or pipe).
-  Inside a data-masking or quoting call (`mutate()`, `filter()`, `quote()`, `with()`, `subset()`, and so on),
+  Inside a data-masking or quoting call (`mutate()`, `filter()`, `reframe()`, `quote()`, `with()`, `subset()`, and so on),
   and for tidyselect helpers, `aes()` and `vars()`, it flags nothing.
   The second flags an `if()` or `while()` condition that is not already a bare name or `TRUE`/`FALSE`,
   as in `while (TRUE)`.
@@ -44,7 +44,11 @@ It exports:
   a base graphics `xlab` or `ylab`,
   or a table's column labels (`kable(col.names = )`, `gt::cols_label()` and the like),
   so set labels on the data in preprocessing (`labelled::set_variable_labels()`) and let the plot or table read them.
-  All six are off by default while existing code is swept;
+  `per_operation_grouping_linter()` is a seventh: it flags a `group_by()` whose grouping feeds one verb before a bare `ungroup()`,
+  as in `df |> group_by(g) |> summarise(m = mean(x)) |> ungroup()`,
+  so group that one verb with its `.by` argument (`by` for `slice_head()` and the other `slice_*()` verbs),
+  or replace `group_modify()` with `reframe(.by = ..., f(pick(everything())))`.
+  All seven are off by default while existing code is swept;
   turn them on with `lms::default_linters(nested_calls = TRUE)`.
 - `undesirable_functions()` --- the underlying undesirable-function map,
   if a repo needs to extend it.

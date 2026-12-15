@@ -7,8 +7,10 @@
 nested_call_linter(
   tidyselect_helpers = c("all_of", "any_of", "starts_with", "ends_with", "contains",
     "matches", "num_range", "everything", "last_col", "where", "one_of", "aes", "vars"),
-  data_masking_verbs = c("mutate", "transmute", "filter", "summarise", "summarize",
-    "arrange", "group_by", "count", "tally", "distinct", "slice", "across", "case_when",
+  data_masking_verbs = c("mutate", "transmute", "filter", "filter_out", "summarise",
+    "summarize", "reframe", "arrange", "group_by", "nest_by", "count", "tally",
+    "add_count", "add_tally", "distinct", "slice", "slice_min", "slice_max",
+    "slice_sample", "across", "if_any", "if_all", "all_vars", "any_vars", "case_when",
     "if_else", "aes", "quote", "expr", "bquote", "substitute", "vars", "with", "within",
     "subset", "transform")
 )
@@ -17,7 +19,10 @@ nested_call_linter(
 \item{tidyselect_helpers}{Names of functions allowed as an argument.}
 
 \item{data_masking_verbs}{Names of functions whose arguments are
-data-masked or quoted, so any call inside them is allowed.}
+data-masked or quoted, so any call inside them is allowed.
+The dplyr names are the functions whose arguments dplyr documents as
+\verb{<data-masking>}, plus \code{across()}, \code{if_any()} and \code{if_all()}, which run
+inside them.}
 }
 \value{
 A \code{\link[lintr:Linter]{lintr::Linter()}} object.
@@ -35,8 +40,8 @@ Not flagged, because the outer call interprets the argument itself:
 \code{tidyselect_helpers}), and ggplot2's \code{aes()} and \code{vars()}, as the
 argument;
 \item anything inside a call to a data-masking or quoting function
-(\code{mutate()}, \code{filter()}, \code{summarise()}, \code{aes()}, \code{quote()}, and the rest of
-\code{data_masking_verbs});
+(\code{mutate()}, \code{filter()}, \code{summarise()}, \code{reframe()}, \code{aes()}, \code{quote()},
+and the rest of \code{data_masking_verbs});
 \item the steps of a pipe chain, and formulas, which are not calls to nest.
 }
 

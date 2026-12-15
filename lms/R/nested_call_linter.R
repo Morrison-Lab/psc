@@ -10,8 +10,8 @@
 #'   `tidyselect_helpers`), and ggplot2's `aes()` and `vars()`, as the
 #'   argument;
 #' - anything inside a call to a data-masking or quoting function
-#'   (`mutate()`, `filter()`, `summarise()`, `aes()`, `quote()`, and the rest of
-#'   `data_masking_verbs`);
+#'   (`mutate()`, `filter()`, `summarise()`, `reframe()`, `aes()`, `quote()`,
+#'   and the rest of `data_masking_verbs`);
 #' - the steps of a pipe chain, and formulas, which are not calls to nest.
 #'
 #' Only a call that is itself an argument is flagged: `f(a + g(x))` and
@@ -20,6 +20,9 @@
 #' @param tidyselect_helpers Names of functions allowed as an argument.
 #' @param data_masking_verbs Names of functions whose arguments are
 #'   data-masked or quoted, so any call inside them is allowed.
+#'   The dplyr names are the functions whose arguments dplyr documents as
+#'   `<data-masking>`, plus `across()`, `if_any()` and `if_all()`, which run
+#'   inside them.
 #' @return A [lintr::Linter()] object.
 #' @export
 nested_call_linter <- function(
@@ -28,10 +31,12 @@ nested_call_linter <- function(
     "num_range", "everything", "last_col", "where", "one_of", "aes", "vars"
   ),
   data_masking_verbs = c(
-    "mutate", "transmute", "filter", "summarise", "summarize", "arrange",
-    "group_by", "count", "tally", "distinct", "slice", "across", "case_when",
-    "if_else", "aes", "quote", "expr", "bquote", "substitute", "vars",
-    "with", "within", "subset", "transform"
+    "mutate", "transmute", "filter", "filter_out", "summarise", "summarize",
+    "reframe", "arrange", "group_by", "nest_by", "count", "tally",
+    "add_count", "add_tally", "distinct", "slice", "slice_min", "slice_max",
+    "slice_sample", "across", "if_any", "if_all", "all_vars", "any_vars",
+    "case_when", "if_else", "aes", "quote", "expr", "bquote", "substitute",
+    "vars", "with", "within", "subset", "transform"
   )
 ) {
   is_call <- "expr[1][SYMBOL_FUNCTION_CALL] and OP-LEFT-PAREN"
