@@ -4,7 +4,7 @@ You can view an example configuration, from the UCD-SERG lab manual, at <https:/
 **Key linters to enable:**
 
 - `pipe_consistency_linter(pipe = "|>")`: Enforces use of native pipe `|>` instead of `%>%`
-- `object_name_linter()`: Enforces `snake_case` with custom regex allowing uppercase acronyms
+- `object_name_linter()`: Enforces `snake_case` with custom regexes allowing uppercase acronyms and backticked math notation such as `` `Pr(y)` ``
 - `undesirable_function_linter()`: Prohibits base messaging functions and `library()` in package code
 - `redundant_equals_linter()`: Catches redundant `= TRUE` when `TRUE` is the default
 

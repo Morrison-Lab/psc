@@ -26,7 +26,10 @@ default_linters <- function(nested_calls = FALSE) {
     lintr::redundant_equals_linter(),
     lintr::pipe_consistency_linter(pipe = "|>"),
     lintr::object_name_linter(
-      regexes = c(snake_case_ACROs1 = snake_case_acros_regex())
+      regexes = c(
+        snake_case_ACROs1 = snake_case_acros_regex(),
+        math_notation = math_notation_regex()
+      )
     ),
     lintr::undesirable_function_linter(
       fun = undesirable_functions(),
