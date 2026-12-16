@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 15:43:06 (PST)
+Last modified: 2026-12-15 21:35:59 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -310,7 +310,12 @@ Reference: <https://dplyr.tidyverse.org/reference/dplyr_by.html>
 
 Flag persistent `group_by()` calls during code review when `.by` would work — that is, when the grouping feeds exactly one downstream verb and no subsequent operation needs it to persist.
 
-`group_modify()` has no `.by` argument, so replace `group_by() |> group_modify(f) |> ungroup()` with `reframe(.by = ..., f(pick(everything())))`, as long as `f` needs neither the grouping columns nor the `.y` group key. `.by` keeps the groups in order of first appearance, where `group_by()` sorts them, so the rows can come out in a different order.
+`group_modify()` has no `.by` argument, so replace `group_by() |> group_modify(f) |> ungroup()` with `reframe(.by = ..., f(pick(everything())))`, as long as `f` needs neither the grouping columns nor the `.y` group key, and the call doesn’t set `.keep = TRUE`.
+
+Check two more things before rewriting:
+
+- `.by` keeps the groups in order of first appearance, where `group_by()` sorts them, so the rows can come out in a different order, and `cur_group_id()` numbers the groups differently.
+- `.by` errors on data that is already grouped, where `group_by()` replaces the old grouping, so `ungroup()` such data first.
 
 `per_operation_grouping_linter()`, from the lab’s [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) linter package, flags a `group_by()` that feeds one verb before a bare `ungroup()`, with `|>` or `%>%`. It is off by default while existing code is swept; turn it on with `lms::default_linters(nested_calls = TRUE)`.
 
