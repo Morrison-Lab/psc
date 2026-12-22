@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 03:52:24 (PST)
+Last modified: 2026-12-22 12:11:11 (PST)
 
 This page collects learning resources for scientific computing. Several chapters keep their own resource lists, so this page points to those lists rather than repeating them:
 
