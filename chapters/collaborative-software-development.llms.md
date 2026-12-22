@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 21:41:48 (PST)
+Last modified: 2026-12-21 21:21:39 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
