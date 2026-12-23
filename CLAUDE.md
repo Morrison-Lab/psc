@@ -20,7 +20,7 @@ Write for a general audience: these pages serve SERG and non-SERG projects alike
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `lms/` --- the shared `{lintr}` configuration package (moved here from the UCD-SERG lab manual); a separate R package, excluded from the root R package build by `.Rbuildignore`. See `lms/README.md` for installing and tagging it
 - `references.bib` --- BibTeX bibliography
-- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes); the choice is saved under `mln-theme`, shared with the slides and with the other sites on this origin
+- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes); the choice is saved under `lds-theme` (with `mln-theme` read as a fallback for older visits), shared with the slides and with the other sites on this origin
 - `page-navigation.html` --- opt-in HTML include (off by default; turn on with `format.html.include-after-body`) that adds floating previous/next arrows in the page margins and fixes navbar highlighting when Home is in the sidebar; vendored from `Morrison-Lab/lbt` (a private repo, so not linked)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/images/` --- images for the pages (site pages, docs, CI/PR screenshots)
