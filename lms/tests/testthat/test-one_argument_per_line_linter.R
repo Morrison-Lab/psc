@@ -60,6 +60,7 @@ test_that("a multi-line block may start on the line of the one before", {
   expect_unflagged("tryCatch(expr = f(), error = function(e) {\n  NULL\n})")
   expect_unflagged("lapply(X = x, FUN = \\(i) {\n  i\n})")
   expect_unflagged("map(.x = x, .f = ~ {\n  .x\n})")
+  expect_unflagged("f(\n  a = x,\n  b = y, {\n  z\n})")
   expect_unflagged("tryCatch(expr = {\n  f()\n}, finally = {\n  g()\n})")
 })
 

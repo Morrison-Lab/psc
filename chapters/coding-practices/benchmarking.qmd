@@ -136,17 +136,21 @@ cohort <- data.frame(
 # Compare GLM vs GBM for propensity scores
 ps_benchmark <- bench::mark(
   glm_method = {
-    model <- glm(treatment ~ age + bmi, 
-                 data = cohort, 
-                 family = binomial())
+    model <- glm(
+      treatment ~ age + bmi,
+      data = cohort,
+      family = binomial()
+    )
     predict(model, type = "response")
   },
   gbm_method = {
-    model <- gbm::gbm(treatment ~ age + bmi,
-                      data = cohort,
-                      distribution = "bernoulli",
-                      n.trees = 100,
-                      verbose = FALSE)
+    model <- gbm::gbm(
+      treatment ~ age + bmi,
+      data = cohort,
+      distribution = "bernoulli",
+      n.trees = 100,
+      verbose = FALSE
+    )
     predict(
       model,
       n.trees = 100,
@@ -328,7 +332,11 @@ jobs:
           library(mypackage)
           
           # Create benchmarks directory if it doesn't exist
-          dir.create("tests/benchmarks", recursive = TRUE, showWarnings = FALSE)
+          dir.create(
+            "tests/benchmarks",
+            recursive = TRUE,
+            showWarnings = FALSE
+          )
           
           # Generate test data (or load existing test data)
           test_data <- generate_test_cohort(n = 10000)

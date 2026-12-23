@@ -28,9 +28,8 @@ Not flagged:
 \itemize{
 \item a call with fewer than two named arguments, such as \code{head(data, 1)},
 \code{c(1, 2, 3)} or \code{mean(x, na.rm = TRUE)};
-\item a multi-line \verb{\{} block, or a function or formula with a multi-line \verb{\{}
-body, that
-starts on the line of the argument before it, as in
+\item a multi-line \verb{\{} block, or a function or formula whose body is one,
+that starts on the line of the argument before it, as in
 \verb{tryCatch(expr = f(), error = function(e) \{};
 \item a function definition or a \code{[} subset, which are not calls.
 }

@@ -50,7 +50,8 @@ It exports:
   or replace `group_modify()` with `reframe(.by = ..., f(pick(everything())))`.
   `one_argument_per_line_linter()` is an eighth: it flags a call with two or more named arguments
   when two of its arguments share a line, as in `read_csv(file = path, show_col_types = FALSE)`,
-  except that a multi-line `{` block may start on the line of the argument before it.
+  except that a multi-line `{` block, or a function or formula whose body is one,
+  may start on the line of the argument before it.
   All eight are off by default while existing code is swept;
   turn them on with `lms::default_linters(nested_calls = TRUE)`.
 - `undesirable_functions()` --- the underlying undesirable-function map,

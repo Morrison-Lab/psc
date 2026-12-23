@@ -52,7 +52,9 @@ summarize(data, n = n(), mean = mean(balance))
 
 A call with fewer than two named arguments can stay on one line,
 such as `mean(x, na.rm = TRUE)`.
-A `{` block that spans several lines may also start on the line of the argument before it,
+An argument that is a multi-line `{` block,
+or a function or formula whose body is one,
+may also start on the line of the argument before it,
 as in `tryCatch(expr = f(), error = function(e) {`.
 
 `lms::one_argument_per_line_linter()` flags a call that breaks this rule.

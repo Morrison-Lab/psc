@@ -4,7 +4,7 @@
 
 ```r
 # Before
-OUSD_alias_patterns = list(
+OUSD_not_found_aliases = list(
   "Brookfield Village Elementary" = "Brookfield",
   "Carl Munck Elementary" = "Munck",
   "Community United Elementary School" = "Community United",
@@ -22,7 +22,7 @@ OUSD_alias_patterns = list(
 
 ```r
 # After
-OUSD_alias_patterns = list(
+OUSD_not_found_aliases = list(
   "Brookfield Village Elementary"      = "Brookfield",
   "Carl Munck Elementary"              = "Munck",
   "Community United Elementary School" = "Community United",

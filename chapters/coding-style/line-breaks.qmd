@@ -104,7 +104,8 @@ absentee_all = fread(file = raw_data_path) |>
   filter(schoolyr != "2017-18")
 ```
 
-And of a complex `ggplot` call:
+And of a complex `ggplot` call,
+whose axis limits, breaks, and colors were chosen earlier in the script and stored in variables:
   
 ```r
 # Example 3
@@ -144,9 +145,11 @@ data |>
     position = position_dodge(width = 0.2),
     width = 0.1
   ) +
-  scale_y_continuous(limits=limits,
-                     breaks=breaks,
-                     labels=breaks) +
+  scale_y_continuous(
+    limits = limits,
+    breaks = breaks,
+    labels = breaks
+  ) +
   scale_color_manual(
     name = std_legend_title,
     values = cols,

@@ -18,9 +18,8 @@
 #' Not flagged:
 #' - a call with fewer than two named arguments, such as `head(data, 1)`,
 #'   `c(1, 2, 3)` or `mean(x, na.rm = TRUE)`;
-#' - a multi-line `{` block, or a function or formula with a multi-line `{`
-#'   body, that
-#'   starts on the line of the argument before it, as in
+#' - a multi-line `{` block, or a function or formula whose body is one,
+#'   that starts on the line of the argument before it, as in
 #'   `tryCatch(expr = f(), error = function(e) {`;
 #' - a function definition or a `[` subset, which are not calls.
 #'
