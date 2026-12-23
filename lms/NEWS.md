@@ -3,7 +3,8 @@
 ## Linters that are off by default
 
 - New `one_argument_per_line_linter()` flags a call with two or more named arguments
-  when two of its arguments share a line
+  when two of its arguments share a line,
+  except that a multi-line `{` block may start on the line of the argument before it
   ([#197](https://github.com/Morrison-Lab/psc/issues/197)).
 
 # lms 0.4.0

@@ -49,7 +49,8 @@ It exports:
   so group that one verb with its `.by` argument (`by` for `slice_head()` and the other `slice_*()` verbs),
   or replace `group_modify()` with `reframe(.by = ..., f(pick(everything())))`.
   `one_argument_per_line_linter()` is an eighth: it flags a call with two or more named arguments
-  when two of its arguments share a line, as in `read_csv(file = path, show_col_types = FALSE)`.
+  when two of its arguments share a line, as in `read_csv(file = path, show_col_types = FALSE)`,
+  except that a multi-line `{` block may start on the line of the argument before it.
   All eight are off by default while existing code is swept;
   turn them on with `lms::default_linters(nested_calls = TRUE)`.
 - `undesirable_functions()` --- the underlying undesirable-function map,
@@ -133,7 +134,10 @@ named `lms-v` plus the `Version:` in `lms/DESCRIPTION`
 (for example, `lms-v0.4.0`).
 The `lms-` prefix keeps these tags apart from anything else the repository tags.
 
-Add each rule change to the "development version" section at the top of `lms/NEWS.md`.
+After a release, the first rule change sets `Version:` in `lms/DESCRIPTION`
+to the released number plus `.9000` (for example, `0.4.0.9000`)
+and starts a "development version" section at the top of `lms/NEWS.md`.
+Later changes add to that section.
 Say whether the change is on by default,
 because that decides whether other repositories see new findings.
 

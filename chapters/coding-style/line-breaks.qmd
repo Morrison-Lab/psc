@@ -82,14 +82,14 @@ school_names = list(
   OUSD_school_names = absentee_all |>
     filter(dist.n == 1) |>
     pull(school) |>
-    unique |>
-    sort,
+    unique() |>
+    sort(),
 
   WCCSD_school_names = absentee_all |>
     filter(dist.n == 0) |>
     pull(school) |>
-    unique |>
-    sort
+    unique() |>
+    sort()
 )
 ```
 
@@ -132,11 +132,21 @@ data |>
     position = position_dodge(width = 0.2),
     width = 0.2
   ) +
-  scale_y_continuous(
-    limits = limits,
-    breaks = breaks,
-    labels = breaks
+  geom_point(
+    position = position_dodge(width = 0.2),
+    size = 2.5
   ) +
+  geom_errorbar(
+    mapping = aes(
+      ymin = lb,
+      ymax = ub
+    ),
+    position = position_dodge(width = 0.2),
+    width = 0.1
+  ) +
+  scale_y_continuous(limits=limits,
+                     breaks=breaks,
+                     labels=breaks) +
   scale_color_manual(
     name = std_legend_title,
     values = cols,

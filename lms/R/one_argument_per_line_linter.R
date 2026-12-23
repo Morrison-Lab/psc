@@ -18,7 +18,8 @@
 #' Not flagged:
 #' - a call with fewer than two named arguments, such as `head(data, 1)`,
 #'   `c(1, 2, 3)` or `mean(x, na.rm = TRUE)`;
-#' - a multi-line `{` block, or a function with a multi-line `{` body, that
+#' - a multi-line `{` block, or a function or formula with a multi-line `{`
+#'   body, that
 #'   starts on the line of the argument before it, as in
 #'   `tryCatch(expr = f(), error = function(e) {`;
 #' - a function definition or a `[` subset, which are not calls.
@@ -50,35 +51,4 @@ one_argument_per_line_linter <- function() {
       type = "style"
     )
   })
-}
-
-#' XPath for the first argument that shares a line with the one before it
-#'
-#' @return An XPath string.
-#' @noRd
-one_argument_per_line_xpath <- function() {
-  # EQ_SUB is the `=` of a named argument; a definition has EQ_FORMALS
-  named_call <- "//expr[OP-LEFT-PAREN and count(EQ_SUB) >= 2]"
-  next_token <- "following-sibling::*[not(self::COMMENT)][1]"
-  previous_token <- "preceding-sibling::*[not(self::COMMENT)][1]"
-
-  # an unnamed argument is its own value; a named one has it after the `=`
-  is_block <- paste0(
-    "[@line2 > @line1]",
-    "[OP-LEFT-BRACE or ",
-    "((FUNCTION or OP-LAMBDA) and expr[last()]/OP-LEFT-BRACE)]"
-  )
-  starts_block <- paste0(
-    next_token, "[self::expr", is_block, "]",
-    " or ",
-    next_token, "/following-sibling::*[1][self::EQ_SUB]",
-    "/following-sibling::expr[1]", is_block
-  )
-
-  shares_line <- paste0(
-    "[@line1 = ", previous_token, "/@line2]",
-    "[@line1 = ", next_token, "[not(self::OP-RIGHT-PAREN)]/@line1]",
-    "[not(", starts_block, ")]"
-  )
-  paste0(named_call, "/OP-COMMA", shares_line, "[1]/", next_token)
 }

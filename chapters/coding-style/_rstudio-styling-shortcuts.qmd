@@ -4,36 +4,36 @@
 
 ```r
 # Before
-OUSD_not_found_aliases = list(
-  "Brookfield Village Elementary" = str_subset(school_names, pattern = "Brookfield"),
-  "Carl Munck Elementary" = str_subset(school_names, pattern = "Munck"),
-  "Community United Elementary School" = str_subset(school_names, pattern = "Community United"),
-  "East Oakland PRIDE Elementary" = str_subset(school_names, pattern = "East Oakland Pride"),
-  "EnCompass Academy" = str_subset(school_names, pattern = "EnCompass"),
-  "Global Family School" = str_subset(school_names, pattern = "Global"),
-  "International Community School" = str_subset(school_names, pattern = "International Community"),
+OUSD_alias_patterns = list(
+  "Brookfield Village Elementary" = "Brookfield",
+  "Carl Munck Elementary" = "Munck",
+  "Community United Elementary School" = "Community United",
+  "East Oakland PRIDE Elementary" = "East Oakland Pride",
+  "EnCompass Academy" = "EnCompass",
+  "Global Family School" = "Global",
+  "International Community School" = "International Community",
   "Madison Park Lower Campus" = "Madison Park Academy TK-5",
-  "Manzanita Community School" = str_subset(school_names, pattern = "Manzanita Community"),
-  "Martin Luther King Jr Elementary" = str_subset(school_names, pattern = "King"),
+  "Manzanita Community School" = "Manzanita Community",
+  "Martin Luther King Jr Elementary" = "King",
   "PLACE @ Prescott" = "Preparatory Literary Academy of Cultural Excellence",
-  "RISE Community School" = str_subset(school_names, pattern = "Rise Community")
+  "RISE Community School" = "Rise Community"
 )
 ```
 
 ```r
 # After
-OUSD_not_found_aliases = list(
-  "Brookfield Village Elementary"      = str_subset(school_names, pattern = "Brookfield"),
-  "Carl Munck Elementary"              = str_subset(school_names, pattern = "Munck"),
-  "Community United Elementary School" = str_subset(school_names, pattern = "Community United"),
-  "East Oakland PRIDE Elementary"      = str_subset(school_names, pattern = "East Oakland Pride"),
-  "EnCompass Academy"                  = str_subset(school_names, pattern = "EnCompass"),
-  "Global Family School"               = str_subset(school_names, pattern = "Global"),
-  "International Community School"     = str_subset(school_names, pattern = "International Community"),
+OUSD_alias_patterns = list(
+  "Brookfield Village Elementary"      = "Brookfield",
+  "Carl Munck Elementary"              = "Munck",
+  "Community United Elementary School" = "Community United",
+  "East Oakland PRIDE Elementary"      = "East Oakland Pride",
+  "EnCompass Academy"                  = "EnCompass",
+  "Global Family School"               = "Global",
+  "International Community School"     = "International Community",
   "Madison Park Lower Campus"          = "Madison Park Academy TK-5",
-  "Manzanita Community School"         = str_subset(school_names, pattern = "Manzanita Community"),
-  "Martin Luther King Jr Elementary"   = str_subset(school_names, pattern = "King"),
+  "Manzanita Community School"         = "Manzanita Community",
+  "Martin Luther King Jr Elementary"   = "King",
   "PLACE @ Prescott"                   = "Preparatory Literary Academy of Cultural Excellence",
-  "RISE Community School"              = str_subset(school_names, pattern = "Rise Community")
+  "RISE Community School"              = "Rise Community"
 )
 ```

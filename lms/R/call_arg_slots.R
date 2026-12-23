@@ -7,7 +7,7 @@
 #' the name drops surrounding backticks or quotes,
 #' so `` `class` = x `` and `"class" = x` both name `class`.
 #'
-#' @param call The call's `expr` node in lintr's XML parse tree.
+#' @inheritParams match_expectation_args
 #' @return A list with one element per argument slot, each a list with
 #'   `name` (the argument name, or `NA` when unnamed) and
 #'   `text` (the argument value's source text, `""` for an empty argument).

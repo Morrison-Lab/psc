@@ -26,6 +26,12 @@ test_that("named arguments that share a line are flagged", {
   expect_flagged("f(\n  a = 1,\n  b = 2, c = 3\n)")
 })
 
+test_that("arguments named with := count as named", {
+  expect_flagged("mutate(df, \"{x}\" := 1, \"{y}\" := 2)")
+  expect_flagged("mutate(df, \"{x}\" := 1, z = 2)")
+  expect_unflagged("mutate(df, \"{x}\" := 1)")
+})
+
 test_that("an argument after a multi-line argument is flagged", {
   expect_flagged("f(a = list(\n  1\n), b = 2)")
 })
@@ -53,6 +59,7 @@ test_that("a multi-line block may start on the line of the one before", {
   expect_unflagged("test_that(desc = \"works\", code = {\n  f()\n})")
   expect_unflagged("tryCatch(expr = f(), error = function(e) {\n  NULL\n})")
   expect_unflagged("lapply(X = x, FUN = \\(i) {\n  i\n})")
+  expect_unflagged("map(.x = x, .f = ~ {\n  .x\n})")
   expect_unflagged("tryCatch(expr = {\n  f()\n}, finally = {\n  g()\n})")
 })
 
