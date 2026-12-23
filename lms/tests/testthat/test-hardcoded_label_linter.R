@@ -29,7 +29,10 @@ test_that("labs() arguments that describe the plot are not flagged", {
   )
   lintr::expect_lint(
     'labs(title = "Wages", x = "Age")',
-    list(message = label_message, column_number = 27L),
+    list(
+      message = label_message,
+      column_number = 27L
+    ),
     hardcoded_label_linter()
   )
 })

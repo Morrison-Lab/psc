@@ -7,8 +7,11 @@ Fortunately, R has some functions which implement looping in a compact form to h
 
 `lapply()` is a function in the base R package that applies a function to each element of a list and returns a list. It's typically faster than `for`. Here is a simple generic example:
 
-```
-result <- lapply(X = mylist, FUN = func)
+```r
+result <- lapply(
+  X = mylist,
+  FUN = func
+)
 ```
 
 There is another very similar function called `sapply()`. It also takes a list as its input, but if the output of the `func` is of the same length for each element in the input list, then `sapply()` will simplify the output to the simplest data structure possible, which will usually be a vector.
@@ -20,7 +23,7 @@ Sometimes, we'd like to employ a wrapper function that takes arguments from mult
 
 Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:
 
-```
+```r
 mylist1 = list(0:3)
 mylist2 = list(6:9)
 mylists = list(mylist1, mylist2)
@@ -34,7 +37,10 @@ result1 <- mapply(FUN = square_sum, mylist1, mylist2)
 
 #Use `pmap()`
 library(purrr)
-result2 <- pmap(.l = mylists, .f = square_sum)
+result2 <- pmap(
+  .l = mylists,
+  .f = square_sum
+)
 
 #unlist(as.list(result1)) = result2 = [36 50 68 90]
 
@@ -56,7 +62,7 @@ Thus, unless the recycling pattern described above is a desirable feature for a 
 
 Here is an example where we'd like to find the `square_sum` for every element combination of `mylist1` and `mylist2`. 
 
-```
+```r
 mylist1 <- list(0:3)
 mylist2 <- list(6:12)
 
@@ -67,7 +73,10 @@ square_sum <- function(x, y) {
 results <- list()
 
 for (i in seq_along(mylist1[[1]])) {
-  result <- lapply(X = mylist2, FUN = function(y) square_sum(mylist1[[1]][i], y))
+  result <- lapply(
+    X = mylist2,
+    FUN = function(y) square_sum(mylist1[[1]][i], y)
+  )
   results[[i]] <- result
 }
 
@@ -90,7 +99,7 @@ In practice, using functions under the `parallel` and the `future` packages, we 
 
 Below is a generic example of `parLapply()`:
 
-```
+```r
 library(parallel)
 
 # Set how many processors will be used to process the list and make cluster
@@ -98,7 +107,11 @@ n_cores <- 4
 cl <- makeCluster(n_cores)
 
 #Use parLapply() to apply func to each element in mylist
-result <- parLapply(cl = cl, X = mylist, fun = func)
+result <- parLapply(
+  cl = cl,
+  X = mylist,
+  fun = func
+)
 
 #Stop the parallel processing
 stopCluster(cl)
@@ -114,7 +127,7 @@ We will always start `parLapply()` with `makeCluster()`. **`stopCluster()` is no
 
 Below is a generic example of `future_lapply()`:
 
-```
+```r
 library(future)
 library(future.apply)
 
@@ -124,7 +137,10 @@ future::plan(
 )
 
 # Use future_lapply() to apply func to each element in mylist
-future_lapply(X = mylist, FUN = func)
+future_lapply(
+  X = mylist,
+  FUN = func
+)
 ```
 
 Here, `future::availableCores()` checks how many cores your machine has. Similar to `parLapply()` showed above, `future_lapply()` parallelizes the computation of `lapply()` by executing the function `func` simultaneously on different sub-lists of `mylist`.

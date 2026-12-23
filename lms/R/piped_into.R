@@ -4,7 +4,7 @@
 #' The base pipe is a `PIPE` token;
 #' a magrittr pipe is a `SPECIAL` token such as `%>%`.
 #'
-#' @param call The call's `expr` node in lintr's XML parse tree.
+#' @inheritParams match_expectation_args
 #' @return `"|>"`, the magrittr pipe's text (`"%>%"`, `"%T>%"` or `"%<>%"`),
 #'   or `NA` when the call is not on the right of a pipe.
 #' @noRd

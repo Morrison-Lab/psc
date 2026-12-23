@@ -4,8 +4,17 @@ without looking up the function's argument order.
 
 ```r
 # Good: each value says what it is for
-df |> ggplot() + aes(x = day, y = Volume) + geom_line()
-read_csv(file = path, show_col_types = FALSE)
+df |>
+  ggplot() +
+  aes(
+    x = day,
+    y = Volume
+  ) +
+  geom_line()
+read_csv(
+  file = path,
+  show_col_types = FALSE
+)
 
 # Avoid: the reader must know the argument order
 df |> ggplot() + aes(day, Volume) + geom_line()
@@ -23,3 +32,31 @@ write `aes(x = Lag1)`, not `aes(Lag1)`.
 Positional `aes()` arguments are easy to misread,
 because the aesthetic each variable maps to is not visible at the call.
 `lms::aes_args_named_linter()` flags every unnamed `aes()` argument.
+
+When a call has two or more named arguments,
+put every argument on its own line,
+so a reader can scan the names
+and a change to one argument shows as one changed line:
+
+```r
+# Good
+summarize(
+  data,
+  n = n(),
+  mean = mean(balance)
+)
+
+# Avoid
+summarize(data, n = n(), mean = mean(balance))
+```
+
+A call with fewer than two named arguments can stay on one line,
+such as `mean(x, na.rm = TRUE)`.
+An argument that is a multi-line `{` block,
+or a function or formula whose body is one,
+may also start on the line of the argument before it,
+as in `tryCatch(expr = f(), error = function(e) {`.
+
+`lms::one_argument_per_line_linter()` flags a call that breaks this rule.
+It is off by default while existing code is swept.
+Turn it on with `lms::default_linters(nested_calls = TRUE)`.

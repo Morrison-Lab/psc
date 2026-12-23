@@ -40,7 +40,11 @@ is widely recommended for package development and production pipelines:
 calculate_rate <- function(count, person_years) {
   checkmate::assert_number(count, lower = 0)
   # lower bound is inclusive; use smallest positive double to require person_years > 0
-  checkmate::assert_number(person_years, lower = .Machine$double.xmin, finite = TRUE)
+  checkmate::assert_number(
+    person_years,
+    lower = .Machine$double.xmin,
+    finite = TRUE
+  )
   return(count / person_years)
 }
 ```

@@ -232,8 +232,11 @@ results <- readr::read_rds(here("inst", "extdata", "analysis_results.rds"))
 
 ```r
 # Save figure
-ggsave(here("inst", "output", "figures", "fig1_incidence_trends.pdf"), 
-       width = 8, height = 6)
+ggsave(
+  here("inst", "output", "figures", "fig1_incidence_trends.pdf"),
+  width = 8,
+  height = 6
+)
 
 # Save table
 readr::write_csv(summary_table, 

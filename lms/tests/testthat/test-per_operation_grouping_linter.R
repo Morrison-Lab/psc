@@ -30,7 +30,11 @@ test_that("the magrittr pipe and data as group_by()'s argument match too", {
   )
   lintr::expect_lint(
     "group_by(df, g) |> summarize(n = n()) |> ungroup()",
-    list(message = "summarize", line_number = 1L, column_number = 1L),
+    list(
+      message = "summarize",
+      line_number = 1L,
+      column_number = 1L
+    ),
     per_operation_grouping_linter()
   )
 })
@@ -59,7 +63,10 @@ test_that("a multi-line chain with comments is flagged at group_by()", {
   )
   lintr::expect_lint(
     code,
-    list(message = "summarise", line_number = 3L),
+    list(
+      message = "summarise",
+      line_number = 3L
+    ),
     per_operation_grouping_linter()
   )
 })
