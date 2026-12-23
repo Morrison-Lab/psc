@@ -108,37 +108,56 @@ And of a complex `ggplot` call:
   
 ```r
 # Example 3
-ggplot(data=data) +
-  
-  aes(x=.data[["year"]], y=.data[["rd"]], group=.data[[group]]) +
-
-  geom_point(mapping = aes(col = .data[[group]], shape = .data[[group]]),
-             position=position_dodge(width=0.2),
-             size=2.5) +
-
-  geom_errorbar(mapping = aes(ymin=.data[["lb"]], ymax= .data[["ub"]], col= .data[[group]]),
-                position=position_dodge(width=0.2),
-                width=0.2) +
-
-  geom_point(position=position_dodge(width=0.2),
-             size=2.5) +
-
-  geom_errorbar(mapping=aes(ymin=lb, ymax=ub),
-                position=position_dodge(width=0.2),
-                width=0.1) +
-
-  scale_y_continuous(limits=limits,
-                     breaks=breaks,
-                     labels=breaks) +
-
-  scale_color_manual(std_legend_title,values=cols,labels=legend_label) +
-  scale_shape_manual(std_legend_title,values=shapes, labels=legend_label) +
-  geom_hline(yintercept=0, linetype="dashed") +
+data |>
+  ggplot() +
+  aes(
+    x = .data[["year"]],
+    y = .data[["rd"]],
+    group = .data[[group]]
+  ) +
+  geom_point(
+    mapping = aes(
+      col = .data[[group]],
+      shape = .data[[group]]
+    ),
+    position = position_dodge(width = 0.2),
+    size = 2.5
+  ) +
+  geom_errorbar(
+    mapping = aes(
+      ymin = .data[["lb"]],
+      ymax = .data[["ub"]],
+      col = .data[[group]]
+    ),
+    position = position_dodge(width = 0.2),
+    width = 0.2
+  ) +
+  scale_y_continuous(
+    limits = limits,
+    breaks = breaks,
+    labels = breaks
+  ) +
+  scale_color_manual(
+    name = std_legend_title,
+    values = cols,
+    labels = legend_label
+  ) +
+  scale_shape_manual(
+    name = std_legend_title,
+    values = shapes,
+    labels = legend_label
+  ) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
   xlab("Program year") +
   ylab(yaxis_lab) +
   theme_complete_bw() +
-  theme(strip.text.x = element_text(size = 14),
-        axis.text.x = element_text(size = 12)) +
+  theme(
+    strip.text.x = element_text(size = 14),
+    axis.text.x = element_text(size = 12)
+  ) +
   ggtitle(title)
 ```
 

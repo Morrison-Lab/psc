@@ -1,6 +1,6 @@
 Package: lms
 Title: Shared 'lintr' Configuration for Research Code
-Version: 0.4.0
+Version: 0.4.0.9000
 Authors@R: c(
     person("Douglas", "Morrison", , "demorrison@ucdavis.edu", role = c("aut", "cre")),
     person("UCD-SERG", role = "aut")

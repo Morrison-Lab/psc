@@ -100,7 +100,10 @@ wages <- wages |>
 # Plotting: the axis titles come from the labels
 wages |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = age, y = wage) +
+  ggplot2::aes(
+    x = age,
+    y = wage
+  ) +
   ggplot2::geom_point()
 ```
 
@@ -109,9 +112,15 @@ Not:
 ```r
 wages |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = age, y = wage) +
+  ggplot2::aes(
+    x = age,
+    y = wage
+  ) +
   ggplot2::geom_point() +
-  ggplot2::labs(x = "Age (years)", y = "Wage (thousands of dollars)")
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Wage (thousands of dollars)"
+  )
 ```
 
 A variable that a layer computes, such as the `count` of a histogram,

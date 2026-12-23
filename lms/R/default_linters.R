@@ -12,7 +12,8 @@
 #' @param nested_calls Whether to include [nested_call_linter()],
 #'   [bare_condition_linter()], [ggplot_args_linter()],
 #'   [aes_args_named_linter()], [base_subset_linter()],
-#'   [hardcoded_label_linter()] and [per_operation_grouping_linter()],
+#'   [hardcoded_label_linter()], [per_operation_grouping_linter()] and
+#'   [one_argument_per_line_linter()],
 #'   the no-nested-calls and readability policy. Off by default
 #'   while existing code is swept; turn them on in a repo's `.lintr.R` with
 #'   `lms::default_linters(nested_calls = TRUE)`.
@@ -50,7 +51,8 @@ default_linters <- function(nested_calls = FALSE) {
         aes_args_named_linter = aes_args_named_linter(),
         base_subset_linter = base_subset_linter(),
         hardcoded_label_linter = hardcoded_label_linter(),
-        per_operation_grouping_linter = per_operation_grouping_linter()
+        per_operation_grouping_linter = per_operation_grouping_linter(),
+        one_argument_per_line_linter = one_argument_per_line_linter()
       )
     )
   }

@@ -1,14 +1,18 @@
-In a function call, use "named arguments" and put each argument on a separate line to make your code more readable. 
+Name the arguments in a function call,
+and put each argument on its own line when the call has two or more named arguments.
+The [Name Function Arguments](coding-style.qmd#sec-name-arguments) section gives the full rule and its exceptions.
 
-Here's an example of what not to do when calling the function a function `calc_fluseas_mean` (defined above):
-```
-mean_Y = calc_fluseas_mean(flu_data, "maari_yn", FALSE)
+Here's an example of what not to do when calling the function `calc_fluseas_mean()`:
+
+```r
+mean_Y <- calc_fluseas_mean(flu_data, "maari_yn", FALSE)
 ```
 
 And here it is again using the best practices we've outlined:
-```
+
+```r
 mean_Y <- calc_fluseas_mean(
-  data = flu_data, 
+  data = flu_data,
   yname = "maari_yn",
   silent = FALSE
 )

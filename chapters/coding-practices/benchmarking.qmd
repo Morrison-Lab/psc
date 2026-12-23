@@ -147,7 +147,11 @@ ps_benchmark <- bench::mark(
                       distribution = "bernoulli",
                       n.trees = 100,
                       verbose = FALSE)
-    predict(model, n.trees = 100, type = "response")
+    predict(
+      model,
+      n.trees = 100,
+      type = "response"
+    )
   },
   check = FALSE,
   iterations = 50

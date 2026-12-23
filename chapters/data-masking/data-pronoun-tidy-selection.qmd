@@ -4,7 +4,10 @@ inside a tidy-selection context:
 ```r
 # Soft-deprecated: .data used in selection contexts
 df |> select(.data$Subject, .data[[var]])
-df |> summarize(.by = c(.data$group), med = median(value))
+df |> summarize(
+  .by = c(.data$group),
+  med = median(value)
+)
 df |> tidyr::pivot_wider(names_from = .data$Parameter)
 ```
 
@@ -28,7 +31,10 @@ Rewrite these with `all_of()`/`any_of()` and plain strings:
 ```r
 # Idiomatic tidy selection
 df |> select(all_of(c("Subject", var)))
-df |> summarize(.by = all_of("group"), med = median(value))
+df |> summarize(
+  .by = all_of("group"),
+  med = median(value)
+)
 df |> tidyr::pivot_wider(names_from = "Parameter")
 ```
 

@@ -41,6 +41,9 @@ call_arg_slots <- function(call) {
       value <- idx
     }
     text <- paste(xml2::xml_text(args[value]), collapse = "")
-    list(name = name, text = text)
+    list(
+      name = name,
+      text = text
+    )
   })
 }
