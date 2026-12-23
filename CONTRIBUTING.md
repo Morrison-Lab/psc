@@ -10,13 +10,20 @@ If you're working on content for this site:
 
 1. **Create a new branch** for your work:
    ```bash
-   git checkout -b chapter/your-topic
+   git checkout -b your-topic
    ```
 
-2. **Edit or create `.qmd` files** for your chapter
+2. **Edit or create `.qmd` files** for your chapter,
+   under `chapters/`.
+   Each chapter is one page, such as `chapters/github.qmd`.
+   A long chapter can keep its sections in a folder of the same name, such as `chapters/github/`,
+   and pull them in with `{{< include >}}`.
+   Add a new chapter to both the navbar and the sidebar in `_quarto-website.yml`,
+   in the same order.
 
 3. **Preview your changes** locally:
    ```bash
+   git submodule update --init --recursive   # once, after cloning
    quarto preview
    ```
 
@@ -28,7 +35,7 @@ If you're working on content for this site:
 
 5. **Push and create a pull request**:
    ```bash
-   git push origin chapter/your-topic
+   git push origin your-topic
    ```
 
 ### Content guidelines
