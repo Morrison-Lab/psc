@@ -1,13 +1,16 @@
-# define snake_case with uppercase acronyms allowed;
+# define snake_case with uppercase acronyms and digits allowed, the same
+# pattern as lms/R/snake_case_acros_regex.R;
 # see https://github.com/r-lib/lintr/issues/2844 for details:
 withr::local_package("rex")
 snake_case_ACROs1 <- rex::rex(
   start,
   maybe("."),
-  list(some_of(upper), maybe("s"), zero_or_more(digit)) %or% list(some_of(lower), zero_or_more(digit)),
+  list(lower, zero_or_more(one_of(lower, digit))) %or%
+    list(upper, zero_or_more(one_of(upper, digit)), maybe("s", zero_or_more(digit))),
   zero_or_more(
     "_",
-    list(some_of(upper), maybe("s"), zero_or_more(digit)) %or% list(some_of(lower), zero_or_more(digit))
+    some_of(lower, digit) %or%
+      list(some_of(upper, digit), maybe("s", zero_or_more(digit)))
   ),
   end
 )

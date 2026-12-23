@@ -1,6 +1,6 @@
-#' Undesirable functions for UCD-SERG repositories
+#' Undesirable functions
 #'
-#' The default lintr undesirable-function map, extended with the UCD-SERG
+#' The default lintr undesirable-function map, extended with the shared
 #' conventions: base and rlang messaging functions are steered toward their
 #' `cli::` equivalents, `library()` is discouraged inside package code, base R
 #' functions with a tidyverse replacement (`data.frame()`, `read.csv()`,

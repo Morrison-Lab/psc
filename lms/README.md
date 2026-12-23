@@ -1,9 +1,9 @@
 # lms --- Lab Manual Style
 
-`lms` ("lab manual style") is the shared UCD-SERG
+`lms` ("lab manual style") is a shared
 [`{lintr}`](https://lintr.r-lib.org/) configuration.
 It is packaged as a small R package
-so every lab repository enforces the **same** linter set
+so every repository that uses it enforces the **same** linter set
 without copy-pasting `.lintr.R` files,
 which drift apart over time.
 
@@ -19,7 +19,7 @@ It exports:
 - `default_linters()` --- the canonical linter set:
   `lintr::linters_with_defaults()` plus the lab's rules.
   Those rules are `|>` pipe consistency,
-  snake_case-with-acronyms object names
+  snake_case object names, with uppercase acronyms and digits allowed
   (plus backticked math notation names such as `` `Pr(y)` ``),
   `cli::`-oriented undesirable functions,
   the tidyverse replacements for `data.frame()`, `read.csv()`, `rbind()`, `cbind()`, `gsub()`,
@@ -66,7 +66,7 @@ if (!requireNamespace("lms", quietly = TRUE)) {
     "Package 'lms' is required to lint this project. Install it with:\n",
     "  install.packages('remotes')\n",
     "  remotes::install_github(\n",
-    "    'Morrison-Lab/psc/lms@3d92ab2bb1115231ebee5ef071e2f4669b160945'\n",
+    "    'Morrison-Lab/psc/lms@lms-v0.4.0'\n",
     "  )",
     call. = FALSE
   )
@@ -87,17 +87,15 @@ before linting:
   run: |
     install.packages("remotes")
     remotes::install_github(
-      "Morrison-Lab/psc/lms@3d92ab2bb1115231ebee5ef071e2f4669b160945"
+      "Morrison-Lab/psc/lms@lms-v0.4.0"
     )
   shell: Rscript {0}
 ```
 
 For local linting, install `lms` once the same way.
 
-The commit in these examples installs lms 0.1.1,
-which predates 0.1.2's handling of a positional `class` argument.
-Pin a full commit SHA of psc `main`, as here,
-until `lms` has release tags (see [Versioning](#versioning)).
+Pin a release tag, as here, or the full commit SHA behind it.
+[`NEWS.md`](NEWS.md) says what each version adds.
 
 ## Do NOT declare lms in DESCRIPTION
 
@@ -128,16 +126,21 @@ not in DESCRIPTION.
 
 ## Versioning
 
-`lms` releases are meant to be git **tags** on psc `main`,
+`lms` releases are git **tags** on psc `main`,
 named `lms-v` plus the `Version:` in `lms/DESCRIPTION`
-(for example, `lms-v0.1.2`).
+(for example, `lms-v0.4.0`).
 The `lms-` prefix keeps these tags apart from anything else the repository tags.
-No `lms-v` tag exists yet,
-so pin a commit SHA in the meantime.
 
-To roll out a rule change:
-merge it to `main`, bump `Version:`, cut a new tag,
-then bump the `@<ref>` in each consuming repo's lint workflow when ready.
+To release a rule change:
+
+1. In the pull request that makes the change,
+   raise `Version:` in `lms/DESCRIPTION` and add an entry to `lms/NEWS.md`.
+   Say whether the change is on by default,
+   because that decides whether other repositories see new findings.
+2. In the same pull request, update the tag in this README's install examples.
+3. After it merges, tag the merge commit on `main` and push the tag.
+4. Update the `@<ref>` in each consuming repository's `.lintr.R` and lint workflow.
+
 Pinning to a tag or commit (not `main`)
 means routine edits to the guide never churn downstream linting.
 
