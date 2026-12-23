@@ -1,8 +1,8 @@
-#' Default UCD-SERG lintr linters
+#' Default linters
 #'
-#' The canonical linter set for UCD-SERG repositories, matching the style
-#' guide in the lab manual. Applied repositories consume this from a thin
-#' `.lintr.R`:
+#' The shared linter set, matching the coding style in
+#' [Principles of Scientific Computing](https://morrison-lab.github.io/psc/).
+#' A repository uses it from a thin `.lintr.R`:
 #'
 #' ```r
 #' linters <- lms::default_linters()

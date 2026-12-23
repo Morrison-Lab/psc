@@ -2,7 +2,7 @@
 % Please edit documentation in R/undesirable_functions.R
 \name{undesirable_functions}
 \alias{undesirable_functions}
-\title{Undesirable functions for UCD-SERG repositories}
+\title{Undesirable functions}
 \usage{
 undesirable_functions()
 }
@@ -11,7 +11,7 @@ A named character vector suitable for
 \code{\link[lintr:undesirable_function_linter]{lintr::undesirable_function_linter()}}'s \code{fun} argument.
 }
 \description{
-The default lintr undesirable-function map, extended with the UCD-SERG
+The default lintr undesirable-function map, extended with the shared
 conventions: base and rlang messaging functions are steered toward their
 \verb{cli::} equivalents, \code{library()} is discouraged inside package code, base R
 functions with a tidyverse replacement (\code{data.frame()}, \code{read.csv()},

@@ -2,7 +2,7 @@
 % Please edit documentation in R/default_linters.R
 \name{default_linters}
 \alias{default_linters}
-\title{Default UCD-SERG lintr linters}
+\title{Default linters}
 \usage{
 default_linters(nested_calls = FALSE)
 }
@@ -20,9 +20,9 @@ A list of linters, as produced by
 \code{\link[lintr:linters_with_defaults]{lintr::linters_with_defaults()}}.
 }
 \description{
-The canonical linter set for UCD-SERG repositories, matching the style
-guide in the lab manual. Applied repositories consume this from a thin
-\code{.lintr.R}:
+The shared linter set, matching the coding style in
+\href{https://morrison-lab.github.io/psc/}{Principles of Scientific Computing}.
+A repository uses it from a thin \code{.lintr.R}:
 }
 \details{
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{linters <- lms::default_linters()

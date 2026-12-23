@@ -1,12 +1,17 @@
 Package: lms
-Title: Lab Manual Style (UCD-SERG lintr Configuration)
-Version: 0.3.0
-Authors@R:
-    person("UCD-SERG", role = c("aut", "cre"), email = "serg@ucdavis.edu")
-Description: Shared lintr linter configuration implementing the UCD-SERG
-    lab manual style guide. Applied repositories consume this via a thin
-    '.lintr.R' that calls lms::default_linters() and supplies their own
-    local exclusions.
+Title: Shared 'lintr' Configuration for Research Code
+Version: 0.4.0
+Authors@R: c(
+    person("Douglas", "Morrison", , "demorrison@ucdavis.edu", role = c("aut", "cre")),
+    person("UCD-SERG", role = "aut")
+  )
+Description: Shared 'lintr' configuration for the coding style in
+    Principles of Scientific Computing. The name is short for "lab manual
+    style", after the UCD-SERG lab manual it was written for. A repository
+    uses it through a thin '.lintr.R' that calls lms::default_linters() and
+    supplies its own local exclusions.
+URL: https://github.com/Morrison-Lab/psc/tree/main/lms
+BugReports: https://github.com/Morrison-Lab/psc/issues
 License: CC0
 Encoding: UTF-8
 Imports:
@@ -18,4 +23,4 @@ Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
