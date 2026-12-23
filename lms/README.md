@@ -140,6 +140,7 @@ To release a rule change:
 2. In the same pull request, update the tag in this README's install examples.
 3. After it merges, tag the merge commit on `main` and push the tag.
 4. Update the `@<ref>` in each consuming repository's `.lintr.R` and lint workflow.
+
 Pinning to a tag or commit (not `main`)
 means routine edits to the guide never churn downstream linting.
 

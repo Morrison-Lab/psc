@@ -20,6 +20,8 @@ test_that("names accepted before digits were widened still pass", {
   expect_length(object_name_lints("x1"), 0)
   expect_length(object_name_lints("snake_case_ACROs1"), 0)
   expect_length(object_name_lints("prep_IDs_data"), 0)
+  expect_length(object_name_lints("IDs_data"), 0)
+  expect_length(object_name_lints("IDs2"), 0)
   expect_length(object_name_lints(".hidden_name"), 0)
 })
 

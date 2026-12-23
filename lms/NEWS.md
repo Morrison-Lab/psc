@@ -6,7 +6,7 @@ Install it with `remotes::install_github("Morrison-Lab/psc/lms@lms-v0.4.0")`.
 ## Linters that are on by default
 
 - `object_name_linter()` now accepts digits anywhere in a name segment,
-  so study codes, lab markers and years pass:
+  so study codes, lab markers, and years pass:
   `ab507bs_chunk_stem`, `T2D_status`, `vaccination_coverage_2017_18`
   ([#222](https://github.com/Morrison-Lab/psc/issues/222)).
 - `object_name_linter()` now accepts a backticked math notation name,
@@ -32,7 +32,7 @@ A repository that uses that option may see new findings.
 
 ## Package details
 
-- The title, description and maintainer now match the package's home in
+- The title, description, and maintainer now match the package's home in
   [Principles of Scientific Computing](https://morrison-lab.github.io/psc/).
 
 # lms 0.3.0
@@ -42,6 +42,10 @@ A repository that uses that option may see new findings.
 
 # lms 0.2.1
 
+- `undesirable_functions()`, which is on by default, now lists the base R functions
+  that the coding-style chapter replaces with tidyverse ones,
+  such as `data.frame()`, `read.csv()`, and `gsub()`
+  ([#55](https://github.com/Morrison-Lab/psc/pull/55)).
 - New `ggplot_args_linter()`, off by default, flags any argument of `ggplot()`
   ([#89](https://github.com/Morrison-Lab/psc/pull/89)).
 
@@ -51,20 +55,13 @@ A repository that uses that option may see new findings.
 - New `nested_call_linter()` flags a call passed straight to another call
   ([#54](https://github.com/Morrison-Lab/psc/pull/54)).
 - New `bare_condition_linter()` flags an `if()` or `while()` condition that is not a bare name,
-  `TRUE` or `FALSE`
+  `TRUE`, or `FALSE`
   ([#56](https://github.com/Morrison-Lab/psc/pull/56)).
-
-# lms 0.1.3
-
-- `undesirable_functions()` now lists the base R functions
-  that the coding-style chapter replaces with tidyverse ones,
-  such as `data.frame()`, `read.csv()` and `gsub()`
-  ([#55](https://github.com/Morrison-Lab/psc/pull/55)).
 
 # lms 0.1.2
 
 - `condition_class_linter()` now matches the arguments of an expectation the way R does,
-  so a positional, partially named or piped `class` counts
+  so a positional, partially named, or piped `class` counts
   ([#40](https://github.com/Morrison-Lab/psc/pull/40)).
 
 # lms 0.1.1
