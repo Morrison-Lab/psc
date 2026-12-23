@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:04:27 (PST)
+Last modified: 2026-12-23 13:49:10 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -508,7 +508,10 @@ test_that("prep_study_data handles edge cases", {
   )
 
   # Valid input with missing values
-  result <- prep_study_data(data.frame(id = 1:3, value = c(1, NA, 3)))
+  result <- prep_study_data(data.frame(
+    id = 1:3,
+    value = c(1, NA, 3)
+  ))
   expect_true(all(!is.na(result$value)))
 })
 ```
@@ -660,18 +663,26 @@ cohort <- data.frame(
 # Compare GLM vs GBM for propensity scores
 ps_benchmark <- bench::mark(
   glm_method = {
-    model <- glm(treatment ~ age + bmi, 
-                 data = cohort, 
-                 family = binomial())
+    model <- glm(
+      treatment ~ age + bmi,
+      data = cohort,
+      family = binomial()
+    )
     predict(model, type = "response")
   },
   gbm_method = {
-    model <- gbm::gbm(treatment ~ age + bmi,
-                      data = cohort,
-                      distribution = "bernoulli",
-                      n.trees = 100,
-                      verbose = FALSE)
-    predict(model, n.trees = 100, type = "response")
+    model <- gbm::gbm(
+      treatment ~ age + bmi,
+      data = cohort,
+      distribution = "bernoulli",
+      n.trees = 100,
+      verbose = FALSE
+    )
+    predict(
+      model,
+      n.trees = 100,
+      type = "response"
+    )
   },
   check = FALSE,
   iterations = 50
@@ -846,7 +857,11 @@ jobs:
           library(mypackage)
           
           # Create benchmarks directory if it doesn't exist
-          dir.create("tests/benchmarks", recursive = TRUE, showWarnings = FALSE)
+          dir.create(
+            "tests/benchmarks",
+            recursive = TRUE,
+            showWarnings = FALSE
+          )
           
           # Generate test data (or load existing test data)
           test_data <- generate_test_cohort(n = 10000)
@@ -1604,7 +1619,10 @@ wages <- wages |>
 # Plotting: the axis titles come from the labels
 wages |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = age, y = wage) +
+  ggplot2::aes(
+    x = age,
+    y = wage
+  ) +
   ggplot2::geom_point()
 ```
 
@@ -1613,9 +1631,15 @@ Not:
 ``` r
 wages |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = age, y = wage) +
+  ggplot2::aes(
+    x = age,
+    y = wage
+  ) +
   ggplot2::geom_point() +
-  ggplot2::labs(x = "Age (years)", y = "Wage (thousands of dollars)")
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Wage (thousands of dollars)"
+  )
 ```
 
 A variable that a layer computes, such as the `count` of a histogram, is not a column of the data, so it has no label attribute. Name its label in a vector made in preprocessing, and pass that vector as the plot’s `dictionary`:
@@ -1700,19 +1724,23 @@ See also [Object Naming](../chapters/coding-style.llms.md#sec-object-naming).
 
 ## 17 Function calls
 
-In a function call, use “named arguments” and put each argument on a separate line to make your code more readable.
+Name the arguments in a function call, and put each argument on its own line when the call has two or more named arguments. The [Name Function Arguments](../chapters/coding-style.llms.md#sec-name-arguments) section gives the full rule and its exceptions.
 
-Here’s an example of what not to do when calling the function a function `calc_fluseas_mean` (defined above):
+Here’s an example of what not to do when calling the function `calc_fluseas_mean()`:
 
-    mean_Y = calc_fluseas_mean(flu_data, "maari_yn", FALSE)
+``` r
+mean_Y <- calc_fluseas_mean(flu_data, "maari_yn", FALSE)
+```
 
 And here it is again using the best practices we’ve outlined:
 
-    mean_Y <- calc_fluseas_mean(
-      data = flu_data, 
-      yname = "maari_yn",
-      silent = FALSE
-    )
+``` r
+mean_Y <- calc_fluseas_mean(
+  data = flu_data,
+  yname = "maari_yn",
+  silent = FALSE
+)
+```
 
 ## 18 Modular design
 
@@ -2333,7 +2361,12 @@ Fortunately, R has some functions which implement looping in a compact form to h
 
 `lapply()` is a function in the base R package that applies a function to each element of a list and returns a list. It’s typically faster than `for`. Here is a simple generic example:
 
-    result <- lapply(X = mylist, FUN = func)
+``` r
+result <- lapply(
+  X = mylist,
+  FUN = func
+)
+```
 
 There is another very similar function called `sapply()`. It also takes a list as its input, but if the output of the `func` is of the same length for each element in the input list, then `sapply()` will simplify the output to the simplest data structure possible, which will usually be a vector.
 
@@ -2343,22 +2376,27 @@ Sometimes, we’d like to employ a wrapper function that takes arguments from mu
 
 Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:
 
-    mylist1 = list(0:3)
-    mylist2 = list(6:9)
-    mylists = list(mylist1, mylist2)
+``` r
+mylist1 = list(0:3)
+mylist2 = list(6:9)
+mylists = list(mylist1, mylist2)
 
-    square_sum <- function(x, y) {
-      x^2 + y^2
-    }
+square_sum <- function(x, y) {
+  x^2 + y^2
+}
 
-    #Use `mapply()`
-    result1 <- mapply(FUN = square_sum, mylist1, mylist2)
+#Use `mapply()`
+result1 <- mapply(FUN = square_sum, mylist1, mylist2)
 
-    #Use `pmap()`
-    library(purrr)
-    result2 <- pmap(.l = mylists, .f = square_sum)
+#Use `pmap()`
+library(purrr)
+result2 <- pmap(
+  .l = mylists,
+  .f = square_sum
+)
 
-    #unlist(as.list(result1)) = result2 = [36 50 68 90]
+#unlist(as.list(result1)) = result2 = [36 50 68 90]
+```
 
 There are two major differences between `mapply()` and `pmap()`. The first difference is that `mapply()` takes separate lists as its input arguments, while `pmap()` takes a list of lists. Secondly, `mapply()` simplifies its output to a vector, matrix, or array when it can (`SIMPLIFY = TRUE` is the default) and otherwise returns a list, but `pmap()` always returns a list.
 
@@ -2370,19 +2408,24 @@ Thus, unless the recycling pattern described above is a desirable feature for a 
 
 Here is an example where we’d like to find the `square_sum` for every element combination of `mylist1` and `mylist2`.
 
-    mylist1 <- list(0:3)
-    mylist2 <- list(6:12)
+``` r
+mylist1 <- list(0:3)
+mylist2 <- list(6:12)
 
-    square_sum <- function(x, y) {
-      x^2 + y^2
-    }
+square_sum <- function(x, y) {
+  x^2 + y^2
+}
 
-    results <- list()
+results <- list()
 
-    for (i in seq_along(mylist1[[1]])) {
-      result <- lapply(X = mylist2, FUN = function(y) square_sum(mylist1[[1]][i], y))
-      results[[i]] <- result
-    }
+for (i in seq_along(mylist1[[1]])) {
+  result <- lapply(
+    X = mylist2,
+    FUN = function(y) square_sum(mylist1[[1]][i], y)
+  )
+  results[[i]] <- result
+}
+```
 
 This example doesn’t work in the way that 0 is paired to 6, 1 is paired to 7, and so on. Instead, every element in `mylist1` will be paired with every element in `mylist2`. Thus, the “unlisted” results from the example will have $4*7 = 28$ elements.
 
@@ -2400,17 +2443,23 @@ In practice, using functions under the `parallel` and the `future` packages, we 
 
 Below is a generic example of `parLapply()`:
 
-    library(parallel)
+``` r
+library(parallel)
 
-    # Set how many processors will be used to process the list and make cluster
-    n_cores <- 4
-    cl <- makeCluster(n_cores)
+# Set how many processors will be used to process the list and make cluster
+n_cores <- 4
+cl <- makeCluster(n_cores)
 
-    #Use parLapply() to apply func to each element in mylist
-    result <- parLapply(cl = cl, X = mylist, fun = func)
+#Use parLapply() to apply func to each element in mylist
+result <- parLapply(
+  cl = cl,
+  X = mylist,
+  fun = func
+)
 
-    #Stop the parallel processing
-    stopCluster(cl)
+#Stop the parallel processing
+stopCluster(cl)
+```
 
 Let’s still assume `mylist` is of length 1000. The `parLapply` above splits `mylist` into 4 sub-lists each of length 250 and applies the function to the elements of each sub-list in parallel. To be more specific, first apply the function to element 1, 251, 501, 751; second apply to element 2, 252, 502, 752; so on and so forth. As such, the computation time will be greatly reduced.
 
@@ -2422,16 +2471,21 @@ We will always start `parLapply()` with `makeCluster()`. **`stopCluster()` is no
 
 Below is a generic example of `future_lapply()`:
 
-    library(future)
-    library(future.apply)
+``` r
+library(future)
+library(future.apply)
 
-    # First, plan how the future_lapply() will be resolved
-    future::plan(
-      multisession, workers = future::availableCores() - 1
-    )
+# First, plan how the future_lapply() will be resolved
+future::plan(
+  multisession, workers = future::availableCores() - 1
+)
 
-    # Use future_lapply() to apply func to each element in mylist
-    future_lapply(X = mylist, FUN = func)
+# Use future_lapply() to apply func to each element in mylist
+future_lapply(
+  X = mylist,
+  FUN = func
+)
+```
 
 Here, `future::availableCores()` checks how many cores your machine has. Similar to `parLapply()` showed above, `future_lapply()` parallelizes the computation of `lapply()` by executing the function `func` simultaneously on different sub-lists of `mylist`.
 

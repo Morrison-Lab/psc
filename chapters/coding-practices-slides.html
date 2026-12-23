@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:04:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 13:49:10 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -828,9 +828,12 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <span id="cb20-13"><a aria-label="13"></a>  )</span>
 <span id="cb20-14"><a aria-label="14"></a></span>
 <span id="cb20-15"><a aria-label="15"></a>  <span class="co"># Valid input with missing values</span></span>
-<span id="cb20-16"><a aria-label="16"></a>  result <span class="ot">&lt;-</span> <span class="fu">prep_study_data</span>(<span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">value =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>, <span class="dv">3</span>)))</span>
-<span id="cb20-17"><a aria-label="17"></a>  <span class="fu">expect_true</span>(<span class="fu">all</span>(<span class="sc">!</span><span class="fu">is.na</span>(result<span class="sc">$</span>value)))</span>
-<span id="cb20-18"><a aria-label="18"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-16"><a aria-label="16"></a>  result <span class="ot">&lt;-</span> <span class="fu">prep_study_data</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb20-17"><a aria-label="17"></a>    <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb20-18"><a aria-label="18"></a>    <span class="at">value =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>, <span class="dv">3</span>)</span>
+<span id="cb20-19"><a aria-label="19"></a>  ))</span>
+<span id="cb20-20"><a aria-label="20"></a>  <span class="fu">expect_true</span>(<span class="fu">all</span>(<span class="sc">!</span><span class="fu">is.na</span>(result<span class="sc">$</span>value)))</span>
+<span id="cb20-21"><a aria-label="21"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-tdd" class="slide level2 scrollable" data-number="7">
 <h2><span class="header-section-number">7</span> Test-Driven Development</h2>
@@ -965,24 +968,32 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <span id="cb25-16"><a aria-label="16"></a><span class="co"># Compare GLM vs GBM for propensity scores</span></span>
 <span id="cb25-17"><a aria-label="17"></a>ps_benchmark <span class="ot">&lt;-</span> bench<span class="sc">::</span><span class="fu">mark</span>(</span>
 <span id="cb25-18"><a aria-label="18"></a>  <span class="at">glm_method =</span> {</span>
-<span id="cb25-19"><a aria-label="19"></a>    model <span class="ot">&lt;-</span> <span class="fu">glm</span>(treatment <span class="sc">~</span> age <span class="sc">+</span> bmi, </span>
-<span id="cb25-20"><a aria-label="20"></a>                 <span class="at">data =</span> cohort, </span>
-<span id="cb25-21"><a aria-label="21"></a>                 <span class="at">family =</span> <span class="fu">binomial</span>())</span>
-<span id="cb25-22"><a aria-label="22"></a>    <span class="fu">predict</span>(model, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb25-23"><a aria-label="23"></a>  },</span>
-<span id="cb25-24"><a aria-label="24"></a>  <span class="at">gbm_method =</span> {</span>
-<span id="cb25-25"><a aria-label="25"></a>    model <span class="ot">&lt;-</span> gbm<span class="sc">::</span><span class="fu">gbm</span>(treatment <span class="sc">~</span> age <span class="sc">+</span> bmi,</span>
-<span id="cb25-26"><a aria-label="26"></a>                      <span class="at">data =</span> cohort,</span>
-<span id="cb25-27"><a aria-label="27"></a>                      <span class="at">distribution =</span> <span class="st">"bernoulli"</span>,</span>
-<span id="cb25-28"><a aria-label="28"></a>                      <span class="at">n.trees =</span> <span class="dv">100</span>,</span>
-<span id="cb25-29"><a aria-label="29"></a>                      <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb25-30"><a aria-label="30"></a>    <span class="fu">predict</span>(model, <span class="at">n.trees =</span> <span class="dv">100</span>, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb25-31"><a aria-label="31"></a>  },</span>
-<span id="cb25-32"><a aria-label="32"></a>  <span class="at">check =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb25-33"><a aria-label="33"></a>  <span class="at">iterations =</span> <span class="dv">50</span></span>
-<span id="cb25-34"><a aria-label="34"></a>)</span>
-<span id="cb25-35"><a aria-label="35"></a></span>
-<span id="cb25-36"><a aria-label="36"></a><span class="fu">print</span>(ps_benchmark)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-19"><a aria-label="19"></a>    model <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb25-20"><a aria-label="20"></a>      treatment <span class="sc">~</span> age <span class="sc">+</span> bmi,</span>
+<span id="cb25-21"><a aria-label="21"></a>      <span class="at">data =</span> cohort,</span>
+<span id="cb25-22"><a aria-label="22"></a>      <span class="at">family =</span> <span class="fu">binomial</span>()</span>
+<span id="cb25-23"><a aria-label="23"></a>    )</span>
+<span id="cb25-24"><a aria-label="24"></a>    <span class="fu">predict</span>(model, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb25-25"><a aria-label="25"></a>  },</span>
+<span id="cb25-26"><a aria-label="26"></a>  <span class="at">gbm_method =</span> {</span>
+<span id="cb25-27"><a aria-label="27"></a>    model <span class="ot">&lt;-</span> gbm<span class="sc">::</span><span class="fu">gbm</span>(</span>
+<span id="cb25-28"><a aria-label="28"></a>      treatment <span class="sc">~</span> age <span class="sc">+</span> bmi,</span>
+<span id="cb25-29"><a aria-label="29"></a>      <span class="at">data =</span> cohort,</span>
+<span id="cb25-30"><a aria-label="30"></a>      <span class="at">distribution =</span> <span class="st">"bernoulli"</span>,</span>
+<span id="cb25-31"><a aria-label="31"></a>      <span class="at">n.trees =</span> <span class="dv">100</span>,</span>
+<span id="cb25-32"><a aria-label="32"></a>      <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb25-33"><a aria-label="33"></a>    )</span>
+<span id="cb25-34"><a aria-label="34"></a>    <span class="fu">predict</span>(</span>
+<span id="cb25-35"><a aria-label="35"></a>      model,</span>
+<span id="cb25-36"><a aria-label="36"></a>      <span class="at">n.trees =</span> <span class="dv">100</span>,</span>
+<span id="cb25-37"><a aria-label="37"></a>      <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb25-38"><a aria-label="38"></a>    )</span>
+<span id="cb25-39"><a aria-label="39"></a>  },</span>
+<span id="cb25-40"><a aria-label="40"></a>  <span class="at">check =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb25-41"><a aria-label="41"></a>  <span class="at">iterations =</span> <span class="dv">50</span></span>
+<span id="cb25-42"><a aria-label="42"></a>)</span>
+<span id="cb25-43"><a aria-label="43"></a></span>
+<span id="cb25-44"><a aria-label="44"></a><span class="fu">print</span>(ps_benchmark)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="using-profvis-for-memory-and-cpu-profiling">Using profvis for Memory and CPU Profiling</h3>
 <p><a href="https://profvis.r-lib.org/"><code>{profvis}</code></a> identifies where your code spends time and allocates memory. Use it to find bottlenecks in existing functions.</p>
 <p><strong>Basic usage:</strong></p>
@@ -1121,40 +1132,44 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <span id="cb32-26"><a aria-label="26"></a>          library(mypackage)</span>
 <span id="cb32-27"><a aria-label="27"></a>          </span>
 <span id="cb32-28"><a aria-label="28"></a>          # Create benchmarks directory if it doesn't exist</span>
-<span id="cb32-29"><a aria-label="29"></a>          dir.create("tests/benchmarks", recursive = TRUE, showWarnings = FALSE)</span>
-<span id="cb32-30"><a aria-label="30"></a>          </span>
-<span id="cb32-31"><a aria-label="31"></a>          # Generate test data (or load existing test data)</span>
-<span id="cb32-32"><a aria-label="32"></a>          test_data &lt;- generate_test_cohort(n = 10000)</span>
-<span id="cb32-33"><a aria-label="33"></a>          </span>
-<span id="cb32-34"><a aria-label="34"></a>          # Run benchmark</span>
-<span id="cb32-35"><a aria-label="35"></a>          results &lt;- bench::mark(</span>
-<span id="cb32-36"><a aria-label="36"></a>            current_implementation = analyze_cohort(test_data),</span>
-<span id="cb32-37"><a aria-label="37"></a>            iterations = 100</span>
-<span id="cb32-38"><a aria-label="38"></a>          )</span>
-<span id="cb32-39"><a aria-label="39"></a>          </span>
-<span id="cb32-40"><a aria-label="40"></a>          # Save results</span>
-<span id="cb32-41"><a aria-label="41"></a>          saveRDS(results, "tests/benchmarks/current.rds")</span>
-<span id="cb32-42"><a aria-label="42"></a><span class="at">        </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> Rscript {0}</span></span>
-<span id="cb32-43"><a aria-label="43"></a><span class="at">      </span></span>
-<span id="cb32-44"><a aria-label="44"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Compare with baseline</span></span>
-<span id="cb32-45"><a aria-label="45"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="cb32-46"><a aria-label="46"></a>          # Load baseline and current results</span>
-<span id="cb32-47"><a aria-label="47"></a>          baseline &lt;- readRDS("tests/benchmarks/baseline.rds")</span>
-<span id="cb32-48"><a aria-label="48"></a>          current &lt;- readRDS("tests/benchmarks/current.rds")</span>
-<span id="cb32-49"><a aria-label="49"></a>          </span>
-<span id="cb32-50"><a aria-label="50"></a>          # Calculate percentage change in median time</span>
-<span id="cb32-51"><a aria-label="51"></a>          baseline_time &lt;- as.numeric(baseline$median[1])</span>
-<span id="cb32-52"><a aria-label="52"></a>          current_time &lt;- as.numeric(current$median[1])</span>
-<span id="cb32-53"><a aria-label="53"></a>          pct_change &lt;- (current_time - baseline_time) / baseline_time * 100</span>
-<span id="cb32-54"><a aria-label="54"></a>          </span>
-<span id="cb32-55"><a aria-label="55"></a>          # Report results</span>
-<span id="cb32-56"><a aria-label="56"></a>          cat(sprintf("Performance change: %.1f%%\n", pct_change))</span>
-<span id="cb32-57"><a aria-label="57"></a>          </span>
-<span id="cb32-58"><a aria-label="58"></a>          # Fail if performance degrades by &gt;10%</span>
-<span id="cb32-59"><a aria-label="59"></a>          if (pct_change &gt; 10) {</span>
-<span id="cb32-60"><a aria-label="60"></a>            stop(sprintf("Performance regression: %.1f%% slower", pct_change))</span>
-<span id="cb32-61"><a aria-label="61"></a>          }</span>
-<span id="cb32-62"><a aria-label="62"></a><span class="at">        </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> Rscript {0}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-29"><a aria-label="29"></a>          dir.create(</span>
+<span id="cb32-30"><a aria-label="30"></a>            "tests/benchmarks",</span>
+<span id="cb32-31"><a aria-label="31"></a>            recursive = TRUE,</span>
+<span id="cb32-32"><a aria-label="32"></a>            showWarnings = FALSE</span>
+<span id="cb32-33"><a aria-label="33"></a>          )</span>
+<span id="cb32-34"><a aria-label="34"></a>          </span>
+<span id="cb32-35"><a aria-label="35"></a>          # Generate test data (or load existing test data)</span>
+<span id="cb32-36"><a aria-label="36"></a>          test_data &lt;- generate_test_cohort(n = 10000)</span>
+<span id="cb32-37"><a aria-label="37"></a>          </span>
+<span id="cb32-38"><a aria-label="38"></a>          # Run benchmark</span>
+<span id="cb32-39"><a aria-label="39"></a>          results &lt;- bench::mark(</span>
+<span id="cb32-40"><a aria-label="40"></a>            current_implementation = analyze_cohort(test_data),</span>
+<span id="cb32-41"><a aria-label="41"></a>            iterations = 100</span>
+<span id="cb32-42"><a aria-label="42"></a>          )</span>
+<span id="cb32-43"><a aria-label="43"></a>          </span>
+<span id="cb32-44"><a aria-label="44"></a>          # Save results</span>
+<span id="cb32-45"><a aria-label="45"></a>          saveRDS(results, "tests/benchmarks/current.rds")</span>
+<span id="cb32-46"><a aria-label="46"></a><span class="at">        </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> Rscript {0}</span></span>
+<span id="cb32-47"><a aria-label="47"></a><span class="at">      </span></span>
+<span id="cb32-48"><a aria-label="48"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Compare with baseline</span></span>
+<span id="cb32-49"><a aria-label="49"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb32-50"><a aria-label="50"></a>          # Load baseline and current results</span>
+<span id="cb32-51"><a aria-label="51"></a>          baseline &lt;- readRDS("tests/benchmarks/baseline.rds")</span>
+<span id="cb32-52"><a aria-label="52"></a>          current &lt;- readRDS("tests/benchmarks/current.rds")</span>
+<span id="cb32-53"><a aria-label="53"></a>          </span>
+<span id="cb32-54"><a aria-label="54"></a>          # Calculate percentage change in median time</span>
+<span id="cb32-55"><a aria-label="55"></a>          baseline_time &lt;- as.numeric(baseline$median[1])</span>
+<span id="cb32-56"><a aria-label="56"></a>          current_time &lt;- as.numeric(current$median[1])</span>
+<span id="cb32-57"><a aria-label="57"></a>          pct_change &lt;- (current_time - baseline_time) / baseline_time * 100</span>
+<span id="cb32-58"><a aria-label="58"></a>          </span>
+<span id="cb32-59"><a aria-label="59"></a>          # Report results</span>
+<span id="cb32-60"><a aria-label="60"></a>          cat(sprintf("Performance change: %.1f%%\n", pct_change))</span>
+<span id="cb32-61"><a aria-label="61"></a>          </span>
+<span id="cb32-62"><a aria-label="62"></a>          # Fail if performance degrades by &gt;10%</span>
+<span id="cb32-63"><a aria-label="63"></a>          if (pct_change &gt; 10) {</span>
+<span id="cb32-64"><a aria-label="64"></a>            stop(sprintf("Performance regression: %.1f%% slower", pct_change))</span>
+<span id="cb32-65"><a aria-label="65"></a>          }</span>
+<span id="cb32-66"><a aria-label="66"></a><span class="at">        </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> Rscript {0}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Key considerations for CI benchmarks:</strong></p>
 <ul>
@@ -1777,14 +1792,23 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <span id="cb60-8"><a aria-label="8"></a><span class="co"># Plotting: the axis titles come from the labels</span></span>
 <span id="cb60-9"><a aria-label="9"></a>wages <span class="sc">|&gt;</span></span>
 <span id="cb60-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb60-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> wage) <span class="sc">+</span></span>
-<span id="cb60-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb60-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb60-12"><a aria-label="12"></a>    <span class="at">x =</span> age,</span>
+<span id="cb60-13"><a aria-label="13"></a>    <span class="at">y =</span> wage</span>
+<span id="cb60-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb60-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Not:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>wages <span class="sc">|&gt;</span></span>
 <span id="cb61-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb61-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> wage) <span class="sc">+</span></span>
-<span id="cb61-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb61-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb61-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb61-4"><a aria-label="4"></a>    <span class="at">x =</span> age,</span>
+<span id="cb61-5"><a aria-label="5"></a>    <span class="at">y =</span> wage</span>
+<span id="cb61-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb61-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb61-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb61-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb61-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
+<span id="cb61-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A variable that a layer computes, such as the <code>count</code> of a histogram, is not a column of the data, so it has no label attribute. Name its label in a vector made in preprocessing, and pass that vector as the plot’s <code>dictionary</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>wage_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">count =</span> <span class="st">"Number of workers"</span>)</span>
 <span id="cb62-2"><a aria-label="2"></a></span>
@@ -1865,15 +1889,15 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-function-calls" class="slide level2" data-number="17">
 <h2><span class="header-section-number">17</span> Function calls</h2>
-<p>In a function call, use “named arguments” and put each argument on a separate line to make your code more readable.</p>
-<p>Here’s an example of what not to do when calling the function a function <code>calc_fluseas_mean</code> (defined above):</p>
-<pre><code>mean_Y = calc_fluseas_mean(flu_data, "maari_yn", FALSE)</code></pre>
+<p>Name the arguments in a function call, and put each argument on its own line when the call has two or more named arguments. The <a href="../chapters/coding-style.html#sec-name-arguments">Name Function Arguments</a> section gives the full rule and its exceptions.</p>
+<p>Here’s an example of what not to do when calling the function <code>calc_fluseas_mean()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(flu_data, <span class="st">"maari_yn"</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>And here it is again using the best practices we’ve outlined:</p>
-<pre><code>mean_Y &lt;- calc_fluseas_mean(
-  data = flu_data, 
-  yname = "maari_yn",
-  silent = FALSE
-)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(</span>
+<span id="cb65-2"><a aria-label="2"></a>  <span class="at">data =</span> flu_data,</span>
+<span id="cb65-3"><a aria-label="3"></a>  <span class="at">yname =</span> <span class="st">"maari_yn"</span>,</span>
+<span id="cb65-4"><a aria-label="4"></a>  <span class="at">silent =</span> <span class="cn">FALSE</span></span>
+<span id="cb65-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-modular-design" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Modular design</h2>
@@ -2426,47 +2450,54 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 <p>Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.</p>
 <h3 id="lapply-and-sapply-1"><code>lapply()</code> and <code>sapply()</code></h3>
 <p><code>lapply()</code> is a function in the base R package that applies a function to each element of a list and returns a list. It’s typically faster than <code>for</code>. Here is a simple generic example:</p>
-<pre><code>result &lt;- lapply(X = mylist, FUN = func)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a>result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb70-2"><a aria-label="2"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb70-3"><a aria-label="3"></a>  <span class="at">FUN =</span> func</span>
+<span id="cb70-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There is another very similar function called <code>sapply()</code>. It also takes a list as its input, but if the output of the <code>func</code> is of the same length for each element in the input list, then <code>sapply()</code> will simplify the output to the simplest data structure possible, which will usually be a vector.</p>
 <h3 id="mapply-and-pmap"><code>mapply()</code> and <code>pmap()</code></h3>
 <p>Sometimes, we’d like to employ a wrapper function that takes arguments from multiple different lists/vectors. Then, we can consider using <code>mapply()</code> from the base R package or <code>pmap()</code> from the <code>purrr</code> package.</p>
 <p>Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:</p>
-<pre><code>mylist1 = list(0:3)
-mylist2 = list(6:9)
-mylists = list(mylist1, mylist2)
-
-square_sum &lt;- function(x, y) {
-  x^2 + y^2
-}
-
-#Use `mapply()`
-result1 &lt;- mapply(FUN = square_sum, mylist1, mylist2)
-
-#Use `pmap()`
-library(purrr)
-result2 &lt;- pmap(.l = mylists, .f = square_sum)
-
-#unlist(as.list(result1)) = result2 = [36 50 68 90]
-</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a>mylist1 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb71-2"><a aria-label="2"></a>mylist2 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">9</span>)</span>
+<span id="cb71-3"><a aria-label="3"></a>mylists <span class="ot">=</span> <span class="fu">list</span>(mylist1, mylist2)</span>
+<span id="cb71-4"><a aria-label="4"></a></span>
+<span id="cb71-5"><a aria-label="5"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb71-6"><a aria-label="6"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb71-7"><a aria-label="7"></a>}</span>
+<span id="cb71-8"><a aria-label="8"></a></span>
+<span id="cb71-9"><a aria-label="9"></a><span class="co">#Use `mapply()`</span></span>
+<span id="cb71-10"><a aria-label="10"></a>result1 <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="at">FUN =</span> square_sum, mylist1, mylist2)</span>
+<span id="cb71-11"><a aria-label="11"></a></span>
+<span id="cb71-12"><a aria-label="12"></a><span class="co">#Use `pmap()`</span></span>
+<span id="cb71-13"><a aria-label="13"></a><span class="fu">library</span>(purrr)</span>
+<span id="cb71-14"><a aria-label="14"></a>result2 <span class="ot">&lt;-</span> <span class="fu">pmap</span>(</span>
+<span id="cb71-15"><a aria-label="15"></a>  <span class="at">.l =</span> mylists,</span>
+<span id="cb71-16"><a aria-label="16"></a>  <span class="at">.f =</span> square_sum</span>
+<span id="cb71-17"><a aria-label="17"></a>)</span>
+<span id="cb71-18"><a aria-label="18"></a></span>
+<span id="cb71-19"><a aria-label="19"></a><span class="co">#unlist(as.list(result1)) = result2 = [36 50 68 90]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There are two major differences between <code>mapply()</code> and <code>pmap()</code>. The first difference is that <code>mapply()</code> takes separate lists as its input arguments, while <code>pmap()</code> takes a list of lists. Secondly, <code>mapply()</code> simplifies its output to a vector, matrix, or array when it can (<code>SIMPLIFY = TRUE</code> is the default) and otherwise returns a list, but <code>pmap()</code> always returns a list.</p>
 <p>However, when <strong>the input lists, or the vectors inside them, are of different lengths AND/OR the wrapper function doesn’t take arguments in pairs, <code>mapply()</code> and <code>pmap()</code> may not give the preferable results.</strong></p>
 <p><code>mapply()</code> recycles shorter inputs to the length of the longest input, while <code>pmap()</code> recycles only inputs of length 1 and requires all other inputs to have the same length. In the example above, <code>mylist1</code> and <code>mylist2</code> each hold a single element (a vector), so both functions make a single call, <code>square_sum(0:3, 6:9)</code>. Assume that now <code>mylist2 = list(6:12)</code>. Then, <code>pmap(mylists, square_sum)</code> calls <code>square_sum(0:3, 6:12)</code>, and R’s vector arithmetic inside <code>square_sum()</code> recycles <code>0:3</code>, generating <code>[36  50  68  90 100 122 148]</code> where elements 0, 1, and 2 are recycled to match 10, 11, and 12. R also gives the warning “longer object length is not a multiple of shorter object length.”</p>
 <p>Thus, unless the recycling pattern described above is a desirable feature for a certain experiment design, <strong>when the input lists, or the vectors inside them, are of different lengths, the best practice is probably to use <code>lapply()</code> and then combine the results.</strong></p>
 <p>Here is an example where we’d like to find the <code>square_sum</code> for every element combination of <code>mylist1</code> and <code>mylist2</code>.</p>
-<pre><code>mylist1 &lt;- list(0:3)
-mylist2 &lt;- list(6:12)
-
-square_sum &lt;- function(x, y) {
-  x^2 + y^2
-}
-
-results &lt;- list()
-
-for (i in seq_along(mylist1[[1]])) {
-  result &lt;- lapply(X = mylist2, FUN = function(y) square_sum(mylist1[[1]][i], y))
-  results[[i]] &lt;- result
-}
-</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a aria-label="1"></a>mylist1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb72-2"><a aria-label="2"></a>mylist2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">12</span>)</span>
+<span id="cb72-3"><a aria-label="3"></a></span>
+<span id="cb72-4"><a aria-label="4"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb72-5"><a aria-label="5"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb72-6"><a aria-label="6"></a>}</span>
+<span id="cb72-7"><a aria-label="7"></a></span>
+<span id="cb72-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb72-9"><a aria-label="9"></a></span>
+<span id="cb72-10"><a aria-label="10"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(mylist1[[<span class="dv">1</span>]])) {</span>
+<span id="cb72-11"><a aria-label="11"></a>  result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb72-12"><a aria-label="12"></a>    <span class="at">X =</span> mylist2,</span>
+<span id="cb72-13"><a aria-label="13"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(y) <span class="fu">square_sum</span>(mylist1[[<span class="dv">1</span>]][i], y)</span>
+<span id="cb72-14"><a aria-label="14"></a>  )</span>
+<span id="cb72-15"><a aria-label="15"></a>  results[[i]] <span class="ot">&lt;-</span> result</span>
+<span id="cb72-16"><a aria-label="16"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This example doesn’t work in the way that 0 is paired to 6, 1 is paired to 7, and so on. Instead, every element in <code>mylist1</code> will be paired with every element in <code>mylist2</code>. Thus, the “unlisted” results from the example will have <span class="math inline">\(4*7 = 28\)</span> elements.</p>
 <p>We can use <code>flatten()</code> or <code>unlist()</code> functions to decrease the depths of our results. If the results are data frames, then we will need to use <code>bind_rows()</code> to combine them.</p>
 <h3 id="parallel-processing-with-parallel-and-future-packages">Parallel processing with <code>parallel</code> and <code>future</code> packages</h3>
@@ -2475,32 +2506,39 @@ for (i in seq_along(mylist1[[1]])) {
 <p>In practice, using functions under the <code>parallel</code> and the <code>future</code> packages, we can split <code>mylist</code> into smaller chunks and apply the function to each element of the several chunks in parallel in different cores to significantly reduce the run time.</p>
 <h4 id="parlapply"><code>parLapply()</code></h4>
 <p>Below is a generic example of <code>parLapply()</code>:</p>
-<pre><code>library(parallel)
-
-# Set how many processors will be used to process the list and make cluster
-n_cores &lt;- 4
-cl &lt;- makeCluster(n_cores)
-
-#Use parLapply() to apply func to each element in mylist
-result &lt;- parLapply(cl = cl, X = mylist, fun = func)
-
-#Stop the parallel processing
-stopCluster(cl)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a><span class="fu">library</span>(parallel)</span>
+<span id="cb73-2"><a aria-label="2"></a></span>
+<span id="cb73-3"><a aria-label="3"></a><span class="co"># Set how many processors will be used to process the list and make cluster</span></span>
+<span id="cb73-4"><a aria-label="4"></a>n_cores <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb73-5"><a aria-label="5"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(n_cores)</span>
+<span id="cb73-6"><a aria-label="6"></a></span>
+<span id="cb73-7"><a aria-label="7"></a><span class="co">#Use parLapply() to apply func to each element in mylist</span></span>
+<span id="cb73-8"><a aria-label="8"></a>result <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(</span>
+<span id="cb73-9"><a aria-label="9"></a>  <span class="at">cl =</span> cl,</span>
+<span id="cb73-10"><a aria-label="10"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb73-11"><a aria-label="11"></a>  <span class="at">fun =</span> func</span>
+<span id="cb73-12"><a aria-label="12"></a>)</span>
+<span id="cb73-13"><a aria-label="13"></a></span>
+<span id="cb73-14"><a aria-label="14"></a><span class="co">#Stop the parallel processing</span></span>
+<span id="cb73-15"><a aria-label="15"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Let’s still assume <code>mylist</code> is of length 1000. The <code>parLapply</code> above splits <code>mylist</code> into 4 sub-lists each of length 250 and applies the function to the elements of each sub-list in parallel. To be more specific, first apply the function to element 1, 251, 501, 751; second apply to element 2, 252, 502, 752; so on and so forth. As such, the computation time will be greatly reduced.</p>
 <p>You can use <code>parallel::detectCores()</code> to test how many cores your machine has and to help decide what to put for <code>n_cores</code>. It would be a good idea to leave at least one core free for the operating system to use.</p>
 <p>We will always start <code>parLapply()</code> with <code>makeCluster()</code>. <strong><code>stopCluster()</code> is not fully necessary but follows the best practices.</strong> If not stopped, the processing will continue in the back end and consuming the computation capacity for other software in your machine. But keep in mind that stopping the cluster is similar quitting R, meaning that you will need to re-load the packages needed when you need to do parallel processing use <code>parLapply()</code> again.</p>
 <h4 id="future_lapply"><code>future_lapply()</code></h4>
 <p>Below is a generic example of <code>future_lapply()</code>:</p>
-<pre><code>library(future)
-library(future.apply)
-
-# First, plan how the future_lapply() will be resolved
-future::plan(
-  multisession, workers = future::availableCores() - 1
-)
-
-# Use future_lapply() to apply func to each element in mylist
-future_lapply(X = mylist, FUN = func)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
+<span id="cb74-2"><a aria-label="2"></a><span class="fu">library</span>(future.apply)</span>
+<span id="cb74-3"><a aria-label="3"></a></span>
+<span id="cb74-4"><a aria-label="4"></a><span class="co"># First, plan how the future_lapply() will be resolved</span></span>
+<span id="cb74-5"><a aria-label="5"></a>future<span class="sc">::</span><span class="fu">plan</span>(</span>
+<span id="cb74-6"><a aria-label="6"></a>  multisession, <span class="at">workers =</span> future<span class="sc">::</span><span class="fu">availableCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb74-7"><a aria-label="7"></a>)</span>
+<span id="cb74-8"><a aria-label="8"></a></span>
+<span id="cb74-9"><a aria-label="9"></a><span class="co"># Use future_lapply() to apply func to each element in mylist</span></span>
+<span id="cb74-10"><a aria-label="10"></a><span class="fu">future_lapply</span>(</span>
+<span id="cb74-11"><a aria-label="11"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb74-12"><a aria-label="12"></a>  <span class="at">FUN =</span> func</span>
+<span id="cb74-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here, <code>future::availableCores()</code> checks how many cores your machine has. Similar to <code>parLapply()</code> showed above, <code>future_lapply()</code> parallelizes the computation of <code>lapply()</code> by executing the function <code>func</code> simultaneously on different sub-lists of <code>mylist</code>.</p>
 </section>
 <section id="sec-reviewing-code" class="slide level2 scrollable" data-number="48">

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:04:27 (PST)
+Last modified: 2026-12-23 13:49:10 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -151,7 +151,11 @@ The [`{checkmate}`](https://mllg.github.io/checkmate/) package (on [CRAN](https:
 calculate_rate <- function(count, person_years) {
   checkmate::assert_number(count, lower = 0)
   # lower bound is inclusive; use smallest positive double to require person_years > 0
-  checkmate::assert_number(person_years, lower = .Machine$double.xmin, finite = TRUE)
+  checkmate::assert_number(
+    person_years,
+    lower = .Machine$double.xmin,
+    finite = TRUE
+  )
   return(count / person_years)
 }
 ```
@@ -264,13 +268,21 @@ The nested-definition rule applies to `purrr::map*()` / `pmap*()` / `lapply()`-f
 # Preferred --- hr/power match schoenfeld_events()'s leading parameters
 # positionally; the constant fractions ride along via map2's `...`
 purrr::map2_dbl(
-  df$hr, df$power, schoenfeld_events,
-  p1 = frac_op, p2 = frac_nonop
+  df$hr,
+  df$power,
+  schoenfeld_events,
+  p1 = frac_op,
+  p2 = frac_nonop
 )
 
 # Avoid --- a lambda that only fixes constant arguments
 purrr::map2_dbl(df$hr, df$power, function(h, p) {
-  schoenfeld_events(hr = h, power = p, p1 = frac_op, p2 = frac_nonop)
+  schoenfeld_events(
+    hr = h,
+    power = p,
+    p1 = frac_op,
+    p2 = frac_nonop
+  )
 })
 ```
 
@@ -300,7 +312,10 @@ When reviewing or writing `dplyr` code, prefer **per-operation grouping** (the `
 
 ``` r
 # Preferred --- grouping is scoped to this summarise(), no ungroup() needed
-df |> summarise(mean_x = mean(x), .by = group_col)
+df |> summarise(
+  mean_x = mean(x),
+  .by = group_col
+)
 
 # Avoid --- group_by() persists and must be manually ungroup()'d
 df |> group_by(group_col) |> summarise(mean_x = mean(x)) |> ungroup()
@@ -434,8 +449,17 @@ Name the arguments in every function call, so a reader sees what each value is f
 
 ``` r
 # Good: each value says what it is for
-df |> ggplot() + aes(x = day, y = Volume) + geom_line()
-read_csv(file = path, show_col_types = FALSE)
+df |>
+  ggplot() +
+  aes(
+    x = day,
+    y = Volume
+  ) +
+  geom_line()
+read_csv(
+  file = path,
+  show_col_types = FALSE
+)
 
 # Avoid: the reader must know the argument order
 df |> ggplot() + aes(day, Volume) + geom_line()
@@ -448,6 +472,24 @@ There are two exceptions:
 - A call whose positional arguments are extremely obvious, such as `head(data, 1)`.
 
 Always name the arguments of `ggplot2::aes()`, even a single one: write `aes(x = Lag1)`, not `aes(Lag1)`. Positional `aes()` arguments are easy to misread, because the aesthetic each variable maps to is not visible at the call. `lms::aes_args_named_linter()` flags every unnamed `aes()` argument.
+
+When a call has two or more named arguments, put every argument on its own line, so a reader can scan the names and a change to one argument shows as one changed line:
+
+``` r
+# Good
+summarize(
+  data,
+  n = n(),
+  mean = mean(balance)
+)
+
+# Avoid
+summarize(data, n = n(), mean = mean(balance))
+```
+
+A call with fewer than two named arguments can stay on one line, such as `mean(x, na.rm = TRUE)`. An argument that is a multi-line `{` block, or a function or formula whose body is one, may also start on the line of the argument before it, as in `tryCatch(expr = f(), error = function(e) {`.
+
+`lms::one_argument_per_line_linter()` flags a call that breaks this rule. It is off by default while existing code is swept. Turn it on with `lms::default_linters(nested_calls = TRUE)`.
 
 ## 11 Comments
 
@@ -578,14 +620,14 @@ school_names = list(
   OUSD_school_names = absentee_all |>
     filter(dist.n == 1) |>
     pull(school) |>
-    unique |>
-    sort,
+    unique() |>
+    sort(),
 
   WCCSD_school_names = absentee_all |>
     filter(dist.n == 0) |>
     pull(school) |>
-    unique |>
-    sort
+    unique() |>
+    sort()
 )
 ```
 
@@ -600,41 +642,72 @@ absentee_all = fread(file = raw_data_path) |>
   filter(schoolyr != "2017-18")
 ```
 
-And of a complex `ggplot` call:
+And of a complex `ggplot` call, whose axis limits, breaks, and colors were chosen earlier in the script and stored in variables:
 
 ``` r
 # Example 3
-ggplot(data=data) +
-  
-  aes(x=.data[["year"]], y=.data[["rd"]], group=.data[[group]]) +
-
-  geom_point(mapping = aes(col = .data[[group]], shape = .data[[group]]),
-             position=position_dodge(width=0.2),
-             size=2.5) +
-
-  geom_errorbar(mapping = aes(ymin=.data[["lb"]], ymax= .data[["ub"]], col= .data[[group]]),
-                position=position_dodge(width=0.2),
-                width=0.2) +
-
-  geom_point(position=position_dodge(width=0.2),
-             size=2.5) +
-
-  geom_errorbar(mapping=aes(ymin=lb, ymax=ub),
-                position=position_dodge(width=0.2),
-                width=0.1) +
-
-  scale_y_continuous(limits=limits,
-                     breaks=breaks,
-                     labels=breaks) +
-
-  scale_color_manual(std_legend_title,values=cols,labels=legend_label) +
-  scale_shape_manual(std_legend_title,values=shapes, labels=legend_label) +
-  geom_hline(yintercept=0, linetype="dashed") +
+data |>
+  ggplot() +
+  aes(
+    x = .data[["year"]],
+    y = .data[["rd"]],
+    group = .data[[group]]
+  ) +
+  geom_point(
+    mapping = aes(
+      col = .data[[group]],
+      shape = .data[[group]]
+    ),
+    position = position_dodge(width = 0.2),
+    size = 2.5
+  ) +
+  geom_errorbar(
+    mapping = aes(
+      ymin = .data[["lb"]],
+      ymax = .data[["ub"]],
+      col = .data[[group]]
+    ),
+    position = position_dodge(width = 0.2),
+    width = 0.2
+  ) +
+  geom_point(
+    position = position_dodge(width = 0.2),
+    size = 2.5
+  ) +
+  geom_errorbar(
+    mapping = aes(
+      ymin = lb,
+      ymax = ub
+    ),
+    position = position_dodge(width = 0.2),
+    width = 0.1
+  ) +
+  scale_y_continuous(
+    limits = limits,
+    breaks = breaks,
+    labels = breaks
+  ) +
+  scale_color_manual(
+    name = std_legend_title,
+    values = cols,
+    labels = legend_label
+  ) +
+  scale_shape_manual(
+    name = std_legend_title,
+    values = shapes,
+    labels = legend_label
+  ) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
   xlab("Program year") +
   ylab(yaxis_lab) +
   theme_complete_bw() +
-  theme(strip.text.x = element_text(size = 14),
-        axis.text.x = element_text(size = 12)) +
+  theme(
+    strip.text.x = element_text(size = 14),
+    axis.text.x = element_text(size = 12)
+  ) +
   ggtitle(title)
 ```
 
@@ -950,36 +1023,36 @@ For more help, check out [Be Expressive: How to Give Your Variables Better Names
 ``` r
 # Before
 OUSD_not_found_aliases = list(
-  "Brookfield Village Elementary" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Brookfield"),
-  "Carl Munck Elementary" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Munck"),
-  "Community United Elementary School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Community United"),
-  "East Oakland PRIDE Elementary" = str_subset(string = OUSD_school_shapes$schnam, pattern = "East Oakland Pride"),
-  "EnCompass Academy" = str_subset(string = OUSD_school_shapes$schnam, pattern = "EnCompass"),
-  "Global Family School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Global"),
-  "International Community School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "International Community"),
+  "Brookfield Village Elementary" = "Brookfield",
+  "Carl Munck Elementary" = "Munck",
+  "Community United Elementary School" = "Community United",
+  "East Oakland PRIDE Elementary" = "East Oakland Pride",
+  "EnCompass Academy" = "EnCompass",
+  "Global Family School" = "Global",
+  "International Community School" = "International Community",
   "Madison Park Lower Campus" = "Madison Park Academy TK-5",
-  "Manzanita Community School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Manzanita Community"),
-  "Martin Luther King Jr Elementary" = str_subset(string = OUSD_school_shapes$schnam, pattern = "King"),
+  "Manzanita Community School" = "Manzanita Community",
+  "Martin Luther King Jr Elementary" = "King",
   "PLACE @ Prescott" = "Preparatory Literary Academy of Cultural Excellence",
-  "RISE Community School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Rise Community")
+  "RISE Community School" = "Rise Community"
 )
 ```
 
 ``` r
 # After
 OUSD_not_found_aliases = list(
-  "Brookfield Village Elementary"      = str_subset(string = OUSD_school_shapes$schnam, pattern = "Brookfield"),
-  "Carl Munck Elementary"              = str_subset(string = OUSD_school_shapes$schnam, pattern = "Munck"),
-  "Community United Elementary School" = str_subset(string = OUSD_school_shapes$schnam, pattern = "Community United"),
-  "East Oakland PRIDE Elementary"      = str_subset(string = OUSD_school_shapes$schnam, pattern = "East Oakland Pride"),
-  "EnCompass Academy"                  = str_subset(string = OUSD_school_shapes$schnam, pattern = "EnCompass"),
-  "Global Family School"               = str_subset(string = OUSD_school_shapes$schnam, pattern = "Global"),
-  "International Community School"     = str_subset(string = OUSD_school_shapes$schnam, pattern = "International Community"),
+  "Brookfield Village Elementary"      = "Brookfield",
+  "Carl Munck Elementary"              = "Munck",
+  "Community United Elementary School" = "Community United",
+  "East Oakland PRIDE Elementary"      = "East Oakland Pride",
+  "EnCompass Academy"                  = "EnCompass",
+  "Global Family School"               = "Global",
+  "International Community School"     = "International Community",
   "Madison Park Lower Campus"          = "Madison Park Academy TK-5",
-  "Manzanita Community School"         = str_subset(string = OUSD_school_shapes$schnam, pattern = "Manzanita Community"),
-  "Martin Luther King Jr Elementary"   = str_subset(string = OUSD_school_shapes$schnam, pattern = "King"),
+  "Manzanita Community School"         = "Manzanita Community",
+  "Martin Luther King Jr Elementary"   = "King",
   "PLACE @ Prescott"                   = "Preparatory Literary Academy of Cultural Excellence",
-  "RISE Community School"              = str_subset(string = OUSD_school_shapes$schnam, pattern = "Rise Community")
+  "RISE Community School"              = "Rise Community"
 )
 ```
 

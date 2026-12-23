@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:04:27 (PST)
+Last modified: 2026-12-23 13:49:10 (PST)
 
 Each study has at least one code repository that typically holds R code, shell scripts with Unix code, and research outputs (results .RDS files, tables, figures). Repositories may also include datasets. This chapter outlines how to organize these files. Adhering to a standard format makes it easier to collaborate across projects.
 
@@ -231,8 +231,11 @@ results <- readr::read_rds(here("inst", "extdata", "analysis_results.rds"))
 
 ``` r
 # Save figure
-ggsave(here("inst", "output", "figures", "fig1_incidence_trends.pdf"), 
-       width = 8, height = 6)
+ggsave(
+  here("inst", "output", "figures", "fig1_incidence_trends.pdf"),
+  width = 8,
+  height = 6
+)
 
 # Save table
 readr::write_csv(summary_table, 

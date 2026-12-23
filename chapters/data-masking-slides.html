@@ -316,7 +316,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:04:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 13:49:10 (PST)</p>
 </section>
 <section id="sec-general-overview" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> General Overview</h2>
@@ -394,13 +394,19 @@ Table&nbsp;1: Referring to a column named by a string variable
 <p>A common (and <strong>silent</strong>) mistake is reaching for the <code>.data</code> pronoun inside a tidy-selection context:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Soft-deprecated: .data used in selection contexts</span></span>
 <span id="cb4-2"><a aria-label="2"></a>df <span class="sc">|&gt;</span> <span class="fu">select</span>(.data<span class="sc">$</span>Subject, .data[[var]])</span>
-<span id="cb4-3"><a aria-label="3"></a>df <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">.by =</span> <span class="fu">c</span>(.data<span class="sc">$</span>group), <span class="at">med =</span> <span class="fu">median</span>(value))</span>
-<span id="cb4-4"><a aria-label="4"></a>df <span class="sc">|&gt;</span> tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> .data<span class="sc">$</span>Parameter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a aria-label="3"></a>df <span class="sc">|&gt;</span> <span class="fu">summarize</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">.by =</span> <span class="fu">c</span>(.data<span class="sc">$</span>group),</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">med =</span> <span class="fu">median</span>(value)</span>
+<span id="cb4-6"><a aria-label="6"></a>)</span>
+<span id="cb4-7"><a aria-label="7"></a>df <span class="sc">|&gt;</span> tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> .data<span class="sc">$</span>Parameter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>.data</code> pronoun is a <em>data-masking</em> tool, not a selection tool. Using it in a selection context was deprecated in <a href="https://tidyselect.r-lib.org/"><code>{tidyselect}</code></a> 1.2.0 (<a href="https://www.tidyverse.org/blog/2022/10/tidyselect-1-2-0/">release notes</a>), but it is a <strong>soft</strong> deprecation, signaled through <a href="https://lifecycle.r-lib.org/"><code>{lifecycle}</code></a>. Per the <a href="https://lifecycle.r-lib.org/articles/communicate.html"><code>{lifecycle}</code> documentation</a>, a soft-deprecated feature warns only users who trigger it from the global environment and developers who use it directly (for example when running <a href="https://testthat.r-lib.org/"><code>{testthat}</code></a> tests); there is <em>no warning when the deprecated feature is called indirectly by another package</em>. So in installed-package code it usually emits <em>no warning at all</em>, and it slips past interactive use, CI, and code review unnoticed. Rewrite these with <code>all_of()</code>/<code>any_of()</code> and plain strings:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Idiomatic tidy selection</span></span>
 <span id="cb5-2"><a aria-label="2"></a>df <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="fu">all_of</span>(<span class="fu">c</span>(<span class="st">"Subject"</span>, var)))</span>
-<span id="cb5-3"><a aria-label="3"></a>df <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">.by =</span> <span class="fu">all_of</span>(<span class="st">"group"</span>), <span class="at">med =</span> <span class="fu">median</span>(value))</span>
-<span id="cb5-4"><a aria-label="4"></a>df <span class="sc">|&gt;</span> tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> <span class="st">"Parameter"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-3"><a aria-label="3"></a>df <span class="sc">|&gt;</span> <span class="fu">summarize</span>(</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="at">.by =</span> <span class="fu">all_of</span>(<span class="st">"group"</span>),</span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="at">med =</span> <span class="fu">median</span>(value)</span>
+<span id="cb5-6"><a aria-label="6"></a>)</span>
+<span id="cb5-7"><a aria-label="7"></a>df <span class="sc">|&gt;</span> tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> <span class="st">"Parameter"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To make this class of soft deprecation fail loudly, set <code>options(lifecycle_verbosity = "error")</code> in your tests (for example in <code>tests/testthat/setup.R</code>). This option promotes deprecation signals to errors regardless of the soft-versus-warning distinction (<a href="https://lifecycle.r-lib.org/reference/deprecate_soft.html"><code>{lifecycle}</code> reference</a>). Plain <code>options(warn = 2)</code> will <em>not</em> catch it, because <code>warn = 2</code> only converts warnings into errors once a warning is actually signaled, and for a soft deprecation in installed-package code no warning is signaled in the first place.</p>
 </section>
 <section id="sec-technical-overview" class="slide level2" data-number="3">

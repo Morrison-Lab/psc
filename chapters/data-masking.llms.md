@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:04:27 (PST)
+Last modified: 2026-12-23 13:49:10 (PST)
 
 ## 1 General Overview
 
@@ -72,7 +72,10 @@ A common (and **silent**) mistake is reaching for the `.data` pronoun inside a t
 ``` r
 # Soft-deprecated: .data used in selection contexts
 df |> select(.data$Subject, .data[[var]])
-df |> summarize(.by = c(.data$group), med = median(value))
+df |> summarize(
+  .by = c(.data$group),
+  med = median(value)
+)
 df |> tidyr::pivot_wider(names_from = .data$Parameter)
 ```
 
@@ -81,7 +84,10 @@ The `.data` pronoun is a *data-masking* tool, not a selection tool. Using it in 
 ``` r
 # Idiomatic tidy selection
 df |> select(all_of(c("Subject", var)))
-df |> summarize(.by = all_of("group"), med = median(value))
+df |> summarize(
+  .by = all_of("group"),
+  med = median(value)
+)
 df |> tidyr::pivot_wider(names_from = "Parameter")
 ```
 
