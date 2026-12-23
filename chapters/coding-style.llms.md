@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 12:23:35 (PST)
+Last modified: 2026-12-23 13:04:27 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -895,6 +895,8 @@ y_gop <- 3
 Use `snake_case` for all variable and function names. Avoid using `.` in names (as in base R’s `read.csv()`), as this goes against best practices in modern R and other languages. Modern packages like `readr::read_csv()` follow this convention.
 
 **Uppercase acronyms are allowed** in `snake_case` names (e.g., `prep_IDs_data`, `calculate_BMI_score`). This is enforced via a custom `object_name_linter` regex pattern in the example `.lintr.R` configuration.
+
+Digits are allowed anywhere except at the start of a name (e.g., `T2D_status`, `vaccination_coverage_2017_18`, or a study code as in `ab507bs_visits`).
 
 **Backticked notation names are allowed** for an object that holds a named quantity from the math, such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The `lms` linters accept a name of the form `` `Name(arguments)` ``, where the name starts with a letter and the arguments contain no parentheses and are not blank.
 
