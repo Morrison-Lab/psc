@@ -13,9 +13,11 @@ If you're working on content for this site:
    git checkout -b your-topic
    ```
 
-2. **Edit or create `.qmd` files** under `chapters/`.
-   A chapter is one page, such as `chapters/github.qmd`,
-   and its sections live in a folder of the same name and are pulled in with `{{< include >}}`.
+2. **Edit or create `.qmd` files** for your chapter,
+   under `chapters/`.
+   Each chapter is one page, such as `chapters/github.qmd`.
+   A long chapter can keep its sections in a folder of the same name, such as `chapters/github/`,
+   and pull them in with `{{< include >}}`.
    Add a new chapter to both the navbar and the sidebar in `_quarto-website.yml`,
    in the same order.
 
