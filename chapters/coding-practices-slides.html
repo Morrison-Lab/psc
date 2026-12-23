@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -340,9 +340,6 @@
 </section>
 <section id="sec-lab-protocols-for-code-and-data" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Protocols for Code and Data</h2>
-</section>
-<section class="slide level2">
-
 <p>Just as wet labs have strict safety protocols to ensure reproducible results and prevent contamination, computational work needs protocols for coding and data management. These protocols are not suggestions—they are essential practices that:</p>
 <ul>
 <li><strong>Ensure reproducibility</strong>: Others (including your future self) can recreate your analysis</li>
@@ -355,9 +352,6 @@
 </section>
 <section id="sec-tool-building" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> The Tool-Building Mindset</h2>
-</section>
-<section class="slide level2">
-
 <p>A tool is anything that makes a task easier when that task would otherwise be repetitive, hard, or impossible — a script, a function, a package, a spreadsheet, a checklist, or a CI workflow. Aaron Crosman’s <a href="https://spinningcode.org/2024/05/tool-building/">Tool Building Mindset</a> argues for taking that expansive view deliberately: everyone who works with technology should, can, and already does build tools for themselves, whether or not they think of themselves as a “developer.”</p>
 <p>The mindset in practice:</p>
 <ul>
@@ -371,9 +365,6 @@
 </section>
 <section id="sec-r-package-tools" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Essential R Package Development Tools</h2>
-</section>
-<section class="slide level2">
-
 <p>The following tools are essential for R package development:</p>
 <h3 id="usethis-package-setup-and-management">usethis: Package Setup and Management</h3>
 <p><code>usethis</code> automates common package development tasks:</p>
@@ -618,9 +609,6 @@
 </section>
 <section id="sec-r-workflow" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> Complete Package Development Workflow</h2>
-</section>
-<section class="slide level2">
-
 <p>Here’s a typical workflow for developing an R package:</p>
 <h3 id="initial-setup">1. Initial Setup</h3>
 <p><strong>Starting from a template (recommended):</strong></p>
@@ -705,11 +693,8 @@
 <span id="cb15-2"><a aria-label="2"></a><span class="co"># The pkgdown site can be automatically deployed to GitHub Pages</span></span>
 <span id="cb15-3"><a aria-label="3"></a><span class="co"># using GitHub Actions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="sec-organizing-scripts" class="slide level2" data-number="5">
+<section id="sec-organizing-scripts" class="slide level2 scrollable" data-number="5">
 <h2><span class="header-section-number">5</span> Organizing scripts</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>Just as your data “flows” through your project, data should flow naturally through a script. Very generally, you want to:</p>
 <ol type="1">
 <li>describe the work completed in the script in a comment header</li>
@@ -722,9 +707,6 @@
 </section>
 <section id="sec-r-testing" class="slide level2" data-number="6">
 <h2><span class="header-section-number">6</span> Testing Requirements</h2>
-</section>
-<section class="slide level2">
-
 <p><strong>ALWAYS establish tests BEFORE modifying functions.</strong> This ensures changes preserve existing behavior and new behavior is correctly validated.</p>
 <h3 id="sec-dont-repurpose-tests">Add New Tests for New Features</h3>
 <p>When a PR adds a feature, give it a new test rather than editing an existing test’s inputs or expectations to also cover it. Repurposing a test this way folds two changes into one diff — the reviewer can no longer tell, at a glance, whether the edited assertions still protect the old behavior or now only protect the new one.</p>
@@ -850,11 +832,8 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <span id="cb20-17"><a aria-label="17"></a>  <span class="fu">expect_true</span>(<span class="fu">all</span>(<span class="sc">!</span><span class="fu">is.na</span>(result<span class="sc">$</span>value)))</span>
 <span id="cb20-18"><a aria-label="18"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="sec-tdd" class="slide level2" data-number="7">
+<section id="sec-tdd" class="slide level2 scrollable" data-number="7">
 <h2><span class="header-section-number">7</span> Test-Driven Development</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p><a href="https://en.wikipedia.org/wiki/Test-driven_development">Test-driven development (TDD)</a> inverts the usual order of coding and testing: you write the test for a behavior <em>before</em> writing the code that implements it. The practice was popularized by Kent Beck, who developed it as part of extreme programming and described it in <em>Test-Driven Development: By Example</em> (2002).</p>
 <p>Work proceeds in a short, repeated cycle (often called <em>red-green-refactor</em>):</p>
 <ol type="1">
@@ -872,9 +851,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-benchmarking" class="slide level2" data-number="8">
 <h2><span class="header-section-number">8</span> Benchmarking</h2>
-</section>
-<section class="slide level2">
-
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1333,9 +1309,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-iteration" class="slide level2" data-number="9">
 <h2><span class="header-section-number">9</span> Iterative Operations</h2>
-</section>
-<section class="slide level2">
-
 <p>When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:</p>
 <h3 id="lapply-and-sapply"><code>lapply()</code> and <code>sapply()</code></h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="co"># Apply function to each element</span></span>
@@ -1392,9 +1365,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-data-io" class="slide level2" data-number="10">
 <h2><span class="header-section-number">10</span> Reading and Saving Data</h2>
-</section>
-<section class="slide level2">
-
 <p><span id="sec-readingsaving-data"></span></p>
 <h3 id="rds-files-preferred">RDS Files (Preferred)</h3>
 <p>Use RDS format for R objects:</p>
@@ -1437,9 +1407,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-r-version-control" class="slide level2" data-number="11">
 <h2><span class="header-section-number">11</span> Version Control and Collaboration</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-git-branches-and-tags">Git Branches and Tags</h3>
 <p>To understand how Git tracks history, think of commits as Polaroid snapshots of your repository connected to their parent snapshots by strings. Branches and tags are both labels (like sticky notes) pointing to specific snapshots in this history graph:</p>
 <ul>
@@ -1520,9 +1487,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-r-qa-checklist" class="slide level2" data-number="12">
 <h2><span class="header-section-number">12</span> Quality Assurance Checklist</h2>
-</section>
-<section class="slide level2">
-
 <p>Before requesting human review on a pull request or finalizing analysis, verify:</p>
 <ul class="task-list">
 <li><label><input type="checkbox">All functions have complete roxygen2 documentation</label></li>
@@ -1542,9 +1506,6 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </section>
 <section id="sec-auto-styling" class="slide level2" data-number="13">
 <h2><span class="header-section-number">13</span> Automated Code Styling</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="rstudio-built-in-formatting">RStudio Built-in Formatting</h3>
 <p>Use RStudio’s built-in autoformatter (keyboard shortcut: <code>CMD-Shift-A</code> or <code>Ctrl-Shift-A</code>) to quickly format highlighted code.</p>
 <h3 id="styler-package">styler Package</h3>
@@ -1586,14 +1547,11 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <p><a href="https://jarl.etiennebacher.com/"><code>{jarl}</code></a> is a high-performance R linter written in Rust by Etienne Bacher. It checks many common style and syntax rules significantly faster than <code>{lintr}</code>, making it well-suited for fast pre-commit hooks and large codebases.</p>
 <p>See also <a href="../chapters/coding-style.html#sec-style-auto-style">Automated Tools</a>.</p>
 </section>
-<section id="sec-documenting-code" class="slide level2" data-number="14">
+<section id="sec-documenting-code" class="slide level2 scrollable" data-number="14">
 <h2><span class="header-section-number">14</span> Documenting your code</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <h3 id="function-headers">Function headers</h3>
 <p>Every function you write must include documentation to describe its purpose, inputs, and outputs. For any reproducible workflows, this is essential, because R is dynamically typed. This means you can pass a <code>string</code> into an argument that is meant to be a <code>data.table</code>, or a <code>list</code> into an argument meant for a <code>tibble</code>. It is the responsibility of a function’s author to document what each argument is meant to do and its basic type.</p>
-<p>We recommend <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> <span class="citation" data-cites="R-roxygen2">(<a href="#/references" role="doc-biblioref" onclick="">Wickham et al. 2024</a>)</span> for function documentation. Roxygen2 allows you to describe your functions in special comments next to their definitions, and automatically generates R documentation files (<code>.Rd</code> files) and helps manage your package <code>NAMESPACE</code>. The roxygen2 format uses <code>#'</code> comments placed immediately before the function definition.</p>
+<p>We recommend <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> <span class="citation" data-cites="R-roxygen2">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham et al. 2024</a>)</span> for function documentation. Roxygen2 allows you to describe your functions in special comments next to their definitions, and automatically generates R documentation files (<code>.Rd</code> files) and helps manage your package <code>NAMESPACE</code>. The roxygen2 format uses <code>#'</code> comments placed immediately before the function definition.</p>
 <p>Here is an example of documenting a function using roxygen2:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="co">#' Calculate flu season means by site</span></span>
 <span id="cb51-2"><a aria-label="2"></a><span class="co">#'</span></span>
@@ -1848,9 +1806,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-adrs" class="slide level2" data-number="15">
 <h2><span class="header-section-number">15</span> Design Documentation with ADRs</h2>
-</section>
-<section class="slide level2">
-
 <p>An Architecture Decision Record (ADR) is a short, versioned document that captures a significant design decision: the context that forced the choice, the alternatives considered, the decision itself, and its consequences. Function-level documentation and inline comments explain <em>code</em>; an ADR explains a <em>decision</em> that shapes many files at once and would otherwise live only in someone’s memory or a long-merged pull request thread.</p>
 <h3 id="sec-adr-when">When to write one</h3>
 <p>Write an ADR for a non-obvious design choice that affects multiple files or systems: a concurrency or security trade-off, a data layout or dependency choice with long-term consequences, or a naming convention that needs justification. Routine choices that any reader would make the same way do not need one.</p>
@@ -1871,9 +1826,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-coding-practices-object-naming" class="slide level2" data-number="16">
 <h2><span class="header-section-number">16</span> Object naming</h2>
-</section>
-<section class="slide level2">
-
 <p>Generally we recommend using nouns for objects and verbs for functions. This is because functions are performing actions, while objects are not.</p>
 <p>Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable <code>vaxcov_1718</code>, try naming it <code>vaccination_coverage_2017_18</code>. Similarly, <code>flu_res</code> could be named <code>absentee_flu_residuals</code>, making your code more readable and explicit.</p>
 <ul>
@@ -1913,9 +1865,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-function-calls" class="slide level2" data-number="17">
 <h2><span class="header-section-number">17</span> Function calls</h2>
-</section>
-<section class="slide level2">
-
 <p>In a function call, use “named arguments” and put each argument on a separate line to make your code more readable.</p>
 <p>Here’s an example of what not to do when calling the function a function <code>calc_fluseas_mean</code> (defined above):</p>
 <pre><code>mean_Y = calc_fluseas_mean(flu_data, "maari_yn", FALSE)</code></pre>
@@ -1928,18 +1877,15 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-modular-design" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Modular design</h2>
-</section>
-<section class="slide level2">
-
-<p><a href="https://en.wikipedia.org/wiki/Modular_programming">Modular programming</a> splits a program into separate <strong>modules</strong>, each of which does one job and can be understood, tested and changed on its own. In R and Python, a module can be a function, a file or a package. Splitting a problem into such parts is called <a href="https://en.wikipedia.org/wiki/Decomposition_(computer_science)">decomposition</a>. Guides to scientific computing recommend it: <span class="citation" data-cites="wilson2014best">Wilson et al. (<a href="#/references" role="doc-biblioref" onclick="">2014</a>)</span> advise modularizing code rather than copying and pasting it, and <span class="citation" data-cites="wilson2017good">Wilson et al. (<a href="#/references" role="doc-biblioref" onclick="">2017</a>)</span> advise decomposing programs into functions.</p>
-<p>Each module has an <strong>interface</strong> and an <strong>implementation</strong>. The interface is what other code may rely on: for an R function, its name, arguments and return value; for a package, its exported functions <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/references" role="doc-biblioref" onclick="">Wickham and Bryan 2023</a>)</span>. The implementation is everything else. Code that calls a module depends only on its interface, so the smaller the interface, the more of the module you can change without changing that code.</p>
-<p>Two properties describe how well a program is divided <span class="citation" data-cites="stevens1974structured">(<a href="#/references" role="doc-biblioref" onclick="">Stevens et al. 1974</a>)</span>:</p>
+<p><a href="https://en.wikipedia.org/wiki/Modular_programming">Modular programming</a> splits a program into separate <strong>modules</strong>, each of which does one job and can be understood, tested and changed on its own. In R and Python, a module can be a function, a file or a package. Splitting a problem into such parts is called <a href="https://en.wikipedia.org/wiki/Decomposition_(computer_science)">decomposition</a>. Guides to scientific computing recommend it: <span class="citation" data-cites="wilson2014best">Wilson et al. (<a href="#/sec-r-resources" role="doc-biblioref" onclick="">2014</a>)</span> advise modularizing code rather than copying and pasting it, and <span class="citation" data-cites="wilson2017good">Wilson et al. (<a href="#/sec-r-resources" role="doc-biblioref" onclick="">2017</a>)</span> advise decomposing programs into functions.</p>
+<p>Each module has an <strong>interface</strong> and an <strong>implementation</strong>. The interface is what other code may rely on: for an R function, its name, arguments and return value; for a package, its exported functions <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham and Bryan 2023</a>)</span>. The implementation is everything else. Code that calls a module depends only on its interface, so the smaller the interface, the more of the module you can change without changing that code.</p>
+<p>Two properties describe how well a program is divided <span class="citation" data-cites="stevens1974structured">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Stevens et al. 1974</a>)</span>:</p>
 <ul>
 <li><strong>Cohesion</strong> is how closely the parts inside one module belong together. Aim for high cohesion: a file that cleans one dataset is more cohesive than a <code>utils.R</code> file that holds every helper in the project.</li>
 <li><strong>Coupling</strong> is how strongly one module depends on another, for example on its internal details or on shared global state. Aim for low coupling: a script that calls a function from another file is less coupled than one that <code>source()</code>s that file and then uses the intermediate objects it created.</li>
 </ul>
 <h3 id="decide-what-each-module-hides">Decide what each module hides</h3>
-<p><span class="citation" data-cites="parnas1972criteria">Parnas (<a href="#/references" role="doc-biblioref" onclick="">1972</a>)</span> described two ways to split the same program into modules. One split followed the steps of the program in order. The other gave each module one design decision that was likely to change, such as a file format or a data structure, and hid that decision behind the module’s interface. Parnas argued that the second split is easier to change, because a change to one of those decisions touches only one module. This approach is called <strong>information hiding</strong>.</p>
+<p><span class="citation" data-cites="parnas1972criteria">Parnas (<a href="#/sec-r-resources" role="doc-biblioref" onclick="">1972</a>)</span> described two ways to split the same program into modules. One split followed the steps of the program in order. The other gave each module one design decision that was likely to change, such as a file format or a data structure, and hid that decision behind the module’s interface. Parnas argued that the second split is easier to change, because a change to one of those decisions touches only one module. This approach is called <strong>information hiding</strong>.</p>
 <p>In a data analysis, decisions that often change include:</p>
 <ul>
 <li>the format and location of the raw data;</li>
@@ -1959,9 +1905,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-function-decomposition" class="slide level2" data-number="19">
 <h2><span class="header-section-number">19</span> Function decomposition</h2>
-</section>
-<section class="slide level2">
-
 <p>Function decomposition improves code readability and maintainability by breaking complex logic into focused, reusable units. When a function becomes too long or handles too many concerns, split it into smaller helper functions with clear responsibilities.</p>
 <p>Key goals of decomposition include:</p>
 <ul>
@@ -1972,9 +1915,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="when-to-decompose-a-function" class="slide level2" data-number="20">
 <h2><span class="header-section-number">20</span> When to decompose a function</h2>
-</section>
-<section class="slide level2">
-
 <p>Consider decomposition when one or more of these are true:</p>
 <ul>
 <li>A function is doing multiple jobs (validation, transformation, modeling, and formatting)</li>
@@ -1985,11 +1925,8 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <li>The current function is hard to scan because implementation details hide the main idea</li>
 </ul>
 </section>
-<section id="sec-decompose-in-practice" class="slide level2" data-number="21">
+<section id="sec-decompose-in-practice" class="slide level2 scrollable" data-number="21">
 <h2><span class="header-section-number">21</span> How to decompose in practice</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>A practical sequence is:</p>
 <ol type="1">
 <li>Write down the top-level steps in plain language.</li>
@@ -2001,9 +1938,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="top-down-and-bottom-up-design" class="slide level2" data-number="22">
 <h2><span class="header-section-number">22</span> Top-down and bottom-up design</h2>
-</section>
-<section class="slide level2">
-
 <p>The sequence in <a href="#/sec-decompose-in-practice">How to decompose in practice</a> starts from the top: name the top-level steps first, then write a function for each. This is top-down design, also called stepwise refinement, and a step that is still too large can be refined the same way. The opposite is bottom-up design: write and test the small pieces first, then combine them into larger functions until the top-level workflow exists. See <a href="https://en.wikipedia.org/wiki/Bottom-up_and_top-down_approaches#Software_development">Bottom-up and top-down approaches</a> for more on both approaches, including how top-down design spread in software in the 1970s.</p>
 <p>Each approach has a strength and a typical risk:</p>
 <ul>
@@ -2014,9 +1948,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-decompose-validation" class="slide level2" data-number="23">
 <h2><span class="header-section-number">23</span> Decomposing validation blocks</h2>
-</section>
-<section class="slide level2">
-
 <p>A common case for decomposition is a function that opens with a long sequence of input-validation checks. When the same validation pattern repeats for multiple inputs, extract it into a helper:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a><span class="co"># Before: repeated validation blocks inline</span></span>
 <span id="cb68-2"><a aria-label="2"></a>build_analysis_cache <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
@@ -2079,24 +2010,15 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="examples-borrowed-from-package-prs" class="slide level2" data-number="24">
 <h2><span class="header-section-number">24</span> Examples borrowed from package PRs</h2>
-</section>
-<section class="slide level2">
-
 <p>In <a href="https://github.com/UCD-SERG/rpt/pull/100"><code>UCD-SERG/rpt</code> PR #100</a>, a top-level function was updated to call dedicated helpers, with helper logic split into separate files. The workflow moved from “do everything in one function” toward a clearer sequence of validation, cleaning, calculation, and formatting steps. This made the top-level function easier to read, while isolating validation and formatting details in reusable units.</p>
 <p>In <a href="https://github.com/UCD-SERG/shigella/pull/11"><code>UCD-SERG/shigella</code> PR #11</a>, focused analysis functions were added in separate files, moving away from larger script-style helpers toward single-purpose, testable package functions.</p>
 </section>
 <section id="related-references" class="slide level2" data-number="25">
 <h2><span class="header-section-number">25</span> Related references</h2>
-</section>
-<section class="slide level2">
-
 <p>For background and related ideas, see <a href="#/sec-modular-design">Modular design</a>, <a href="https://en.wikipedia.org/wiki/Code_refactoring">Code refactoring</a>, and <a href="https://en.wikipedia.org/wiki/Functional_decomposition">Functional decomposition</a>.</p>
 </section>
 <section id="sec-one-function-per-file" class="slide level2" data-number="26">
 <h2><span class="header-section-number">26</span> One function per file</h2>
-</section>
-<section class="slide level2">
-
 <p>Give each function its own file rather than bundling multiple functions into one file. This applies to exported functions, internal helpers, and test helpers alike — the only exception is a trivial two-line wrapper that is inseparable from its caller.</p>
 <h3 id="r-packages">R packages</h3>
 <p>Under <code>R/</code>, name the file after the function it contains: <code>simulate_data()</code> lives in <code>R/simulate_data.R</code>. A private helper that is more than a two-liner still gets its own file, named after the helper, even if only one caller uses it.</p>
@@ -2107,11 +2029,8 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <h3 id="relationship-to-function-decomposition">Relationship to function decomposition</h3>
 <p>When decomposing a large function (<a href="#/sec-function-decomposition" class="quarto-xref">Section&nbsp;19</a>), place each extracted helper in its own file rather than above or below the caller in the same file. The caller file then contains only the orchestration function, and each helper is independently findable and testable.</p>
 </section>
-<section id="sec-function-length-limits" class="slide level2" data-number="27">
+<section id="sec-function-length-limits" class="slide level2 scrollable" data-number="27">
 <h2><span class="header-section-number">27</span> Function length limits</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>Function length matters because very long functions can hide workflow intent, increase maintenance burden, and make targeted testing harder. The sources below combine community discussions (opinion-based) with a formal complexity reference. Use the community links for examples of practitioner viewpoints, and the complexity reference for a formal metric.</p>
 <p>Sources:</p>
 <ul>
@@ -2130,9 +2049,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-kiss" class="slide level2" data-number="28">
 <h2><span class="header-section-number">28</span> Keep It Short and Simple (KISS)</h2>
-</section>
-<section class="slide level2">
-
 <p>The <a href="https://en.wikipedia.org/wiki/KISS_principle">KISS principle</a> — “Keep It Short and Simple” — says that most systems work best when they are kept simple, so unnecessary complexity should be avoided rather than managed. A blunter phrasing — the one aircraft engineer Kelly Johnson actually coined at the Lockheed Skunk Works — is “keep it simple, stupid”: his standing challenge was that his team’s aircraft must be repairable by an average mechanic in the field with only a handful of common tools.</p>
 <p>The principle carries directly into software development: code is read, debugged, and modified far more often than it is written, and it is usually maintained by someone with less context than the original author had — often your own future self.</p>
 <p>Rationales for keeping code short and simple:</p>
@@ -2146,10 +2062,7 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-defense-in-depth" class="slide level2" data-number="29">
 <h2><span class="header-section-number">29</span> Defense in Depth</h2>
-</section>
-<section class="slide level2">
-
-<p><strong>Defense in depth</strong> is the practice of protecting an important guarantee with several independent layers, so that when one layer fails, another still catches the problem. The name comes from security engineering, where a system is protected by multiple countermeasures rather than a single wall. <span class="citation" data-cites="reason2000human">Reason (<a href="#/references" role="doc-biblioref" onclick="">2000</a>)</span> described the same idea for accidents in complex systems as the “Swiss cheese” model: each defense has holes, like a slice of Swiss cheese, and an accident happens only when the holes in every layer line up. Adding a layer does not remove the holes in the others; it makes it less likely that a problem passes through all of them.</p>
+<p><strong>Defense in depth</strong> is the practice of protecting an important guarantee with several independent layers, so that when one layer fails, another still catches the problem. The name comes from security engineering, where a system is protected by multiple countermeasures rather than a single wall. <span class="citation" data-cites="reason2000human">Reason (<a href="#/sec-r-resources" role="doc-biblioref" onclick="">2000</a>)</span> described the same idea for accidents in complex systems as the “Swiss cheese” model: each defense has holes, like a slice of Swiss cheese, and an accident happens only when the holes in every layer line up. Adding a layer does not remove the holes in the others; it makes it less likely that a problem passes through all of them.</p>
 <p>In research software, the guarantees worth layering include:</p>
 <ul>
 <li>that results can be reproduced from the code and data;</li>
@@ -2173,9 +2086,6 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-decompose-qmd-chunks" class="slide level2" data-number="30">
 <h2><span class="header-section-number">30</span> Decomposing Code Chunks in Quarto Documents</h2>
-</section>
-<section class="slide level2">
-
 <p>A Quarto document should read as narrative plus orchestration: each code chunk calls documented functions and displays their results, and the surrounding prose carries the analysis story. Complex logic belongs in named functions, not inline in chunks.</p>
 <p>When a chunk grows into substantial logic — a multi-step data manipulation, a function defined inline, a non-trivial transformation, or the same block copied across chunks — extract that logic into a function and have the chunk call it. Following the function-decomposition (<a href="#/sec-function-decomposition" class="quarto-xref">Section&nbsp;19</a>), one-function-per-file (<a href="#/sec-one-function-per-file" class="quarto-xref">Section&nbsp;26</a>), and length-limit (<a href="#/sec-function-length-limits" class="quarto-xref">Section&nbsp;27</a>) principles, give the function its own file under <code>R/</code>, with full <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> documentation, the same way any other package function is written. The chunk then shrinks to a call plus whatever narrative or display wraps it.</p>
 <p>Why this matters: a function can be unit-tested, reused across chunks and analyses, and documented; inline chunk code can be none of these. Keeping logic inline also buries the analysis narrative under implementation detail, and duplicates code that should have one home.</p>
@@ -2183,17 +2093,11 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </section>
 <section id="sec-here-package-practices" class="slide level2" data-number="31">
 <h2><span class="header-section-number">31</span> The here package</h2>
-</section>
-<section class="slide level2">
-
 <p>The <code>here</code> package is one great R package that helps multiple collaborators deal with the mess that is working directories within an R project structure. Let’s say we have an R project at the path <code>/home/oski/Some-R-Project</code>. My collaborator might clone the repository and work with it at some other path, such as <code>/home/bear/R-Code/Some-R-Project</code>. Dealing with working directories and paths explicitly can be a very large pain, and as you might imagine, setting up a Config with paths requires those paths to flexibly work for all contributors to a project. This is where the <code>here</code> package comes in, and <a href="https://here.r-lib.org/articles/here.html">here is a great vignette describing it</a>.</p>
 <p><em>See also <a href="../chapters/coding-style.html#sec-here-package-style">The here Package</a> for code style guidelines on using the here package.</em></p>
 </section>
 <section id="sec-integrating-box-and-dropbox" class="slide level2" data-number="32">
 <h2><span class="header-section-number">32</span> Integrating Box and Dropbox</h2>
-</section>
-<section class="slide level2">
-
 <p>Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files. When our scripts generate large output files, the files can slow down the workflow if they are pushed to GitHub. This makes collaboration difficult when not everyone has a copy of the file, unless we decide to duplicate files and share them manually. The files might also take up a lot of local storage. Box and Dropbox help us avoid these issues by automatically storing the files, reading data, and writing data back to the cloud.</p>
 <p>Box and Dropbox are separate platforms, but we can use either one to store and share files. To use them, we can install the packages that have been created to integrate Box and Dropbox into R. The set-up instructions are detailed below.</p>
 <p>Make sure to authenticate before reading and writing from either Box or Dropbox. The authentication commands should go in the configuration file; it only needs to be done once. This will prompt you to give your login credentials for Box and Dropbox and will allow your application to access your shared folders.</p>
@@ -2216,16 +2120,10 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="sec-r-lib-packages" class="slide level2" data-number="33">
 <h2><span class="header-section-number">33</span> r-lib Packages</h2>
-</section>
-<section class="slide level2">
-
 <p>The <a href="https://github.com/r-lib">r-lib</a> GitHub organization, maintained primarily by the Posit team, hosts a collection of foundational R packages for package development, infrastructure, and general programming. These packages underpin much of the modern R ecosystem.</p>
 </section>
 <section id="package-development" class="slide level2" data-number="34">
 <h2><span class="header-section-number">34</span> Package Development</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-usethis"><a href="https://usethis.r-lib.org/"><code>{usethis}</code></a></h3>
 <p><a href="https://usethis.r-lib.org/"><code>{usethis}</code></a> automates repetitive tasks that arise during project setup and development, both for R packages and non-package projects. It provides functions for setting up testing, CI, licenses, Git, and GitHub integrations, making it the go-to companion for <code>devtools</code>.</p>
 <h3 id="sec-devtools"><a href="https://devtools.r-lib.org/"><code>{devtools}</code></a></h3>
@@ -2255,9 +2153,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="testing-and-quality" class="slide level2" data-number="35">
 <h2><span class="header-section-number">35</span> Testing and Quality</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-testthat"><a href="https://testthat.r-lib.org/"><code>{testthat}</code></a></h3>
 <p><a href="https://testthat.r-lib.org/"><code>{testthat}</code></a> is the most widely used R testing framework. It provides a readable, expressive way to write unit tests for R packages, with functions like <code>expect_equal()</code>, <code>expect_error()</code>, and <code>expect_snapshot()</code>.</p>
 <h3 id="sec-covr"><a href="https://covr.r-lib.org/"><code>{covr}</code></a></h3>
@@ -2269,9 +2164,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="core-language-and-infrastructure" class="slide level2" data-number="36">
 <h2><span class="header-section-number">36</span> Core Language and Infrastructure</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-rlang"><a href="https://rlang.r-lib.org/"><code>{rlang}</code></a></h3>
 <p><a href="https://rlang.r-lib.org/"><code>{rlang}</code></a> provides a low-level API for working with R’s core language features, including environments, quosures, symbols, and non-standard evaluation (tidy eval). It is a foundational dependency for tidyverse packages and tidy eval programming.</p>
 <h3 id="sec-vctrs"><a href="https://vctrs.r-lib.org/"><code>{vctrs}</code></a></h3>
@@ -2287,9 +2179,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="system-and-process" class="slide level2" data-number="37">
 <h2><span class="header-section-number">37</span> System and Process</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-fs"><a href="https://fs.r-lib.org/"><code>{fs}</code></a></h3>
 <p><a href="https://fs.r-lib.org/"><code>{fs}</code></a> provides a cross-platform, uniform interface to file system operations. It replaces inconsistent base R file functions with a tidy API using <code>path_*()</code>, <code>file_*()</code>, <code>dir_*()</code>, and <code>link_*()</code> functions that always return character vectors.</p>
 <h3 id="sec-processx"><a href="https://processx.r-lib.org/"><code>{processx}</code></a></h3>
@@ -2301,9 +2190,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="http-and-web" class="slide level2" data-number="38">
 <h2><span class="header-section-number">38</span> HTTP and Web</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-httr2"><a href="https://httr2.r-lib.org/"><code>{httr2}</code></a></h3>
 <p><a href="https://httr2.r-lib.org/"><code>{httr2}</code></a> is a modern, pipe-friendly HTTP client for R. It replaces <code>httr</code> with a cleaner API, better support for OAuth, rate limiting, retries, and request/response bodies. Preferred for new code.</p>
 <h3 id="sec-httr"><a href="https://httr.r-lib.org/"><code>{httr}</code></a></h3>
@@ -2315,9 +2201,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="utilities" class="slide level2" data-number="39">
 <h2><span class="header-section-number">39</span> Utilities</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-here-pkg"><a href="https://here.r-lib.org/"><code>{here}</code></a></h3>
 <p><a href="https://here.r-lib.org/"><code>{here}</code></a> builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend <code>{here}</code> for file paths (see <a href="#/sec-here-package-practices" class="quarto-xref">Section&nbsp;31</a>).</p>
 <h3 id="sec-memoise"><a href="https://memoise.r-lib.org/"><code>{memoise}</code></a></h3>
@@ -2347,9 +2230,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="github-actions" class="slide level2" data-number="40">
 <h2><span class="header-section-number">40</span> GitHub Actions</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="sec-r-lib-actions"><a href="https://github.com/r-lib/actions">actions</a></h3>
 <p>The <a href="https://github.com/r-lib/actions"><code>r-lib/actions</code></a> repository provides reusable GitHub Actions workflows for R package development. Commonly used actions include:</p>
 <ul>
@@ -2362,17 +2242,11 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="sec-tidyverse" class="slide level2" data-number="41">
 <h2><span class="header-section-number">41</span> Tidyverse</h2>
-</section>
-<section class="slide level2">
-
 <p>Throughout this document there have been references to the Tidyverse, but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse (or Data.Table, Tidyverse’s performance-optimized competitor). For most of our work that does not utilize very large datasets, we recommend that you code in Tidyverse rather than Base R. Tidyverse is quickly becoming <a href="https://rviews.rstudio.com/2017/06/08/what-is-the-tidyverse/">the gold standard</a> in R data analysis and modern data science packages and code should use Tidyverse style and packages unless there’s a significant reason not to (i.e.&nbsp;big data pipelines that would benefit from Data.Table’s performance optimizations). Note that <a href="https://dtplyr.tidyverse.org/"><code>{dtplyr}</code></a> provides a data.table backend for dplyr, enabling you to use most of dplyr’s tidy syntax with data.table’s performance optimizations.</p>
-<p>The package author has published R for Data Science <span class="citation" data-cites="wickham2023r4ds">(<a href="#/references" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span>, which leans heavily on many Tidyverse packages and may be worth checking out.</p>
+<p>The package author has published R for Data Science <span class="citation" data-cites="wickham2023r4ds">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span>, which leans heavily on many Tidyverse packages and may be worth checking out.</p>
 </section>
 <section id="core-tidyverse-packages" class="slide level2" data-number="42">
 <h2><span class="header-section-number">42</span> Core Tidyverse Packages</h2>
-</section>
-<section class="slide level2">
-
 <p>The <a href="https://www.tidyverse.org/">tidyverse</a> is a collection of R packages designed for data science that share an underlying design philosophy, grammar, and data structures. As of tidyverse 1.3.0, the following nine packages are included in the core tidyverse and are loaded automatically when you run <code>library(tidyverse)</code>:</p>
 <h3 id="sec-ggplot2"><a href="https://ggplot2.tidyverse.org/">ggplot2</a></h3>
 <p><a href="https://ggplot2.tidyverse.org/"><code>{ggplot2}</code></a> is a system for declaratively creating graphics, based on The Grammar of Graphics. You provide the data, tell ggplot2 how to map variables to aesthetics and what graphical primitives to use, and it takes care of the details.</p>
@@ -2402,9 +2276,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="base-r-to-tidyverse-translation" class="slide level2" data-number="43">
 <h2><span class="header-section-number">43</span> Base R to Tidyverse Translation</h2>
-</section>
-<section class="slide level2">
-
 <p>The following list is not exhaustive, but is a compact overview to begin to translate Base R into something better:</p>
 <table class="caption-top">
 <colgroup>
@@ -2520,9 +2391,6 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="programming-with-tidyverse" class="slide level2" data-number="44">
 <h2><span class="header-section-number">44</span> Programming with Tidyverse</h2>
-</section>
-<section class="slide level2">
-
 <p>Working with Tidyverse within functions can be somewhat of a pain due to non-standard evaluation (NSE) semantics. If you’re an avid function writer, we’d recommend checking out the following resources:</p>
 <ul>
 <li><a href="https://dplyr.tidyverse.org/articles/programming.html">Programming with dplyr</a> (package vignette)</li>
@@ -2537,10 +2405,7 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="sec-tidyverse-skeptic" class="slide level2" data-number="45">
 <h2><span class="header-section-number">45</span> A Skeptical View</h2>
-</section>
-<section class="slide level2">
-
-<p>Not everyone agrees that the Tidyverse should come first. In <a href="https://matloff.github.io/TidyverseSkeptic/Skeptic.html"><em>Tidyverse Skeptic</em></a> <span class="citation" data-cites="matloff-tidyverse-skeptic">(<a href="#/references" role="doc-biblioref" onclick="">2019</a>, source on <a href="https://github.com/matloff/TidyverseSkeptic">GitHub</a>)</span>, Norm Matloff argues that teaching R to noncoders through the Tidyverse is counterproductive. The essay is about teaching beginners, not about teaching computer science students or about whether R is a good tool for experienced coders (which Matloff calls a matter of personal taste). Its main points:</p>
+<p>Not everyone agrees that the Tidyverse should come first. In <a href="https://matloff.github.io/TidyverseSkeptic/Skeptic.html"><em>Tidyverse Skeptic</em></a> <span class="citation" data-cites="matloff-tidyverse-skeptic">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">2019</a>, source on <a href="https://github.com/matloff/TidyverseSkeptic">GitHub</a>)</span>, Norm Matloff argues that teaching R to noncoders through the Tidyverse is counterproductive. The essay is about teaching beginners, not about teaching computer science students or about whether R is a good tool for experienced coders (which Matloff calls a matter of personal taste). Its main points:</p>
 <ul>
 <li><strong>Keep it simple.</strong> Base R (vectors, <code>$</code>, brackets, loops, <code>if</code>/<code>else</code>) is less abstract than the Tidyverse, so beginners reach useful analyses sooner.</li>
 <li><strong>Functional programming is hard for beginners.</strong> Replacing loops with <code>{purrr}</code>-style function calls asks novices to master functions, which Matloff sees as the hardest part of R for them.</li>
@@ -2553,16 +2418,10 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 </section>
 <section id="sec-coding-with-r-and-python" class="slide level2" data-number="46">
 <h2><span class="header-section-number">46</span> Coding with R and Python</h2>
-</section>
-<section class="slide level2">
-
 <p>If you’re using both R and Python, you may wish to check out the <a href="https://cran.r-project.org/package=feather">Feather package</a> for exchanging data between the two languages <a href="https://blog.rstudio.com/2016/03/29/feather/">extremely quickly</a>.</p>
 </section>
 <section id="sec-repeating-analyses-with-different-variations" class="slide level2" data-number="47">
 <h2><span class="header-section-number">47</span> Repeating analyses with different variations</h2>
-</section>
-<section class="slide level2">
-
 <p>In many cases, we will need to apply our modeling on different combinations of interests (outcomes, exposures, etc.). We can certainly use a <code>for</code> loop to repeat the execution of a wrapper function, but generally, <code>for</code> loops request high memory usage and produce the results in long computation time.</p>
 <p>Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.</p>
 <h3 id="lapply-and-sapply-1"><code>lapply()</code> and <code>sapply()</code></h3>
@@ -2644,11 +2503,8 @@ future::plan(
 future_lapply(X = mylist, FUN = func)</code></pre>
 <p>Here, <code>future::availableCores()</code> checks how many cores your machine has. Similar to <code>parLapply()</code> showed above, <code>future_lapply()</code> parallelizes the computation of <code>lapply()</code> by executing the function <code>func</code> simultaneously on different sub-lists of <code>mylist</code>.</p>
 </section>
-<section id="sec-reviewing-code" class="slide level2" data-number="48">
+<section id="sec-reviewing-code" class="slide level2 scrollable" data-number="48">
 <h2><span class="header-section-number">48</span> Reviewing Code</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>Peer code review is a collaborative practice that improves scientific rigor, fosters shared understanding, and catches bugs before analysis results are shared or published. The recommended pull request workflow, author and reviewer expectations, and response protocol are consolidated in <a href="../chapters/collaborative-software-development.html#sec-collab-dev">Collaborative Software Development</a>.</p>
 <h3 id="sec-why-review-code">Why We Review Code</h3>
 <p>Code review serves several vital purposes:</p>
@@ -2704,11 +2560,8 @@ future_lapply(X = mylist, FUN = func)</code></pre>
 </section>
 <section id="sec-getting-help-with-code" class="slide level2" data-number="49">
 <h2><span class="header-section-number">49</span> Getting Help with Code</h2>
-</section>
-<section class="slide level2">
-
 <p>When you encounter a coding problem, creating a <strong>reprex</strong> (minimal <strong>repr</strong>oducible <strong>ex</strong>ample) is one of the most effective ways to get help—and often helps you solve the problem yourself.</p>
-<p>A good reprex <span class="citation" data-cites="reprex">(<a href="#/references" role="doc-biblioref" onclick="">Bryan et al. 2024</a>)</span>:</p>
+<p>A good reprex <span class="citation" data-cites="reprex">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Bryan et al. 2024</a>)</span>:</p>
 <ul>
 <li>Is <strong>reproducible</strong>: Contains all necessary code, including <code>library()</code> calls and data</li>
 <li>Is <strong>minimal</strong>: Strips away everything not directly related to your problem</li>
@@ -2723,17 +2576,14 @@ future_lapply(X = mylist, FUN = func)</code></pre>
 <p><strong>Resources:</strong></p>
 <ul>
 <li><a href="https://reprex.tidyverse.org/"><code>{reprex}</code></a> package: Automates creation of reproducible examples</li>
-<li><a href="https://r4ds.hadley.nz/workflow-help.html#making-a-reprex">R for Data Science: Making a reprex</a> <span class="citation" data-cites="wickham2023r4ds">(<a href="#/references" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span>: Step-by-step guide to creating effective reproducible examples</li>
+<li><a href="https://r4ds.hadley.nz/workflow-help.html#making-a-reprex">R for Data Science: Making a reprex</a> <span class="citation" data-cites="wickham2023r4ds">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span>: Step-by-step guide to creating effective reproducible examples</li>
 </ul>
 </section>
-<section id="sec-r-resources" class="slide level2" data-number="50">
+<section id="sec-r-resources" class="slide level2 smaller scrollable" data-number="50">
 <h2><span class="header-section-number">50</span> Additional Resources</h2>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
 <h3 id="learning-r">Learning R</h3>
 <ul>
-<li>R for Data Science <span class="citation" data-cites="wickham2023r4ds">(<a href="#/references" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span> - learn data science with the tidyverse</li>
+<li>R for Data Science <span class="citation" data-cites="wickham2023r4ds">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span> - learn data science with the tidyverse</li>
 <li><a href="https://www.r4epi.com/">R for Epidemiology</a> - an introduction to R, with epidemiology examples</li>
 <li><a href="https://epirhandbook.com/">The Epidemiologist R Handbook</a> - task-oriented reference for applied epidemiology</li>
 <li><a href="https://r-graphics.org/">R Graphics Cookbook</a> - recipes for common <code>{ggplot2}</code> figures</li>
@@ -2753,7 +2603,7 @@ future_lapply(X = mylist, FUN = func)</code></pre>
 </ul>
 <h3 id="general-r-programming">General R Programming</h3>
 <ul>
-<li>Advanced R <span class="citation" data-cites="wickham2019advr">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2019</a>)</span> - deep dive into R programming and internals, including <a href="https://adv-r.hadley.nz/functions.html">functions</a>, <a href="https://adv-r.hadley.nz/oo.html#oop-systems">object-oriented systems</a>, and <a href="https://adv-r.hadley.nz/debugging.html">debugging</a></li>
+<li>Advanced R <span class="citation" data-cites="wickham2019advr">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham 2019</a>)</span> - deep dive into R programming and internals, including <a href="https://adv-r.hadley.nz/functions.html">functions</a>, <a href="https://adv-r.hadley.nz/oo.html#oop-systems">object-oriented systems</a>, and <a href="https://adv-r.hadley.nz/debugging.html">debugging</a></li>
 <li><a href="https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html">Debugging R code</a> (Simon Wood) - debugging R and compiled code called from R</li>
 <li><a href="https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/">Differences between the base R and <code>{magrittr}</code> pipes</a> - how <code>|&gt;</code> and <code>%&gt;%</code> behave differently</li>
 <li><a href="https://r-spatial.org/book">Spatial Data Science: With Applications in R</a> - spatial data analysis in R</li>
@@ -2767,8 +2617,8 @@ future_lapply(X = mylist, FUN = func)</code></pre>
 </ul>
 <h3 id="r-package-development">R Package Development</h3>
 <ul>
-<li>R Packages <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/references" role="doc-biblioref" onclick="">Wickham and Bryan 2023</a>)</span> - comprehensive guide to R package development</li>
-<li>Tidyverse design guide <span class="citation" data-cites="wickham2023tidydesign">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2023</a>)</span> - principles for designing R packages and APIs that are intuitive, composable, and consistent with tidyverse philosophy</li>
+<li>R Packages <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham and Bryan 2023</a>)</span> - comprehensive guide to R package development</li>
+<li>Tidyverse design guide <span class="citation" data-cites="wickham2023tidydesign">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham 2023</a>)</span> - principles for designing R packages and APIs that are intuitive, composable, and consistent with tidyverse philosophy</li>
 <li><a href="https://usethis.r-lib.org/">usethis documentation</a> - workflow automation for R projects</li>
 <li><a href="https://devtools.r-lib.org/">devtools documentation</a> - essential development tools</li>
 <li><a href="https://pkgdown.r-lib.org/">pkgdown documentation</a> - create package websites</li>
@@ -2778,12 +2628,12 @@ future_lapply(X = mylist, FUN = func)</code></pre>
 </ul>
 <h3 id="shiny-development">Shiny Development</h3>
 <ul>
-<li>Mastering Shiny <span class="citation" data-cites="wickham2021shiny">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2021</a>)</span> - comprehensive guide to building web applications with Shiny</li>
-<li>Engineering Production-Grade Shiny Apps <span class="citation" data-cites="fay2021engineering">(<a href="#/references" role="doc-biblioref" onclick="">Fay et al. 2021</a>)</span> - best practices for production Shiny applications</li>
+<li>Mastering Shiny <span class="citation" data-cites="wickham2021shiny">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham 2021</a>)</span> - comprehensive guide to building web applications with Shiny</li>
+<li>Engineering Production-Grade Shiny Apps <span class="citation" data-cites="fay2021engineering">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Fay et al. 2021</a>)</span> - best practices for production Shiny applications</li>
 </ul>
 <h3 id="git-and-version-control">Git and Version Control</h3>
 <ul>
-<li>Happy Git and GitHub for the useR <span class="citation" data-cites="bryan2023happygit">(<a href="#/references" role="doc-biblioref" onclick="">Bryan 2023</a>)</span> - essential guide to using Git and GitHub with R</li>
+<li>Happy Git and GitHub for the useR <span class="citation" data-cites="bryan2023happygit">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Bryan 2023</a>)</span> - essential guide to using Git and GitHub with R</li>
 <li><a href="https://usethis.r-lib.org/articles/pr-functions.html">Pull request helpers in <code>{usethis}</code></a> - the <code>pr_*()</code> workflow from R</li>
 <li><a href="https://ohshitgit.com/">Oh Shit, Git!?!</a> - plain-language fixes for common Git mistakes</li>
 <li><a href="https://maelle.github.io/saperlipopette/"><code>{saperlipopette}</code></a> - practice Git rescue exercises from R</li>

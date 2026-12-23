@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -342,9 +342,6 @@
 </section>
 <section id="sec-template-repositories" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Template repositories</h2>
-</section>
-<section class="slide level2">
-
 <p>When starting a new package, begin from a template repository, such as <a href="https://github.com/Morrison-Lab/rpt"><code>Morrison-Lab/rpt</code></a>, rather than an empty repository. On GitHub, click <strong>Use this template</strong> to create a new repository that already includes a standard structure, CI workflows, and documentation scaffolding. Then replace the placeholder package name, <code>Title</code>, and <code>Description</code> in <code>DESCRIPTION</code> with your project’s details.</p>
 <h3 id="a-note-on-gitlab">A note on GitLab</h3>
 <p>GitHub-style template repositories do <strong>not</strong> have a direct equivalent in GitLab Community Edition (CE):</p>
@@ -355,11 +352,8 @@
 </ul>
 <p>In short: if you mirror this workflow onto a self-managed GitLab CE instance, plan to either fork a seed repository or budget for a paid tier.</p>
 </section>
-<section id="sec-package-structure" class="slide level2" data-number="2">
+<section id="sec-package-structure" class="slide level2 scrollable" data-number="2">
 <h2><span class="header-section-number">2</span> Package Structure</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p><strong>We recommend structuring every R project as an R package</strong>, even one that is primarily an analysis project and not intended for distribution on CRAN or Bioconductor. This standardized structure provides numerous benefits:</p>
 <h3 id="why-use-r-package-structure">Why Use R Package Structure?</h3>
 <ol type="1">
@@ -413,7 +407,7 @@
 <p><strong>Articles</strong> (<code>vignettes/articles/*.qmd</code>): - <strong>Website-only</strong> (not shipped with the package) - Only appear on the pkgdown website - Not accessible via <code>vignette()</code> in R - Not displayed on CRAN - Use for supplementary content, blog posts, extended tutorials, or frequently updated material - Created with <code>usethis::use_article("name")</code> - Automatically added to <code>.Rbuildignore</code></p>
 <p><strong>When to use each:</strong> - <strong>Vignette</strong>: Essential tutorials users need offline, core package workflows - <strong>Article</strong>: Supplementary material, case studies, advanced topics, blog-style content</p>
 <p><strong>Additional considerations for choosing articles over vignettes:</strong></p>
-<p>Articles are particularly useful when <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/references" role="doc-biblioref" onclick="">Wickham and Bryan 2023, sec. 17.4.1</a>)</span>:</p>
+<p>Articles are particularly useful when <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/sec-repostatus" role="doc-biblioref" onclick="">Wickham and Bryan 2023, sec. 17.4.1</a>)</span>:</p>
 <ul>
 <li><strong>Code shouldn’t execute on CRAN</strong>: When your code requires authentication credentials, depends on external services, or takes too long to run</li>
 <li><strong>Demonstrating integration with other packages</strong>: When you want to show your package working with packages you don’t want to formally depend on</li>
@@ -549,16 +543,10 @@
 </section>
 <section id="sec-rproj-files" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> <code>.Rproj</code> files</h2>
-</section>
-<section class="slide level2">
-
 <p>An “R Project” can be created within RStudio by going to <code>File &gt;&gt; New Project</code>. Depending on where you are with your research, choose the most appropriate option. This will save preferences, working directories, and even the results of running code/data (though I’d recommend starting from scratch each time you open your project, in general). Then, ensure that whenever you are working on that specific research project, you open your created project to enable the full utility of <code>.Rproj</code> files. This also automatically sets the directory to the top level of the project.</p>
 </section>
 <section id="sec-organizing-the-data-raw-folder" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> Organizing the <code>data-raw</code> folder</h2>
-</section>
-<section class="slide level2">
-
 <p>The <code>data-raw</code> folder serves as a catch-all for scripts that do not (yet) fit into the package structure described above. The <code>data-raw</code> folder should still be organized. We recommend the following subdirectory structure for <code>data-raw</code>:</p>
 <pre><code>0-run-project.sh
 0-config.R
@@ -606,11 +594,8 @@
 <p>Bash scripts are useful components of a reproducible workflow. At many of the directory levels (i.e.&nbsp;in <code>3 - Analysis</code>), there is a bash script that runs each of the analysis scripts. This is exceptionally useful when data “upstream” changes – you simply run the bash script. See <a href="../chapters/unix.html#sec-unix">Unix</a> for further details.</p>
 <p>After running bash scripts, <code>.Rout</code> log files will be generated for each script that has been executed. It is important to check these files. Scripts may appear to have run correctly in the terminal, but checking the log files is the only way to ensure that everything has run completely.</p>
 </section>
-<section id="sec-repostatus" class="slide level2" data-number="5">
+<section id="sec-repostatus" class="slide level2 smaller scrollable" data-number="5">
 <h2><span class="header-section-number">5</span> Repository Status Badges</h2>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
 <p>Communicating the development and support status of a repository helps both human collaborators and automated tools understand whether a project is actively maintained, a work in progress, or an archived analysis. The <a href="https://www.repostatus.org/">repostatus.org</a> project provides a standardized, machine-readable and human-readable convention for declaring project status through badges in the repository <code>README.md</code>.</p>
 <h3 id="standard-repository-statuses">Standard repository statuses</h3>
 <p>repostatus.org defines eight standardized statuses spanning both implementation progress and ongoing maintenance commitment:</p>

@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -341,10 +341,7 @@
 </section>
 <section id="sec-general-principles" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> General Principles</h2>
-</section>
-<section class="slide level2">
-
-<p>We recommend the <a href="https://google.github.io/styleguide/Rguide.html">Google R Style Guide</a>, which in turn mostly follows the <a href="https://style.tidyverse.org/">tidyverse style guide</a> <span class="citation" data-cites="wickham2023tidyverse">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2023</a>)</span>. The following principles apply to all R code:</p>
+<p>We recommend the <a href="https://google.github.io/styleguide/Rguide.html">Google R Style Guide</a>, which in turn mostly follows the <a href="https://style.tidyverse.org/">tidyverse style guide</a> <span class="citation" data-cites="wickham2023tidyverse">(<a href="#/sec-r-resources-style" role="doc-biblioref" onclick="">Wickham 2023</a>)</span>. The following principles apply to all R code:</p>
 <ul>
 <li><p><strong>Follow tidyverse conventions</strong>: This style is built on the tidyverse style guide, which provides comprehensive guidance on naming, syntax, pipes, functions, and more</p></li>
 <li><p><strong>Naming</strong>: Use <code>snake_case</code> for functions and variables; acronyms may be uppercase (e.g., <code>prep_IDs_data</code>)</p></li>
@@ -358,10 +355,7 @@
 </section>
 <section id="sec-clean-code" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> Clean Code Principles</h2>
-</section>
-<section class="slide level2">
-
-<p>Robert C. Martin’s <em>Clean Code</em> <span class="citation" data-cites="martin2008cleancode">(<a href="#/references" role="doc-biblioref" onclick="">Martin 2008</a>)</span> provides timeless principles for writing readable, maintainable, and robust software. While originally framed in object-oriented languages, these core tenets translate directly to scientific computing and R programming:</p>
+<p>Robert C. Martin’s <em>Clean Code</em> <span class="citation" data-cites="martin2008cleancode">(<a href="#/sec-r-resources-style" role="doc-biblioref" onclick="">Martin 2008</a>)</span> provides timeless principles for writing readable, maintainable, and robust software. While originally framed in object-oriented languages, these core tenets translate directly to scientific computing and R programming:</p>
 <h3 id="meaningful-names">Meaningful Names</h3>
 <ul>
 <li><strong>Use intention-revealing names</strong>: A variable or function name should tell you why it exists, what it does, and how it is used (e.g., <code>days_since_exposure</code> rather than <code>d</code>).</li>
@@ -387,7 +381,7 @@
 </ul>
 <h3 id="dont-repeat-yourself-dry">Don’t Repeat Yourself (DRY)</h3>
 <ul>
-<li><p><strong>Eliminate duplication</strong>: Originating in <em>The Pragmatic Programmer</em> <span class="citation" data-cites="hunt1999pragmatic">(<a href="#/references" role="doc-biblioref" onclick="">Hunt and Thomas 1999</a>)</span> and emphasized in <em>Clean Code</em>, the DRY principle states that every piece of knowledge must have a single, unambiguous representation. Duplicate logic is a primary source of bugs and maintenance overhead. When the same transformation or calculation appears in multiple places, extract it into a reusable helper function (see also <a href="#/sec-package-code-practices" class="quarto-xref">Section&nbsp;15</a>).</p></li>
+<li><p><strong>Eliminate duplication</strong>: Originating in <em>The Pragmatic Programmer</em> <span class="citation" data-cites="hunt1999pragmatic">(<a href="#/sec-r-resources-style" role="doc-biblioref" onclick="">Hunt and Thomas 1999</a>)</span> and emphasized in <em>Clean Code</em>, the DRY principle states that every piece of knowledge must have a single, unambiguous representation. Duplicate logic is a primary source of bugs and maintenance overhead. When the same transformation or calculation appears in multiple places, extract it into a reusable helper function (see also <a href="#/sec-package-code-practices" class="quarto-xref">Section&nbsp;15</a>).</p></li>
 <li><p><strong>Give each fact one home</strong>: DRY covers facts as well as logic. A fact your project owns, such as a date, a grading weight, or a configuration setting, belongs in one data file (YAML, CSV, or JSON). Every other place it appears is written from that file by a script, or reads the file itself: a table a page includes, a Quarto variable (<code>{{&lt; var dates.midterm-1 &gt;}}</code>), or a file another tool reads. Never type the fact a second time. When the source of truth lies outside your project, read it from there instead (see <a href="#/sec-avoid-hardcoding-external-data" class="quarto-xref">Section&nbsp;8</a>).</p></li>
 <li><p><strong>Never edit generated files by hand</strong>: Edit the data file or the generator, rerun the generator, and commit its output. Mark each committed generated file as generated, with a header comment or a <code>linguist-generated</code> line in <code>.gitattributes</code>.</p></li>
 <li><p><strong>Check generated files in CI</strong>: Run the generator in CI, and fail when the working tree changes, so a data edit without a rerun, or a hand edit to a generated file, cannot merge. After the generator runs, empty output from <code>git status --porcelain</code> is the whole test, since it also lists files the generator created. Morrison-Lab/gha’s reusable <a href="https://morrison-lab.github.io/gha/reference/check-generated-files.html"><code>check-generated-files</code></a> workflow runs it for any generator command. Where the fact has a recognizable shape, such as a date, also fail on a copy typed into a page.</p></li>
@@ -396,9 +390,6 @@
 </section>
 <section id="sec-function-docs" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Function Structure and Documentation</h2>
-</section>
-<section class="slide level2">
-
 <p>Every function should follow this pattern:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co">#' Short Title (One Line)</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co">#'</span></span>
@@ -437,9 +428,6 @@
 </section>
 <section id="sec-assertions-input-validation" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> Assertions and Input Validation</h2>
-</section>
-<section class="slide level2">
-
 <p>Validating function arguments and preconditions early (often called “failing fast”) prevents bugs from propagating deep into analysis pipelines or statistical models. R offers several strategies and packages for writing assertions, each suited to different stages of development:</p>
 <h3 id="base-r-stopifnot">Base R: <code>stopifnot()</code></h3>
 <p>Base R provides <code>stopifnot()</code>, which halts execution if any of the supplied expressions are not all <code>TRUE</code>:</p>
@@ -512,9 +500,6 @@
 </section>
 <section id="sec-avoid-nesting" class="slide level2" data-number="5">
 <h2><span class="header-section-number">5</span> Avoiding Deep Nesting</h2>
-</section>
-<section class="slide level2">
-
 <p>When writing code, do not nest function calls. Where feasible, also avoid nested function definitions:</p>
 <ul>
 <li>Do not pass one function call’s result straight into another call, as in <code>f(g(h(x)))</code>. Give each intermediate result a name, or chain the steps with a pipe (<code>|&gt;</code> in R); pipes are fine. Naming each step makes the data flow read top-to-bottom and leaves intermediate values inspectable in a debugger.</li>
@@ -526,7 +511,7 @@
 <p>The nested-definition rule is a readability and maintainability default, not an absolute rule — keep the nesting when flattening it would be more convoluted (a trivial one-argument wrapper, or a closure that genuinely needs the enclosing scope).</p>
 <h3 id="sec-precompute-conditions">Name <code>if()</code> and <code>while()</code> conditions before testing them</h3>
 <p>Compute every <code>if()</code> and <code>while()</code> condition ahead of the test: assign it to a named logical variable first, then test that name, so the condition inside the parentheses is always a bare name (or a literal, as in <code>while (TRUE)</code>). This holds even for a condition with no nested call, such as <code>is.na(strat)</code> or a single comparison like <code>x &gt; 0</code>, because the name is what documents the test.</p>
-<p>Naming the condition makes the code self-documenting: its names say what it does, so comments are left to explain why, as the <a href="#/sec-comments">Comments</a> section later on this page asks. An <code>if()</code> that tests <code>single_plot</code> reads as the question the branch answers. An <code>if()</code> that tests <code>sum(lengths(x)) == 1</code> makes the reader work out that question from the expression each time they read it. The name also states what the author meant the expression to compute, so a reviewer can check the expression against it. <em>Clean Code</em> calls such names explanatory variables <span class="citation" data-cites="martin2008cleancode">(<a href="#/references" role="doc-biblioref" onclick="">Martin 2008</a>)</span>.</p>
+<p>Naming the condition makes the code self-documenting: its names say what it does, so comments are left to explain why, as the <a href="#/sec-comments">Comments</a> section later on this page asks. An <code>if()</code> that tests <code>single_plot</code> reads as the question the branch answers. An <code>if()</code> that tests <code>sum(lengths(x)) == 1</code> makes the reader work out that question from the expression each time they read it. The name also states what the author meant the expression to compute, so a reviewer can check the expression against it. <em>Clean Code</em> calls such names explanatory variables <span class="citation" data-cites="martin2008cleancode">(<a href="#/sec-r-resources-style" role="doc-biblioref" onclick="">Martin 2008</a>)</span>.</p>
 <p><a href="https://github.com/Morrison-Lab/psc/blob/main/lms/R/bare_condition_linter.R"><code>lms::bare_condition_linter()</code></a> flags every <code>if()</code> or <code>while()</code> condition that is not a bare name, <code>TRUE</code> or <code>FALSE</code>; turn it on with <code>lms::default_linters(nested_calls = TRUE)</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># Good: the name states what the test means</span></span>
 <span id="cb7-2"><a aria-label="2"></a>n_plots <span class="ot">&lt;-</span> trace_strat_list <span class="sc">|&gt;</span> <span class="fu">lengths</span>() <span class="sc">|&gt;</span> <span class="fu">sum</span>()</span>
@@ -566,9 +551,6 @@
 </section>
 <section id="sec-prefer-packaged-functions" class="slide level2" data-number="6">
 <h2><span class="header-section-number">6</span> Prefer Existing Packaged Functions</h2>
-</section>
-<section class="slide level2">
-
 <p>Before writing a function, look for an existing packaged one that already does the job — and prefer it over rolling your own:</p>
 <ul>
 <li>Check, roughly in this order: base R and the tidyverse / r-lib packages, then a focused, well-maintained CRAN package, then packages your own group maintains (for the Morrison Lab, e.g.&nbsp;<code>{bcs}</code>, <code>{ettbc}</code>, <code>{gha}</code>, and the shared workflows there). Packages can depend on each other, so reuse across your own repos is fine.</li>
@@ -584,9 +566,6 @@
 </section>
 <section id="sec-per-operation-grouping" class="slide level2" data-number="7">
 <h2><span class="header-section-number">7</span> Prefer Per-Operation Grouping</h2>
-</section>
-<section class="slide level2">
-
 <p>When reviewing or writing <code>dplyr</code> code, prefer <strong>per-operation grouping</strong> (the <code>.by</code> argument) over persistent <code>group_by()</code> / <code>ungroup()</code> pairs. Apply it when the grouping is only needed for one operation.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Preferred --- grouping is scoped to this summarise(), no ungroup() needed</span></span>
 <span id="cb9-2"><a aria-label="2"></a>df <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">mean_x =</span> <span class="fu">mean</span>(x), <span class="at">.by =</span> group_col)</span>
@@ -603,11 +582,8 @@
 </ul>
 <p><code>per_operation_grouping_linter()</code>, from the lab’s <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>{lms}</code></a> linter package, flags a <code>group_by()</code> that feeds one verb before a bare <code>ungroup()</code>, with <code>|&gt;</code> or <code>%&gt;%</code>. It is off by default while existing code is swept; turn it on with <code>lms::default_linters(nested_calls = TRUE)</code>.</p>
 </section>
-<section id="sec-avoid-hardcoding-external-data" class="slide level2" data-number="8">
+<section id="sec-avoid-hardcoding-external-data" class="slide level2 scrollable" data-number="8">
 <h2><span class="header-section-number">8</span> Avoid Hard-Coding Data with an External Source of Truth</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>Avoid hard-coding data that already has a reliable external source of truth — a version number, a package list, a dependency’s release date, a set of downstream consumers, a schema, or an enum’s valid values. Read or generate it from that source instead of copying a snapshot into the codebase:</p>
 <ul>
 <li><strong>Versions and pins.</strong> Do not retype a dependency’s version in prose or a second config file when a lockfile, <code>DESCRIPTION</code>, or manifest already states it — reference that file, or generate the mention from it.</li>
@@ -674,9 +650,6 @@
 </section>
 <section id="sec-construct-inputs" class="slide level2" data-number="9">
 <h2><span class="header-section-number">9</span> Construct Complex Inputs Before the Call</h2>
-</section>
-<section class="slide level2">
-
 <p>Build a complex argument as a named intermediate first, then pass that name to the function. Naming the intermediate keeps the call short, makes the data flow read top to bottom, and lets you inspect the value in a debugger.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Good: name the intermediate, then pass it</span></span>
 <span id="cb10-2"><a aria-label="2"></a>model_vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"titer"</span>)</span>
@@ -698,9 +671,6 @@
 </section>
 <section id="sec-name-arguments" class="slide level2" data-number="10">
 <h2><span class="header-section-number">10</span> Name Function Arguments</h2>
-</section>
-<section class="slide level2">
-
 <p>Name the arguments in every function call, so a reader sees what each value is for without looking up the function’s argument order.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Good: each value says what it is for</span></span>
 <span id="cb12-2"><a aria-label="2"></a>df <span class="sc">|&gt;</span> <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> Volume) <span class="sc">+</span> <span class="fu">geom_line</span>()</span>
@@ -716,11 +686,8 @@
 </ul>
 <p>Always name the arguments of <code>ggplot2::aes()</code>, even a single one: write <code>aes(x = Lag1)</code>, not <code>aes(Lag1)</code>. Positional <code>aes()</code> arguments are easy to misread, because the aesthetic each variable maps to is not visible at the call. <code>lms::aes_args_named_linter()</code> flags every unnamed <code>aes()</code> argument.</p>
 </section>
-<section id="sec-comments" class="slide level2" data-number="11">
+<section id="sec-comments" class="slide level2 scrollable" data-number="11">
 <h2><span class="header-section-number">11</span> Comments</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>Use comments to explain <em>why</em>, not <em>what</em>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="co"># Good: Explains reasoning</span></span>
 <span id="cb13-2"><a aria-label="2"></a><span class="co"># Use log scale because distribution is highly skewed</span></span>
@@ -763,9 +730,6 @@
 </section>
 <section id="sec-line-breaks-and-formatting" class="slide level2" data-number="12">
 <h2><span class="header-section-number">12</span> Line Breaks and Formatting</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="blank-lines-before-lists">Blank Lines Before Lists</h3>
 <p>Always include a blank line before starting a bullet list or numbered list in markdown/Quarto documents. This ensures proper rendering and readability.</p>
 <p><strong>Correct:</strong></p>
@@ -871,18 +835,12 @@
 </section>
 <section id="sec-markdown-and-quarto-formatting" class="slide level2" data-number="13">
 <h2><span class="header-section-number">13</span> Markdown and Quarto Formatting</h2>
-</section>
-<section class="slide level2">
-
 <h3 id="writing-about-code-in-quarto-documents">Writing about code in Quarto documents</h3>
 <p>When writing about code in prose sections of quarto documents, use backticks to apply a code style: for example, <code>dplyr::mutate()</code>. When talking about packages, use backticks and curly-braces with a hyperlink to the package website. For example: <a href="https://dplyr.tidyverse.org/"><code>{dplyr}</code></a>.</p>
 <p><strong>Important:</strong> Do not use raw HTML (<code>&lt;a href="..."&gt;</code>) in <code>.qmd</code> files. Always use Quarto/markdown link syntax instead.</p>
 </section>
 <section id="sec-messaging-and-user-communication" class="slide level2" data-number="14">
 <h2><span class="header-section-number">14</span> Messaging and User Communication</h2>
-</section>
-<section class="slide level2">
-
 <p>Use <a href="https://cli.r-lib.org/"><code>{cli}</code></a> package functions for all user-facing messages in package functions. This is enforced by the example <code>.lintr.R</code> configuration via <code>undesirable_function_linter()</code>.</p>
 <p><strong>Required messaging functions:</strong></p>
 <ul>
@@ -931,9 +889,6 @@
 </section>
 <section id="sec-package-code-practices" class="slide level2" data-number="15">
 <h2><span class="header-section-number">15</span> Package Code Practices</h2>
-</section>
-<section class="slide level2">
-
 <ul>
 <li><strong>No <code>library()</code> in package code</strong>: Use <code>::</code> notation or declare in DESCRIPTION Imports. This is enforced by the example <code>.lintr.R</code> configuration via <code>undesirable_function_linter()</code>. Instead, use:
 <ul>
@@ -948,9 +903,6 @@
 </section>
 <section id="sec-tidyverse-replacements" class="slide level2" data-number="16">
 <h2><span class="header-section-number">16</span> Tidyverse Replacements</h2>
-</section>
-<section class="slide level2">
-
 <p>Use modern tidyverse/alternatives for base R functions:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="co"># Data structures</span></span>
 <span id="cb27-2"><a aria-label="2"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>()           <span class="co"># instead of data.frame()</span></span>
@@ -995,9 +947,6 @@
 </section>
 <section id="sec-here-package-style" class="slide level2" data-number="17">
 <h2><span class="header-section-number">17</span> The here Package</h2>
-</section>
-<section class="slide level2">
-
 <p>The <code>here</code> package helps manage file paths in projects by automatically finding the project root and building paths relative to it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(here)</span>
 <span id="cb29-2"><a aria-label="2"></a></span>
@@ -1019,9 +968,6 @@
 </section>
 <section id="sec-object-naming" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Object Naming</h2>
-</section>
-<section class="slide level2">
-
 <p>Use descriptive names that are both expressive and explicit. Being verbose is useful and easy in the age of autocompletion:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="co"># Good</span></span>
 <span id="cb31-2"><a aria-label="2"></a>vaccination_coverage_2017_18</span>
@@ -1141,11 +1087,8 @@
 
 <p>For more help, check out <a href="https://spin.atomicobject.com/2017/11/01/good-variable-names/">Be Expressive: How to Give Your Variables Better Names</a></p>
 </section>
-<section id="sec-style-auto-style" class="slide level2" data-number="19">
+<section id="sec-style-auto-style" class="slide level2 scrollable" data-number="19">
 <h2><span class="header-section-number">19</span> Automated Tools for Style and Project Workflow</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <h3 id="styling">Styling</h3>
 <h4 id="rstudio-shortcuts">RStudio shortcuts</h4>
 <ol type="1">
@@ -1392,13 +1335,10 @@
 <p>In most cases, a better default is to lint <strong>changed files only</strong>, so pre-existing findings elsewhere in the project don’t block unrelated work. <a href="https://github.com/r-lib/actions/blob/v2-branch/examples/lint-changed-files.yaml">r-lib/actions</a> provides a ready-made <code>lint-changed-files</code> example workflow; install it with <code>usethis::use_github_action("lint-changed-files")</code>.</p>
 <p>Whole-project linting still has a place: run it on a schedule or as a manually triggered workflow, so that project-wide drift is still detected and cleaned up deliberately in its own dedicated pull request, rather than as a side effect of someone else’s change.</p>
 </section>
-<section id="sec-r-resources-style" class="slide level2" data-number="20">
+<section id="sec-r-resources-style" class="slide level2 smaller scrollable" data-number="20">
 <h2><span class="header-section-number">20</span> Additional Resources</h2>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
 <ul>
-<li>Tidyverse style guide <span class="citation" data-cites="wickham2023tidyverse">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2023</a>)</span>: Detailed coding style conventions for writing clear, consistent R code. Covers naming, syntax, pipes, functions, and more.</li>
+<li>Tidyverse style guide <span class="citation" data-cites="wickham2023tidyverse">(<a href="#/sec-r-resources-style" role="doc-biblioref" onclick="">Wickham 2023</a>)</span>: Detailed coding style conventions for writing clear, consistent R code. Covers naming, syntax, pipes, functions, and more.</li>
 </ul>
 
 

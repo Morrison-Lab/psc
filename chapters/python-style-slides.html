@@ -247,7 +247,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section>
 <section id="sec-python-base-guide" class="title-slide slide level1 center" data-number="1">
@@ -265,9 +265,6 @@
 </section>
 <section id="linting-and-formatting-with-ruff" class="slide level2" data-number="2.1">
 <h2><span class="header-section-number">2.1</span> Linting and formatting with Ruff</h2>
-</section>
-<section class="slide level2">
-
 <p><a href="https://docs.astral.sh/ruff/">Ruff</a> replaces the pylint configuration and the Pyink formatter that Google’s guide mentions. It lints and formats in one tool.</p>
 <ul>
 <li>Lint settings live in the lab’s <code>python/ruff.toml</code> in the <code>Morrison-Lab/psc</code> repository. Copy it to the root of a repository as <code>ruff.toml</code>.</li>
@@ -279,16 +276,10 @@
 </section>
 <section id="no-nested-function-calls" class="slide level2" data-number="2.2">
 <h2><span class="header-section-number">2.2</span> No nested function calls</h2>
-</section>
-<section class="slide level2">
-
 <p>The lab’s <a href="../chapters/coding-style.html#sec-avoid-nesting">no-nested-calls rule</a> applies to Python. Give each intermediate result a name. Method chaining is fine. Ruff cannot check this rule, so it is not yet enforced.</p>
 </section>
 <section id="figures-with-plotnine-and-plotly" class="slide level2" data-number="2.3">
 <h2><span class="header-section-number">2.3</span> Figures with plotnine and plotly</h2>
-</section>
-<section class="slide level2">
-
 <p>Draw 2-D figures with <a href="https://plotnine.org/">plotnine</a>, a Python implementation of the grammar of graphics. Its calls mirror the lab’s <code>ggplot2</code> code, so a figure reads the same in R and in Python, and the lab’s <code>qnp</code> theme carries over. Draw 3-D figures with <a href="https://plotly.com/python/">plotly</a>, because plotnine draws no 3-D graphics. Do not use Matplotlib directly for figures in new code. Name every argument, including those inside <code>aes()</code>, as the <a href="../chapters/coding-style.html#sec-name-arguments">name-arguments rule</a> says for R. Convert existing Matplotlib figures in their own PRs, not in unrelated ones.</p>
 </section></section>
 <section>

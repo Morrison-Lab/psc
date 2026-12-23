@@ -335,18 +335,15 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
 <p><span id="sec-collab-dev"></span></p>
 <p>This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.</p>
 </section>
-<section id="sec-pull-requests" class="slide level2" data-number="1">
+<section id="sec-pull-requests" class="slide level2 scrollable" data-number="1">
 <h2><span class="header-section-number">1</span> Pull Requests</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <h3 id="sec-pr-roles">Pull request roles</h3>
 <p>Every pull request involves several people, each with a distinct role.</p>
 <h4 id="sec-pr-issue-creator">Issue Creator</h4>
@@ -457,7 +454,7 @@
 <p>When implementing a sequence of interdependent features or multi-stage refactorings, stack pull requests to keep each change small and focused (see <a href="#/sec-stacked-pull-requests" class="quarto-xref">Section&nbsp;1.3</a> for detailed stack creation, CI, and merging guidelines).</p>
 <h3 id="sec-stacked-pull-requests">Stacked pull requests</h3>
 <h4 id="what-are-stacked-pull-requests">What are stacked pull requests?</h4>
-<p>A stacked pull request workflow breaks large or multi-step code changes into a linear chain (or stack) of smaller, dependent pull requests <span class="citation" data-cites="githubstackedprs">(<a href="#/references" role="doc-biblioref" onclick=""><span>“About Stacked Pull Requests,”</span> n.d.</a>)</span>.</p>
+<p>A stacked pull request workflow breaks large or multi-step code changes into a linear chain (or stack) of smaller, dependent pull requests <span class="citation" data-cites="githubstackedprs">(<a href="#/sec-code-review" role="doc-biblioref" onclick=""><span>“About Stacked Pull Requests,”</span> n.d.</a>)</span>.</p>
 <p>In a pull request stack:</p>
 <ul>
 <li>The bottom pull request targets the repository default branch (typically <code>main</code>).</li>
@@ -491,13 +488,10 @@
 <li><strong>Automated cascading rebases</strong>: When lower branches in a stack are updated with review revisions or upstream changes, rebasing or merging those updates propagates them upward through dependent branches to keep the entire stack in sync and resolve conflicts early.</li>
 </ul>
 </section>
-<section id="sec-code-review" class="slide level2" data-number="2">
+<section id="sec-code-review" class="slide level2 smaller scrollable" data-number="2">
 <h2><span class="header-section-number">2</span> Code Review</h2>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
 <h3 id="sec-reviewing-pull-requests">Reviewing pull requests</h3>
-<p>When submitting code to colleagues or reviewing theirs, use practices that keep feedback constructive and specific. The <a href="https://code-review.tidyverse.org/">Tidyverse code review principles</a> <span class="citation" data-cites="tidyverse2023codereview">(<a href="#/references" role="doc-biblioref" onclick="">Tidyverse Team 2023</a>)</span> are a strong baseline for R projects. As noted in the Tidyverse guide’s <a href="https://code-review.tidyverse.org/#acknowledgements">acknowledgments</a>, the guide is a modified fork of <a href="https://google.github.io/eng-practices/review/">Google’s Code Review Developer Guide</a>.</p>
+<p>When submitting code to colleagues or reviewing theirs, use practices that keep feedback constructive and specific. The <a href="https://code-review.tidyverse.org/">Tidyverse code review principles</a> <span class="citation" data-cites="tidyverse2023codereview">(<a href="#/sec-code-review" role="doc-biblioref" onclick="">Tidyverse Team 2023</a>)</span> are a strong baseline for R projects. As noted in the Tidyverse guide’s <a href="https://code-review.tidyverse.org/#acknowledgements">acknowledgments</a>, the guide is a modified fork of <a href="https://google.github.io/eng-practices/review/">Google’s Code Review Developer Guide</a>.</p>
 <h4 id="purpose-of-code-review">Purpose of code review</h4>
 <p>The primary purpose of code review is to improve the overall code health of the project over time. Reviewers should balance the need to make forward progress with the need to maintain code quality.</p>
 <p>The key principle is to approve a PR once it clearly improves the codebase, even if it is not perfect. There is no such thing as perfect code. There is only better code.</p>

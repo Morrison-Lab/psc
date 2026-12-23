@@ -316,13 +316,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section id="sec-general-overview" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> General Overview</h2>
-</section>
-<section class="slide level2">
-
 <p>This chapter covers data masking, a unique process in R in which columns are treated as distinct objects within their dataframe’s environment. In research code, data masking most frequently comes up when writing wrapper functions where arguments to indicate column names are supplied as strings. We often do this when we repeat the same code on multiple columns, and want to apply a function to a vector of strings that correspond to column names in a dataframe. For example, we might want to clean multiple columns using the same function or estimate the same model under different feature sets. Here, we try to break down what data masking is, why this error comes up, and common approaches to solve this problem.</p>
 <h3 id="what-is-data-masking">What is Data Masking?</h3>
 <p>Within certain tidyverse operations, columns are called as if they were variables. For example, while running <code>df |&gt; mutate(X = …)</code> R recognizes that <code>X</code> specifically references a column in <code>df</code> without explicitly stating its membership <code>df |&gt; mutate(df$X = …)</code> or calling the column name as a string <code>df |&gt; mutate("X" = …)</code>.</p>
@@ -351,9 +348,6 @@ Figure&nbsp;1: Data masking in tidyverse operations
 </section>
 <section id="sec-data-masking-vs-tidy-selection" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> Data masking vs.&nbsp;tidy selection</h2>
-</section>
-<section class="slide level2">
-
 <p>Many <a href="https://www.tidyverse.org/"><code>{tidyverse}</code></a> verbs use <em>two</em> different flavors of tidy evaluation, and the way you refer to a column stored in a string variable depends on which one you are in.</p>
 <ul>
 <li><strong>Data-masking</strong> contexts treat column names as values you compute <em>with</em>: the <a href="https://dplyr.tidyverse.org/"><code>{dplyr}</code></a> verbs <code>mutate()</code>, <code>filter()</code>, <code>summarize()</code>/<code>summarise()</code> (the summary expressions), <code>group_by()</code>, and <code>arrange()</code>, plus <code>aes()</code> in <a href="https://ggplot2.tidyverse.org/"><code>{ggplot2}</code></a>.</li>
@@ -411,9 +405,6 @@ Table&nbsp;1: Referring to a column named by a string variable
 </section>
 <section id="sec-technical-overview" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Technical Overview</h2>
-</section>
-<section class="slide level2">
-
 <p>This section covers the R functions and tools that we often use in the context of data masking, focusing on the bang bang operator (<code>!!</code>) with symbol coercion (<code>sym()</code>) and the Walrus operator (<code>:=</code>).</p>
 <p>The combined use of <code>!!</code> and <code>sym()</code> allows us to use strings, rather than data-variables, to reference column names within dplyr. Together, <code>!!sym("column_name")</code> forces dplyr to recognize “column_name” as a data-variable prior to evaluating the rest of the expression, enabling the ability to perform calculations on the column while referring to it as a string. <code>sym()</code> is a function that turns strings into symbols. In the context of a dplyr pipe, these symbols are interpreted as data-variables. The <code>!!</code> (bang bang) operator tells dplyr to evaluate the sym() expression first, e.g.&nbsp;to unquote its expression (e.g.&nbsp;“column_name”) and evaluate it as a pre-existing object, first. This is helpful because often we use <code>sym("column_name")</code> within a larger expression, and dplyr might evaluate other elements of the expression first without !!, causing errors.</p>
 <p>When we want to create a new column (via mutate or summarize), the Walrus operator (<code>:=</code>) allows us to specify the new column’s name using a string. For example, while <code>df |&gt; mutate("new_column" = values)</code> would yield an error, <code>df |&gt; mutate("new_column" := values)</code> will correctly create a new column called “new_column”. If we want to use a variable representing a string, we can use !! to force the variable to be evaluated before using <code>:=</code> to assign the value of the new column.</p>

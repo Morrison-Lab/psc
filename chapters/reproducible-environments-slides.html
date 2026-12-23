@@ -313,17 +313,14 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
 <p><span id="sec-reproducible-environments"></span></p>
 </section>
-<section id="sec-package-version-control-with-renv" class="slide level2" data-number="1">
+<section id="sec-package-version-control-with-renv" class="slide level2 scrollable" data-number="1">
 <h2><span class="header-section-number">1</span> Package Version Control with renv</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <h3 id="introduction">Introduction</h3>
 <p>Replicable code should produce the same results, regardless of when or where it’s run. However, our analyses often leverage open-source R packages that are developed by other teams. These packages continue to be developed after research projects are completed, which may include changes to analysis functions that could impact how code runs for both other team members and external replicators.</p>
 <p>For example, suppose we had used a function that took in one argument, such that our code contained <code>example_function(arg_a = "a")</code>. A few months after we publish our code, the package developers update the function to take in another mandatory argument <code>arg_b</code>. If someone runs our code, but has the most recent version of the package, they’ll receive an error message that the argument <code>arg_b</code> is missing and will not be able to fully reproduce our results.</p>
@@ -364,9 +361,6 @@
 </section>
 <section id="sec-fast-package-installation-on-ubuntu-with-r2u" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> Fast Package Installation on Ubuntu with r2u</h2>
-</section>
-<section class="slide level2">
-
 <p>For users working on Ubuntu Linux systems, <a href="https://eddelbuettel.github.io/r2u/">r2u</a> provides an alternative approach to package management that complements or replaces <code>renv</code> in certain workflows.</p>
 <p><strong>What is r2u?</strong></p>
 <p>r2u integrates R package installation with Ubuntu’s <code>apt</code> package manager, providing pre-compiled binary packages for all CRAN packages. This integration offers several advantages over traditional R package installation:</p>
@@ -397,9 +391,6 @@
 </section>
 <section id="sec-managing-r-versions-with-rig" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Managing R Versions with rig</h2>
-</section>
-<section class="slide level2">
-
 <p><a href="https://github.com/r-lib/rig">rig</a> is an R installation manager that makes it easy to install, manage, and switch between multiple versions of R on macOS, Windows, and Linux.</p>
 <p>When working across projects that require different R versions, or when you need to match a specific R version for reproducibility, <code>rig</code> provides a simple command-line interface to handle R version management.</p>
 <p>Key features:</p>
@@ -430,11 +421,8 @@
 <span id="cb2-11"><a aria-label="11"></a><span class="ex">rig</span> default 4.3.3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For full installation instructions and documentation, see the <a href="https://github.com/r-lib/rig">rig GitHub repository</a>.</p>
 </section>
-<section id="sec-clearing-docker-cache" class="slide level2" data-number="4">
+<section id="sec-clearing-docker-cache" class="slide level2 scrollable" data-number="4">
 <h2><span class="header-section-number">4</span> Clearing Docker Cache</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>When Docker images and containers accumulate on a server, they can consume significant disk space. To reclaim disk space by removing unused Docker data:</p>
 <ol type="1">
 <li>SSH into the Docker server.</li>

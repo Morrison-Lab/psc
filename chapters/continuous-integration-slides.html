@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -321,9 +321,6 @@
 </section>
 <section id="sec-understanding-github-actions" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Understanding GitHub Actions</h2>
-</section>
-<section class="slide level2">
-
 <p><a href="https://github.com/features/actions">GitHub Actions</a> is GitHub’s built-in automation platform that makes it easy to automate software workflows, including continuous integration and deployment (CI/CD). For R packages, this means you can automatically test your code, check for errors, and deploy documentation every time you push changes to GitHub.</p>
 <p><strong>Key benefits of GitHub Actions:</strong></p>
 <ul>
@@ -383,9 +380,6 @@
 </section>
 <section id="sec-setting-up-github-actions" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> Setting Up GitHub Actions</h2>
-</section>
-<section class="slide level2">
-
 <p>The easiest way to add GitHub Actions to your R package is using <a href="https://usethis.r-lib.org/"><code>{usethis}</code></a>. The tidyverse team maintains a collection of ready-to-use workflows at <a href="https://github.com/r-lib/actions">r-lib/actions</a> that handle common R package tasks.</p>
 <h3 id="essential-workflows">Essential Workflows</h3>
 <p><strong>1. R CMD check (most important):</strong></p>
@@ -424,9 +418,6 @@
 </section>
 <section id="sec-reusable-workflow-collections" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Reusable Workflow Collections</h2>
-</section>
-<section class="slide level2">
-
 <p>Several repositories collect reusable GitHub Actions and workflows for R projects, so you can call shared, community-maintained CI steps instead of writing your own:</p>
 <ul>
 <li><a href="https://github.com/Morrison-Lab/gha">Morrison-Lab/gha</a>: the Morrison Lab’s collection of composite actions and reusable workflows for R-package and Quarto repositories, covering previews, publishing, test coverage, spell/link/character checks, bibliography DOI checks, and the Claude review bots used across its repos.</li>
@@ -439,9 +430,6 @@
 </section>
 <section id="sec-how-github-actions-workflows-work" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> How GitHub Actions Workflows Work</h2>
-</section>
-<section class="slide level2">
-
 <p>When you set up a workflow, <code>usethis</code> creates a YAML configuration file in <code>.github/workflows/</code>. For example, <code>usethis::use_github_action("check-standard")</code> copies the <code>check-standard</code> example workflow from <a href="https://github.com/r-lib/actions/tree/v2/examples">r-lib/actions</a> to <code>.github/workflows/R-CMD-check.yaml</code>.</p>
 <p>This workflow automatically runs when you:</p>
 <ul>
@@ -452,9 +440,6 @@
 </section>
 <section id="sec-workflow-files-and-security" class="slide level2" data-number="5">
 <h2><span class="header-section-number">5</span> Workflow Files and Security</h2>
-</section>
-<section class="slide level2">
-
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -477,11 +462,8 @@
 <li>What steps to execute (install dependencies, run checks, etc.)</li>
 </ul>
 </section>
-<section id="sec-ci-design-patterns" class="slide level2" data-number="6">
+<section id="sec-ci-design-patterns" class="slide level2 scrollable" data-number="6">
 <h2><span class="header-section-number">6</span> Pipeline Design Patterns</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>CI/CD pipelines are infrastructure code, and they face engineering challenges that application code rarely does: several pipeline runs can execute at once, any step can fail partway through, and a re-run must not repeat side effects the first run already performed. The patterns below apply to any CI system; the examples name the GitHub Actions and GitLab CI features that implement them.</p>
 <h3 id="sec-ci-concurrency">Concurrency Control</h3>
 <p>Two pipeline runs can execute at the same time whenever two triggering events land close together — two pushes, a push plus a scheduled run, or two merged pull requests. Runs that only <em>read</em> the repository (tests, lint, spell check) are safe to run in parallel. Runs that <em>write</em> to a shared resource — a deployment environment, a <code>gh-pages</code> branch, a package registry, a bot comment — must be serialized, or the runs will interleave and corrupt the resource.</p>
@@ -541,9 +523,6 @@ act:   add the label, start working         # both runs now think they own it</c
 </section>
 <section id="sec-troubleshooting-failed-workflows" class="slide level2" data-number="7">
 <h2><span class="header-section-number">7</span> Troubleshooting Failed Workflows</h2>
-</section>
-<section class="slide level2">
-
 <p>Before spending time debugging, check <a href="https://www.githubstatus.com/">GitHub Status</a> to confirm that GitHub’s services are fully operational. Outages can affect any GitHub service, not just CI— for example, as of May 2026, recent incidents have included:</p>
 <ul>
 <li><strong>Actions</strong>: Hosted runners experiencing high queue times or failures, causing workflows to stall or fail with no change to your code</li>
@@ -562,9 +541,6 @@ act:   add the label, start working         # both runs now think they own it</c
 </section>
 <section id="sec-pr-comment-automation" class="slide level2" data-number="8">
 <h2><span class="header-section-number">8</span> Pull Request Comment Automation</h2>
-</section>
-<section class="slide level2">
-
 <p>GitHub Actions can automatically comment on pull requests to provide feedback, status updates, or deployment previews. This section compares commonly used actions for managing PR comments, helping you choose the right tool for your workflow.</p>
 <h4 id="common-use-cases">Common Use Cases</h4>
 <p>PR comment automation is particularly useful for:</p>
@@ -828,9 +804,6 @@ act:   add the label, start working         # both runs now think they own it</c
 </section>
 <section id="sec-fast-package-installation-with-r2u" class="slide level2" data-number="9">
 <h2><span class="header-section-number">9</span> Fast Package Installation with r2u</h2>
-</section>
-<section class="slide level2">
-
 <p>For GitHub Actions workflows running on Ubuntu, <a href="https://eddelbuettel.github.io/r2u/">r2u</a> provides a faster alternative to installing R packages from source. r2u offers pre-compiled binary packages for all CRAN packages on Ubuntu, which can dramatically reduce CI build times.</p>
 <p><strong>Key benefits for CI workflows:</strong></p>
 <ul>
@@ -857,9 +830,6 @@ act:   add the label, start working         # both runs now think they own it</c
 </section>
 <section id="sec-continuous-integration-additional-resources" class="slide level2" data-number="10">
 <h2><span class="header-section-number">10</span> Additional Resources</h2>
-</section>
-<section class="slide level2">
-
 <ul>
 <li><a href="https://github.com/features/actions">GitHub Actions features overview</a></li>
 <li><a href="https://github.com/r-lib/actions">r-lib/actions repository</a> - R-specific actions and example workflows</li>

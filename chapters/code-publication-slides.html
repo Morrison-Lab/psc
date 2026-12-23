@@ -313,13 +313,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 12:53:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 12:23:35 (PST)</p>
 </section>
-<section id="sec-checklist-overview" class="slide level2" data-number="1">
+<section id="sec-checklist-overview" class="slide level2 scrollable" data-number="1">
 <h2><span class="header-section-number">1</span> Checklist overview</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <ol type="1">
 <li><a href="#/sec-fill-out-file-headers">Fill out file headers</a></li>
 <li><a href="#/sec-clean-up-comments">Clean up comments</a></li>
@@ -333,45 +330,27 @@
 </section>
 <section id="sec-fill-out-file-headers" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> Fill out file headers</h2>
-</section>
-<section class="slide level2">
-
 <p>Every file in a project should have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. See template <a href="../chapters/coding-practices.html#sec-documenting-code">here.</a></p>
 </section>
 <section id="sec-clean-up-comments" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Clean up comments</h2>
-</section>
-<section class="slide level2">
-
 <p>Make sure comments in the code are for code documentation purposes only. Do not leave comments to self in the final script files.</p>
 </section>
 <section id="sec-document-functions" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> Document functions</h2>
-</section>
-<section class="slide level2">
-
 <p>Every function you write must include a header to document its purpose, inputs, and outputs. See template for the function documentation <a href="../chapters/coding-style.html#sec-function-docs">here.</a></p>
 </section>
 <section id="sec-remove-deprecated-filepaths" class="slide level2" data-number="5">
 <h2><span class="header-section-number">5</span> Remove deprecated filepaths</h2>
-</section>
-<section class="slide level2">
-
 <p>All file paths should be defined in 0-config.R, and should be set relative to the project working directory. All absolute file paths from your local computer should be removed, and replaced with a relative path. If a third party were to re-run this analysis, if they need to download data from a separate source and change a filepath in the 0-config.R to match, make sure to specify in the README which line of 0-config.R needs to be substituted.</p>
 </section>
 <section id="sec-ensure-project-runs-via-bash" class="slide level2" data-number="6">
 <h2><span class="header-section-number">6</span> Ensure project runs via bash</h2>
-</section>
-<section class="slide level2">
-
 <p>The project should be configured to be entirely reproducible by running a master bash script, run-project.sh, which should live at the top directory. This bash script can call other bash scripts in subfolders, if necessary. Bash scripts should use the runFileSaveLogs utility script, which is a wrapper around the Rscript command, allowing you to specify where .Rout log files are moved after the R scripts are run.</p>
 <p>See usage and documentation <a href="../chapters/unix.html#example-code-for-runfilesavelogs">here.</a></p>
 </section>
 <section id="sec-complete-the-readme" class="slide level2" data-number="7">
 <h2><span class="header-section-number">7</span> Complete the README</h2>
-</section>
-<section class="slide level2">
-
 <p>A <code>README.md</code> should live at the top directory of the project. Include a repository status badge from <a href="https://www.repostatus.org/">repostatus.org</a> near the top of the file to communicate whether the codebase is actively maintained, a work in progress, or an archived analysis (see <a href="../chapters/code-repositories.html#sec-repostatus">Repository Status Badges</a>). This file also includes a Project Overview and a Directory Structure, along with contributor names and the project license. See below for a template:</p>
 <blockquote>
 <p><strong>Overview</strong></p>
@@ -418,24 +397,15 @@
 </section>
 <section id="sec-clean-up-feature-branches" class="slide level2" data-number="8">
 <h2><span class="header-section-number">8</span> Clean up feature branches</h2>
-</section>
-<section class="slide level2">
-
 <p>In the remote repository on GitHub, all feature branches aside from master should be merged in and deleted. All outstanding PRs should be closed.</p>
 </section>
 <section id="sec-create-github-release" class="slide level2" data-number="9">
 <h2><span class="header-section-number">9</span> Create GitHub release</h2>
-</section>
-<section class="slide level2">
-
 <p>Once all of these items are verified, create a tag to make a GitHub release, which will tag the repository, creating a marker at this specific point in time.</p>
 <p>Detailed instructions: <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository">Managing releases in a repository</a>.</p>
 </section>
-<section id="sec-cran-release" class="slide level2" data-number="10">
+<section id="sec-cran-release" class="slide level2 scrollable" data-number="10">
 <h2><span class="header-section-number">10</span> Releasing to CRAN</h2>
-</section>
-<section class="slide level2 scrollable">
-
 <p>If your R package is intended for public distribution, you may want to release it on <a href="https://cran.r-project.org/">CRAN</a> (the Comprehensive R Archive Network). This section summarizes the release process and adds guidance on versioning and tagging. For full details, see the <a href="https://r-pkgs.org/release.html">R Packages book chapter on releasing to CRAN</a> by Hadley Wickham and Jennifer Bryan.</p>
 <p>The CRAN submission pipeline goes through several stages: initial upload, automated checks, human review by CRAN maintainers, and final acceptance or rejection. For a visual overview of the full pipeline, see the <a href="https://github.com/edgararuiz-zz/cran-stages">CRAN stages diagram</a> by Edgar Ruiz.</p>
 <h3 id="versioning">Versioning</h3>
