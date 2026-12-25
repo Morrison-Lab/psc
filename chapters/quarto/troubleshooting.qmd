@@ -161,12 +161,13 @@ Often a project setting or a simpler build avoids the problem,
 and then you have no script to maintain.
 
 **Go back when a workaround needs its own workaround.**
-Our shared build workflow is an example:
+Our shared [publishing workflow](https://github.com/Morrison-Lab/gha/issues/2255) is an example, as of December 2026:
 
 1. A large website ran out of memory while it rendered all its formats,
    so the workflow rendered one format at a time.
-2. Each `quarto render --to <format> --no-clean` then deleted the shared `site_libs` files of the formats before it.
-   After the slides rendered, the web pages had lost their styles and menus.
+2. The slides render, `quarto render --to revealjs --no-clean`,
+   then deleted the files in `site_libs` that only the web pages use.
+   The web pages lost their styles and menus.
 3. So the workflow gained another step,
    which saved every format's `site_libs` and put them back at the end.
 
@@ -174,15 +175,16 @@ Step 3 repairs damage that step 1 caused.
 Only the web pages and the slides share `site_libs`,
 and a render that makes both together keeps all the files
 (tested with Quarto 1.11.10).
-A better fix would render those two together,
+A better fix would render those two together
 and split off only the formats that need the memory.
+A profile can hold that pair of formats, as in the next example.
 
 **Choose what to build with settings, not by editing source files.**
 We wanted pull request previews to skip the slow formats.
 Each page listed every format in its own header,
 only to give each output file its own name,
 and a [profile](#sec-quarto-profiles) cannot remove a format that a page lists.
-So several of our sites run a script that edits the source files before each preview.
+So several of our sites run a script that [edits the source files before each preview](https://github.com/Morrison-Lab/gha/issues/2256).
 
 Quarto can name the files from the project settings instead.
 With `output-ext`, no page has to list a format:
@@ -207,6 +209,12 @@ format:
 with the slides in `index.slides.html`.
 `quarto render --profile preview` leaves out the Word files,
 and no source file changes.
+Naming any profile replaces the default one,
+so `handouts` is not used and `preview` needs no file of its own.
+
+On an existing site, `output-ext` changes the addresses of the slides,
+for example from `index-slides.html` to `index.slides.html`.
+Redirect the old addresses, or links to them will break.
 
 **Share one fix for a real gap in the tool.**
 Sometimes Quarto cannot do what you need.
@@ -219,9 +227,9 @@ Then:
 - Link the issue in the extension's README,
   so that you know when you can remove the extension.
 
-Two of our sites each wrote their own filter for the same gap, links between pages.
-The filters worked differently,
-so the two sites' authors had to follow opposite rules for writing links.
+If each project writes its own fix,
+the fixes drift apart,
+and authors have to follow different rules on each site.
 
 ### Advanced Troubleshooting
 
