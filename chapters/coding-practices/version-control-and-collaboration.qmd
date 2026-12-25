@@ -124,14 +124,18 @@ Follow semantic versioning (MAJOR.MINOR.PATCH):
 - New features: increment MINOR (e.g., `0.1.1` → `0.2.0`)
 - Breaking changes: increment MAJOR (e.g., `0.2.0` → `1.0.0`)
 
+[]{#sec-development-version}
+
 ::: {.callout-important}
 #### Agree on who raises the development version
 
 Every merged change needs its own development version,
 so that a bug report can name the code it came from.
 If each pull request raises the version itself,
-any two open pull requests edit the same line of `DESCRIPTION`,
-and the second one to merge can have a conflict.
+any two open pull requests edit the same line of `DESCRIPTION`.
+If they raise it to different numbers, the second one to merge has a conflict.
+If they raise it to the same number, both merge,
+and two changes share one version.
 Choose one of these two ways for each repository:
 
 - **Automation raises the version after each merge (preferred).**
@@ -145,6 +149,7 @@ Choose one of these two ways for each repository:
   check that the version in `DESCRIPTION` is higher than the one on `main`.
 
 Either way, a maintainer sets the version for a release.
+With `version-check`, the release pull request needs the `no version increment` label.
 :::
 
 ```r
