@@ -99,14 +99,18 @@ Quarto books and Quarto websites handle links between pages differently.
 
 : Links between pages in Quarto books and websites {#tbl-quarto-links}
 
-A website that refers to a section on another page still renders.
-The only sign of the problem is a line in the render output,
-"Unable to resolve crossref",
-so read that output after you move a section to another page.
+A website that refers to a section on another page still renders,
+so the mistake is easy to miss.
+After you move a section to another page,
+look for the warning "Unable to resolve crossref" in the render output,
+or for `?@` on the pages.
 
 In a link, name the source file (`methods.qmd`) and not the output file (`methods.html`).
-Quarto then writes the right link for each output format,
+In web pages and slides, Quarto changes it to the output page,
 and the link still works if you later turn the website into a book.
+In a website's Word and PDF files, Quarto leaves the link as you wrote it,
+so it does not work there.
+If readers will use those files, link to the full web address instead.
 
 This site is a Quarto website, so its pages refer to each other with ordinary links.
 
@@ -178,6 +182,11 @@ When you render to Word, you can also attach a comment:
 The text in the first brackets is the comment,
 and the text between the two markers is what it is attached to.
 Give each comment its own `id`.
+
+Comments work only in Word.
+In every other format, the text of the comment appears in the body of the document,
+where anyone can read it.
+Remove your comments before you publish a web page, slides, or a PDF.
 
 ### Using Includes for Modular Content
 

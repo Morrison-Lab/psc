@@ -118,7 +118,8 @@ and add the `.r-stretch` class to each image that should fill its slide.
 Word can show a message when someone opens a `.docx` file that Quarto made,
 and then open it as an unsaved copy named "Document 1".
 Your collaborators would have to save the file again before they could keep comments or tracked changes.
-Before you share the file, open it in Word yourself, save it, and send the saved version.
+Before you share the file, open it in Word yourself,
+use **Save As** to save it under the name you want, and send that saved file.
 
 **Environment conflicts:**
 If Quarto finds the wrong R or Python installation,
