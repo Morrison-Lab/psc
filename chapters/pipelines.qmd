@@ -57,10 +57,17 @@ fit_model <- function(visits) {
 A **target** is one step of a `{targets}` pipeline.
 It has a name and a command,
 which is the R code that computes its value.
+<!-- def-prose-ok: a target is a unit of software, with no mathematical form -->
 
 :::
 
-The `_targets.R` file lists the targets:
+::: {#exm-targets-file}
+
+# A pipeline with four targets
+
+<!-- no-figure: the example is a program file, with no data, model output, or results to plot -->
+
+The `_targets.R` file lists the [target](#def-target)s:
 
 ```r
 # _targets.R
@@ -89,6 +96,8 @@ list(
 )
 ```
 
+:::
+
 You do not state the order.
 `{targets}` finds it from the names in each command:
 `model` uses `visits`, so `visits` runs first.
@@ -97,7 +106,7 @@ Then use these functions from the console:
 
 | Function | What it does |
 |---|---|
-| `tar_visnetwork()` | Draws the targets and what each one depends on |
+| `tar_visnetwork()` | Draws the [target](#def-target)s and what each one depends on |
 | `tar_outdated()` | Lists the targets that need to run again |
 | `tar_make()` | Runs the out-of-date targets in a new R session |
 | `tar_read(model)` | Returns the saved value of `model` |
@@ -121,7 +130,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   Without it, `{targets}` tracks the text of the path and not the contents of the file,
   so new data would not trigger a new run.
 - **Return a value instead of changing something.**
-  A target is the value that its command returns.
+  A [target](#def-target) is the value that its command returns.
   If the command writes a file,
   return the file's path and use `format = "file"`.
 - **Record your package versions separately.**
@@ -136,7 +145,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
 
 # Run steps in parallel {#sec-targets-parallel}
 
-Targets that do not depend on each other can run at the same time.
+[Target](#def-target)s that do not depend on each other can run at the same time.
 Add a controller from [`{crew}`](https://wlandau.github.io/crew/) to `_targets.R`:
 
 ```r
@@ -168,7 +177,7 @@ Three to start with:
 
 - [`{tarchetypes}`](https://docs.ropensci.org/tarchetypes/) -
   shortcuts for common patterns,
-  such as rendering a Quarto report as a target or repeating a simulation
+  such as rendering a Quarto report as a [target](#def-target) or repeating a simulation
 - [`{stantargets}`](https://docs.ropensci.org/stantargets/) -
   pipelines for Bayesian models fitted with Stan
 - [`{geotargets}`](https://njtierney.github.io/geotargets/) -
