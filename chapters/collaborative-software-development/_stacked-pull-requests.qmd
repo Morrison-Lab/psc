@@ -46,6 +46,37 @@ Stacked pull requests provide several practical advantages:
   stacks give each logical task a dedicated,
   isolated pull request.
 
+#### Costs of stacked pull requests {#sec-stacked-pull-requests-costs}
+
+A stack also adds work and risk:
+
+- **A change near the bottom spreads upward**:
+  When you revise a lower pull request,
+  you have to update every branch that sits on it,
+  and each update can bring conflicts.
+- **One pull request can hold up the rest**:
+  A pull request can merge only after it and every pull request below it
+  have their required reviews and passing checks.
+  If you close one in the middle,
+  every pull request above it is blocked [@githubstackedprstroubleshooting].
+- **Reviewers need the lower layers**:
+  The diff of a higher pull request shows only its own changes,
+  so the reviewer has to know what the branches under it do.
+- **Some setups cannot use stacks**:
+  Stacks do not work across forks,
+  and the GitHub Desktop app does not support them [-@githubstackedprs].
+
+Use a stack only when a later change needs an earlier one that is still in review,
+and keep the stack short.
+In other cases, a simpler choice works better:
+
+- **The changes do not depend on each other**:
+  Open a separate pull request to `main` for each one.
+- **A reviewer cannot judge one change without the other**:
+  Put both in one pull request.
+- **The earlier pull request will merge soon**:
+  Wait for it, then branch from `main`.
+
 #### Core principles for stacking
 
 When using stacked pull requests,
