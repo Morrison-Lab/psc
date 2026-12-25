@@ -80,8 +80,7 @@ Run them when you start work after a break,
 or when something fails for no clear reason.
 In a project that uses [`{renv}`](https://rstudio.github.io/renv/), don't update packages
 because of this report alone,
-since the project records the versions it needs
-(see [Reproducible Environments](reproducible-environments.qmd#sec-reproducible-environments)).
+since the project records the versions it needs.
 
 #### Install a development version
 
