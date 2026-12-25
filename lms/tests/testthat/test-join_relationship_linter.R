@@ -92,7 +92,17 @@ test_that("a join function that is only named is not flagged", {
   expect_unflagged("purrr::reduce(tables, left_join)")
 })
 
+test_that("a method of the same name is not flagged", {
+  expect_unflagged("x$left_join(y)")
+  expect_unflagged("self$tables$left_join(y)")
+})
+
 test_that("the joins argument sets which functions are checked", {
+  lintr::expect_lint(
+    content = "full_join(x, y)",
+    checks = "Set `relationship`",
+    linters = join_relationship_linter(joins = "full_join")
+  )
   lintr::expect_no_lint(
     content = "left_join(x, y)",
     linters = join_relationship_linter(joins = "full_join")

@@ -31,7 +31,7 @@ State how many rows you expect to match instead:
 
 dplyr then stops with an error when the data break that expectation.
 Without \code{relationship}, a one-to-many match adds rows silently,
-and a many-to-many match gives only a warning.
+and a many-to-many match gives at most a warning.
 See psc's coding-style rule, Joining data frames:
 \url{https://morrison-lab.github.io/psc/chapters/coding-style.html#sec-join-relationship}.
 
@@ -39,10 +39,16 @@ Not flagged:
 \itemize{
 \item \code{semi_join()} and \code{anti_join()}, which only filter rows;
 \item a call that forwards \code{...}, which could supply \code{relationship};
-\item a join from another package, such as \code{other::left_join()}.
+\item a join from another package, such as \code{other::left_join()};
+\item a method, such as \code{x$left_join()};
+\item a join that is passed by name, as in \code{purrr::reduce(tables, left_join)}
+or \code{do.call(left_join, args)};
+\item an explicit \code{relationship = NULL}, which turns the check off.
 }
 
-The linter cannot tell a database table from a data frame.
+The linter cannot tell a database table or a dtplyr table from a data frame.
 dbplyr rejects every \code{relationship} but "many-to-many",
-so exclude a join of database tables with a nolint comment.
+and dtplyr ignores the argument without a message.
+Exclude a join of either kind with a nolint comment,
+and check for repeated keys with \code{dplyr::count()} instead.
 }

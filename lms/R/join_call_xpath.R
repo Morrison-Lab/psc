@@ -8,7 +8,7 @@ join_call_xpath <- function(joins) {
   matching <- paste(quoted, collapse = " or ")
   paste0(
     "//expr[OP-LEFT-PAREN]",
-    "[expr[1][not(SYMBOL_PACKAGE[text() != 'dplyr'])]",
+    "[expr[1][not(OP-DOLLAR)][not(SYMBOL_PACKAGE[text() != 'dplyr'])]",
     "/SYMBOL_FUNCTION_CALL[", matching, "]]"
   )
 }
