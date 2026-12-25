@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:49:53 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:54:47 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -403,9 +403,30 @@
 └── myproject.Rproj     # RStudio project file</code></pre>
 <h3 id="sec-analysis-file-placement">Where to Place Analysis Files</h3>
 <h4 id="vignettes-vs-articles">Vignettes vs Articles</h4>
-<p><strong>Vignettes</strong> (<code>vignettes/*.qmd</code>): - <strong>Shipped with the package</strong> when installed - Accessible via <code>vignette()</code> and <code>browseVignettes()</code> in R - Displayed on CRAN - Built at package build time - Use for core package documentation and tutorials - Created with <code>usethis::use_vignette("name")</code></p>
-<p><strong>Articles</strong> (<code>vignettes/articles/*.qmd</code>): - <strong>Website-only</strong> (not shipped with the package) - Only appear on the pkgdown website - Not accessible via <code>vignette()</code> in R - Not displayed on CRAN - Use for supplementary content, blog posts, extended tutorials, or frequently updated material - Created with <code>usethis::use_article("name")</code> - Automatically added to <code>.Rbuildignore</code></p>
-<p><strong>When to use each:</strong> - <strong>Vignette</strong>: Essential tutorials users need offline, core package workflows - <strong>Article</strong>: Supplementary material, case studies, advanced topics, blog-style content</p>
+<p><strong>Vignettes</strong> (<code>vignettes/*.qmd</code>):</p>
+<ul>
+<li><strong>Shipped with the package</strong> when installed</li>
+<li>Accessible via <code>vignette()</code> and <code>browseVignettes()</code> in R</li>
+<li>Displayed on CRAN</li>
+<li>Built at package build time</li>
+<li>Use for core package documentation and tutorials</li>
+<li>Created with <code>usethis::use_vignette("name")</code></li>
+</ul>
+<p><strong>Articles</strong> (<code>vignettes/articles/*.qmd</code>):</p>
+<ul>
+<li><strong>Website-only</strong> (not shipped with the package)</li>
+<li>Only appear on the pkgdown website</li>
+<li>Not accessible via <code>vignette()</code> in R</li>
+<li>Not displayed on CRAN</li>
+<li>Use for supplementary content, blog posts, extended tutorials, or frequently updated material</li>
+<li>Created with <code>usethis::use_article("name")</code></li>
+<li>Automatically added to <code>.Rbuildignore</code></li>
+</ul>
+<p><strong>When to use each:</strong></p>
+<ul>
+<li><strong>Vignette</strong>: Essential tutorials users need offline, core package workflows</li>
+<li><strong>Article</strong>: Supplementary material, case studies, advanced topics, blog-style content</li>
+</ul>
 <p><strong>Additional considerations for choosing articles over vignettes:</strong></p>
 <p>Articles are particularly useful when <span class="citation" data-cites="wickham2023rpkgs">(<a href="#/sec-repostatus" role="doc-biblioref" onclick="">Wickham and Bryan 2023, sec. 17.4.1</a>)</span>:</p>
 <ul>
@@ -547,6 +568,13 @@
 <section id="sec-rproj-files" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> <code>.Rproj</code> files</h2>
 <p>An “R Project” can be created within RStudio by going to <code>File &gt;&gt; New Project</code>. Depending on where you are with your research, choose the most appropriate option. This will save preferences, working directories, and even the results of running code/data (though I’d recommend starting from scratch each time you open your project, in general). Then, ensure that whenever you are working on that specific research project, you open your created project to enable the full utility of <code>.Rproj</code> files. This also automatically sets the directory to the top level of the project.</p>
+<p>RStudio keeps a hidden folder called <code>.Rproj.user</code> next to the <code>.Rproj</code> file. It holds <a href="https://docs.posit.co/ide/user/ide/guide/code/projects.html">temporary files for the project</a>, such as which scripts were open and automatic backups of files you had not saved.</p>
+<p>The folder can grow to hundreds of megabytes. When RStudio restarts R, for example after it rebuilds a package, it saves the objects in your workspace there and <a href="https://hopstat.wordpress.com/2018/12/17/r-projects-may-make-large-files/">does not always clear them away</a>.</p>
+<ul>
+<li><strong>Do:</strong> delete the folder if it gets large. Save your files and close the project first, because the folder can hold unsaved work. RStudio makes a new one the next time you open the project.</li>
+<li><strong>Do:</strong> check that <code>.Rproj.user</code> is listed in <code>.gitignore</code>. It can contain copies of your data, and it is of no use to anyone else.</li>
+<li><strong>Don’t:</strong> let a sync service such as Box or Dropbox upload it, if you can exclude it.</li>
+</ul>
 </section>
 <section id="sec-organizing-the-data-raw-folder" class="slide level2" data-number="4">
 <h2><span class="header-section-number">4</span> Organizing the <code>data-raw</code> folder</h2>

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:53 (PST)
+Last modified: 2026-12-24 19:54:47 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -95,6 +95,25 @@ devtools::install()                 # Install package locally
 > **TIP:**
 >
 > Running `R CMD check` workflows on GitHub Actions introduces runner startup overhead and delay, as virtual environments must be provisioned and system-level dependencies configured on each run. Always run `devtools::check()` locally before pushing to GitHub to catch errors, warnings, and NOTEs early while conserving CI resources.
+
+#### Check your setup at the start of a work session
+
+Problems that look like bugs in your code can come from an outdated tool. Two functions report on your setup:
+
+- `devtools::dev_sitrep()` tells you whether R, RStudio, devtools, and the packages that your package depends on are up to date. On Windows, it also tells you whether the build tools (Rtools) are installed.
+- `usethis::git_sitrep()` checks your Git user name and email, your GitHub access, and the remote repositories of the current project.
+
+Run them when you start work after a break, or when something fails for no clear reason. In a project that uses [`{renv}`](https://rstudio.github.io/renv/), don’t update packages because of this report alone, since the project records the versions it needs.
+
+#### Install a development version
+
+A bug in a CRAN package may already be fixed in its development version. To install that version, use `install_dev()` from [`{remotes}`](https://remotes.r-lib.org/), which finds the package’s repository from its CRAN page:
+
+``` r
+remotes::install_dev("dplyr")
+```
+
+A development version can change or break at any time. Once the CRAN version has the fix, go back to it with `install.packages("dplyr")`. In a project that uses `{renv}`, the next `renv::snapshot()` records whichever version is installed, so tell your collaborators if you leave a development version there.
 
 ### 3.3 pkgdown: Package Websites
 
@@ -192,6 +211,16 @@ altdoc::preview_docs()
 - You need vignettes that can be downloaded in multiple formats (when authored with Quarto’s multi-format support)
 - You prefer a different documentation framework than pkgdown’s Bootstrap-based approach (Docsify, MkDocs, or Docute)
 - You need more flexibility in site design and structure
+
+**Publishing with GitHub Actions:**
+
+`altdoc::setup_github_actions()` adds a workflow, `.github/workflows/altdoc.yaml`, that builds the site and pushes it to the `gh-pages` branch. [That default workflow](https://github.com/etiennebacher/altdoc/blob/main/inst/gha/altdoc.yaml) is enough for a package with one version of its documentation. As of December 2026, it has three limits:
+
+- It builds the site on pull requests, but does not publish a preview of them.
+- It deploys to the root of the site, so after any push to `main`, readers see the development version and not the one they installed.
+- It deploys with `clean: false`, so pages that you delete stay on the site.
+
+For a Quarto website, publish pull request previews and keep development and release documentation side by side with the reusable [`altdoc-multiversion-docs.yml`](https://github.com/Morrison-Lab/gha/blob/main/.github/workflows/altdoc-multiversion-docs.yml) workflow from [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha). Replace `altdoc.yaml` with its [example caller](https://github.com/Morrison-Lab/gha/blob/main/examples/altdoc-multiversion-docs.yml), because two workflows that deploy to `gh-pages` would overwrite each other. The workflow edits `altdoc/quarto_website.yml`, so that file needs a `repo-url`, and a GitHub icon and a “Versions” menu in its navbar.
 
 #### pkgsite
 
@@ -477,15 +506,36 @@ Table 1: Trade-offs between snapshot and explicit tests
 Each style has a characteristic failure mode to guard against:
 
 - **Snapshot blindness.** Because a snapshot diff can be long, it is tempting to accept an updated snapshot without reading it — which silently converts a regression into the new expected output. Treat every `testthat::snapshot_accept()` like a code review: read the diff (`testthat::snapshot_review()`) before accepting.
-- **Brittle snapshots.** Non-deterministic output (timestamps, random numbers, file paths) makes a snapshot fail on every run; seed or fix the inputs first (see the seeding advice under [Section 6.5](#sec-testing-best-practices)).
+- **Brittle snapshots.** Non-deterministic output (timestamps, random numbers, file paths) makes a snapshot fail on every run; seed or fix the inputs first (see the seeding advice under [Section 6.6](#sec-testing-best-practices)).
 - **Assertion sprawl.** Explicitly asserting every field of a large object takes a page of fragile code — exactly the case where one snapshot is clearer.
 - **Over-specified assertions.** Explicit tests pinned to incidental details (element order that doesn’t matter, formatting) fail on harmless refactors and train you to distrust them.
 
-In practice the strongest suites combine both: explicit assertions pin the core logic (the value a calculation must produce, the condition an input must trigger), and a snapshot guards the surrounding large structure (the full prepared data frame, a printed summary) against unnoticed drift. The [`{testthat}` snapshotting vignette](https://testthat.r-lib.org/articles/snapshotting.html) covers the workflow — recording, reviewing, and accepting snapshots — in more depth.
+In practice the strongest suites combine both: explicit assertions pin the core logic (the value a calculation must produce, the condition an input must trigger), and a snapshot guards the surrounding large structure (the full prepared data frame, a printed summary) against unnoticed drift. The [`{testthat}` snapshotting vignette](https://testthat.r-lib.org/articles/snapshotting.html) covers the workflow — recording, reviewing, and accepting snapshots — in more depth. Indrajeet Patil’s slides, [Introduction to Snapshot Testing in R](https://www.indrapatil.com/intro-to-snapshot-testing/), show examples for text output, plots, and Shiny apps.
 
-### 6.5 Testing Best Practices
+### 6.5 Testing Plots
 
-- **Seed randomness**: Use `withr::local_seed()` for reproducible tests
+To test a function that draws a plot, use `expect_doppelganger()` from [`{vdiffr}`](https://vdiffr.r-lib.org/). The first run saves the plot as an SVG file. Commit that file, which is under `tests/testthat/_snaps/`, so that continuous integration has something to compare with. Later runs fail if the plot has changed:
+
+``` r
+test_that("plot_incidence draws one line per age group", {
+  vdiffr::expect_doppelganger(
+    title = "incidence by age group",
+    fig = plot_incidence(example_data)
+  )
+})
+```
+
+- Give each plot its own `title`, because the title becomes the file name.
+- For a base R plot, pass a function: `fig = function() plot(1:3)`.
+- [Set a seed](#sec-local-seed) first if the plot uses random numbers, such as jittered points.
+- Look at the old and new plots with `testthat::snapshot_review()` before you accept a change.
+- By default, a changed plot fails the test on your computer and in continuous integration, but not on CRAN.
+
+A plot test tells you that the picture changed, not that the numbers are right. Test the function that prepares the plot’s data separately. See the [`expect_doppelganger()` reference](https://vdiffr.r-lib.org/reference/expect_doppelganger.html) for the other options.
+
+### 6.6 Testing Best Practices
+
+- **Seed randomness**: Use `withr::local_seed()` for reproducible tests (see [Section 6.7](#sec-local-seed))
 - **Use small test cases**: Keep tests fast
 - **Test edge cases**: Missing values, empty inputs, boundary conditions
 - **Test errors**: Verify functions fail appropriately with invalid input
@@ -515,6 +565,24 @@ test_that("prep_study_data handles edge cases", {
   expect_true(all(!is.na(result$value)))
 })
 ```
+
+### 6.7 Setting a Seed Inside a Function
+
+`set.seed()` changes the random numbers for the rest of the session, so calling it inside a function or a test affects code that runs afterwards. `withr::local_seed()` sets the seed only until the function or test ends, and then puts the earlier random number state back:
+
+``` r
+draw <- function() rnorm(1)
+seeded_draw <- function() {
+  withr::local_seed(1)
+  draw()
+}
+
+seeded_draw()
+seeded_draw()
+draw()
+```
+
+The two calls to `seeded_draw()` return the same number. The seed reaches `draw()` there, because it applies to every function called from the one that sets it. The last line calls `draw()` directly, so it is not seeded and returns a new number each time.
 
 ## 7 Test-Driven Development
 
@@ -1081,6 +1149,15 @@ n_iterations <- 1000
 
 ## 9 Iterative Operations
 
+Repeated computations come in two kinds, and the difference decides whether you can run them in parallel:
+
+- Replications are independent of each other, so they can run in any order, or at the same time. Examples are bootstrap samples, simulated data sets, and one analysis for each outcome.
+- Iterations each start from the result of the one before, so they must run in order. Examples are the steps of an optimizer and the draws of a Markov chain Monte Carlo (MCMC) sampler.
+
+One program can hold both. When you run four MCMC chains, the chains are replications and can run at the same time, but the draws inside each chain are iterations.
+
+People often call any repeated computation “iteration”, but `lapply()`, `purrr::map()`, and the similar functions in this section run replications. Write iterations as a loop, or with [`purrr::accumulate()`](https://purrr.tidyverse.org/reference/accumulate.html), which passes each result to the next step.
+
 When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:
 
 ### 9.1 `lapply()` and `sapply()`
@@ -1119,7 +1196,7 @@ models <- map(splits, ~ lm(y ~ x, data = .x))  # Returns list of models
 
 `base::Vectorize()` is often convenient for small, local wrappers. In contrast, [`{purrr}`](https://purrr.tidyverse.org/) is usually more idiomatic for analysis workflows because output types are explicit and iteration intent is clearer.
 
-Also note that neither approach is parallel by default. For parallel execution, use `furrr::future_map()` from [`{furrr}`](https://furrr.futureverse.org/).
+Also note that neither approach is parallel by default. For parallel execution, use `furrr::future_map()` from [`{furrr}`](https://furrr.futureverse.org/). If the function uses random numbers, also pass [`.options = furrr::furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html), which gives each replication its own reproducible stream of random numbers.
 
 ### 9.4 `purrr::pmap()` for Multiple Arguments
 
@@ -1181,7 +1258,19 @@ results <- readr::read_rds(here("results", "analysis.rds"))
 >
 > If you have many related R objects that you would otherwise save together with `save()`, put them in a named list and save that list as one RDS file.
 
-### 10.2 CSV Files
+### 10.2 Data Files Inside a Package
+
+An R package keeps the datasets that it offers to users in its `data/` folder. Those files are `.rda` files, which is another name for `.RData`. `usethis::use_data()` creates them, one dataset in each file. Packages are the one place where the `.rda` format is the normal choice. Data that only the package’s own functions use goes in `R/sysdata.rda`, which `usethis::use_data(internal = TRUE)` creates.
+
+The `data/` folder has one advantage and two drawbacks:
+
+- `devtools::load_all()` makes the datasets available without any further code.
+- For the same reason, a script never shows where the data came from, which can confuse someone who reads it.
+- Each dataset needs a documentation page. Without one, `R CMD check` gives a warning.
+
+Never put private data in a package, because everyone who installs the package gets a copy. Keep it outside the repository, and read it with `readr::read_rds()`, so that the script shows the step.
+
+### 10.3 CSV Files
 
 For tabular data that may be shared with non-R users:
 
@@ -1235,7 +1324,35 @@ git push origin v1.0.0
 git push --follow-tags
 ```
 
-### 11.2 Version Numbers
+### 11.2 Git Submodules
+
+A submodule is a Git repository inside another Git repository. Use one when several projects need the same files and you want each project to choose when it takes a new version. For example, this site keeps its shared math macros in a submodule called [`macros`](https://github.com/Morrison-Lab/macros).
+
+The outer repository does not store the submodule’s files. It stores only the submodule’s address and the ID of one commit. This design explains most of the surprises below.
+
+#### Everyday Commands
+
+| Task | Command |
+|----|----|
+| Clone a repository and its submodules | `git clone --recurse-submodules <url>` |
+| Fill in empty submodule folders, or match the recorded commits after a pull | `git submodule update --init --recursive` |
+| Move a submodule to the newest commit on its remote branch | `git submodule update --remote <path>` |
+| Add a submodule | `git submodule add <url> <path>` |
+
+Table 2: Git submodule commands
+
+#### Common Surprises
+
+- **The folder is empty.** A plain `git clone` creates the submodule’s folder but does not fill it. Run `git submodule update --init --recursive`.
+- **`git submodule update` does not bring in new work.** It checks out the commit that the outer repository records, even if the submodule has newer ones. To move to the newest commit, add `--remote`, and then commit the changed submodule folder in the outer repository.
+- **A pull leaves the submodule looking modified.** `git pull` can change the recorded commit without changing the submodule’s files. Run `git submodule update --init --recursive` before you commit anything, or you could set the submodule back to its old version by accident.
+- **Your changes belong to the other repository.** When you edit a file inside the submodule, commit and push it from inside that folder.
+- **Commits inside a submodule can get left behind.** `git submodule update` leaves the submodule on no branch. If you commit there and then update again, Git moves to the recorded commit and no branch holds your work. Create or switch to a branch inside the submodule before you commit. If you have already lost track of a commit, `git reflog` inside the submodule lists it.
+- **Other people cannot get the commit.** If you push the outer repository before you push the submodule, the outer one points to a commit that nobody else can download. Push the submodule first. `git push --recurse-submodules=check` refuses to push if you forgot.
+
+For the full reference, see the [`git submodule` manual page](https://git-scm.com/docs/git-submodule).
+
+### 11.3 Version Numbers
 
 Follow semantic versioning (MAJOR.MINOR.PATCH):
 
@@ -1256,7 +1373,7 @@ usethis::use_version()
 
 See [R Packages - Version numbers](https://r-pkgs.org/lifecycle.html#sec-lifecycle-version-number) for full guidelines.
 
-### 11.3 NEWS File
+### 11.4 NEWS File
 
 Document all user-facing changes in `NEWS.md`.
 
@@ -1281,7 +1398,7 @@ Document all user-facing changes in `NEWS.md`.
 
 See [R Packages - NEWS.md](https://r-pkgs.org/other-markdown.html#sec-news) for full conventions.
 
-### 11.4 README.Rmd and README.md
+### 11.5 README.Rmd and README.md
 
 If your project uses `README.Rmd` (a README with executable R code), **always edit `README.Rmd`, never `README.md` directly.** `README.md` is auto-generated from `README.Rmd`.
 
@@ -1494,16 +1611,25 @@ The `@inheritDotParams` tag:
 
 2.  **Exclude irrelevant parameters**: Use the `-param_name` syntax to exclude parameters that don’t apply
 
-3.  **Validate unexpected arguments**: Consider using the [`{ellipsis}`](https://ellipsis.r-lib.org/) package to catch misspelled argument names:
+3.  **Validate unexpected arguments**: Use [`rlang::check_dots_used()`](https://rlang.r-lib.org/reference/check_dots_used.html) to catch misspelled argument names ([`{rlang}`](https://rlang.r-lib.org/) replaces the older [`{ellipsis}`](https://ellipsis.r-lib.org/) package):
 
     ``` r
-    my_function <- function(x, y, ...) {
-      ellipsis::check_dots_used()
-      # function code
+    my_mean <- function(x, ...) {
+      rlang::check_dots_used()
+      mean(x, ...)
     }
+
+    my_mean(c(1, NA), na.rm = TRUE)
+    my_mean(c(1, NA), na.rmm = TRUE) # an error: nothing used `na.rmm`
     ```
 
+    Without the check, the misspelled call returns `NA` and says nothing about the typing error.
+
 4.  **Consider alternatives**: If you’re only passing a few specific arguments, it may be clearer to list them explicitly rather than using `...`
+
+5.  **Name only the arguments your function works with**: Name an argument when your function reads it, changes it, or gives it a different default. Leave an argument in `...` when your function only hands it to the inner function. A named copy has its own default and its own description, and either one can come to disagree with the inner function’s.
+
+6.  **Validate an argument in the function that uses it**: The inner function knows which values it accepts. A second check in the wrapper repeats the rule, and it goes out of date when the inner function changes. Check early in the wrapper only when slow work comes before the inner call, so that a bad value fails before the wait.
 
 For more details on `@inheritDotParams`, see the [roxygen2 documentation on inheriting parameters](https://roxygen2.r-lib.org/articles/rd.html#inheriting-documentation).
 
@@ -1518,7 +1644,7 @@ A helper is kept internal by omitting `@export`, which leaves it out of the `exp
 | `@noRd` | No | No | No |
 | `@keywords internal` | Yes | No | Yes |
 
-Table 2: Comparison of `@noRd` and `@keywords internal` roxygen tags
+Table 3: Comparison of `@noRd` and `@keywords internal` roxygen tags
 
 **Prefer `@keywords internal` for any helper that isn’t part of the package’s public API.**
 
@@ -1800,7 +1926,8 @@ Consider decomposition when one or more of these are true:
 - A function is doing multiple jobs (validation, transformation, modeling, and formatting)
 - Most of the function body is a single `if`-`else`; split the two cases into separate functions so each path has a clear name and contract
 - You need comments to explain every few lines just to follow the logic
-- You are repeating the same block in multiple places
+- You are repeating the same block in multiple places, or you are about to copy and paste a block for the first time. Some people wait until the second or third copy, but by then you have to find every copy, and some may have changed.
+- The function is too long to take in at once (see [Section 27](#sec-function-length-limits))
 - You want to test one part of a workflow independently of the rest
 - The current function is hard to scan because implementation details hide the main idea
 
@@ -2286,9 +2413,38 @@ These packages work together seamlessly in data analysis workflows. A typical pa
 
 [`{lubridate}`](https://lubridate.tidyverse.org/) provides a set of functions for working with date-times, extending and improving on R’s existing support for them. Key functions include `ymd()`, `mdy()`, `dmy()` for parsing dates, and `year()`, `month()`, `day()` for extracting components.
 
+State the units whenever you subtract two times. R picks the units of the result from its size, so the same line of code can return minutes for one pair of times and hours for another:
+
+``` r
+start <- ymd_hms("2024-01-01 08:00:00")
+ymd_hms("2024-01-01 08:45:00") - start # 45 mins
+ymd_hms("2024-01-01 14:00:00") - start # 6 hours
+
+# Choose the units with difftime()
+end <- ymd_hms("2024-01-01 14:00:00")
+elapsed <- difftime(end, start, units = "hours")
+
+# Change the units later
+units(elapsed) <- "mins" # 360 mins
+
+# as.numeric() drops the units, so name them there too
+as.numeric(elapsed, units = "hours") # 6
+```
+
+`difftime()` has no months or years, because their lengths vary.
+
+To compute an age or another length in years, use [`time_length()`](https://lubridate.tidyverse.org/reference/time_length.html) on an interval, which follows the calendar. Do not use it on a difference between two dates. A difference is a number of days, and `time_length()` divides that number by 365.25, so a child can appear to be a year too young on a birthday once you round the age down:
+
+``` r
+birth_date <- ymd("2018-03-15")
+visit_date <- ymd("2019-03-15")
+time_length(interval(birth_date, visit_date), "years") # 1
+time_length(visit_date - birth_date, "years") # 0.9993
+```
+
 ## 43 Base R to Tidyverse Translation
 
-The following list is not exhaustive, but is a compact overview to begin to translate Base R into something better:
+[Table 4](#tbl-base-to-tidyverse) is not exhaustive, but is a compact overview to begin to translate Base R into something better:
 
 | Base R | Better Style, Performance, and Utility |
 |----|----|
@@ -2313,9 +2469,12 @@ The following list is not exhaustive, but is a compact overview to begin to tran
 | `ifelse(test_expression, yes, no)` | `if_else(condition, true, false)` |
 | Nested: `ifelse(test_expression1, yes1, ifelse(test_expression2, yes2, ifelse(test_expression3, yes3, no)))` | `case_when(test_expression1 ~ yes1, test_expression2 ~ yes2, test_expression3 ~ yes3, TRUE ~ no)` |
 | `proc.time()` | `tictoc::tic()` and `tictoc::toc()` |
+| `match.arg()` | `rlang::arg_match()` |
 | `stopifnot()` | `assertthat::assert_that()` or `assertthat::see_if()` or `assertthat::validate_that()` |
 | \_ | \_ |
 | `sessionInfo()` | `sessioninfo::session_info()` |
+
+Table 4: Base R functions and their Tidyverse or other replacements
 
 For a more extensive set of syntactical translations to Tidyverse, you can check out [this document](https://tavareshugo.github.io/data_carpentry_extras/base-r_tidyverse_equivalents/base-r_tidyverse_equivalents.html).
 
@@ -2346,6 +2505,8 @@ Not everyone agrees that the Tidyverse should come first. In [*Tidyverse Skeptic
 Matloff also notes that `{ggplot2}` predates the Tidyverse, and while he praises Posit’s overall contribution to R, he raises concerns about one company steering an open-source ecosystem.
 
 Our recommendation above still stands for day-to-day project code, but the essay is a useful counterweight: learn enough base R to read other people’s code, debug your own, and use the many packages that are not built around the Tidyverse.
+
+The [tinyverse](https://www.tinyverse.org/) site makes a related argument about packages in general: each package you depend on can change and break your project, so add one only when it is worth the risk.
 
 ## 46 Coding with R and Python
 
@@ -2502,6 +2663,8 @@ Code review serves several vital purposes:
 - **Knowledge transfer**: Sharing analytical methods, R idioms, and package features across the team.
 - **Maintainability**: Ensuring that analysis pipelines can be understood, modified, and extended by other team members in the future.
 
+Put briefly, a review should verify, clarify, and simplify the code, and everyone involved should learn from it. Verification is the immediate goal, and the others support it. Clear, simple code is easier to verify now, and easier to change and check again later. Authors learn from the suggestions and questions they get. Reviewers learn new techniques from the code they read, and find out what makes code clear to someone who did not write it.
+
 ### 48.2 What Reviewers Look For
 
 When reviewing a colleague’s code, evaluate these key dimensions:
@@ -2556,6 +2719,16 @@ A good reprex ([Bryan et al. 2024](#ref-reprex)):
 - 20% of the time, you’ll have a clear example that makes it easy for others to help you
 - It respects others’ time by making your problem easy to understand and reproduce
 
+**Include your session information.** The person helping you often needs to know which versions of R and of each package you use. `reprex::reprex(session_info = TRUE)` adds them at the end of the example. Read the result before you post it in public, because it lists the folders where your packages are installed, and a folder name often contains your username.
+
+To add session information by default, open your personal `.Rprofile` with `usethis::edit_r_profile()`, and add this line:
+
+``` r
+options(reprex.session_info = TRUE)
+```
+
+R skips your personal `.Rprofile` in a project that has its own, as projects that use [`{renv}`](https://rstudio.github.io/renv/) do. There, set `session_info = TRUE` in the call. See the [reprex options](https://reprex.tidyverse.org/reference/reprex_options.html) for other defaults you can set.
+
 **Resources:**
 
 - [`{reprex}`](https://reprex.tidyverse.org/) package: Automates creation of reproducible examples
@@ -2572,32 +2745,53 @@ A good reprex ([Bryan et al. 2024](#ref-reprex)):
 - [R for Reproducible Scientific Analysis](https://swcarpentry.github.io/r-novice-gapminder/) - Software Carpentry’s introductory lesson
 - [Building reproducible analytical pipelines with R](https://raps-with-r.dev/) - project-level reproducibility in R
 - [Posit Recipes](https://posit.cloud/learn/recipes) - short, task-focused R code snippets
+- [The Tidyverse Cookbook](https://rstudio-education.github.io/tidyverse-cookbook/) (edited by Garrett Grolemund) - tidyverse code recipes from 2020, each for one common task
+- [Reproducible Medical Research with R](https://bookdown.org/pdr_higgins/rmrwr/) (Peter Higgins) - a self-teaching book for clinicians and other health researchers
+- [R Workflow](https://hbiostat.org/rflow/) (Frank Harrell) - reproducible analysis and reporting for biostatistics, with Quarto, [`{data.table}`](https://rdatatable.gitlab.io/data.table/), and `{ggplot2}`
+- [Modern R with the tidyverse](https://modern-rstats.eu/) (Bruno Rodrigues) - for beginners, from importing data to regression, machine learning, and reports. The 2022 version is unfinished, and two of its chapters are empty.
+- [R for Graduate Students](https://bookdown.org/yih_huynh/Guide-to-R-Book/) (Y. Wendy Huynh) - a beginner’s guide from 2019 to managing and graphing data with the tidyverse
+- [Notes for people teaching R for Data Science](https://github.com/rstudio-education/r4ds-instructors) - draft learning objectives and key points for most chapters of the book’s first edition
+
+#### Learning base R first
+
+Norm Matloff argues for starting with base R (see the [A Skeptical View](../chapters/coding-practices.llms.md#sec-tidyverse-skeptic) section). The following resources take that approach:
+
+- [Getting Started in R: Tinyverse](https://eddelbuettel.github.io/gsir-te/Getting-Started-in-R-2e.pdf) (Saghir Bashir and Dirk Eddelbuettel) - an eight-page introduction that uses base R, `{data.table}`, and [`{tinyplot}`](https://grantmcdermott.com/tinyplot/)
+- [R for Beginners](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) (Emmanuel Paradis) - an older introduction to base R
+- [Atomic R](https://book.stat385.org/) (David Dalpiaz) - a book in progress for a university course, on base R vectors, subsetting, control flow, and iteration
+
+#### Coming to R from SAS or Stata
+
+- [The sassy system](https://r-sassy.org/) - packages that bring familiar SAS concepts to R; its [`{procs}`](https://cran.r-project.org/package=procs) package provides versions of `proc freq`, `proc means`, `proc ttest`, `proc reg`, and other common procedures
+- [R for SAS and SPSS Users](https://link.springer.com/book/10.1007/978-1-4614-0685-3) (Muenchen) - common SAS and SPSS tasks, done in R
+- [SAS and R](https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495) (Kleinman and Horton) - side-by-side SAS and R code for data management and analysis
+- [How to learn R as a SAS user](https://posit.co/blog/how-to-learn-r-as-a-sas-user/) - which R packages match familiar SAS tasks, and where to start
+- [Foundation of the R Workflow / SAS to R](https://github.com/philbowsher/Foundation-of-the-R-Workflow-SAS-to-R) - slides from a 2020 workshop for SAS users
+- [SAS Programming for R Users](https://github.com/sascommunities/sas-prog-for-r-users) - a free course for the opposite direction, for R users who need to work in SAS
+- [Translating Stata to R](https://stata2r.github.io/) - Stata commands beside their R equivalents, with `{data.table}` for managing data and [`{fixest}`](https://lrberge.github.io/fixest/) for regression
 
 ### 50.2 Learning Python
 
 - [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time and draws each variable and object in memory; it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
 
-### 50.3 Coming to R from SAS
-
-- [The sassy system](https://r-sassy.org/) - packages that bring familiar SAS concepts to R; its [`{procs}`](https://cran.r-project.org/package=procs) package provides versions of `proc freq`, `proc means`, `proc ttest`, `proc reg`, and other common procedures
-- [R for SAS and SPSS Users](https://link.springer.com/book/10.1007/978-1-4614-0685-3) (Muenchen) - common SAS and SPSS tasks, done in R
-- [SAS and R](https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495) (Kleinman and Horton) - side-by-side SAS and R code for data management and analysis
-
-### 50.4 General R Programming
+### 50.3 General R Programming
 
 - Advanced R ([Wickham 2019](#ref-wickham2019advr)) - deep dive into R programming and internals, including [functions](https://adv-r.hadley.nz/functions.html), [object-oriented systems](https://adv-r.hadley.nz/oo.html#oop-systems), and [debugging](https://adv-r.hadley.nz/debugging.html)
+- [Deep R Programming](https://deepr.gagolewski.com/) (Marek Gagolewski) - a free textbook on base R, from vectors and functions to environments and compiled code
+- [Mastering Software Development in R](https://bookdown.org/rdpeng/RProgDA/) (Roger Peng, Sean Kross, and Brooke Anderson) - how to write functions, build packages, and make new kinds of graphics
+- [Software Engineering and R Programming: A Call for Research](https://journal.r-project.org/articles/RJ-2021-108/) (Melina Vidoni) - reviews studies of how people write, test, and review R code
 - [Debugging R code](https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html) (Simon Wood) - debugging R and compiled code called from R
 - [Differences between the base R and `{magrittr}` pipes](https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/) - how `|>` and `%>%` behave differently
 - [Spatial Data Science: With Applications in R](https://r-spatial.org/book) - spatial data analysis in R
 
-### 50.5 Summary tables
+### 50.4 Summary tables
 
 - [`{gtsummary}`](https://www.danieldsjoberg.com/gtsummary/) - flexible demographics and summary tables; start here
 - [`{table1}`](https://cran.r-project.org/package=table1) - HTML “Table 1” demographics tables
 - [`{arsenal}`](https://cran.r-project.org/package=arsenal) - summary tables, from the Mayo Clinic
-- `{procs}` (under “Coming to R from SAS” above) - SAS-style frequency and means tables
+- `{procs}` (under “Coming to R from SAS or Stata” above) - SAS-style frequency and means tables
 
-### 50.6 R Package Development
+### 50.5 R Package Development
 
 - R Packages ([Wickham and Bryan 2023](#ref-wickham2023rpkgs)) - comprehensive guide to R package development
 - Tidyverse design guide ([Wickham 2023](#ref-wickham2023tidydesign)) - principles for designing R packages and APIs that are intuitive, composable, and consistent with tidyverse philosophy
@@ -2605,15 +2799,17 @@ A good reprex ([Bryan et al. 2024](#ref-reprex)):
 - [devtools documentation](https://devtools.r-lib.org/) - essential development tools
 - [pkgdown documentation](https://pkgdown.r-lib.org/) - create package websites
 - [testthat documentation](https://testthat.r-lib.org/) - unit testing framework
+- [R package workshop](https://combine-australia.github.io/r-pkg-dev/) (COMBINE) - the steps to build a small package for your own functions, written for R 3.6
 - [Releasing to CRAN](https://r-pkgs.org/release.html) and the [CRAN Cookbook](https://contributor.r-project.org/cran-cookbook/) - preparing a CRAN submission (see also [Code Publication](../chapters/code-publication.llms.md))
+- [CRAN incoming dashboard](https://r-hub.github.io/cransays/index.html) - an hourly view of which stage of CRAN’s review queue each submitted package is in
 - [Contributing to R](https://contributor.r-project.org/) - getting involved with base R itself
 
-### 50.7 Shiny Development
+### 50.6 Shiny Development
 
 - Mastering Shiny ([Wickham 2021](#ref-wickham2021shiny)) - comprehensive guide to building web applications with Shiny
 - Engineering Production-Grade Shiny Apps ([Fay et al. 2021](#ref-fay2021engineering)) - best practices for production Shiny applications
 
-### 50.8 Git and Version Control
+### 50.7 Git and Version Control
 
 - Happy Git and GitHub for the useR ([Bryan 2023](#ref-bryan2023happygit)) - essential guide to using Git and GitHub with R
 - [Pull request helpers in `{usethis}`](https://usethis.r-lib.org/articles/pr-functions.html) - the `pr_*()` workflow from R

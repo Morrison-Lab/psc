@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:53 (PST)
+Last modified: 2026-12-24 19:54:47 (PST)
 
 ## 1 Understanding GitHub Actions
 
@@ -510,6 +510,7 @@ For complete documentation and setup instructions, see the [r2u website](https:/
 
 - [GitHub Actions features overview](https://github.com/features/actions)
 - [r-lib/actions repository](https://github.com/r-lib/actions) - R-specific actions and example workflows
+- [GitHub Actions for R developers, v2](https://tidyverse.org/blog/2022/06/actions-2-0-0/) - the 2022 post that announced version 2 of r-lib/actions, with advice on which version tag to use
 - [R Packages book: Continuous Integration](https://r-pkgs.org/software-development-practices.html#sec-sw-dev-practices-ci)
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
 - [Where to find help with r-lib/actions](https://github.com/r-lib/actions#where-to-find-help)

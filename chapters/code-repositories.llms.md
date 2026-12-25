@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:53 (PST)
+Last modified: 2026-12-24 19:54:47 (PST)
 
 Each study has at least one code repository that typically holds R code, shell scripts with Unix code, and research outputs (results .RDS files, tables, figures). Repositories may also include datasets. This chapter outlines how to organize these files. Adhering to a standard format makes it easier to collaborate across projects.
 
@@ -80,11 +80,29 @@ In short: if you mirror this workflow onto a self-managed GitLab CE instance, pl
 
 #### Vignettes vs Articles
 
-**Vignettes** (`vignettes/*.qmd`): - **Shipped with the package** when installed - Accessible via `vignette()` and `browseVignettes()` in R - Displayed on CRAN - Built at package build time - Use for core package documentation and tutorials - Created with `usethis::use_vignette("name")`
+**Vignettes** (`vignettes/*.qmd`):
 
-**Articles** (`vignettes/articles/*.qmd`): - **Website-only** (not shipped with the package) - Only appear on the pkgdown website - Not accessible via `vignette()` in R - Not displayed on CRAN - Use for supplementary content, blog posts, extended tutorials, or frequently updated material - Created with `usethis::use_article("name")` - Automatically added to `.Rbuildignore`
+- **Shipped with the package** when installed
+- Accessible via `vignette()` and `browseVignettes()` in R
+- Displayed on CRAN
+- Built at package build time
+- Use for core package documentation and tutorials
+- Created with `usethis::use_vignette("name")`
 
-**When to use each:** - **Vignette**: Essential tutorials users need offline, core package workflows - **Article**: Supplementary material, case studies, advanced topics, blog-style content
+**Articles** (`vignettes/articles/*.qmd`):
+
+- **Website-only** (not shipped with the package)
+- Only appear on the pkgdown website
+- Not accessible via `vignette()` in R
+- Not displayed on CRAN
+- Use for supplementary content, blog posts, extended tutorials, or frequently updated material
+- Created with `usethis::use_article("name")`
+- Automatically added to `.Rbuildignore`
+
+**When to use each:**
+
+- **Vignette**: Essential tutorials users need offline, core package workflows
+- **Article**: Supplementary material, case studies, advanced topics, blog-style content
 
 **Additional considerations for choosing articles over vignettes:**
 
@@ -262,6 +280,14 @@ readr::write_csv(summary_table,
 ## 3 `.Rproj` files
 
 An “R Project” can be created within RStudio by going to `File >> New Project`. Depending on where you are with your research, choose the most appropriate option. This will save preferences, working directories, and even the results of running code/data (though I’d recommend starting from scratch each time you open your project, in general). Then, ensure that whenever you are working on that specific research project, you open your created project to enable the full utility of `.Rproj` files. This also automatically sets the directory to the top level of the project.
+
+RStudio keeps a hidden folder called `.Rproj.user` next to the `.Rproj` file. It holds [temporary files for the project](https://docs.posit.co/ide/user/ide/guide/code/projects.html), such as which scripts were open and automatic backups of files you had not saved.
+
+The folder can grow to hundreds of megabytes. When RStudio restarts R, for example after it rebuilds a package, it saves the objects in your workspace there and [does not always clear them away](https://hopstat.wordpress.com/2018/12/17/r-projects-may-make-large-files/).
+
+- **Do:** delete the folder if it gets large. Save your files and close the project first, because the folder can hold unsaved work. RStudio makes a new one the next time you open the project.
+- **Do:** check that `.Rproj.user` is listed in `.gitignore`. It can contain copies of your data, and it is of no use to anyone else.
+- **Don’t:** let a sync service such as Box or Dropbox upload it, if you can exclude it.
 
 ## 4 Organizing the `data-raw` folder
 

@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:49:53 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:54:47 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -660,10 +660,128 @@
 <li>Better accessibility for screen readers</li>
 </ul>
 <p>For complete details, see the <a href="https://quarto.org/docs/authoring/cross-references.html">Quarto Cross-References documentation</a>.</p>
+<h4 id="sec-quarto-captions">Write Captions in Quarto, Not in the Plot</h4>
+<p>Put a figure’s caption in the <code>fig-cap</code> chunk option. Don’t put it in the plot itself, with <code>ggplot2::labs(title = )</code> for example. Text drawn inside a plot becomes part of the image, so readers of a web page cannot search for it or select it. A caption in <code>fig-cap</code> is ordinary text on the page. Quarto prints it next to the figure’s number when the chunk also has a label that starts with <code>fig-</code>. The same goes for tables, with <code>tbl-cap</code> and a <code>tbl-</code> label.</p>
+<ul>
+<li><strong>Do:</strong> write the caption in <code>fig-cap</code> or <code>tbl-cap</code>.</li>
+<li><strong>Don’t:</strong> repeat the caption as a title inside the plot.</li>
+</ul>
+<h4 id="sec-quarto-links-between-pages">Linking Between Pages: Websites and Books</h4>
+<p>Quarto books and Quarto websites handle links between pages differently.</p>
+<div id="tbl-quarto-links" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-quarto-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Links between pages in Quarto books and websites
+</figcaption>
+<div aria-describedby="tbl-quarto-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Book</th>
+<th>Website</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@sec-</code>, <code>@fig-</code> and <code>@tbl-</code> references to the same page</td>
+<td>Work</td>
+<td>Work</td>
+</tr>
+<tr class="even">
+<td><code>@sec-</code>, <code>@fig-</code> and <code>@tbl-</code> references to another page</td>
+<td>Work, and include the chapter number</td>
+<td>Do not work: the page shows <code>?@sec-label</code></td>
+</tr>
+<tr class="odd">
+<td>How to link to another page</td>
+<td><code>@sec-label</code>, or a link</td>
+<td>A link to the source file, such as <code>[Methods](methods.qmd#sec-label)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A website that refers to a section on another page still renders, so the mistake can go unnoticed. After you move a section to another page, look for the warning “Unable to resolve crossref” in the render output, or for <code>?@</code> on the pages.</p>
+<p>In a link, name the source file (<code>methods.qmd</code>) and not the output file (<code>methods.html</code>). In web pages and slides, Quarto changes it to the output page, and the link still works if you later turn the website into a book. In a website’s Word and PDF files, Quarto leaves the link as you wrote it, so it does not work there. If readers will use those files, link to the full web address instead.</p>
+<p>This site is a Quarto website, so its pages refer to each other with ordinary links.</p>
+<p>For more details, see the Quarto documentation on <a href="https://quarto.org/docs/websites/#linking">links in websites</a> and <a href="https://quarto.org/docs/books/book-crossrefs.html">cross-references in books</a>.</p>
+<h3 id="sec-quarto-citations">Citing Sources</h3>
+<p>List your references in a BibTeX file, name that file in the <code>bibliography</code> option, and cite each source by its key. Quarto uses Pandoc’s citation syntax:</p>
+<div id="tbl-quarto-citations" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-quarto-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Pandoc citation syntax
+</figcaption>
+<div aria-describedby="tbl-quarto-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>You write</th>
+<th>An author-date style shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[@smith2020]</code></td>
+<td>(Smith 2020)</td>
+</tr>
+<tr class="even">
+<td><code>[@smith2020; @lee2021]</code></td>
+<td>(Smith 2020; Lee 2021)</td>
+</tr>
+<tr class="odd">
+<td><code>[see @smith2020, pp. 33-35]</code></td>
+<td>(see Smith 2020, 33–35)</td>
+</tr>
+<tr class="even">
+<td><code>[-@smith2020]</code></td>
+<td>(2020)</td>
+</tr>
+<tr class="odd">
+<td><code>@smith2020</code></td>
+<td>Smith (2020)</td>
+</tr>
+<tr class="even">
+<td><code>@smith2020 [p. 33]</code></td>
+<td>Smith (2020, 33)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Use the form without brackets when the author is part of your sentence, and <code>[-@key]</code> when you have already named the author. For the full rules, see <a href="https://pandoc.org/MANUAL.html#citation-syntax">Citation syntax</a> in the Pandoc manual.</p>
+<h3 id="sec-quarto-directory-metadata">Sharing Options Across a Folder</h3>
+<p>To give every document in one folder the same options, put them in a file called <code>_metadata.yml</code> in that folder. It takes the same options as a document’s YAML header. For example, this file folds the code on every page in <code>analyses/</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a aria-label="1"></a><span class="co"># analyses/_metadata.yml</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb16-3"><a aria-label="3"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="at">    </span><span class="fu">code-fold</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Quarto combines the options from three places: the project’s <code>_quarto.yml</code>, the folder’s <code>_metadata.yml</code>, and the document’s own header.</p>
+<ul>
+<li>When two of them set the same option, the document wins over the folder, and the folder wins over the project.</li>
+<li>Lists, such as <code>bibliography</code>, are joined and not replaced.</li>
+</ul>
+<p>For more details, see <a href="https://quarto.org/docs/projects/quarto-projects.html#directory-metadata">Directory Metadata</a> in the Quarto documentation.</p>
+<h3 id="sec-quarto-highlights-comments">Highlights and Word Comments</h3>
+<p>Mark text for a co-author with a class in square brackets and braces:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a aria-label="1"></a><span class="co">[</span><span class="ot">This sentence needs a source.</span><span class="co">]</span>{.mark}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Quarto shows it highlighted in web pages, slides, Word, and PDF.</p>
+<p>When you render to Word, you can also attach a comment:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a aria-label="1"></a><span class="co">[</span><span class="ot">Is this the final sample size?</span><span class="co">]</span>{.comment-start id="1" author="Your Name"}We enrolled 120 people.[]{.comment-end id="1"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The text in the first brackets is the comment, and the text between the two markers is what it is attached to. Give each comment its own <code>id</code>.</p>
+<p>Comments work only in Word. In every other format, the text of the comment appears in the body of the document, where anyone can read it. Remove your comments before you publish a web page, slides, or a PDF.</p>
 <h3 id="using-includes-for-modular-content">Using Includes for Modular Content</h3>
 <p>Quarto’s include feature allows you to decompose large documents into smaller, more manageable files. This is particularly useful for books and long documents.</p>
 <p><strong>Basic syntax:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a aria-label="1"></a>{{&lt; include path/to/file.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a aria-label="1"></a>{{&lt; include path/to/file.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Benefits:</strong></p>
 <ol type="1">
 <li><p><strong>Better Git History:</strong> When sections are reordered, only the main chapter file changes (moving include statements), making it immediately clear that content was reorganized rather than edited.</p></li>
@@ -673,15 +791,15 @@
 </ol>
 <p><strong>Recommended pattern:</strong></p>
 <p>Main chapter file (e.g., <code>05-coding-practices.qmd</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a aria-label="1"></a><span class="fu"># Coding Practices</span></span>
-<span id="cb17-2"><a aria-label="2"></a></span>
-<span id="cb17-3"><a aria-label="3"></a><span class="fu">## Section Heading</span></span>
-<span id="cb17-4"><a aria-label="4"></a></span>
-<span id="cb17-5"><a aria-label="5"></a>{{&lt; include coding-practices/section-name.qmd &gt;}}</span>
-<span id="cb17-6"><a aria-label="6"></a></span>
-<span id="cb17-7"><a aria-label="7"></a><span class="fu">## Another Section</span></span>
-<span id="cb17-8"><a aria-label="8"></a></span>
-<span id="cb17-9"><a aria-label="9"></a>{{&lt; include coding-practices/another-section.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a aria-label="1"></a><span class="fu"># Coding Practices</span></span>
+<span id="cb20-2"><a aria-label="2"></a></span>
+<span id="cb20-3"><a aria-label="3"></a><span class="fu">## Section Heading</span></span>
+<span id="cb20-4"><a aria-label="4"></a></span>
+<span id="cb20-5"><a aria-label="5"></a>{{&lt; include coding-practices/section-name.qmd &gt;}}</span>
+<span id="cb20-6"><a aria-label="6"></a></span>
+<span id="cb20-7"><a aria-label="7"></a><span class="fu">## Another Section</span></span>
+<span id="cb20-8"><a aria-label="8"></a></span>
+<span id="cb20-9"><a aria-label="9"></a>{{&lt; include coding-practices/another-section.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Include files (e.g., <code>coding-practices/section-name.qmd</code>):</p>
 <ul>
 <li>Stored in a subdirectory matching the chapter name</li>
@@ -694,13 +812,13 @@
 <h3 id="including-external-code-files">Including External Code Files</h3>
 <p>When embedding raw source code from external files without executing them, the <a href="https://github.com/quarto-ext/include-code-files"><code>include-code-files</code></a> extension provides a filter to include code directly into fenced code blocks with syntax highlighting and line or snippet selection.</p>
 <p><strong>Installation:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a aria-label="1"></a><span class="ex">quarto</span> add quarto-ext/include-code-files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a aria-label="1"></a><span class="ex">quarto</span> add quarto-ext/include-code-files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Add the filter to your document or <code>_quarto.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb19-1"><a aria-label="1"></a><span class="fu">filters</span><span class="kw">:</span></span>
-<span id="cb19-2"><a aria-label="2"></a><span class="at">  </span><span class="kw">-</span><span class="at"> include-code-files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a aria-label="1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="at">  </span><span class="kw">-</span><span class="at"> include-code-files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Usage:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a aria-label="1"></a><span class="in">```{.r include="path/to/script.R"}</span></span>
-<span id="cb20-2"><a aria-label="2"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a aria-label="1"></a><span class="in">```{.r include="path/to/script.R"}</span></span>
+<span id="cb23-2"><a aria-label="2"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Key capabilities:</strong></p>
 <ul>
 <li>Embed external scripts directly without copy-pasting</li>
@@ -714,12 +832,12 @@
 <p>Mermaid diagrams are a powerful tool for creating flowcharts, sequence diagrams, state diagrams, and other visualizations directly in your Quarto documents using text-based syntax. While mermaid diagrams work well in HTML output, they have significant limitations when rendering to DOCX (Word) and PDF formats as of early 2026.</p>
 <h3 id="creating-mermaid-diagrams">Creating Mermaid Diagrams</h3>
 <p>Mermaid diagrams are created using fenced code blocks with the <code>mermaid</code> language tag:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a aria-label="1"></a><span class="in">```{mermaid}</span></span>
-<span id="cb21-2"><a aria-label="2"></a>flowchart LR</span>
-<span id="cb21-3"><a aria-label="3"></a>  A[Start] --&gt; B{Decision}</span>
-<span id="cb21-4"><a aria-label="4"></a>  B --&gt;|Yes| C[Result <span class="dv">1</span>]</span>
-<span id="cb21-5"><a aria-label="5"></a>  B --&gt;|No| D[Result <span class="dv">2</span>]</span>
-<span id="cb21-6"><a aria-label="6"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a aria-label="1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb24-2"><a aria-label="2"></a>flowchart LR</span>
+<span id="cb24-3"><a aria-label="3"></a>  A[Start] --&gt; B{Decision}</span>
+<span id="cb24-4"><a aria-label="4"></a>  B --&gt;|Yes| C[Result <span class="dv">1</span>]</span>
+<span id="cb24-5"><a aria-label="5"></a>  B --&gt;|No| D[Result <span class="dv">2</span>]</span>
+<span id="cb24-6"><a aria-label="6"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This creates a simple flowchart that renders beautifully in HTML output.</p>
 <h3 id="known-issues-with-docx-and-pdf-output">Known Issues with DOCX and PDF Output</h3>
 <p><strong>As of early 2026, rendering mermaid diagrams to DOCX or PDF formats in Quarto is unreliable and problematic.</strong> These issues are well-documented in the Quarto community and stem from the underlying tooling used to convert diagrams to images.</p>
@@ -752,24 +870,24 @@
 <li>Include the exported images in your Quarto document using standard markdown syntax</li>
 </ol>
 <p><strong>Example:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a aria-label="1"></a><span class="al">![Workflow diagram description](assets/images/workflow-diagram.png)</span>{#fig-workflow}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a aria-label="1"></a><span class="al">![Workflow diagram description](assets/images/workflow-diagram.png)</span>{#fig-workflow}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This approach guarantees compatibility with all output formats and gives you full control over image quality.</p>
 <h4 id="conditional-content-for-different-formats">2. Conditional Content for Different Formats</h4>
 <p>Use Quarto’s conditional content features to show different content based on output format:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a aria-label="1"></a>::: {.content-visible when-format="html"}</span>
-<span id="cb23-2"><a aria-label="2"></a><span class="in">```{mermaid}</span></span>
-<span id="cb23-3"><a aria-label="3"></a>flowchart LR</span>
-<span id="cb23-4"><a aria-label="4"></a>  A[Start] --&gt; B[End]</span>
-<span id="cb23-5"><a aria-label="5"></a><span class="in">```</span></span>
-<span id="cb23-6"><a aria-label="6"></a>:::</span>
-<span id="cb23-7"><a aria-label="7"></a></span>
-<span id="cb23-8"><a aria-label="8"></a>::: {.content-visible unless-format="html"}</span>
-<span id="cb23-9"><a aria-label="9"></a><span class="al">![Workflow diagram](assets/images/workflow-diagram.png)</span></span>
-<span id="cb23-10"><a aria-label="10"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a aria-label="1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb26-2"><a aria-label="2"></a><span class="in">```{mermaid}</span></span>
+<span id="cb26-3"><a aria-label="3"></a>flowchart LR</span>
+<span id="cb26-4"><a aria-label="4"></a>  A[Start] --&gt; B[End]</span>
+<span id="cb26-5"><a aria-label="5"></a><span class="in">```</span></span>
+<span id="cb26-6"><a aria-label="6"></a>:::</span>
+<span id="cb26-7"><a aria-label="7"></a></span>
+<span id="cb26-8"><a aria-label="8"></a>::: {.content-visible unless-format="html"}</span>
+<span id="cb26-9"><a aria-label="9"></a><span class="al">![Workflow diagram](assets/images/workflow-diagram.png)</span></span>
+<span id="cb26-10"><a aria-label="10"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This shows the live mermaid diagram in HTML output and a static image in DOCX/PDF outputs.</p>
 <h4 id="ensure-chromium-is-installed-partial-solution">3. Ensure Chromium is Installed (Partial Solution)</h4>
 <p>If you want to attempt rendering mermaid diagrams to DOCX, ensure you have Chrome or Edge installed. You can install Chromium via Quarto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a aria-label="1"></a><span class="ex">quarto</span> tools install chromium</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a aria-label="1"></a><span class="ex">quarto</span> tools install chromium</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>However, this does not guarantee successful rendering and may still result in hangs or failures.</p>
 <h4 id="prefer-html-output-when-possible">4. Prefer HTML Output When Possible</h4>
 <p>When creating documentation that includes mermaid diagrams, prefer HTML as your primary output format. HTML rendering of mermaid diagrams is fast, reliable, and produces high-quality interactive diagrams.</p>
@@ -799,7 +917,7 @@
 <p>When encountering issues with Quarto, the official <a href="https://quarto.org/docs/troubleshooting/">Quarto Troubleshooting Guide</a> provides comprehensive diagnostic tools and strategies. This section summarizes key troubleshooting approaches.</p>
 <h3 id="checking-your-setup">Checking Your Setup</h3>
 <p>Use <code>quarto check</code> to verify your installation and dependencies:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a aria-label="1"></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a aria-label="1"></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This command checks for:</p>
 <ul>
 <li>Quarto version and binary dependencies (Pandoc, Dart Sass, Deno, Typst)</li>
@@ -812,20 +930,20 @@
 <h3 id="diagnostic-tools">Diagnostic Tools</h3>
 <p><strong>Enable verbose logging</strong> to see detailed rendering information.</p>
 <p>On Unix-like systems (macOS, Linux):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_LOG_LEVEL</span><span class="op">=</span>DEBUG</span>
-<span id="cb26-2"><a aria-label="2"></a><span class="ex">quarto</span> render document.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On Windows PowerShell:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb27-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_LOG_LEVEL</span><span class="op">=</span><span class="st">"DEBUG"</span></span>
-<span id="cb27-2"><a aria-label="2"></a>quarto render document<span class="op">.</span><span class="fu">qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or pass at command line (all platforms):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a aria-label="1"></a><span class="ex">quarto</span> render document.qmd <span class="at">--log-level</span> debug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Get stack traces</strong> for better error messages.</p>
-<p>On Unix-like systems (macOS, Linux):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_PRINT_STACK</span><span class="op">=</span><span class="st">"true"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_LOG_LEVEL</span><span class="op">=</span>DEBUG</span>
 <span id="cb29-2"><a aria-label="2"></a><span class="ex">quarto</span> render document.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>On Windows PowerShell:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb30-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_PRINT_STACK</span><span class="op">=</span><span class="st">"true"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb30-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_LOG_LEVEL</span><span class="op">=</span><span class="st">"DEBUG"</span></span>
 <span id="cb30-2"><a aria-label="2"></a>quarto render document<span class="op">.</span><span class="fu">qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or pass at command line (all platforms):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a aria-label="1"></a><span class="ex">quarto</span> render document.qmd <span class="at">--log-level</span> debug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Get stack traces</strong> for better error messages.</p>
+<p>On Unix-like systems (macOS, Linux):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_PRINT_STACK</span><span class="op">=</span><span class="st">"true"</span></span>
+<span id="cb32-2"><a aria-label="2"></a><span class="ex">quarto</span> render document.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On Windows PowerShell:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb33-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_PRINT_STACK</span><span class="op">=</span><span class="st">"true"</span></span>
+<span id="cb33-2"><a aria-label="2"></a>quarto render document<span class="op">.</span><span class="fu">qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Inspect log files</strong> for diagnostic information. Log file locations:</p>
 <ul>
 <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\quarto\logs</code></li>
@@ -835,18 +953,22 @@
 <h3 id="common-issues">Common Issues</h3>
 <p><strong>Out-of-memory errors:</strong> When building large projects, increase memory allocation (example sets 8GB limit).</p>
 <p>On Unix-like systems (macOS, Linux):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_DENO_V8_OPTIONS</span><span class="op">=</span><span class="st">"--max-old-space-size=8192"</span></span>
-<span id="cb31-2"><a aria-label="2"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a aria-label="1"></a><span class="bu">export</span> <span class="va">QUARTO_DENO_V8_OPTIONS</span><span class="op">=</span><span class="st">"--max-old-space-size=8192"</span></span>
+<span id="cb34-2"><a aria-label="2"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>On Windows PowerShell:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb32-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_DENO_V8_OPTIONS</span><span class="op">=</span><span class="st">"--max-old-space-size=8192"</span></span>
-<span id="cb32-2"><a aria-label="2"></a>quarto render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb35-1"><a aria-label="1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_DENO_V8_OPTIONS</span><span class="op">=</span><span class="st">"--max-old-space-size=8192"</span></span>
+<span id="cb35-2"><a aria-label="2"></a>quarto render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>PDF rendering issues:</strong> If you encounter PDF rendering problems, ensure you have an up-to-date LaTeX installation, or install Quarto’s TinyTeX:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a aria-label="1"></a><span class="ex">quarto</span> install tinytex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a aria-label="1"></a><span class="ex">quarto</span> install tinytex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Images are missing from a scrollable slide:</strong> In <a href="https://quarto.org/docs/presentations/revealjs/">Reveal.js slides</a>, Quarto stretches an image to fill the slide when it is the only image there. On a slide with the <code>.scrollable</code> class, <a href="https://quarto.org/docs/presentations/revealjs/">the image may not appear</a>. Turn stretching off for the slide by adding <code>.nostretch</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb37-1"><a aria-label="1"></a><span class="fu">## Results {.scrollable .nostretch}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To turn it off for every slide, set <code>auto-stretch: false</code> under <code>format: revealjs:</code>, and add the <code>.r-stretch</code> class to each image that should fill its slide.</p>
+<p><strong>A Word file opens as “Document 1”:</strong> Word can show a message when someone opens a <code>.docx</code> file that Quarto made, and then open it as an unsaved copy named “Document 1”. Your collaborators would have to save the file again before they could keep comments or tracked changes. Before you share the file, open it in Word yourself. Use “Save As” to save it under the name you want, and send that saved file.</p>
 <p><strong>Environment conflicts:</strong> If Quarto finds the wrong R or Python installation, use <code>quarto check</code> output to verify which installation Quarto is using. For R, you can render a diagnostic document with <code>sessionInfo()</code> to compare Quarto’s environment with your interactive R session.</p>
 <p><strong>Search opens when you use the browser’s find or save:</strong> A Quarto website opens its search box on the keys in <code>keyboard-shortcut</code>, which default to <code>f</code>, <code>/</code> and <code>s</code>. Quarto’s script listens for the key being released and does not check for a modifier, so Ctrl-F or Cmd-F (find) and Ctrl-S or Cmd-S (save) open the search box as the key comes up, over the reader’s own find or save. Set the shortcut to a key that no browser command uses with a modifier, such as <code>/</code>, in <code>_quarto.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb34-1"><a aria-label="1"></a><span class="fu">website</span><span class="kw">:</span></span>
-<span id="cb34-2"><a aria-label="2"></a><span class="at">  </span><span class="fu">search</span><span class="kw">:</span></span>
-<span id="cb34-3"><a aria-label="3"></a><span class="at">    </span><span class="fu">keyboard-shortcut</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"/"</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb38-1"><a aria-label="1"></a><span class="fu">website</span><span class="kw">:</span></span>
+<span id="cb38-2"><a aria-label="2"></a><span class="at">  </span><span class="fu">search</span><span class="kw">:</span></span>
+<span id="cb38-3"><a aria-label="3"></a><span class="at">    </span><span class="fu">keyboard-shortcut</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"/"</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>Do:</strong> list in <code>keyboard-shortcut</code> only keys that no browser command uses with Ctrl or Cmd.</li>
 <li><strong>Don’t:</strong> leave the default, or add <code>f</code> or <code>s</code> back.</li>
@@ -874,7 +996,11 @@
 </ul>
 <h3 id="learning-resources">Learning Resources</h3>
 <ul>
+<li><a href="https://github.com/njtierney/qmd4sci">Quarto for Scientists</a> - Nicholas Tierney’s course, for people who know some R or Python but have not used Quarto</li>
 <li><a href="https://r4ds.hadley.nz/quarto.html">R for Data Science - Quarto Chapter</a> <span class="citation" data-cites="wickham2023r4ds">(<a href="#/sec-quarto-additional-resources" role="doc-biblioref" onclick="">Wickham et al. 2023</a>)</span> - excellent introduction to using Quarto with R</li>
+<li><a href="https://quarto-tpg.com/">Quarto: The Practical Guide</a> - a book in progress by Mine Cetinkaya-Rundel and Charlotte Wickham, for both new and experienced users</li>
+<li><a href="https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/">A Quarto tip a day</a> - 31 short tips from 2022 on citations, slides, websites, and code chunks</li>
+<li><a href="https://nmfs-opensci.github.io/quarto-amsmath/">Quarto for amsmath LaTeX users</a> - how to write and number complex equations so that they work in both HTML and PDF</li>
 <li><a href="https://pkg.yihui.org/litedown/book/">litedown: R Markdown Reimagined</a> - a book by Yihui Xie on <a href="https://pkg.yihui.org/litedown/"><code>{litedown}</code></a>, a lightweight R Markdown implementation aimed at simplicity and speed</li>
 <li><a href="https://d-morrison.github.io/rme/">Regression Models for Epidemiology</a> - example of a Quarto book with profiles for rendering chapters as slides</li>
 <li><a href="https://github.com/UCD-SERG/lab-manual">UCD-SERG Lab Manual Source</a> - a Quarto book whose source provides examples of:
@@ -896,6 +1022,7 @@
 <h3 id="extensions-and-tools">Extensions and Tools</h3>
 <ul>
 <li><a href="https://github.com/quarto-ext/include-code-files"><code>include-code-files</code></a> - Quarto filter extension to include external code files directly inside fenced code blocks with syntax highlighting and line slicing</li>
+<li><a href="https://quarto-webr.thecoatlessprofessor.com/"><code>quarto-webr</code></a> - community extension that lets readers edit and run R code in their browser, with no R server. Its site points to <code>quarto-live</code> as the official alternative.</li>
 </ul>
 <h3 id="development-roadmap-and-known-issues">Development Roadmap and Known Issues</h3>
 <p>The Quarto development team uses GitHub “epics” to track collections of related bugs and planned improvements. These are useful for staying informed about known limitations and upcoming features:</p>

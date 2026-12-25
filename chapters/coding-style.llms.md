@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:53 (PST)
+Last modified: 2026-12-24 19:54:47 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -48,12 +48,13 @@ Robert C. Martin’s *Clean Code* ([Martin 2008](#ref-martin2008cleancode)) prov
 
 ### 2.3 Comments
 
-- **Explain why, not what**: As detailed in [Section 11](#sec-comments), code should explain what it does through expressive naming and clear structure. Code written this way is called self-documenting. One technique, covered later on this page, is to [name each `if()` and `while()` condition before testing it](#sec-precompute-conditions). Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.
+- **Explain why, not what**: As detailed in [Section 11](#sec-comments), code should explain what it does through expressive naming and clear structure. Code written this way is called [self-documenting](https://en.wikipedia.org/wiki/Self-documenting_code). When you start to write a comment that summarizes a block of code, consider moving the block into a function whose name gives the same summary. Programmers disagree about how many comments code needs, and Wikipedia [summarizes the debate](https://en.wikipedia.org/wiki/Comment_(computer_programming)#Need_for_comments). One technique, covered later on this page, is to [name each `if()` and `while()` condition before testing it](#sec-precompute-conditions). Use comments to document the reasoning, statistical rationale, edge cases, or scientific domain decisions behind an implementation.
 - **Do not leave commented-out code**: Rely on version control (Git) to preserve historical code rather than leaving dead blocks in source files.
 
 ### 2.4 The Boy Scout Rule
 
 - **Leave the codebase cleaner than you found it**: When editing a script or chapter, make small improvements in stride—fix typos, improve a variable name, or break up a long expression. Over time, continuous incremental cleanup prevents code degradation.
+- **Pay off technical debt as you go**: [Technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) is Ward Cunningham’s metaphor for flaws inside code that make it harder to change. The extra time that each later change takes is the interest, and fixing the flaw pays off the principal. In an analysis, the debt is often a copied block, a path typed into a script, or a function with no tests. Clean up the code you are already changing, the way you clean a lab bench between steps instead of at the end of the month. Martin Fowler advises starting with the code that changes most often, and leaving alone poor code that nobody needs to change. When you take a shortcut on purpose, open an issue that says what it was and what would fix it.
 
 ### 2.5 Don’t Repeat Yourself (DRY)
 
@@ -250,7 +251,47 @@ For a `while()` loop, compute the named condition before the loop and recompute 
 
 The inline form above was a real bug, fixed in [`{serodynamics}` PR \#326](https://github.com/UCD-SERG/serodynamics/pull/326). `sum(lengths(x) == 1)` counts the strata that hold exactly one plot, so the single-plot branch ran whenever any stratum held one plot, not only when the whole result was one plot. Splitting the condition into named steps makes the author say what each step should mean (`n_plots`, then `single_plot`), which puts the comparison on its own line where a misplaced parenthesis is visible in review, and the named value can be inspected in a debugger before the branch runs.
 
-### 5.2 Prefer more, simpler steps over fewer, denser ones
+### 5.2 Replace nested `if_else()` calls
+
+The nested-call rule exempts expressions inside `mutate()`, but an `if_else()` inside another `if_else()` is still hard to read there. The reader has to match parentheses to see which value goes with which test. Use a [`{dplyr}`](https://dplyr.tidyverse.org/) function that lists the cases side by side:
+
+- `case_when()` when each case is a condition
+- `recode_values()` when each case is a value of one variable
+- `replace_values()` when only some values change and the rest stay as they are
+
+``` r
+# Avoid: nested calls
+survey |>
+  mutate(age_group = if_else(age < 5, "young child", if_else(age < 18, "older child", "adult")))
+
+# Good: one line for each condition
+survey |>
+  mutate(
+    age_group = case_when(
+      age < 5 ~ "young child",
+      age < 18 ~ "older child",
+      age >= 18 ~ "adult"
+    )
+  )
+
+# Good: one line for each value
+survey |>
+  mutate(
+    site_name = recode_values(
+      site,
+      "A" ~ "North",
+      "B" ~ "South"
+    )
+  )
+
+# Good: change one value and keep the others
+survey |>
+  mutate(site_name = replace_values(site_name, "Nroth" ~ "North"))
+```
+
+`recode_values()` and `replace_values()` need [`{dplyr}` 1.2.0](https://tidyverse.org/blog/2026/02/dplyr-1-2-0/) or later. In `case_when()` and `recode_values()`, a row that matches no case becomes `NA` unless you name another value. The argument is `.default` in `case_when()`, and `default` in `recode_values()`.
+
+### 5.3 Prefer more, simpler steps over fewer, denser ones
 
 The named-intermediate rule above operates within one expression. The same trade runs one level up, across a pipeline: given a choice, do less per step and take more steps.
 
@@ -260,7 +301,7 @@ The named-intermediate rule above operates within one expression. The same trade
 
 The gain is the same one named intermediates buy: each step is separately readable, separately testable, and separately replaceable, and a change lands in one step rather than in the middle of a compound one. Cost only shows up when a step is traversed enough times for the extra passes to matter — which is a claim to settle with performance benchmarking, not by assumption.
 
-### 5.3 Lambdas in map() and apply-family calls
+### 5.4 Lambdas in map() and apply-family calls
 
 The nested-definition rule applies to `purrr::map*()` / `pmap*()` / `lapply()`-family call sites too: do not wrap a named function in an anonymous function (lambda) just to fix constant arguments. Pass the mapped elements positionally and the constants through the mapping function’s `...`:
 
@@ -817,12 +858,22 @@ stringr::str_replace_all() # instead of gsub()
 # Date/time operations
 lubridate::NA_Date_        # instead of as.Date(NA)
 
+# Conditions and choices
+dplyr::if_else()           # instead of ifelse(), which drops the Date class
+rlang::arg_match()         # instead of match.arg(), which accepts partial matches
+
 # Variable labels
 labelled::set_variable_labels() # instead of attr(x, "label") <- ...
 
 # Session info
 sessioninfo::session_info() # instead of sessionInfo()
 ```
+
+The package authors keep longer lists, one for each kind of work:
+
+- [From base R to `{dplyr}`](https://dplyr.tidyverse.org/articles/base.html), for data frames
+- [From base R to `{stringr}`](https://stringr.tidyverse.org/articles/from-base.html), for text
+- [From base R to `{purrr}`](https://purrr.tidyverse.org/articles/base.html), for `lapply()` and related functions
 
 ### 16.1 Subsetting data frames
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:53 (PST)
+Last modified: 2026-12-24 19:54:47 (PST)
 
 ## 1 Introduction
 
@@ -446,7 +446,89 @@ knitr::kable(data)
 
 For complete details, see the [Quarto Cross-References documentation](https://quarto.org/docs/authoring/cross-references.html).
 
-### 6.2 Using Includes for Modular Content
+#### Write Captions in Quarto, Not in the Plot
+
+Put a figure’s caption in the `fig-cap` chunk option. Don’t put it in the plot itself, with `ggplot2::labs(title = )` for example. Text drawn inside a plot becomes part of the image, so readers of a web page cannot search for it or select it. A caption in `fig-cap` is ordinary text on the page. Quarto prints it next to the figure’s number when the chunk also has a label that starts with `fig-`. The same goes for tables, with `tbl-cap` and a `tbl-` label.
+
+- **Do:** write the caption in `fig-cap` or `tbl-cap`.
+- **Don’t:** repeat the caption as a title inside the plot.
+
+#### Linking Between Pages: Websites and Books
+
+Quarto books and Quarto websites handle links between pages differently.
+
+|  | Book | Website |
+|----|----|----|
+| `@sec-`, `@fig-` and `@tbl-` references to the same page | Work | Work |
+| `@sec-`, `@fig-` and `@tbl-` references to another page | Work, and include the chapter number | Do not work: the page shows `?@sec-label` |
+| How to link to another page | `@sec-label`, or a link | A link to the source file, such as `[Methods](methods.qmd#sec-label)` |
+
+Table 1: Links between pages in Quarto books and websites
+
+A website that refers to a section on another page still renders, so the mistake can go unnoticed. After you move a section to another page, look for the warning “Unable to resolve crossref” in the render output, or for `?@` on the pages.
+
+In a link, name the source file (`methods.qmd`) and not the output file (`methods.html`). In web pages and slides, Quarto changes it to the output page, and the link still works if you later turn the website into a book. In a website’s Word and PDF files, Quarto leaves the link as you wrote it, so it does not work there. If readers will use those files, link to the full web address instead.
+
+This site is a Quarto website, so its pages refer to each other with ordinary links.
+
+For more details, see the Quarto documentation on [links in websites](https://quarto.org/docs/websites/#linking) and [cross-references in books](https://quarto.org/docs/books/book-crossrefs.html).
+
+### 6.2 Citing Sources
+
+List your references in a BibTeX file, name that file in the `bibliography` option, and cite each source by its key. Quarto uses Pandoc’s citation syntax:
+
+| You write                     | An author-date style shows |
+|-------------------------------|----------------------------|
+| `[@smith2020]`                | (Smith 2020)               |
+| `[@smith2020; @lee2021]`      | (Smith 2020; Lee 2021)     |
+| `[see @smith2020, pp. 33-35]` | (see Smith 2020, 33–35)    |
+| `[-@smith2020]`               | \(2020\)                   |
+| `@smith2020`                  | Smith (2020)               |
+| `@smith2020 [p. 33]`          | Smith (2020, 33)           |
+
+Table 2: Pandoc citation syntax
+
+Use the form without brackets when the author is part of your sentence, and `[-@key]` when you have already named the author. For the full rules, see [Citation syntax](https://pandoc.org/MANUAL.html#citation-syntax) in the Pandoc manual.
+
+### 6.3 Sharing Options Across a Folder
+
+To give every document in one folder the same options, put them in a file called `_metadata.yml` in that folder. It takes the same options as a document’s YAML header. For example, this file folds the code on every page in `analyses/`:
+
+``` yaml
+# analyses/_metadata.yml
+format:
+  html:
+    code-fold: true
+```
+
+Quarto combines the options from three places: the project’s `_quarto.yml`, the folder’s `_metadata.yml`, and the document’s own header.
+
+- When two of them set the same option, the document wins over the folder, and the folder wins over the project.
+- Lists, such as `bibliography`, are joined and not replaced.
+
+For more details, see [Directory Metadata](https://quarto.org/docs/projects/quarto-projects.html#directory-metadata) in the Quarto documentation.
+
+### 6.4 Highlights and Word Comments
+
+Mark text for a co-author with a class in square brackets and braces:
+
+``` markdown
+[This sentence needs a source.]{.mark}
+```
+
+Quarto shows it highlighted in web pages, slides, Word, and PDF.
+
+When you render to Word, you can also attach a comment:
+
+``` markdown
+[Is this the final sample size?]{.comment-start id="1" author="Your Name"}We enrolled 120 people.[]{.comment-end id="1"}
+```
+
+The text in the first brackets is the comment, and the text between the two markers is what it is attached to. Give each comment its own `id`.
+
+Comments work only in Word. In every other format, the text of the comment appears in the body of the document, where anyone can read it. Remove your comments before you publish a web page, slides, or a PDF.
+
+### 6.5 Using Includes for Modular Content
 
 Quarto’s include feature allows you to decompose large documents into smaller, more manageable files. This is particularly useful for books and long documents.
 
@@ -493,7 +575,7 @@ Include files (e.g., `coding-practices/section-name.qmd`):
 
 For more details, see the [Quarto Includes documentation](https://quarto.org/docs/authoring/includes.html).
 
-### 6.3 Including External Code Files
+### 6.6 Including External Code Files
 
 When embedding raw source code from external files without executing them, the [`include-code-files`](https://github.com/quarto-ext/include-code-files) extension provides a filter to include code directly into fenced code blocks with syntax highlighting and line or snippet selection.
 
@@ -738,6 +820,16 @@ quarto render
 quarto install tinytex
 ```
 
+**Images are missing from a scrollable slide:** In [Reveal.js slides](https://quarto.org/docs/presentations/revealjs/), Quarto stretches an image to fill the slide when it is the only image there. On a slide with the `.scrollable` class, [the image may not appear](https://quarto.org/docs/presentations/revealjs/). Turn stretching off for the slide by adding `.nostretch`:
+
+``` markdown
+## Results {.scrollable .nostretch}
+```
+
+To turn it off for every slide, set `auto-stretch: false` under `format: revealjs:`, and add the `.r-stretch` class to each image that should fill its slide.
+
+**A Word file opens as “Document 1”:** Word can show a message when someone opens a `.docx` file that Quarto made, and then open it as an unsaved copy named “Document 1”. Your collaborators would have to save the file again before they could keep comments or tracked changes. Before you share the file, open it in Word yourself. Use “Save As” to save it under the name you want, and send that saved file.
+
 **Environment conflicts:** If Quarto finds the wrong R or Python installation, use `quarto check` output to verify which installation Quarto is using. For R, you can render a diagnostic document with `sessionInfo()` to compare Quarto’s environment with your interactive R session.
 
 **Search opens when you use the browser’s find or save:** A Quarto website opens its search box on the keys in `keyboard-shortcut`, which default to `f`, `/` and `s`. Quarto’s script listens for the key being released and does not check for a modifier, so Ctrl-F or Cmd-F (find) and Ctrl-S or Cmd-S (save) open the search box as the key comes up, over the reader’s own find or save. Set the shortcut to a key that no browser command uses with a modifier, such as `/`, in `_quarto.yml`:
@@ -776,7 +868,11 @@ When seeking help on the [Quarto issue tracker](https://github.com/quarto-dev/qu
 
 ### 9.2 Learning Resources
 
+- [Quarto for Scientists](https://github.com/njtierney/qmd4sci) - Nicholas Tierney’s course, for people who know some R or Python but have not used Quarto
 - [R for Data Science - Quarto Chapter](https://r4ds.hadley.nz/quarto.html) ([Wickham et al. 2023](#ref-wickham2023r4ds)) - excellent introduction to using Quarto with R
+- [Quarto: The Practical Guide](https://quarto-tpg.com/) - a book in progress by Mine Cetinkaya-Rundel and Charlotte Wickham, for both new and experienced users
+- [A Quarto tip a day](https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/) - 31 short tips from 2022 on citations, slides, websites, and code chunks
+- [Quarto for amsmath LaTeX users](https://nmfs-opensci.github.io/quarto-amsmath/) - how to write and number complex equations so that they work in both HTML and PDF
 - [litedown: R Markdown Reimagined](https://pkg.yihui.org/litedown/book/) - a book by Yihui Xie on [`{litedown}`](https://pkg.yihui.org/litedown/), a lightweight R Markdown implementation aimed at simplicity and speed
 - [Regression Models for Epidemiology](https://d-morrison.github.io/rme/) - example of a Quarto book with profiles for rendering chapters as slides
 - [UCD-SERG Lab Manual Source](https://github.com/UCD-SERG/lab-manual) - a Quarto book whose source provides examples of:
@@ -795,6 +891,7 @@ When seeking help on the [Quarto issue tracker](https://github.com/quarto-dev/qu
 ### 9.4 Extensions and Tools
 
 - [`include-code-files`](https://github.com/quarto-ext/include-code-files) - Quarto filter extension to include external code files directly inside fenced code blocks with syntax highlighting and line slicing
+- [`quarto-webr`](https://quarto-webr.thecoatlessprofessor.com/) - community extension that lets readers edit and run R code in their browser, with no R server. Its site points to `quarto-live` as the official alternative.
 
 ### 9.5 Development Roadmap and Known Issues
 
