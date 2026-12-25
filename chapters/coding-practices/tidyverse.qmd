@@ -149,7 +149,7 @@ time_length(visit_date - birth_date, "years") # 0.9993
 
 ## Base R to Tidyverse Translation
 
-The following list is not exhaustive,
+@tbl-base-to-tidyverse is not exhaustive,
 but is a compact overview to begin to translate Base R into something better:
 
 ::: {#tbl-base-to-tidyverse}
