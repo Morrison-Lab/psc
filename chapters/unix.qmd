@@ -32,10 +32,6 @@ On the computer, there is a desktop with two folders, `folder1` and `folder2`, a
 
 {{< include unix/terminal-emulators.qmd >}}
 
-## Keyboard shortcuts {#sec-keyboard-shortcuts}
-
-{{< include unix/_keyboard-shortcuts.qmd >}}
-
 ## Syntax for both Mac/Windows {#sec-syntax-for-both-macwindows}
 When typing in directories or file names, quotes are necessary if the name includes spaces.
 

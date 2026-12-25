@@ -43,7 +43,8 @@ but the principles carry over to other languages.
   and [continuous integration](chapters/continuous-integration.qmd).
 
 - **Tools**:
-  [the Unix command line](chapters/unix.qmd)
+  [the Unix command line](chapters/unix.qmd),
+  [keyboard shortcuts](chapters/keyboard-shortcuts.qmd),
   and [Quarto](chapters/quarto.qmd).
 
 - **Resources**:

@@ -1,4 +1,21 @@
-### Files and windows
+---
+title: "Keyboard Shortcuts"
+format:
+  html: default
+  revealjs:
+    output-file: keyboard-shortcuts-slides.html
+  pdf:
+    output-file: keyboard-shortcuts-handout.pdf
+  docx:
+    output-file: keyboard-shortcuts.docx
+---
+
+[]{#sec-keyboard-shortcuts}
+
+This page lists shortcuts that save time in everyday computing work,
+with a link to the full list for each program.
+
+## Files and windows
 
 On a Mac:
 
@@ -23,9 +40,9 @@ Apple and Microsoft each publish a longer list:
 [Mac keyboard shortcuts](https://support.apple.com/en-us/102650)
 and [Windows keyboard shortcuts](https://support.microsoft.com/en-us/help/12445/windows-keyboard-shortcuts).
 
-### The command line
+## The command line
 
-These work in Bash, including Git Bash on Windows:
+These shortcuts work in Bash, including Git Bash on Windows:
 
 - **Complete a command or file name:** press `Tab`.
 - **Search your earlier commands:** press `Ctrl + R`, then type part of the command.
@@ -36,7 +53,7 @@ The Bash manual lists more, under
 [Commands For Moving](https://www.gnu.org/software/bash/manual/html_node/Commands-For-Moving.html)
 and [Commands For Manipulating The History](https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html).
 
-### RStudio
+## RStudio
 
 For each shortcut, the Windows and Linux keys come first, then the Mac keys:
 
@@ -49,6 +66,6 @@ For each shortcut, the Windows and Linux keys come first, then the Mac keys:
 - **Comment or uncomment lines:** `Ctrl + Shift + C`, or `Shift + Command + C`
 - **Restart R:** `Ctrl + Shift + F10`, or `Shift + Command + 0`
 
-These come from the [RStudio shortcut reference](https://docs.posit.co/ide/user/ide/reference/shortcuts.html).
+These shortcuts come from the [RStudio shortcut reference](https://docs.posit.co/ide/user/ide/reference/shortcuts.html).
 See also the [Automated Tools for Style and Project Workflow](coding-style.qmd#sec-style-auto-style) section
 for the code styling shortcuts.
