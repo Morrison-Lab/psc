@@ -224,12 +224,12 @@ seeded_draw <- function() {
 }
 
 seeded_draw()
-#> [1] -0.6264538
 seeded_draw()
-#> [1] -0.6264538
-draw() # not seeded, so your value will differ
-#> [1] -0.4122728
+draw()
 ```
 
-The seed also applies to every function called from the one that sets it,
-as `draw()` shows.
+The two calls to `seeded_draw()` return the same number.
+The seed reaches `draw()` there,
+because it applies to every function called from the one that sets it.
+The last line calls `draw()` directly,
+so it is not seeded and returns a new number each time.
