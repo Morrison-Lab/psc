@@ -52,14 +52,14 @@ so this page points to those lists rather than repeating them:
   draws CONSORT diagrams,
   which show how many trial participants were screened, assigned, and analyzed
 - [`{qs2}`](https://github.com/qsbase/qs2) -
-  saves and reads R objects faster than `saveRDS()` and `readRDS()`;
-  it replaces the deprecated `{qs}` package and cannot read `{qs}` files
+  a faster alternative to `saveRDS()` and `readRDS()` for saving and reading R objects.
+  It replaces the deprecated `{qs}` package and cannot read `{qs}` files.
 - [`{beepr}`](https://github.com/rasmusab/beepr) -
-  plays a sound when you call `beep()`;
-  put it after a long computation to hear when the computation ends
+  plays a sound when you call `beep()`,
+  so a call after a long computation tells you when the computation ends
 - [`{genzplyr}`](https://github.com/hadley/genzplyr) -
-  Hadley Wickham's joke version of `{dplyr}` with slang verb names;
-  for fun, not for project code
+  Hadley Wickham's joke version of `{dplyr}` with slang verb names,
+  not meant for project code
 - [ArData manuals and books](https://www.ardata.fr/en/) -
   ArData's guides to the R packages it develops:
 

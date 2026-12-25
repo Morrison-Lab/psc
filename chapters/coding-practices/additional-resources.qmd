@@ -8,8 +8,7 @@
 - [Building reproducible analytical pipelines with R](https://raps-with-r.dev/) - project-level reproducibility in R
 - [Posit Recipes](https://posit.cloud/learn/recipes) - short, task-focused R code snippets
 - [The Tidyverse Cookbook](https://rstudio-education.github.io/tidyverse-cookbook/) (edited by Garrett Grolemund) -
-  tidyverse code recipes, each for one common task;
-  dated 2020, so it lacks newer functions
+  tidyverse code recipes from 2020, each for one common task
 - [Reproducible Medical Research with R](https://bookdown.org/pdr_higgins/rmrwr/) (Peter Higgins) -
   a self-teaching book for clinicians and other health researchers
 - [R Workflow](https://hbiostat.org/rflow/) (Frank Harrell) -
@@ -22,11 +21,13 @@
 - [Data Analysis with R Programming](https://www.coursera.org/learn/data-analysis-r) -
   an introductory Coursera course, part of the Google Data Analytics certificate
 - [Notes for people teaching R for Data Science](https://github.com/rstudio-education/r4ds-instructors) -
-  learning objectives and key points for each chapter;
-  a draft, written for the book's first edition
+  draft learning objectives and key points for each chapter of the book's first edition
 
-To learn R without the tidyverse
-(see [A Skeptical View](coding-practices.qmd#sec-tidyverse-skeptic) for why some people prefer to):
+#### Learning base R first
+
+Norm Matloff argues for starting with base R
+(see the [A Skeptical View](coding-practices.qmd#sec-tidyverse-skeptic) section).
+The following resources take that approach:
 
 - [Getting Started in R: Tinyverse](https://eddelbuettel.github.io/gsir-te/Getting-Started-in-R-2e.pdf)
   (Saghir Bashir and Dirk Eddelbuettel) -
@@ -37,21 +38,7 @@ To learn R without the tidyverse
   a book in progress for a university course,
   on base R vectors, subsetting, control flow, and iteration
 
-### Learning Python
-
-- [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time
-  and draws each variable and object in memory;
-  it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
-- [Python for Data Analysis](https://wesmckinney.com/book/) (Wes McKinney) -
-  the third edition, free to read online,
-  on NumPy, pandas, and preparing data for analysis
-- [CodingBat](https://codingbat.com/python) (Nick Parlante) -
-  short practice problems in Python and Java that run in the browser and give immediate feedback;
-  they teach general programming, not data analysis
-- [Research software development modules](https://kyleniemeyer.github.io/research-software-dev-modules/) -
-  how to package, test, document, and cite research software written in Python
-
-### Coming to R from SAS or Stata
+#### Coming to R from SAS or Stata
 
 - [The sassy system](https://r-sassy.org/) - packages that bring familiar SAS concepts to R;
   its [`{procs}`](https://cran.r-project.org/package=procs) package
@@ -67,6 +54,20 @@ To learn R without the tidyverse
 - [Translating Stata to R](https://stata2r.github.io/) -
   Stata commands beside their R equivalents,
   with `{data.table}` for managing data and [`{fixest}`](https://lrberge.github.io/fixest/) for regression
+
+### Learning Python
+
+- [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time
+  and draws each variable and object in memory;
+  it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
+- [Python for Data Analysis](https://wesmckinney.com/book/) (Wes McKinney) -
+  the third edition, free to read online,
+  on NumPy, pandas, and preparing data for analysis
+- [CodingBat](https://codingbat.com/python) (Nick Parlante) -
+  short practice problems in Python and Java that run in the browser and give immediate feedback.
+  They teach general programming, not data analysis.
+- [Research software development modules](https://kyleniemeyer.github.io/research-software-dev-modules/) -
+  how to package, test, document, and cite research software written in Python
 
 ### General R Programming
 
@@ -108,9 +109,7 @@ To learn R without the tidyverse
   [CRAN Cookbook](https://contributor.r-project.org/cran-cookbook/) - preparing a CRAN submission
   (see also [Code Publication](code-publication.qmd))
 - [CRAN incoming dashboard](https://r-hub.github.io/cransays/index.html) -
-  after you submit a package,
-  shows which stage of CRAN's review queue it is in;
-  updated every hour
+  an hourly view of which stage of CRAN's review queue each submitted package is in
 - [Contributing to R](https://contributor.r-project.org/) - getting involved with base R itself
 
 ### Shiny Development
