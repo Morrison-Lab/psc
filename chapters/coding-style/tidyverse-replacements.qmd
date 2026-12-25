@@ -74,7 +74,8 @@ Set `relationship` in every join that adds columns:
 
 It says how many rows you expect to match on each side.
 When you join data frames,
-[`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error if the data disagree:
+[`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error
+if the tables disagree:
 
 ```r
 # Each participant has many visits, and each visit has one participant
@@ -89,7 +90,8 @@ visits |>
 Suppose a participant is listed twice in `participants` by mistake.
 Without `relationship`, the join copies that participant's visits,
 and every later count and model includes the copies.
-`{dplyr}` warns only if that participant has two or more visits,
+`{dplyr}` warns only
+if that participant has two or more visits,
 because rows then repeat on both sides (a many-to-many match).
 With one visit, the join gives no warning.
 With `relationship = "many-to-one"`, the join fails right away.
@@ -109,7 +111,8 @@ Two kinds of tables do not support the check:
 - Joins of [`{dtplyr}`](https://dtplyr.tidyverse.org/) tables ignore `relationship` without a message.
 
 For both kinds, leave `relationship` out
-and check for repeated keys with `dplyr::count()` before you join.
+and check for repeated keys with `dplyr::count()`
+before you join.
 
 `lms::join_relationship_linter()` flags a join that does not set `relationship`.
 It is off by default while existing code is swept.
