@@ -321,7 +321,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 14:27:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 14:34:45 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -361,7 +361,7 @@
 <span id="cb1-7"><a aria-label="7"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> weight <span class="sc">~</span> age, <span class="at">data =</span> visits)</span>
 <span id="cb1-8"><a aria-label="8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="def-target" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Target)</strong></span> A <strong>target</strong> is one step of a <code>{targets}</code> pipeline. It has a name and a command, which is the R code that computes its value. <!-- def-prose-ok: a target is a unit of software, with no mathematical form --></p>
+<p><span class="theorem-title"><strong>Definition 1 (Target)</strong></span> A <strong>target</strong> is one step of a <code>{targets}</code> pipeline. It has a name and a command, which is the R code that computes its value. <!-- def-prose-ok: a target is a unit of software, with no mathematical form --> <!-- wiktionary-link: allow: this sense belongs to the targets package, and the dictionary does not list it --></p>
 </div>
 <div id="exm-targets-file" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A pipeline with four targets)</strong></span> &nbsp;</p>
@@ -442,7 +442,7 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
 <ul>
 <li><strong>Write each step as a function.</strong> Short commands that call named functions keep <code>_targets.R</code> readable, and you can <a href="../chapters/coding-practices.html#sec-r-testing">test the functions</a> on their own.</li>
 <li><strong>Declare every input file with <code>format = "file"</code>.</strong> Without it, <code>{targets}</code> tracks the text of the path and not the contents of the file, so new data would not trigger a new run.</li>
-<li><strong>Return a value instead of changing something.</strong> A <a href="#/def-target">target</a> is the value that its command returns. If the command writes a file, return the file’s path and use <code>format = "file"</code>.</li>
+<li><strong>Return a value instead of changing something.</strong> <code>{targets}</code> saves the value that the <a href="#/def-target">target</a>’s command returns. If the command writes a file, return the file’s path and use <code>format = "file"</code>.</li>
 <li><strong>Record your package versions separately.</strong> By default, <code>{targets}</code> does not rerun a step because a package was updated. Use a tool such as <code>{renv}</code> (see the chapter on <a href="../chapters/reproducible-environments.html">reproducible environments</a>). After a major update, run <code>tar_invalidate(everything())</code> and then <code>tar_make()</code> to rerun every step.</li>
 <li><strong>Do not commit the <code>_targets/</code> folder.</strong> It holds the saved results, which can be large and can contain private data. <code>{targets}</code> puts a <code>.gitignore</code> file there that ignores everything except one metadata file, <code>_targets/meta/meta</code>, which you can commit or leave out.</li>
 </ul>
@@ -477,9 +477,9 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
 
 <p>Other packages build on <code>{targets}</code>. Its author lists them on the <a href="https://wlandau.github.io/targetopia/packages.html">R Targetopia</a> site. Three to start with:</p>
 <ul>
-<li><a href="https://docs.ropensci.org/tarchetypes/"><code>{tarchetypes}</code></a> - shortcuts for common patterns, such as rendering a Quarto report as a <a href="#/def-target">target</a> or repeating a simulation</li>
-<li><a href="https://docs.ropensci.org/stantargets/"><code>{stantargets}</code></a> - pipelines for Bayesian analyses with Stan</li>
-<li><a href="https://docs.ropensci.org/geotargets/"><code>{geotargets}</code></a> - support for geospatial data</li>
+<li><a href="https://docs.ropensci.org/tarchetypes/"><code>{tarchetypes}</code></a> — shortcuts for common patterns, such as rendering a Quarto report as a <a href="#/def-target">target</a> or repeating a simulation</li>
+<li><a href="https://docs.ropensci.org/stantargets/"><code>{stantargets}</code></a> — pipelines for Bayesian analyses with Stan</li>
+<li><a href="https://docs.ropensci.org/geotargets/"><code>{geotargets}</code></a> — support for geospatial data</li>
 </ul>
 
 

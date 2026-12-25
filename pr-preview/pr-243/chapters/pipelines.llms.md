@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 14:27:01 (PST)
+Last modified: 2026-12-25 14:34:45 (PST)
 
 # 1 Benefits of a pipeline tool
 
@@ -93,7 +93,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
 
 - **Write each step as a function.** Short commands that call named functions keep `_targets.R` readable, and you can [test the functions](../chapters/coding-practices.llms.md#sec-r-testing) on their own.
 - **Declare every input file with `format = "file"`.** Without it, `{targets}` tracks the text of the path and not the contents of the file, so new data would not trigger a new run.
-- **Return a value instead of changing something.** A [target](#def-target) is the value that its command returns. If the command writes a file, return the file’s path and use `format = "file"`.
+- **Return a value instead of changing something.** `{targets}` saves the value that the [target](#def-target)’s command returns. If the command writes a file, return the file’s path and use `format = "file"`.
 - **Record your package versions separately.** By default, `{targets}` does not rerun a step because a package was updated. Use a tool such as `{renv}` (see the chapter on [reproducible environments](../chapters/reproducible-environments.llms.md)). After a major update, run `tar_invalidate(everything())` and then `tar_make()` to rerun every step.
 - **Do not commit the `_targets/` folder.** It holds the saved results, which can be large and can contain private data. `{targets}` puts a `.gitignore` file there that ignores everything except one metadata file, `_targets/meta/meta`, which you can commit or leave out.
 
@@ -122,8 +122,8 @@ To send targets to a computing cluster, use a controller from [`{crew.cluster}`]
 
 Other packages build on `{targets}`. Its author lists them on the [R Targetopia](https://wlandau.github.io/targetopia/packages.html) site. Three to start with:
 
-- [`{tarchetypes}`](https://docs.ropensci.org/tarchetypes/) - shortcuts for common patterns, such as rendering a Quarto report as a [target](#def-target) or repeating a simulation
-- [`{stantargets}`](https://docs.ropensci.org/stantargets/) - pipelines for Bayesian analyses with Stan
-- [`{geotargets}`](https://docs.ropensci.org/geotargets/) - support for geospatial data
+- [`{tarchetypes}`](https://docs.ropensci.org/tarchetypes/) — shortcuts for common patterns, such as rendering a Quarto report as a [target](#def-target) or repeating a simulation
+- [`{stantargets}`](https://docs.ropensci.org/stantargets/) — pipelines for Bayesian analyses with Stan
+- [`{geotargets}`](https://docs.ropensci.org/geotargets/) — support for geospatial data
 
 Back to top
