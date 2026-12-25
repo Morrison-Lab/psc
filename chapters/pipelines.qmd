@@ -59,6 +59,7 @@ A **target** is one step of a `{targets}` pipeline.
 It has a name and a command,
 which is the R code that computes its value.
 <!-- def-prose-ok: a target is a unit of software, with no mathematical form -->
+<!-- wiktionary-link: allow: this sense belongs to the targets package, and the dictionary does not list it -->
 
 :::
 
@@ -131,7 +132,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   Without it, `{targets}` tracks the text of the path and not the contents of the file,
   so new data would not trigger a new run.
 - **Return a value instead of changing something.**
-  A [target](#def-target) is the value that its command returns.
+  `{targets}` saves the value that the [target](#def-target)'s command returns.
   If the command writes a file,
   return the file's path and use `format = "file"`.
 - **Record your package versions separately.**
@@ -177,10 +178,10 @@ Other packages build on `{targets}`.
 Its author lists them on the [R Targetopia](https://wlandau.github.io/targetopia/packages.html) site.
 Three to start with:
 
-- [`{tarchetypes}`](https://docs.ropensci.org/tarchetypes/) -
+- [`{tarchetypes}`](https://docs.ropensci.org/tarchetypes/) ---
   shortcuts for common patterns,
   such as rendering a Quarto report as a [target](#def-target) or repeating a simulation
-- [`{stantargets}`](https://docs.ropensci.org/stantargets/) -
+- [`{stantargets}`](https://docs.ropensci.org/stantargets/) ---
   pipelines for Bayesian analyses with Stan
-- [`{geotargets}`](https://docs.ropensci.org/geotargets/) -
+- [`{geotargets}`](https://docs.ropensci.org/geotargets/) ---
   support for geospatial data
