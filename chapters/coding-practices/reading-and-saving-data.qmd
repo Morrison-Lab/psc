@@ -37,7 +37,7 @@ Packages are the one place where the `.rda` format is the normal choice.
 Data that only the package's own functions use goes in `R/sysdata.rda`,
 which `usethis::use_data(internal = TRUE)` creates.
 
-The `data/` folder has one benefit and two costs:
+The `data/` folder has one advantage and two drawbacks:
 
 - `devtools::load_all()` makes the datasets available without any further code.
 - For the same reason, a script never shows where the data came from,
