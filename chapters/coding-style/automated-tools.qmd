@@ -16,10 +16,6 @@
 
 {{< include /chapters/coding-style/_jarl-summary.qmd >}}
 
-### Fonts with Ligatures {#sec-font-ligatures}
-
-{{< include /chapters/coding-style/_font-ligatures.qmd >}}
-
 ### Linting Changed Files vs. the Whole Project in CI
 
 {{< include /chapters/coding-style/_lint-changed-files-in-ci.qmd >}} 

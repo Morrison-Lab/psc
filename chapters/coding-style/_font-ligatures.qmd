@@ -1,5 +1,5 @@
 Some coding fonts draw operators of two or more characters as one symbol.
-For example, `<=` can look like a single "less than or equal to" sign, and `->` like an arrow.
+For example, `<=` can look like a single "less than or equal to" sign, and `->` can look like an arrow.
 These combined symbols are called ligatures.
 They change only what you see on screen:
 the file still holds the original characters,
@@ -17,5 +17,7 @@ Then turn it on in your editor:
   ([VS Code instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions)).
 
 Ligatures are a matter of taste, so use them only if they help you.
-Turn them off when you teach or share your screen,
-because beginners need to see which keys to type.
+When you teach or share your screen,
+turn them off, because beginners need to see which keys to type.
+In VS Code, set `editor.fontLigatures` to `false`.
+In RStudio, choose a font without ligatures.
