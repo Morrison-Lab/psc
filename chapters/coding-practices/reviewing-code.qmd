@@ -19,12 +19,13 @@ Code review serves several vital purposes:
 
 A reviewer works toward four goals:
 
-- **Verify** that the code does what it should.
+- Verify that the code does what it should.
   Verification is the immediate goal.
-- **Clarify** the code, so that the next reader understands it.
-- **Simplify** the code, so that there is less to check and maintain.
-- **Learn** from each other.
-  Learning pays off more slowly, but it matters as much as the other three.
+- Clarify the code, so that the next reader understands it.
+- Simplify the code, so that there is less to check and maintain.
+- Learn from each other.
+  Learning pays off more slowly,
+  but it matters as much as the other three.
 
 The goals support one another.
 Clear, simple code is easier to verify now, and easier to change and check again later.
