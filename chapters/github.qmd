@@ -20,6 +20,12 @@ format:
 - If you are already familiar with Git, you can reference the summary at the end of [Section B](https://sp19.datastructur.es/materials/guides/using-git#b-local-repositories-narrative-introduction).
 - If you have made a mistake in Git, you can refer to On undoing, fixing, or removing commits in git [@gitfixum] to undo, fix, or remove commits in git.
 - For hands-on Git practice, see the [UC Davis DataLab Git Sandbox](https://github.com/ucdavisdatalab/sandbox_git) - a collaborative repository for learning Git workflows.
+- To see what branching and merging commands do, try [Learn Git Branching](https://learngitbranching.js.org/),
+  a set of interactive exercises that draw the commit history as you type.
+- Git opens a text editor
+  when it needs a message from you.
+  To choose which one, use the [table of editor commands](https://swcarpentry.github.io/git-novice/02-setup.html) in Software Carpentry's Git lesson.
+- To use one repository inside another, see the [Git Submodules](coding-practices.qmd#sec-git-submodules) section.
 
 ## GitHub Education and Copilot Access {#sec-github-education}
 
@@ -121,6 +127,16 @@ and GitHub-specific platform features.
 ## How often should I commit? {#sec-how-often-should-i-commit}
 
 It is good practice to commit every 15 minutes, or every time you make a significant change. It is better to commit more rather than less.
+
+- **When in doubt, commit.**
+  A commit is a point you can return to.
+- **Make each commit one change that you can describe in one line.**
+  If the message needs the word "and", consider making two commits.
+- **Push your branch at least once a day.**
+  A commit that you have not pushed exists only on your computer.
+  If you are building up one commit with the
+  [Repeated Amend workflow](#sec-repeated-amend-workflow),
+  push when that commit is finished.
 
 ## Repeated Amend Workflow {#sec-repeated-amend-workflow}
 

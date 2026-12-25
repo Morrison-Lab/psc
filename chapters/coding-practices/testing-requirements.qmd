@@ -134,10 +134,47 @@ against unnoticed drift.
 The [`{testthat}` snapshotting vignette](https://testthat.r-lib.org/articles/snapshotting.html)
 covers the workflow --- recording, reviewing, and accepting snapshots ---
 in more depth.
+Indrajeet Patil's slides, [Introduction to Snapshot Testing in R](https://www.indrapatil.com/intro-to-snapshot-testing/),
+show examples for text output, plots, and Shiny apps.
+
+### Testing Plots {#sec-testing-plots}
+
+To test a function that draws a plot, use `expect_doppelganger()` from
+[`{vdiffr}`](https://vdiffr.r-lib.org/).
+The first run saves the plot as an SVG file.
+Commit that file,
+which is under `tests/testthat/_snaps/`,
+so that continuous integration has something to compare with.
+Later runs fail if the plot has changed:
+
+```r
+test_that("plot_incidence draws one line per age group", {
+  vdiffr::expect_doppelganger(
+    title = "incidence by age group",
+    fig = plot_incidence(example_data)
+  )
+})
+```
+
+- Give each plot its own `title`,
+  because the title becomes the file name.
+- For a base R plot, pass a function: `fig = function() plot(1:3)`.
+- [Set a seed](#sec-local-seed) first
+  if the plot uses random numbers,
+  such as jittered points.
+- Look at the old and new plots with `testthat::snapshot_review()`
+  before you accept a change.
+- By default, a changed plot fails the test on your computer and in continuous integration,
+  but not on CRAN.
+
+A plot test tells you that the picture changed,
+not that the numbers are right.
+Test the function that prepares the plot's data separately.
+See the [`expect_doppelganger()` reference](https://vdiffr.r-lib.org/reference/expect_doppelganger.html) for the other options.
 
 ### Testing Best Practices {#sec-testing-best-practices}
 
-- **Seed randomness**: Use `withr::local_seed()` for reproducible tests
+- **Seed randomness**: Use `withr::local_seed()` for reproducible tests (see @sec-local-seed)
 - **Use small test cases**: Keep tests fast
 - **Test edge cases**: Missing values, empty inputs, boundary conditions
 - **Test errors**: Verify functions fail appropriately with invalid input
@@ -170,3 +207,29 @@ test_that("prep_study_data handles edge cases", {
   expect_true(all(!is.na(result$value)))
 })
 ```
+
+### Setting a Seed Inside a Function {#sec-local-seed}
+
+`set.seed()` changes the random numbers for the rest of the session,
+so calling it inside a function or a test affects code that runs afterwards.
+`withr::local_seed()` sets the seed
+only until the function or test ends,
+and then puts the earlier random number state back:
+
+```r
+draw <- function() rnorm(1)
+seeded_draw <- function() {
+  withr::local_seed(1)
+  draw()
+}
+
+seeded_draw()
+seeded_draw()
+draw()
+```
+
+The two calls to `seeded_draw()` return the same number.
+The seed reaches `draw()` there,
+because it applies to every function called from the one that sets it.
+The last line calls `draw()` directly,
+so it is not seeded and returns a new number each time.
