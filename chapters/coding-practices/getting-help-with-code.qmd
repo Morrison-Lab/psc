@@ -21,7 +21,7 @@ which versions of R and of each package you use.
 `reprex::reprex(session_info = TRUE)` adds them at the end of the example.
 Read the result before you post it in public,
 because it lists the folders where your packages are installed,
-and those often contain your username.
+and a folder name often contains your username.
 
 To add session information by default,
 open your personal `.Rprofile` with `usethis::edit_r_profile()`,
