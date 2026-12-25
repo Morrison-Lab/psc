@@ -108,10 +108,51 @@ extending and improving on R's existing support for them.
 Key functions include `ymd()`, `mdy()`, `dmy()` for parsing dates,
 and `year()`, `month()`, `day()` for extracting components.
 
+State the units whenever you subtract two times.
+R picks the units of the result from its size,
+so the same line of code can return minutes for one pair of times and hours for another:
+
+```r
+start <- ymd_hms("2024-01-01 08:00:00")
+ymd_hms("2024-01-01 08:45:00") - start # 45 mins
+ymd_hms("2024-01-01 14:00:00") - start # 6 hours
+
+# Choose the units with difftime()
+end <- ymd_hms("2024-01-01 14:00:00")
+elapsed <- difftime(end, start, units = "hours")
+
+# Change the units later
+units(elapsed) <- "mins" # 360 mins
+
+# as.numeric() drops the units, so name them there too
+as.numeric(elapsed, units = "hours") # 6
+```
+
+`difftime()` has no months or years,
+because their lengths vary.
+
+To compute an age or another length in years,
+use [`time_length()`](https://lubridate.tidyverse.org/reference/time_length.html) on an interval,
+which follows the calendar.
+Do not use it on a difference between two dates.
+A difference is a number of days,
+and `time_length()` divides that number by 365.25,
+so a child can appear to be a year too young on a birthday
+once you round the age down:
+
+```r
+birth_date <- ymd("2018-03-15")
+visit_date <- ymd("2019-03-15")
+time_length(interval(birth_date, visit_date), "years") # 1
+time_length(visit_date - birth_date, "years") # 0.9993
+```
+
 ## Base R to Tidyverse Translation
 
-The following list is not exhaustive,
+@tbl-base-to-tidyverse is not exhaustive,
 but is a compact overview to begin to translate Base R into something better:
+
+::: {#tbl-base-to-tidyverse}
 
 Base R | Better Style, Performance, and Utility
 --- | ---
@@ -136,9 +177,13 @@ _|_
 `ifelse(test_expression, yes, no)`| `if_else(condition, true, false)`
 Nested: `ifelse(test_expression1, yes1, ifelse(test_expression2, yes2, ifelse(test_expression3, yes3, no)))` | `case_when(test_expression1 ~ yes1,  test_expression2 ~ yes2, test_expression3 ~ yes3, TRUE ~ no)`
 `proc.time()` | `tictoc::tic()` and `tictoc::toc()`
+`match.arg()` | `rlang::arg_match()`
 `stopifnot()` | `assertthat::assert_that()` or `assertthat::see_if()` or `assertthat::validate_that()`
 _|_
 `sessionInfo()` | `sessioninfo::session_info()`
+
+Base R functions and their Tidyverse or other replacements
+:::
 
 For a more extensive set of syntactical translations to Tidyverse,
 you can check out [this document](https://tavareshugo.github.io/data_carpentry_extras/base-r_tidyverse_equivalents/base-r_tidyverse_equivalents.html).

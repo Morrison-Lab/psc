@@ -117,17 +117,37 @@ The `@inheritDotParams` tag:
 1. **Always document what receives the dots**: Use `@inheritDotParams` when passing to a specific function,
 or clearly describe where the arguments go
 2. **Exclude irrelevant parameters**: Use the `-param_name` syntax to exclude parameters that don't apply
-3. **Validate unexpected arguments**: Consider using the [`{ellipsis}`](https://ellipsis.r-lib.org/) package to catch misspelled argument names:
+3. <!-- no-figure: ellipsis is a package name here, not a shape --> **Validate unexpected arguments**: Use [`rlang::check_dots_used()`](https://rlang.r-lib.org/reference/check_dots_used.html) to catch misspelled argument names
+   ([`{rlang}`](https://rlang.r-lib.org/) replaces the older [`{ellipsis}`](https://ellipsis.r-lib.org/) package):
 
    ```r
-   my_function <- function(x, y, ...) {
-     ellipsis::check_dots_used()
-     # function code
+   my_mean <- function(x, ...) {
+     rlang::check_dots_used()
+     mean(x, ...)
    }
+
+   my_mean(c(1, NA), na.rm = TRUE)
+   my_mean(c(1, NA), na.rmm = TRUE) # an error: nothing used `na.rmm`
    ```
+
+   Without the check,
+   the misspelled call returns `NA` and says nothing about the typing error.
 
 4. **Consider alternatives**: If you're only passing a few specific arguments,
 it may be clearer to list them explicitly rather than using `...`
+5. **Name only the arguments your function works with**:
+   Name an argument
+   when your function reads it, changes it, or gives it a different default.
+   Leave an argument in `...`
+   when your function only hands it to the inner function.
+   A named copy has its own default and its own description,
+   and either one can come to disagree with the inner function's.
+6. **Validate an argument in the function that uses it**: The inner function knows which values it accepts.
+   A second check in the wrapper repeats the rule,
+   and it goes out of date when the inner function changes.
+   Check early in the wrapper
+   only when slow work comes before the inner call,
+   so that a bad value fails before the wait.
 
 For more details on `@inheritDotParams`,
 see the [roxygen2 documentation on inheriting parameters](https://roxygen2.r-lib.org/articles/rd.html#inheriting-documentation).

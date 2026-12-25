@@ -1,3 +1,24 @@
+Repeated computations come in two kinds,
+and the difference decides whether you can run them in parallel:
+
+- Replications are independent of each other,
+  so they can run in any order, or at the same time.
+  Examples are bootstrap samples, simulated data sets, and one analysis for each outcome.
+- Iterations each start from the result of the one before,
+  so they must run in order.
+  Examples are the steps of an optimizer and the draws of a Markov chain Monte Carlo (MCMC) sampler.
+
+One program can hold both.
+When you run four MCMC chains,
+the chains are replications and can run at the same time,
+but the draws inside each chain are iterations.
+
+People often call any repeated computation "iteration",
+but `lapply()`, `purrr::map()`, and the similar functions in this section run replications.
+Write iterations as a loop,
+or with [`purrr::accumulate()`](https://purrr.tidyverse.org/reference/accumulate.html),
+which passes each result to the next step.
+
 When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:
 
 ### `lapply()` and `sapply()`
@@ -46,6 +67,9 @@ and iteration intent is clearer.
 Also note that neither approach is parallel by default.
 For parallel execution, use `furrr::future_map()` from
 [`{furrr}`](https://furrr.futureverse.org/).
+If the function uses random numbers,
+also pass [`.options = furrr::furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html),
+which gives each replication its own reproducible stream of random numbers.
 
 ### `purrr::pmap()` for Multiple Arguments
 
