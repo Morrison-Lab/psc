@@ -7,7 +7,7 @@ because each result appears right under the code that made it.
 The results also stay in the file,
 so a reader can see them without running anything.
 
-They cause problems in longer projects:
+Notebooks cause problems in longer projects:
 
 - **You can run the cells in any order.**
   A result on the page can depend on a cell that you later changed or deleted,
@@ -24,11 +24,12 @@ Yihui Xie's essay [The First Notebook War](https://yihui.org/en/2018/09/notebook
 For work that you will share or keep, we recommend a `.qmd` file.
 A pull request shows its changes line by line, without the output,
 and by default Quarto runs all of its code in order each time you render it.
-The cost is that you have to render the file to see the results.
+With a `.qmd` file, you must render the file to see the results.
 
 If your project does use Jupyter notebooks:
 
-- Before you share one, restart the kernel (the process that runs the code)
+- Before you share one,
+  restart the kernel (the process that runs the code)
   and run all the cells in order.
 - If you render one with Quarto, add `--execute`.
   By default, Quarto [does not run the code](https://quarto.org/docs/projects/code-execution.html) in an `.ipynb` file
