@@ -61,7 +61,6 @@ The following resources take that approach:
 - [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time
   and draws each variable and object in memory;
   it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
-- More Python resources are on the [Resources](resources.qmd#sec-resources-python) page
 
 ### General R Programming
 
