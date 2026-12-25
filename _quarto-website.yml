@@ -77,8 +77,6 @@ website:
         menu:
           - text: "Unix"
             href: chapters/unix.qmd
-          - text: "Keyboard Shortcuts"
-            href: chapters/keyboard-shortcuts.qmd
           - text: "Quarto"
             href: chapters/quarto.qmd
       - text: "Resources"
@@ -120,7 +118,6 @@ website:
       - section: "Tools"
         contents:
           - chapters/unix.qmd
-          - chapters/keyboard-shortcuts.qmd
           - chapters/quarto.qmd
       - chapters/resources.qmd
 
