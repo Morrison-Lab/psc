@@ -50,8 +50,8 @@ These shortcuts work in Bash, including Git Bash on Windows:
 - **Clear the screen:** press `Ctrl + L`.
 
 The Bash manual lists more, under
-[Commands For Moving](https://www.gnu.org/software/bash/manual/html_node/Commands-For-Moving.html)
-and [Commands For Manipulating The History](https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html).
+[Commands For Moving](https://tiswww.case.edu/php/chet/bash/bashref.html#Commands-For-Moving)
+and [Commands For Manipulating The History](https://tiswww.case.edu/php/chet/bash/bashref.html#Commands-For-History).
 
 # RStudio
 
