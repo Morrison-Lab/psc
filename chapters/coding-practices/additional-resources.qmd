@@ -7,20 +7,66 @@
 - [R for Reproducible Scientific Analysis](https://swcarpentry.github.io/r-novice-gapminder/) - Software Carpentry's introductory lesson
 - [Building reproducible analytical pipelines with R](https://raps-with-r.dev/) - project-level reproducibility in R
 - [Posit Recipes](https://posit.cloud/learn/recipes) - short, task-focused R code snippets
+- [The Tidyverse Cookbook](https://rstudio-education.github.io/tidyverse-cookbook/) (edited by Garrett Grolemund) -
+  tidyverse code recipes, each for one common task;
+  dated 2020, so it lacks newer functions
+- [Reproducible Medical Research with R](https://bookdown.org/pdr_higgins/rmrwr/) (Peter Higgins) -
+  a self-teaching book for clinicians and other health researchers
+- [R Workflow](https://hbiostat.org/rflow/) (Frank Harrell) -
+  reproducible analysis and reporting for biostatistics,
+  with Quarto, [`{data.table}`](https://rdatatable.gitlab.io/data.table/), and `{ggplot2}`
+- [Modern R with the tidyverse](https://modern-rstats.eu/) (Bruno Rodrigues) -
+  for beginners, from importing data to regression, machine learning, and reports
+- [R for Graduate Students](https://bookdown.org/yih_huynh/Guide-to-R-Book/) (Y. Wendy Huynh) -
+  a beginner's guide to managing and graphing data with the tidyverse
+- [Data Analysis with R Programming](https://www.coursera.org/learn/data-analysis-r) -
+  an introductory Coursera course, part of the Google Data Analytics certificate
+- [Notes for people teaching R for Data Science](https://github.com/rstudio-education/r4ds-instructors) -
+  learning objectives and key points for each chapter;
+  a draft, written for the book's first edition
+
+To learn R without the tidyverse
+(see [A Skeptical View](coding-practices.qmd#sec-tidyverse-skeptic) for why some people prefer to):
+
+- [Getting Started in R: Tinyverse](https://eddelbuettel.github.io/gsir-te/Getting-Started-in-R-2e.pdf)
+  (Saghir Bashir and Dirk Eddelbuettel) -
+  an eight-page introduction that uses base R, `{data.table}`, and `{tinyplot}`
+- [R for Beginners](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) (Emmanuel Paradis) -
+  an older introduction to base R
+- [Atomic R](https://book.stat385.org/) (David Dalpiaz) -
+  a book in progress for a university course,
+  on base R vectors, subsetting, control flow, and iteration
 
 ### Learning Python
 
 - [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time
   and draws each variable and object in memory;
   it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
+- [Python for Data Analysis](https://wesmckinney.com/book/) (Wes McKinney) -
+  the third edition, free to read online,
+  on NumPy, pandas, and preparing data for analysis
+- [CodingBat](https://codingbat.com/python) (Nick Parlante) -
+  short practice problems in Python and Java that run in the browser and give immediate feedback;
+  they teach general programming, not data analysis
+- [Research software development modules](https://kyleniemeyer.github.io/research-software-dev-modules/) -
+  how to package, test, document, and cite research software written in Python
 
-### Coming to R from SAS
+### Coming to R from SAS or Stata
 
 - [The sassy system](https://r-sassy.org/) - packages that bring familiar SAS concepts to R;
   its [`{procs}`](https://cran.r-project.org/package=procs) package
   provides versions of `proc freq`, `proc means`, `proc ttest`, `proc reg`, and other common procedures
 - [R for SAS and SPSS Users](https://link.springer.com/book/10.1007/978-1-4614-0685-3) (Muenchen) - common SAS and SPSS tasks, done in R
 - [SAS and R](https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495) (Kleinman and Horton) - side-by-side SAS and R code for data management and analysis
+- [How to learn R as a SAS user](https://posit.co/blog/how-to-learn-r-as-a-sas-user/) -
+  which R packages match familiar SAS tasks, and where to start
+- [Foundation of the R Workflow / SAS to R](https://github.com/philbowsher/Foundation-of-the-R-Workflow-SAS-to-R) -
+  slides from a 2020 workshop for SAS users
+- [SAS Programming for R Users](https://github.com/sascommunities/sas-prog-for-r-users) -
+  a free course for the opposite direction, for R users who need to work in SAS
+- [Translating Stata to R](https://stata2r.github.io/) -
+  Stata commands beside their R equivalents,
+  with `{data.table}` for managing data and [`{fixest}`](https://lrberge.github.io/fixest/) for regression
 
 ### General R Programming
 
@@ -28,6 +74,14 @@
   [functions](https://adv-r.hadley.nz/functions.html),
   [object-oriented systems](https://adv-r.hadley.nz/oo.html#oop-systems),
   and [debugging](https://adv-r.hadley.nz/debugging.html)
+- [Deep R Programming](https://deepr.gagolewski.com/) (Marek Gagolewski) -
+  a free textbook on base R, from vectors and functions to environments and compiled code
+- [Mastering Software Development in R](https://bookdown.org/rdpeng/RProgDA/)
+  (Roger Peng, Sean Kross, and Brooke Anderson) -
+  how to write functions, build packages, and make new kinds of graphics
+- [Software Engineering and R Programming: A Call for Research](https://journal.r-project.org/articles/RJ-2021-108/)
+  (Melina Vidoni) -
+  reviews studies of how people write, test, and review R code
 - [Debugging R code](https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html) (Simon Wood) -
   debugging R and compiled code called from R
 - [Differences between the base R and `{magrittr}` pipes](https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/) - how `|>` and `%>%` behave differently
@@ -38,7 +92,7 @@
 - [`{gtsummary}`](https://www.danieldsjoberg.com/gtsummary/) - flexible demographics and summary tables; start here
 - [`{table1}`](https://cran.r-project.org/package=table1) - HTML "Table 1" demographics tables
 - [`{arsenal}`](https://cran.r-project.org/package=arsenal) - summary tables, from the Mayo Clinic
-- `{procs}` (under "Coming to R from SAS" above) - SAS-style frequency and means tables
+- `{procs}` (under "Coming to R from SAS or Stata" above) - SAS-style frequency and means tables
 
 ### R Package Development
 
@@ -48,9 +102,15 @@
 - [devtools documentation](https://devtools.r-lib.org/) - essential development tools
 - [pkgdown documentation](https://pkgdown.r-lib.org/) - create package websites
 - [testthat documentation](https://testthat.r-lib.org/) - unit testing framework
+- [R package workshop](https://combine-australia.github.io/r-pkg-dev/) (COMBINE) -
+  the steps to build a small package for your own functions
 - [Releasing to CRAN](https://r-pkgs.org/release.html) and the
   [CRAN Cookbook](https://contributor.r-project.org/cran-cookbook/) - preparing a CRAN submission
   (see also [Code Publication](code-publication.qmd))
+- [CRAN incoming dashboard](https://r-hub.github.io/cransays/index.html) -
+  after you submit a package,
+  shows which stage of CRAN's review queue it is in;
+  updated every hour
 - [Contributing to R](https://contributor.r-project.org/) - getting involved with base R itself
 
 ### Shiny Development
