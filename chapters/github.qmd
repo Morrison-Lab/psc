@@ -22,7 +22,8 @@ format:
 - For hands-on Git practice, see the [UC Davis DataLab Git Sandbox](https://github.com/ucdavisdatalab/sandbox_git) - a collaborative repository for learning Git workflows.
 - To see what branching and merging commands do, try [Learn Git Branching](https://learngitbranching.js.org/),
   a set of interactive exercises that draw the commit history as you type.
-- Git opens a text editor when it needs a message from you.
+- Git opens a text editor
+  when it needs a message from you.
   To choose which one, use the [table of editor commands](https://swcarpentry.github.io/git-novice/02-setup.html) in Software Carpentry's Git lesson.
 - To use one repository inside another, see the [Git Submodules](coding-practices.qmd#sec-git-submodules) section.
 
