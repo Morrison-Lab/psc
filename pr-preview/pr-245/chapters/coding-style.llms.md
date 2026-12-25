@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 14:34:58 (PST)
+Last modified: 2026-12-25 14:41:56 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -763,7 +763,7 @@ Some coding fonts draw operators of two or more characters as one symbol. For ex
 - **RStudio:** go to Tools \> Global Options \> Appearance, and choose Fira Code as the editor font. In an older version, also select “Use Ligatures” ([RStudio instructions](https://github.com/tonsky/FiraCode/wiki/RStudio-instructions)).
 - **VS Code:** set `editor.fontFamily` to `Fira Code` and `editor.fontLigatures` to `true` ([VS Code instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions)).
 
-Ligatures are a matter of taste, so use them only if they help you. When you teach or share your screen, turn them off, because beginners need to see which keys to type. In VS Code, set `editor.fontLigatures` to `false`. In RStudio, choose a font without ligatures.
+Ligatures do not affect how the code runs, so use them only if they make code clearer to you. When you teach or share your screen, turn them off, because beginners need to see which keys to type. In VS Code, set `editor.fontLigatures` to `false`. In RStudio, choose a font without ligatures.
 
 ## 13 Markdown and Quarto Formatting
 
