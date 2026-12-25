@@ -9,7 +9,7 @@ Before requesting human review on a pull request or finalizing analysis, verify:
       run `pkgload::load_all()` first so `object_usage_linter()` checks current source
 - [ ] `spelling::spell_check_package()` passes
 - [ ] Version number has been incremented
-- [ ] `NEWS.md` has been updated with changes
+- [ ] `NEWS.md` has been updated with changes, or a [news fragment](#sec-news-file) has been added
 - [ ] `README.Rmd` has been updated (if needed) and `README.md`
       regenerated via `devtools::build_readme()`
 - [ ] `pkgdown::build_site()` builds successfully
