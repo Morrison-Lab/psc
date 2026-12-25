@@ -50,4 +50,5 @@ For each shortcut, the Windows and Linux keys come first, then the Mac keys:
 - **Restart R:** `Ctrl + Shift + F10`, or `Shift + Command + 0`
 
 These come from the [RStudio shortcut reference](https://docs.posit.co/ide/user/ide/reference/shortcuts.html).
-See also [Automated Tools for Style and Project Workflow](coding-style.qmd#sec-style-auto-style) for the code styling shortcuts.
+See also the [Automated Tools for Style and Project Workflow](coding-style.qmd#sec-style-auto-style) section
+for the code styling shortcuts.
