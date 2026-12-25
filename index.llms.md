@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:09:09 (PST)
+Last modified: 2026-12-24 19:49:53 (PST)
 
 # Welcome
 
@@ -20,7 +20,7 @@ The guidance applies to any research project, whether it is a lab analysis, a co
 
 - **Collaboration**: [Git and GitHub](chapters/github.llms.md), [collaborative software development](chapters/collaborative-software-development.llms.md), and [continuous integration](chapters/continuous-integration.llms.md).
 
-- **Tools**: [the Unix command line](chapters/unix.llms.md) and [Quarto](chapters/quarto.llms.md).
+- **Tools**: [the Unix command line](chapters/unix.llms.md), [keyboard shortcuts](chapters/keyboard-shortcuts.llms.md), and [Quarto](chapters/quarto.llms.md).
 
 - **Resources**: [learning resources](chapters/resources.llms.md) for R, Git, Python, Julia, and open science.
 
