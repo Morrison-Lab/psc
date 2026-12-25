@@ -25,7 +25,8 @@ Common causes of CI failures include:
 
 Fix the step that caused the failure,
 and do not add a later step that repairs its output.
-If a workaround needs a second workaround, go back to the first one.
+If a workaround needs a second workaround,
+go back to the first one.
 The Quarto chapter has [examples from our own workflows](quarto.qmd#sec-quarto-fix-at-the-cause). <!-- check-forward-crossrefs: allow: the linked section only adds examples, and nothing here depends on it -->
 
 For help addressing workflow failures,

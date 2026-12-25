@@ -163,7 +163,8 @@ and then you have no script to maintain.
 **Go back when a workaround needs its own workaround.**
 Our shared [publishing workflow](https://github.com/Morrison-Lab/gha/issues/2255) is an example, as of December 2026:
 
-1. A large website ran out of memory while it rendered all its formats,
+1. A large website ran out of memory
+   while it rendered all its formats,
    so the workflow rendered one format at a time.
 2. The slides render, `quarto render --to revealjs --no-clean`,
    then deleted the files in `site_libs` that only the web pages use.
@@ -210,11 +211,13 @@ with the slides in `index.slides.html`.
 `quarto render --profile preview` leaves out the Word files,
 and no source file changes.
 Naming any profile replaces the default one,
-so `handouts` is not used and `preview` needs no file of its own.
+so `handouts` is not used
+and `preview` needs no file of its own.
 
 On an existing site, `output-ext` changes the addresses of the slides,
 for example from `index-slides.html` to `index.slides.html`.
-Redirect the old addresses, or links to them will break.
+Redirect the old addresses,
+or links to them will break.
 
 **Share one fix for a real gap in the tool.**
 Sometimes Quarto cannot do what you need.
