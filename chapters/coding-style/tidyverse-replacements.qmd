@@ -63,4 +63,39 @@ Base `[]` stays for vectors, lists and matrices,
 where `filter()` and `select()` do not apply.
 When a matrix needs `x[i, ]`, mark the line `# nolint`.
 
+### Joining data frames {#sec-join-relationship}
+
+Set `relationship` in every
+`left_join()`, `right_join()`, `inner_join()`, and `full_join()`.
+It says how many rows you expect to match on each side,
+and [`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error if the data disagree:
+
+```r
+# Each participant has many visits, and each visit has one participant
+visits |>
+  dplyr::left_join(
+    participants,
+    by = "participant_id",
+    relationship = "many-to-one"
+  )
+```
+
+Suppose a participant is listed twice in `participants` by mistake.
+Without `relationship`, the join copies that participant's visits,
+and every later count and model includes the copies.
+`{dplyr}` gives a warning at most,
+and only when rows repeat on both sides (a many-to-many match).
+With `relationship = "many-to-one"`, the join fails right away.
+
+The other choices are `"one-to-one"`, `"one-to-many"`, and `"many-to-many"`.
+Use `"many-to-many"` only when you do want every combination.
+`semi_join()` and `anti_join()` do not need it,
+because they only filter rows.
+Joins of database tables reject every choice but `"many-to-many"`,
+so check for repeated keys with `dplyr::count()` before you join them.
+
+`lms::join_relationship_linter()` flags a join that does not set `relationship`.
+It is off by default while existing code is swept.
+Turn it on with `lms::default_linters(nested_calls = TRUE)`.
+
 See also [Tidyverse](coding-practices.qmd#sec-tidyverse).

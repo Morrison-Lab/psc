@@ -7,6 +7,9 @@
   except that a multi-line `{` block, or a function or formula whose body is one,
   may start on the line of the argument before it
   ([#197](https://github.com/Morrison-Lab/psc/issues/197)).
+- New `join_relationship_linter()` flags a `left_join()`, `right_join()`, `inner_join()` or `full_join()`
+  that does not set `relationship`
+  ([#202](https://github.com/Morrison-Lab/psc/issues/202)).
 
 # lms 0.4.0
 
