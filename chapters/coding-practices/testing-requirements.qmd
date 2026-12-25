@@ -114,7 +114,7 @@ Each style has a characteristic failure mode to guard against:
   Non-deterministic output (timestamps, random numbers, file paths)
   makes a snapshot fail on every run;
   seed or fix the inputs first
-  (see @sec-local-seed).
+  (see the seeding advice under @sec-testing-best-practices).
 - **Assertion sprawl.**
   Explicitly asserting every field of a large object
   takes a page of fragile code ---

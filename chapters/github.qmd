@@ -24,7 +24,7 @@ format:
   a set of interactive exercises that draw the commit history as you type.
 - Git opens a text editor when it needs a message from you.
   To choose which one, use the [table of editor commands](https://swcarpentry.github.io/git-novice/02-setup.html) in Software Carpentry's Git lesson.
-- To use one repository inside another, see [Git Submodules](coding-practices.qmd#sec-git-submodules).
+- To use one repository inside another, see the [Git Submodules](coding-practices.qmd#sec-git-submodules) section.
 
 ## GitHub Education and Copilot Access {#sec-github-education}
 
