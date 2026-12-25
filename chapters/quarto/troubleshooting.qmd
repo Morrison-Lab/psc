@@ -152,6 +152,77 @@ website:
 
 The `check-search-shortcut` check in [`gha`](https://github.com/Morrison-Lab/gha/tree/main/check-search-shortcut) fails a site whose search opens on these keys.
 
+### Fix Build Problems at the Cause {#sec-quarto-fix-at-the-cause}
+
+When a build gives the wrong output,
+it is tempting to add a script that repairs the output afterward.
+First, find out which step made the output wrong.
+Often a project setting or a simpler build avoids the problem,
+and then you have no script to maintain.
+
+**Go back when a workaround needs its own workaround.**
+Our shared build workflow is an example:
+
+1. A large website ran out of memory while it rendered all its formats,
+   so the workflow rendered one format at a time.
+2. Each `quarto render --to <format> --no-clean` then deleted the shared `site_libs` files of the formats before it.
+   After the slides rendered, the web pages had lost their styles and menus.
+3. So the workflow gained another step,
+   which saved every format's `site_libs` and put them back at the end.
+
+Step 3 repairs damage that step 1 caused.
+Only the web pages and the slides share `site_libs`,
+and a render that makes both together keeps all the files
+(tested with Quarto 1.11.10).
+A better fix would render those two together,
+and split off only the formats that need the memory.
+
+**Choose what to build with settings, not by editing source files.**
+We wanted pull request previews to skip the slow formats.
+Each page listed every format in its own header,
+only to give each output file its own name,
+and a [profile](#sec-quarto-profiles) cannot remove a format that a page lists.
+So several of our sites run a script that edits the source files before each preview.
+
+Quarto can name the files from the project settings instead.
+With `output-ext`, no page has to list a format:
+
+```yaml
+# _quarto.yml
+profile:
+  default: handouts
+format:
+  html: default
+  revealjs:
+    output-ext: slides.html
+```
+
+```yaml
+# _quarto-handouts.yml
+format:
+  docx: default
+```
+
+`quarto render` makes all three formats,
+with the slides in `index.slides.html`.
+`quarto render --profile preview` leaves out the Word files,
+and no source file changes.
+
+**Share one fix for a real gap in the tool.**
+Sometimes Quarto cannot do what you need.
+Then:
+
+- Search the [Quarto issue tracker](https://github.com/quarto-dev/quarto-cli/issues),
+  and report the gap if nobody has.
+- Write the fix once, as a [Quarto extension](https://quarto.org/docs/extensions/) with version numbers,
+  and install it in each project that needs it.
+- Link the issue in the extension's README,
+  so that you know when you can remove the extension.
+
+Two of our sites each wrote their own filter for the same gap, links between pages.
+The filters worked differently,
+so the two sites' authors had to follow opposite rules for writing links.
+
 ### Advanced Troubleshooting
 
 For more specialized issues,
