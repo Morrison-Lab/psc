@@ -42,7 +42,7 @@ summary(model)
 DBI::dbDisconnect(connection)
 ```
 
-Write the levels of `site` inside the formula, as here.
+List the levels of `site` inside the formula, as here.
 `bigglm()` treats every name in the formula as a column to read,
 so a variable such as `site_levels` stops it with a "no such column" error.
 
@@ -59,7 +59,7 @@ model <- biglm(formula = weight ~ age, data = first_chunk)
 model <- update(model, moredata = second_chunk)
 ```
 
-### Check these before you trust the result {#sec-biglm-checks}
+### Checks before you trust the result {#sec-biglm-checks}
 
 - **Give every factor its full set of levels.**
   The levels must be the same in every chunk,
@@ -68,7 +68,8 @@ model <- update(model, moredata = second_chunk)
   The model came back with no error or warning,
   but it had only one site coefficient instead of two,
   and its value was wrong.
-  Listing the levels in the formula, as in the example above, fixes this.
+  To get the right model, list the levels in the formula,
+  as in the [database example](#sec-biglm-database).
 - **Leave out terms that depend on the data.**
   A term such as `scale(age)` is computed separately in each chunk,
   so it means something different each time.
