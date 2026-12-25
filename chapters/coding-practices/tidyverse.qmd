@@ -198,3 +198,7 @@ Our recommendation above still stands for day-to-day project code,
 but the essay is a useful counterweight:
 learn enough base R to read other people's code, debug your own,
 and use the many packages that are not built around the Tidyverse.
+
+The [tinyverse](https://www.tinyverse.org/) site makes a related argument about packages in general:
+each package you depend on can change and break your project,
+so add one only when it is worth the risk.

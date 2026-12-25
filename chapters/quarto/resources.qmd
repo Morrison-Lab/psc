@@ -7,6 +7,9 @@
 
 ### Learning Resources
 
+- [Quarto for Scientists](https://github.com/njtierney/qmd4sci) -
+  Nicholas Tierney's course,
+  for people who know some R or Python but have not used Quarto
 - [R for Data Science - Quarto Chapter](https://r4ds.hadley.nz/quarto.html) [@wickham2023r4ds] - excellent introduction to using Quarto with R
 - [Quarto: The Practical Guide](https://quarto-tpg.com/) - a book in progress by Mine Cetinkaya-Rundel and Charlotte Wickham, for both new and experienced users
 - [A Quarto tip a day](https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/) - 31 short tips from 2022 on citations, slides, websites, and code chunks
