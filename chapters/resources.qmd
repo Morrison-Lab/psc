@@ -50,6 +50,7 @@ so this page points to those lists rather than repeating them:
   then save it at those dimensions with `save_ggplot()`
 - [ArData manuals and books](https://www.ardata.fr/en/) -
   ArData's guides to the R packages it develops:
+
   - [The flextable book](https://ardata-fr.github.io/flextable-book/)
     and [gallery](https://www.ardata.fr/flextable-gallery/), for formatted tables
   - [officeverse](https://ardata-fr.github.io/officeverse/),
