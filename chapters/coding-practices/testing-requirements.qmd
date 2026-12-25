@@ -114,7 +114,7 @@ Each style has a characteristic failure mode to guard against:
   Non-deterministic output (timestamps, random numbers, file paths)
   makes a snapshot fail on every run;
   seed or fix the inputs first
-  (see the seeding advice under @sec-testing-best-practices).
+  (see @sec-local-seed).
 - **Assertion sprawl.**
   Explicitly asserting every field of a large object
   takes a page of fragile code ---
@@ -142,6 +142,8 @@ show examples for text output, plots, and Shiny apps.
 To test a function that draws a plot, use `expect_doppelganger()` from
 [`{vdiffr}`](https://vdiffr.r-lib.org/).
 The first run saves the plot as an SVG file.
+Commit that file, which is under `tests/testthat/_snaps/`,
+so that continuous integration has something to compare with.
 Later runs fail if the plot has changed:
 
 ```r
@@ -155,7 +157,7 @@ test_that("plot_incidence draws one line per age group", {
 
 - Give each plot its own `title`, because the title becomes the file name.
 - For a base R plot, pass a function: `fig = function() plot(1:3)`.
-- Set a seed first if the plot uses random numbers, such as jittered points.
+- [Set a seed](#sec-local-seed) first if the plot uses random numbers, such as jittered points.
 - Look at the old and new plots with `testthat::snapshot_review()` before you accept a change.
 - By default, a changed plot fails the test on your computer and in continuous integration, but not on CRAN.
 
@@ -165,7 +167,7 @@ See the [`expect_doppelganger()` reference](https://vdiffr.r-lib.org/reference/e
 
 ### Testing Best Practices {#sec-testing-best-practices}
 
-- **Seed randomness**: Use `withr::local_seed()` for reproducible tests
+- **Seed randomness**: Use `withr::local_seed()` for reproducible tests (see @sec-local-seed)
 - **Use small test cases**: Keep tests fast
 - **Test edge cases**: Missing values, empty inputs, boundary conditions
 - **Test errors**: Verify functions fail appropriately with invalid input

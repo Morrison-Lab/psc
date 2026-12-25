@@ -54,6 +54,60 @@ git push origin v1.0.0
 git push --follow-tags
 ```
 
+### Git Submodules {#sec-git-submodules}
+
+A submodule is a Git repository inside another Git repository.
+Use one when several projects need the same files
+and you want each project to choose when it takes a new version.
+For example, this site keeps its shared math macros in a submodule called
+[`macros`](https://github.com/Morrison-Lab/macros).
+
+The outer repository does not store the submodule's files.
+It stores only the submodule's address and the ID of one commit.
+This design explains most of the surprises below.
+
+#### Everyday Commands
+
+| Task | Command |
+|---|---|
+| Clone a repository and its submodules | `git clone --recurse-submodules <url>` |
+| Fill in empty submodule folders, or match the recorded commits after a pull | `git submodule update --init --recursive` |
+| Move a submodule to the newest commit on its remote branch | `git submodule update --remote <path>` |
+| Add a submodule | `git submodule add <url> <path>` |
+
+: Git submodule commands {#tbl-git-submodules}
+
+#### Common Surprises
+
+- **The folder is empty.**
+  A plain `git clone` creates the submodule's folder but does not fill it.
+  Run `git submodule update --init --recursive`.
+- **`git submodule update` does not bring in new work.**
+  It checks out the commit that the outer repository records, even if the submodule has newer ones.
+  To move to the newest commit, add `--remote`,
+  and then commit the changed submodule folder in the outer repository.
+- **A pull leaves the submodule looking modified.**
+  `git pull` can change the recorded commit without changing the submodule's files.
+  Run `git submodule update --init --recursive` before you commit anything,
+  or you could set the submodule back to its old version by accident.
+- **Your changes belong to the other repository.**
+  When you edit a file inside the submodule,
+  commit and push it from inside that folder.
+- **Commits inside a submodule can get left behind.**
+  `git submodule update` leaves the submodule on no branch.
+  If you commit there and then update again,
+  Git moves to the recorded commit and no branch holds your work.
+  Create or switch to a branch inside the submodule before you commit.
+  If you have already lost track of a commit,
+  `git reflog` inside the submodule lists it.
+- **Other people cannot get the commit.**
+  If you push the outer repository before you push the submodule,
+  the outer one points to a commit that nobody else can download.
+  Push the submodule first.
+  `git push --recurse-submodules=check` refuses to push if you forgot.
+
+For the full reference, see the [`git submodule` manual page](https://git-scm.com/docs/git-submodule).
+
 ### Version Numbers
 
 Follow semantic versioning (MAJOR.MINOR.PATCH):
