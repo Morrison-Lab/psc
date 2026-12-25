@@ -27,6 +27,30 @@ If you have many related R objects that you would otherwise save together with `
 put them in a named list and save that list as one RDS file.
 :::
 
+### Data Files Inside a Package {#sec-rda-in-packages}
+
+An R package keeps the datasets that it offers to users in its `data/` folder.
+Those files are `.rda` files,
+which is another name for `.RData`.
+`usethis::use_data()` creates them, one dataset in each file.
+Packages are the one place where the `.rda` format is the normal choice.
+Data that only the package's own functions use goes in `R/sysdata.rda`,
+which `usethis::use_data(internal = TRUE)` creates.
+
+The `data/` folder has one advantage and two drawbacks:
+
+- `devtools::load_all()` makes the datasets available without any further code.
+- For the same reason, a script never shows where the data came from,
+  which can confuse someone who reads it.
+- Each dataset needs a documentation page.
+  Without one, `R CMD check` gives a warning.
+
+Never put private data in a package,
+because everyone who installs the package gets a copy.
+Keep it outside the repository,
+and read it with `readr::read_rds()`,
+so that the script shows the step.
+
 ### CSV Files
 
 For tabular data that may be shared with non-R users:

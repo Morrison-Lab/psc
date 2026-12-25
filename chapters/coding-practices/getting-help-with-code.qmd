@@ -15,6 +15,27 @@ A good reprex [@reprex]:
 - 20% of the time, you'll have a clear example that makes it easy for others to help you
 - It respects others' time by making your problem easy to understand and reproduce
 
+**Include your session information.**
+The person helping you often needs to know
+which versions of R and of each package you use.
+`reprex::reprex(session_info = TRUE)` adds them at the end of the example.
+Read the result before you post it in public,
+because it lists the folders where your packages are installed,
+and a folder name often contains your username.
+
+To add session information by default,
+open your personal `.Rprofile` with `usethis::edit_r_profile()`,
+and add this line:
+
+```r
+options(reprex.session_info = TRUE)
+```
+
+R skips your personal `.Rprofile` in a project that has its own,
+as projects that use [`{renv}`](https://rstudio.github.io/renv/) do.
+There, set `session_info = TRUE` in the call.
+See the [reprex options](https://reprex.tidyverse.org/reference/reprex_options.html) for other defaults you can set.
+
 **Resources:**
 
 - [`{reprex}`](https://reprex.tidyverse.org/) package: Automates creation of reproducible examples

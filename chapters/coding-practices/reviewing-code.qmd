@@ -17,6 +17,16 @@ Code review serves several vital purposes:
 - **Maintainability**: Ensuring that analysis pipelines can be understood,
   modified, and extended by other team members in the future.
 
+Put briefly, a review should verify, clarify, and simplify the code,
+and everyone involved should learn from it.
+Verification is the immediate goal,
+and the others support it.
+Clear, simple code is easier to verify now,
+and easier to change and check again later.
+Authors learn from the suggestions and questions they get.
+Reviewers learn new techniques from the code they read,
+and find out what makes code clear to someone who did not write it.
+
 ### What Reviewers Look For {#sec-what-to-look-for}
 
 When reviewing a colleague's code, evaluate these key dimensions:
