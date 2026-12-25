@@ -99,6 +99,31 @@ or install Quarto's TinyTeX:
 quarto install tinytex
 ```
 
+**Images are missing from a scrollable slide:**
+In [Reveal.js slides](https://quarto.org/docs/presentations/revealjs/),
+Quarto stretches an image to fill the slide
+when it is the only image there.
+On a slide with the `.scrollable` class,
+[the image may not appear](https://quarto.org/docs/presentations/revealjs/).
+Turn stretching off for the slide by adding `.nostretch`:
+
+```markdown
+## Results {.scrollable .nostretch}
+```
+
+To turn it off for every slide,
+set `auto-stretch: false` under `format: revealjs:`,
+and add the `.r-stretch` class to each image that should fill its slide.
+
+**A Word file opens as "Document 1":**
+Word can show a message when someone opens a `.docx` file that Quarto made,
+and then open it as an unsaved copy named "Document 1".
+Your collaborators would have to save the file again
+before they could keep comments or tracked changes.
+Before you share the file, open it in Word yourself.
+Use "Save As" to save it under the name you want,
+and send that saved file.
+
 **Environment conflicts:**
 If Quarto finds the wrong R or Python installation,
 use `quarto check` output to verify which installation Quarto is using.

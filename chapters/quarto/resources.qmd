@@ -8,6 +8,9 @@
 ### Learning Resources
 
 - [R for Data Science - Quarto Chapter](https://r4ds.hadley.nz/quarto.html) [@wickham2023r4ds] - excellent introduction to using Quarto with R
+- [Quarto: The Practical Guide](https://quarto-tpg.com/) - a book in progress by Mine Cetinkaya-Rundel and Charlotte Wickham, for both new and experienced users
+- [A Quarto tip a day](https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/) - 31 short tips from 2022 on citations, slides, websites, and code chunks
+- [Quarto for amsmath LaTeX users](https://nmfs-opensci.github.io/quarto-amsmath/) - how to write and number complex equations so that they work in both HTML and PDF
 - [litedown: R Markdown Reimagined](https://pkg.yihui.org/litedown/book/) - a book by Yihui Xie on [`{litedown}`](https://pkg.yihui.org/litedown/), a lightweight R Markdown implementation aimed at simplicity and speed
 - [Regression Models for Epidemiology](https://d-morrison.github.io/rme/) - example of a Quarto book with profiles for rendering chapters as slides
 - [UCD-SERG Lab Manual Source](https://github.com/UCD-SERG/lab-manual) - a Quarto book whose source provides examples of:
@@ -27,6 +30,9 @@
 
 - [`include-code-files`](https://github.com/quarto-ext/include-code-files) -
   Quarto filter extension to include external code files directly inside fenced code blocks with syntax highlighting and line slicing
+- [`quarto-webr`](https://quarto-webr.thecoatlessprofessor.com/) -
+  community extension that lets readers edit and run R code in their browser, with no R server.
+  Its site points to `quarto-live` as the official alternative.
 
 ### Development Roadmap and Known Issues
 

@@ -73,6 +73,125 @@ knitr::kable(data)
 For complete details,
 see the [Quarto Cross-References documentation](https://quarto.org/docs/authoring/cross-references.html).
 
+#### Write Captions in Quarto, Not in the Plot {#sec-quarto-captions}
+
+Put a figure's caption in the `fig-cap` chunk option.
+Don't put it in the plot itself,
+with `ggplot2::labs(title = )` for example.
+Text drawn inside a plot becomes part of the image,
+so readers of a web page cannot search for it or select it.
+A caption in `fig-cap` is ordinary text on the page.
+Quarto prints it next to the figure's number
+when the chunk also has a label that starts with `fig-`.
+The same goes for tables, with `tbl-cap` and a `tbl-` label.
+
+- **Do:** write the caption in `fig-cap` or `tbl-cap`.
+- **Don't:** repeat the caption as a title inside the plot.
+
+#### Linking Between Pages: Websites and Books {#sec-quarto-links-between-pages}
+
+Quarto books and Quarto websites handle links between pages differently.
+
+| | Book | Website |
+|---|---|---|
+| `@sec-`, `@fig-` and `@tbl-` references to the same page | Work | Work |
+| `@sec-`, `@fig-` and `@tbl-` references to another page | Work, and include the chapter number | Do not work: the page shows `?@sec-label` |
+| How to link to another page | `@sec-label`, or a link | A link to the source file, such as `[Methods](methods.qmd#sec-label)` |
+
+: Links between pages in Quarto books and websites {#tbl-quarto-links}
+
+A website that refers to a section on another page still renders,
+so the mistake can go unnoticed.
+After you move a section to another page,
+look for the warning "Unable to resolve crossref" in the render output,
+or for `?@` on the pages.
+
+In a link, name the source file (`methods.qmd`) and not the output file (`methods.html`).
+In web pages and slides, Quarto changes it to the output page,
+and the link still works if you later turn the website into a book.
+In a website's Word and PDF files, Quarto leaves the link as you wrote it,
+so it does not work there.
+If readers will use those files, link to the full web address instead.
+
+This site is a Quarto website,
+so its pages refer to each other with ordinary links.
+
+For more details,
+see the Quarto documentation on [links in websites](https://quarto.org/docs/websites/#linking)
+and [cross-references in books](https://quarto.org/docs/books/book-crossrefs.html).
+
+### Citing Sources {#sec-quarto-citations}
+
+List your references in a BibTeX file,
+name that file in the `bibliography` option,
+and cite each source by its key.
+Quarto uses Pandoc's citation syntax:
+
+| You write | An author-date style shows |
+|---|---|
+| `[@smith2020]` | (Smith 2020) |
+| `[@smith2020; @lee2021]` | (Smith 2020; Lee 2021) |
+| `[see @smith2020, pp. 33-35]` | (see Smith 2020, 33--35) |
+| `[-@smith2020]` | (2020) |
+| `@smith2020` | Smith (2020) |
+| `@smith2020 [p. 33]` | Smith (2020, 33) |
+
+: Pandoc citation syntax {#tbl-quarto-citations}
+
+Use the form without brackets when the author is part of your sentence,
+and `[-@key]` when you have already named the author.
+For the full rules,
+see [Citation syntax](https://pandoc.org/MANUAL.html#citation-syntax) in the Pandoc manual.
+
+### Sharing Options Across a Folder {#sec-quarto-directory-metadata}
+
+To give every document in one folder the same options,
+put them in a file called `_metadata.yml` in that folder.
+It takes the same options as a document's YAML header.
+For example, this file folds the code on every page in `analyses/`:
+
+```yaml
+# analyses/_metadata.yml
+format:
+  html:
+    code-fold: true
+```
+
+Quarto combines the options from three places:
+the project's `_quarto.yml`, the folder's `_metadata.yml`, and the document's own header.
+
+- When two of them set the same option,
+  the document wins over the folder, and the folder wins over the project.
+- Lists, such as `bibliography`, are joined and not replaced.
+
+For more details,
+see [Directory Metadata](https://quarto.org/docs/projects/quarto-projects.html#directory-metadata) in the Quarto documentation.
+
+### Highlights and Word Comments {#sec-quarto-highlights-comments}
+
+Mark text for a co-author with a class in square brackets and braces:
+
+```markdown
+[This sentence needs a source.]{.mark}
+```
+
+Quarto shows it highlighted in web pages, slides, Word, and PDF.
+
+When you render to Word, you can also attach a comment:
+
+```markdown
+[Is this the final sample size?]{.comment-start id="1" author="Your Name"}We enrolled 120 people.[]{.comment-end id="1"}
+```
+
+The text in the first brackets is the comment,
+and the text between the two markers is what it is attached to.
+Give each comment its own `id`.
+
+Comments work only in Word.
+In every other format, the text of the comment appears in the body of the document,
+where anyone can read it.
+Remove your comments before you publish a web page, slides, or a PDF.
+
 ### Using Includes for Modular Content
 
 Quarto's include feature allows you to decompose large documents into smaller,
