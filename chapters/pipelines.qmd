@@ -36,6 +36,7 @@ one Quarto document is simpler.
 
 # A small example {#sec-targets-example}
 
+Install the packages with `install.packages(c("targets", "visNetwork"))`.
 A `{targets}` project has a file named `_targets.R` in its top folder.
 The functions that do the work go in the `R/` folder:
 
@@ -135,8 +136,9 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   return the file's path and use `format = "file"`.
 - **Record your package versions separately.**
   By default, `{targets}` does not rerun a step because a package was updated.
-  Use a tool such as `{renv}` (see the chapter on [reproducible environments](reproducible-environments.qmd)),
-  and run the pipeline again from the start after a major update.
+  Use a tool such as `{renv}` (see the chapter on [reproducible environments](reproducible-environments.qmd)).
+  After a major update,
+  run `tar_invalidate(everything())` and then `tar_make()` to rerun every step.
 - **Do not commit the `_targets/` folder.**
   It holds the saved results, which can be large and can contain private data.
   `{targets}` puts a `.gitignore` file there that ignores everything except one metadata file,
@@ -179,6 +181,6 @@ Three to start with:
   shortcuts for common patterns,
   such as rendering a Quarto report as a [target](#def-target) or repeating a simulation
 - [`{stantargets}`](https://docs.ropensci.org/stantargets/) -
-  pipelines for Bayesian models fitted with Stan
-- [`{geotargets}`](https://njtierney.github.io/geotargets/) -
+  pipelines for Bayesian analyses with Stan
+- [`{geotargets}`](https://docs.ropensci.org/geotargets/) -
   support for geospatial data
