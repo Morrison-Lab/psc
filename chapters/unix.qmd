@@ -249,3 +249,11 @@ command-line workflows,
 and version control,
 see [The Missing CS Quarter at UC Davis](https://missing.cs.ucdavis.edu/)
 ([GitLab repository](https://gitlab.com/missing-cs-quarter-ucd/)).
+Stanford's [CS 104: Introduction to Essential Software Systems and Tools](https://saraachour.github.io/stanford-cs104.github.io/)
+covers the shell and shell scripting,
+text editors,
+version control,
+debugging,
+build systems,
+containers,
+and cloud computing.

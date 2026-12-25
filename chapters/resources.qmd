@@ -27,7 +27,7 @@ so this page points to those lists rather than repeating them:
 - [Git and GitHub](github.qmd#sec-github) -
   GitHub Learn, the UC Davis DataLab Git sandbox, and graphical Git clients
 - [Unix](unix.qmd#sec-unix) -
-  shell tools and The Missing CS Quarter at UC Davis
+  shell tools, The Missing CS Quarter at UC Davis, and Stanford's CS 104
 
 ## Resources for R {#sec-resources-r}
 
@@ -44,6 +44,19 @@ so this page points to those lists rather than repeating them:
 - [Tidyverse data-dict](https://data-dict.tidyverse.org/) -
   open specification and CLI tool for creating, validating, and documenting
   data dictionaries in YAML format
+- [`{ggview}`](https://github.com/idmn/ggview) -
+  previews a [`{ggplot2}`](https://ggplot2.tidyverse.org/) figure at the size it will have when saved:
+  add `canvas()` to the plot to set the dimensions,
+  then save it at those dimensions with `save_ggplot()`
+- [ArData manuals and books](https://www.ardata.fr/en/) -
+  ArData's guides to the R packages it develops:
+
+  - [The flextable book](https://ardata-fr.github.io/flextable-book/)
+    and [gallery](https://www.ardata.fr/flextable-gallery/), for formatted tables
+  - [officeverse](https://ardata-fr.github.io/officeverse/),
+    for creating Word and PowerPoint files from R
+  - [The ggiraph book](https://www.ardata.fr/ggiraph-book/),
+    for interactive `{ggplot2}` graphics
 
 ### UC Davis DataLab workshops and tutorials
 
@@ -76,6 +89,11 @@ The [UC Davis DataLab](https://github.com/ucdavisdatalab) provides workshops and
   guide by Matthias Geier on managing Jupyter notebooks in Git repositories,
   including workflows for stripping cell outputs before committing
   and strategies for sharing executed notebooks
+- [Great Docs](https://posit-dev.github.io/great-docs/) -
+  Posit's documentation site generator for Python packages,
+  which builds API reference pages from docstrings,
+  renders the site with Quarto,
+  and also publishes each page as Markdown for AI agents
 
 ## Resources for Julia {#sec-resources-julia}
 
