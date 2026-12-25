@@ -15,13 +15,14 @@
   reproducible analysis and reporting for biostatistics,
   with Quarto, [`{data.table}`](https://rdatatable.gitlab.io/data.table/), and `{ggplot2}`
 - [Modern R with the tidyverse](https://modern-rstats.eu/) (Bruno Rodrigues) -
-  for beginners, from importing data to regression, machine learning, and reports
+  for beginners, from importing data to regression, machine learning, and reports.
+  The 2022 version is unfinished, and two of its chapters are empty.
 - [R for Graduate Students](https://bookdown.org/yih_huynh/Guide-to-R-Book/) (Y. Wendy Huynh) -
-  a beginner's guide to managing and graphing data with the tidyverse
+  a beginner's guide from 2019 to managing and graphing data with the tidyverse
 - [Data Analysis with R Programming](https://www.coursera.org/learn/data-analysis-r) -
   an introductory Coursera course, part of the Google Data Analytics certificate
 - [Notes for people teaching R for Data Science](https://github.com/rstudio-education/r4ds-instructors) -
-  draft learning objectives and key points for each chapter of the book's first edition
+  draft learning objectives and key points for most chapters of the book's first edition
 
 #### Learning base R first
 
@@ -31,7 +32,7 @@ The following resources take that approach:
 
 - [Getting Started in R: Tinyverse](https://eddelbuettel.github.io/gsir-te/Getting-Started-in-R-2e.pdf)
   (Saghir Bashir and Dirk Eddelbuettel) -
-  an eight-page introduction that uses base R, `{data.table}`, and `{tinyplot}`
+  an eight-page introduction that uses base R, `{data.table}`, and [`{tinyplot}`](https://grantmcdermott.com/tinyplot/)
 - [R for Beginners](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) (Emmanuel Paradis) -
   an older introduction to base R
 - [Atomic R](https://book.stat385.org/) (David Dalpiaz) -
@@ -60,14 +61,7 @@ The following resources take that approach:
 - [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time
   and draws each variable and object in memory;
   it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
-- [Python for Data Analysis](https://wesmckinney.com/book/) (Wes McKinney) -
-  the third edition, free to read online,
-  on NumPy, pandas, and preparing data for analysis
-- [CodingBat](https://codingbat.com/python) (Nick Parlante) -
-  short practice problems in Python and Java that run in the browser and give immediate feedback.
-  They teach general programming, not data analysis.
-- [Research software development modules](https://kyleniemeyer.github.io/research-software-dev-modules/) -
-  how to package, test, document, and cite research software written in Python
+- More Python resources are on the [Resources](resources.qmd#sec-resources-python) page
 
 ### General R Programming
 
@@ -104,7 +98,8 @@ The following resources take that approach:
 - [pkgdown documentation](https://pkgdown.r-lib.org/) - create package websites
 - [testthat documentation](https://testthat.r-lib.org/) - unit testing framework
 - [R package workshop](https://combine-australia.github.io/r-pkg-dev/) (COMBINE) -
-  the steps to build a small package for your own functions
+  the steps to build a small package for your own functions,
+  written for R 3.6
 - [Releasing to CRAN](https://r-pkgs.org/release.html) and the
   [CRAN Cookbook](https://contributor.r-project.org/cran-cookbook/) - preparing a CRAN submission
   (see also [Code Publication](code-publication.qmd))

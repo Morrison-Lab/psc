@@ -41,6 +41,8 @@ these core tenets translate directly to scientific computing and R programming:
   [self-documenting](https://en.wikipedia.org/wiki/Self-documenting_code).
   When you start to write a comment that summarizes a block of code,
   consider moving the block into a function whose name gives the same summary.
+  Programmers disagree about how many comments code needs,
+  and Wikipedia [summarizes the debate](https://en.wikipedia.org/wiki/Comment_(computer_programming)#Need_for_comments).
   One technique, covered later on this page, is to [name each `if()` and `while()` condition before testing it](#sec-precompute-conditions).
   Use comments to document the reasoning,
   statistical rationale,
