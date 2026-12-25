@@ -1,3 +1,4 @@
+amsmath
 ANSI
 ARCA
 Aggie
@@ -12,6 +13,7 @@ Barratt
 Bitbucket
 Burkholderia
 CE
+Cetinkaya
 CLI
 CLIs
 CONSORT
@@ -22,6 +24,7 @@ CircleCI
 Codeberg
 ContextLab
 Crosman
+crossref
 CSV
 CSVs
 Curgus
@@ -103,6 +106,8 @@ REPL
 Rails
 RevealJS
 Ruff
+Rundel
+scrollable
 SERG
 SHA
 SQL
