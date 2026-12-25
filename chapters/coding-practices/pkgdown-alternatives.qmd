@@ -47,6 +47,33 @@ altdoc::preview_docs()
 - You prefer a different documentation framework than pkgdown's Bootstrap-based approach (Docsify, MkDocs, or Docute)
 - You need more flexibility in site design and structure
 
+**Publishing with GitHub Actions:**
+
+`altdoc::setup_github_actions()` adds a workflow, `.github/workflows/altdoc.yaml`,
+that builds the site and pushes it to the `gh-pages` branch.
+[That default workflow](https://github.com/etiennebacher/altdoc/blob/main/inst/gha/altdoc.yaml)
+is enough for a package with one version of its documentation.
+As of December 2026, it has three limits:
+
+- It builds the site on pull requests, but does not publish a preview of them.
+- It deploys to the root of the site,
+  so after any push to `main`,
+  readers see the development version and not the one they installed.
+- It deploys with `clean: false`,
+  so pages that you delete stay on the site.
+
+For a Quarto website,
+publish pull request previews
+and keep development and release documentation side by side
+with the reusable
+[`altdoc-multiversion-docs.yml`](https://github.com/Morrison-Lab/gha/blob/main/.github/workflows/altdoc-multiversion-docs.yml)
+workflow from [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha).
+Replace `altdoc.yaml` with its [example caller](https://github.com/Morrison-Lab/gha/blob/main/examples/altdoc-multiversion-docs.yml),
+because two workflows that deploy to `gh-pages` would overwrite each other.
+The workflow edits `altdoc/quarto_website.yml`,
+so that file needs a `repo-url`,
+and a GitHub icon and a "Versions" menu in its navbar.
+
 #### pkgsite
 
 [`{pkgsite}`](https://github.com/pachadotdev/pkgsite) provides a minimal,
