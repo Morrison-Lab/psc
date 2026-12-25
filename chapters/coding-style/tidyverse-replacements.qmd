@@ -23,12 +23,23 @@ stringr::str_replace_all() # instead of gsub()
 # Date/time operations
 lubridate::NA_Date_        # instead of as.Date(NA)
 
+# Conditions and choices
+dplyr::if_else()           # instead of ifelse(), which drops the Date class
+rlang::arg_match()         # instead of match.arg(), which accepts partial matches
+
 # Variable labels
 labelled::set_variable_labels() # instead of attr(x, "label") <- ...
 
 # Session info
 sessioninfo::session_info() # instead of sessionInfo()
 ```
+
+The package authors keep complete lists,
+which cover many more functions:
+
+- [From base R to `{dplyr}`](https://dplyr.tidyverse.org/articles/base.html), for data frames
+- [From base R to `{stringr}`](https://stringr.tidyverse.org/articles/from-base.html), for text
+- [From base R to `{purrr}`](https://purrr.tidyverse.org/articles/base.html), for `lapply()` and related functions
 
 ### Subsetting data frames
 

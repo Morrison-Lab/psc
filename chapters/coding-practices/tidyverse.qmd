@@ -108,6 +108,35 @@ extending and improving on R's existing support for them.
 Key functions include `ymd()`, `mdy()`, `dmy()` for parsing dates,
 and `year()`, `month()`, `day()` for extracting components.
 
+State the units whenever you subtract two times.
+R picks the units of the result from its size,
+so the same line of code can return minutes for one pair of times and hours for another:
+
+```r
+start <- ymd_hms("2024-01-01 08:00:00")
+ymd_hms("2024-01-01 08:45:00") - start # 45 mins
+ymd_hms("2024-01-01 14:00:00") - start # 6 hours
+
+# as.numeric() drops the units, so name them
+elapsed <- ymd_hms("2024-01-01 14:00:00") - start
+as.numeric(elapsed) # 6
+as.numeric(elapsed, units = "mins") # 360
+```
+
+To compute an age or another length in years,
+use [`time_length()`](https://lubridate.tidyverse.org/reference/time_length.html) on an interval,
+which follows the calendar.
+A plain difference is a number of days,
+and `time_length()` divides it by 365.25,
+so a child can appear to be a year too young on a birthday:
+
+```r
+birth_date <- ymd("2018-03-15")
+visit_date <- ymd("2019-03-15")
+time_length(interval(birth_date, visit_date), "years") # 1
+time_length(visit_date - birth_date, "years") # 0.9993
+```
+
 ## Base R to Tidyverse Translation
 
 The following list is not exhaustive,

@@ -55,6 +55,21 @@ these core tenets translate directly to scientific computing and R programming:
   or break up a long expression.
   Over time,
   continuous incremental cleanup prevents code degradation.
+- **Pay off technical debt as you go**:
+  [Technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) is Ward Cunningham's metaphor
+  for flaws inside code that make it harder to change.
+  The extra time that each later change takes is the interest,
+  and fixing the flaw pays off the principal.
+  In an analysis,
+  the debt is often a copied block,
+  a path typed into a script,
+  or a function with no tests.
+  Clean up the code you are already changing,
+  the way you clean a lab bench between steps instead of at the end of the month.
+  Martin Fowler advises starting with the code that changes most often,
+  and leaving alone poor code that nobody needs to change.
+  When you take a shortcut on purpose,
+  open an issue that says what it was and what would fix it.
 
 ### Don't Repeat Yourself (DRY)
 

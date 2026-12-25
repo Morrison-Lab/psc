@@ -1,3 +1,23 @@
+Repeated computations come in two kinds,
+and the difference decides whether you can run them in parallel:
+
+- Replications are independent of each other,
+  so they can run in any order, or at the same time.
+  Examples are bootstrap samples, simulated data sets, and one analysis for each outcome.
+- Iterations each start from the result of the one before,
+  so they must run in order.
+  Examples are the steps of an optimizer and the draws of a Markov chain Monte Carlo (MCMC) sampler.
+
+One program can hold both.
+When you run four MCMC chains,
+the chains are replications and can run at the same time,
+but the draws inside each chain are iterations.
+
+The functions on this page are for replications.
+Write iterations as a loop,
+or with [`purrr::accumulate()`](https://purrr.tidyverse.org/reference/accumulate.html),
+which passes each result to the next step.
+
 When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:
 
 ### `lapply()` and `sapply()`

@@ -91,6 +91,43 @@ Splitting the condition into named steps makes the author say what each step sho
 which puts the comparison on its own line where a misplaced parenthesis is visible in review,
 and the named value can be inspected in a debugger before the branch runs.
 
+### Replace nested `if_else()` calls
+
+An `if_else()` inside another `if_else()` is a nested call,
+and its reader has to match parentheses to see which value goes with which test.
+Use a [`{dplyr}`](https://dplyr.tidyverse.org/) function that lists the cases side by side:
+
+- `case_when()` when each case is a condition
+- `recode_values()` when each case is a value of one variable
+- `replace_values()` when only some values change and the rest stay as they are
+
+```r
+# Avoid: nested calls
+survey |>
+  mutate(age_group = if_else(age < 5, "young child", if_else(age < 18, "older child", "adult")))
+
+# Good: one line for each condition
+survey |>
+  mutate(
+    age_group = case_when(
+      age < 5 ~ "young child",
+      age < 18 ~ "older child",
+      age >= 18 ~ "adult"
+    )
+  )
+
+# Good: one line for each value
+survey |>
+  mutate(site_name = recode_values(site, "A" ~ "North", "B" ~ "South"))
+
+# Good: change one value and keep the others
+survey |>
+  mutate(site_name = replace_values(site_name, "Nroth" ~ "North"))
+```
+
+`recode_values()` and `replace_values()` need
+[`{dplyr}` 1.2.0](https://tidyverse.org/blog/2026/02/dplyr-1-2-0/) or later.
+
 ### Prefer more, simpler steps over fewer, denser ones
 
 The named-intermediate rule above operates within one expression.
