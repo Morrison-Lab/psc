@@ -73,10 +73,11 @@ knitr::kable(data)
 For complete details,
 see the [Quarto Cross-References documentation](https://quarto.org/docs/authoring/cross-references.html).
 
-### Write Captions in Quarto, Not in the Plot {#sec-quarto-captions}
+#### Write Captions in Quarto, Not in the Plot {#sec-quarto-captions}
 
-Put a figure's caption in the `fig-cap` chunk option,
-not in `ggplot2::labs(title = )` or `labs(caption = )`.
+Put a figure's caption in the `fig-cap` chunk option.
+Don't put it in the plot itself,
+with `ggplot2::labs(title = )` for example.
 Text drawn inside a plot becomes part of the image,
 so readers of a web page cannot search for it or select it.
 A caption in `fig-cap` is ordinary text on the page.
@@ -87,7 +88,7 @@ The same goes for tables, with `tbl-cap` and a `tbl-` label.
 - **Do:** write the caption in `fig-cap` or `tbl-cap`.
 - **Don't:** repeat the caption as a title inside the plot.
 
-### Linking Between Pages: Websites and Books {#sec-quarto-links-between-pages}
+#### Linking Between Pages: Websites and Books {#sec-quarto-links-between-pages}
 
 Quarto books and Quarto websites handle links between pages differently.
 
@@ -100,7 +101,7 @@ Quarto books and Quarto websites handle links between pages differently.
 : Links between pages in Quarto books and websites {#tbl-quarto-links}
 
 A website that refers to a section on another page still renders,
-so the mistake is easy to miss.
+so the mistake can go unnoticed.
 After you move a section to another page,
 look for the warning "Unable to resolve crossref" in the render output,
 or for `?@` on the pages.
@@ -112,7 +113,8 @@ In a website's Word and PDF files, Quarto leaves the link as you wrote it,
 so it does not work there.
 If readers will use those files, link to the full web address instead.
 
-This site is a Quarto website, so its pages refer to each other with ordinary links.
+This site is a Quarto website,
+so its pages refer to each other with ordinary links.
 
 For more details,
 see the Quarto documentation on [links in websites](https://quarto.org/docs/websites/#linking)
@@ -172,6 +174,8 @@ Mark text for a co-author with a class in square brackets and braces:
 ```markdown
 [This sentence needs a source.]{.mark}
 ```
+
+Quarto shows it highlighted in web pages, slides, Word, and PDF.
 
 When you render to Word, you can also attach a comment:
 

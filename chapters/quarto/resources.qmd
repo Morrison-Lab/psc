@@ -31,8 +31,8 @@
 - [`include-code-files`](https://github.com/quarto-ext/include-code-files) -
   Quarto filter extension to include external code files directly inside fenced code blocks with syntax highlighting and line slicing
 - [`quarto-webr`](https://quarto-webr.thecoatlessprofessor.com/) -
-  community extension that lets readers edit and run R code in their browser, with no R server;
-  its site points to `quarto-live` as the official alternative
+  community extension that lets readers edit and run R code in their browser, with no R server.
+  Its site points to `quarto-live` as the official alternative.
 
 ### Development Roadmap and Known Issues
 
