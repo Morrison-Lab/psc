@@ -13,7 +13,8 @@ When you run four MCMC chains,
 the chains are replications and can run at the same time,
 but the draws inside each chain are iterations.
 
-The functions on this page are for replications.
+People often call any repeated computation "iteration",
+but `lapply()`, `purrr::map()`, and the similar functions in this section run replications.
 Write iterations as a loop,
 or with [`purrr::accumulate()`](https://purrr.tidyverse.org/reference/accumulate.html),
 which passes each result to the next step.
@@ -66,6 +67,9 @@ and iteration intent is clearer.
 Also note that neither approach is parallel by default.
 For parallel execution, use `furrr::future_map()` from
 [`{furrr}`](https://furrr.futureverse.org/).
+If the function uses random numbers,
+also pass [`.options = furrr::furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html),
+which gives each replication its own reproducible stream of random numbers.
 
 ### `purrr::pmap()` for Multiple Arguments
 

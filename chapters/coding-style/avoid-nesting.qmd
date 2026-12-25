@@ -93,8 +93,9 @@ and the named value can be inspected in a debugger before the branch runs.
 
 ### Replace nested `if_else()` calls
 
-An `if_else()` inside another `if_else()` is a nested call,
-and its reader has to match parentheses to see which value goes with which test.
+The nested-call rule exempts expressions inside `mutate()`,
+but an `if_else()` inside another `if_else()` is still hard to read there.
+The reader has to match parentheses to see which value goes with which test.
 Use a [`{dplyr}`](https://dplyr.tidyverse.org/) function that lists the cases side by side:
 
 - `case_when()` when each case is a condition
@@ -118,7 +119,13 @@ survey |>
 
 # Good: one line for each value
 survey |>
-  mutate(site_name = recode_values(site, "A" ~ "North", "B" ~ "South"))
+  mutate(
+    site_name = recode_values(
+      site,
+      "A" ~ "North",
+      "B" ~ "South"
+    )
+  )
 
 # Good: change one value and keep the others
 survey |>
@@ -127,6 +134,11 @@ survey |>
 
 `recode_values()` and `replace_values()` need
 [`{dplyr}` 1.2.0](https://tidyverse.org/blog/2026/02/dplyr-1-2-0/) or later.
+In `case_when()` and `recode_values()`,
+a row that matches no case becomes `NA`
+unless you name another value.
+The argument is `.default` in `case_when()`,
+and `default` in `recode_values()`.
 
 ### Prefer more, simpler steps over fewer, denser ones
 

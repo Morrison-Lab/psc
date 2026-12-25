@@ -34,8 +34,7 @@ labelled::set_variable_labels() # instead of attr(x, "label") <- ...
 sessioninfo::session_info() # instead of sessionInfo()
 ```
 
-The package authors keep complete lists,
-which cover many more functions:
+The package authors keep longer lists, one for each kind of work:
 
 - [From base R to `{dplyr}`](https://dplyr.tidyverse.org/articles/base.html), for data frames
 - [From base R to `{stringr}`](https://stringr.tidyverse.org/articles/from-base.html), for text

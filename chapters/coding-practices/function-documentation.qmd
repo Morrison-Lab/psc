@@ -135,13 +135,16 @@ or clearly describe where the arguments go
 
 4. **Consider alternatives**: If you're only passing a few specific arguments,
 it may be clearer to list them explicitly rather than using `...`
-5. **Pass along what you do not use**: If your function only hands an argument to one inner function,
-   leave the argument in `...` instead of naming it, documenting it, and passing it on yourself.
-   Each argument you name is another default and another description
-   that can disagree with the inner function's.
+5. **Name only the arguments your function works with**: Name an argument
+   when your function reads it, changes it, or gives it a different default.
+   Leave an argument in `...` when your function only hands it to the inner function.
+   A named copy has its own default and its own description,
+   and either one can come to disagree with the inner function's.
 6. **Validate an argument in the function that uses it**: The inner function knows which values it accepts.
    A second check in the wrapper repeats the rule,
    and it goes out of date when the inner function changes.
+   Check early in the wrapper only when slow work comes before the inner call,
+   so that a bad value fails before the wait.
 
 For more details on `@inheritDotParams`,
 see the [roxygen2 documentation on inheriting parameters](https://roxygen2.r-lib.org/articles/rd.html#inheriting-documentation).
