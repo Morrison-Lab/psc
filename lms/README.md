@@ -52,7 +52,7 @@ It exports:
   when two of its arguments share a line, as in `read_csv(file = path, show_col_types = FALSE)`,
   except that a multi-line `{` block, or a function or formula whose body is one,
   may start on the line of the argument before it.
-  `join_relationship_linter()` is a ninth: it flags a dplyr mutating join (`left_join()`, `right_join()`, `inner_join()` or `full_join()`)
+  `join_relationship_linter()` is a ninth: it flags a dplyr mutating join (`left_join()`, `right_join()`, `inner_join()`, or `full_join()`)
   that does not set `relationship`,
   so say how many rows you expect to match, as in `relationship = "many-to-one"`.
   All nine are off by default while existing code is swept;

@@ -28,7 +28,7 @@
 #'
 #' The linter cannot tell a database table from a data frame.
 #' dbplyr rejects every `relationship` but "many-to-many",
-#' so mark a join of database tables `# nolint: join_relationship_linter.`
+#' so exclude a join of database tables with a nolint comment.
 #'
 #' @param joins Names of the join functions to check.
 #' @return A [lintr::Linter()] object.
@@ -63,35 +63,4 @@ join_relationship_linter <- function(
       type = "warning"
     )
   })
-}
-
-#' XPath for calls to the named dplyr joins
-#'
-#' @param joins Names of the join functions.
-#' @return An XPath selecting each call written bare or as `dplyr::`.
-#' @noRd
-join_call_xpath <- function(joins) {
-  quoted <- paste0("text() = '", joins, "'")
-  matching <- paste(quoted, collapse = " or ")
-  paste0(
-    "//expr[OP-LEFT-PAREN]",
-    "[expr[1][not(SYMBOL_PACKAGE[text() != 'dplyr'])]",
-    "/SYMBOL_FUNCTION_CALL[", matching, "]]"
-  )
-}
-
-#' Whether a join call leaves out `relationship`
-#'
-#' `relationship` comes after `...` in dplyr's joins,
-#' so it can be neither positional nor partially named.
-#'
-#' @param call The call's `expr` node in lintr's XML parse tree.
-#' @return `TRUE` when the call neither names `relationship` nor forwards
-#'   `...`.
-#' @noRd
-omits_relationship_arg <- function(call) {
-  slots <- call_arg_slots(call)
-  arg_names <- vapply(slots, function(slot) slot$name, character(1))
-  arg_texts <- vapply(slots, function(slot) slot$text, character(1))
-  !("relationship" %in% arg_names || "..." %in% arg_texts)
 }

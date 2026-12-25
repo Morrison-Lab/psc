@@ -44,5 +44,5 @@ Not flagged:
 
 The linter cannot tell a database table from a data frame.
 dbplyr rejects every \code{relationship} but "many-to-many",
-so mark a join of database tables \verb{# nolint: join_relationship_linter.}
+so exclude a join of database tables with a nolint comment.
 }
