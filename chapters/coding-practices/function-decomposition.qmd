@@ -19,6 +19,10 @@ Consider decomposition when one or more of these are true:
   so each path has a clear name and contract
 - You need comments to explain every few lines just to follow the logic
 - You are repeating the same block in multiple places
+- You are about to copy and paste some code.
+  Some people wait until the second or third copy,
+  but by then you have to find every copy, and some may have changed.
+- The function is longer than about one and a half screens
 - You want to test one part of a workflow independently of the rest
 - The current function is hard to scan because implementation details hide the main idea
 
