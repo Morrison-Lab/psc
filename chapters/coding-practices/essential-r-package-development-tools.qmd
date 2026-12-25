@@ -70,8 +70,9 @@ to catch errors, warnings, and NOTEs early while conserving CI resources.
 Problems that look like bugs in your code can come from an outdated tool.
 Two functions report on your setup:
 
-- `devtools::dev_sitrep()` checks that R, RStudio, the build tools, devtools,
+- `devtools::dev_sitrep()` tells you whether R, RStudio, devtools,
   and the packages that your package depends on are up to date.
+  On Windows, it also tells you whether the build tools (Rtools) are installed.
 - `usethis::git_sitrep()` checks your Git user name and email, your GitHub access,
   and the remote repositories of the current project.
 
@@ -92,8 +93,12 @@ which finds the package's repository from its CRAN page:
 remotes::install_dev("dplyr")
 ```
 
-Go back to the CRAN version once it has the fix,
-because a development version can change or break at any time.
+A development version can change or break at any time.
+Once the CRAN version has the fix,
+go back to it with `install.packages("dplyr")`.
+In a project that uses `{renv}`,
+the next `renv::snapshot()` records whichever version is installed,
+so tell your collaborators if you leave a development version there.
 
 ### pkgdown: Package Websites
 

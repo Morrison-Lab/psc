@@ -17,18 +17,12 @@ Code review serves several vital purposes:
 - **Maintainability**: Ensuring that analysis pipelines can be understood,
   modified, and extended by other team members in the future.
 
-A reviewer works toward four goals:
-
-- Verify that the code does what it should.
-  Verification is the immediate goal.
-- Clarify the code, so that the next reader understands it.
-- Simplify the code, so that there is less to check and maintain.
-- Learn from each other.
-  Learning pays off more slowly,
-  but it matters as much as the other three.
-
-The goals support one another.
-Clear, simple code is easier to verify now, and easier to change and check again later.
+Put briefly, a review should verify, clarify, and simplify the code,
+and everyone involved should learn from it.
+Verification is the immediate goal,
+and the others support it.
+Clear, simple code is easier to verify now,
+and easier to change and check again later.
 Authors learn from the suggestions and questions they get.
 Reviewers learn new techniques from the code they read,
 and find out what makes code clear to someone who did not write it.
