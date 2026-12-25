@@ -140,7 +140,7 @@ Choose one of these two ways for each repository:
   [`bump-dev-version`](https://morrison-lab.github.io/gha/reference/bump-dev-version.html) raises the development version on `main` after a merge,
   and [`version-check`](https://morrison-lab.github.io/gha/reference/version-check.html) fails a pull request that changes it.
 - **Each pull request raises the version.**
-  Use this where no automation exists.
+  Use this method where no automation exists.
   Before you merge,
   check that the version in `DESCRIPTION` is higher than the one on `main`.
 
@@ -161,7 +161,7 @@ Document all user-facing changes in `NEWS.md`.
 
 If every pull request adds a line at the top of `NEWS.md`,
 the pull requests can conflict with each other there too.
-A busy repository can avoid this with **news fragments**:
+A busy repository can avoid the conflicts with news fragments:
 each pull request adds one small file of its own,
 such as `news.d/faster-validation.changed.md`,
 and a maintainer collects the files into `NEWS.md` at release time.
