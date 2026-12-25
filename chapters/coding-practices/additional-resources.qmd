@@ -19,8 +19,6 @@
   The 2022 version is unfinished, and two of its chapters are empty.
 - [R for Graduate Students](https://bookdown.org/yih_huynh/Guide-to-R-Book/) (Y. Wendy Huynh) -
   a beginner's guide from 2019 to managing and graphing data with the tidyverse
-- [Data Analysis with R Programming](https://www.coursera.org/learn/data-analysis-r) -
-  an introductory Coursera course, part of the Google Data Analytics certificate
 - [Notes for people teaching R for Data Science](https://github.com/rstudio-education/r4ds-instructors) -
   draft learning objectives and key points for most chapters of the book's first edition
 
