@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 14:26:22 (PST)
+Last modified: 2026-12-25 14:34:43 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -902,7 +902,7 @@ Set `relationship` in every join that adds columns:
 - `inner_join()`
 - `full_join()`
 
-It says how many rows you expect to match on each side. When you join data frames, [`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error if the data disagree:
+It says how many rows you expect to match on each side. When you join data frames, [`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error if the tables disagree:
 
 ``` r
 # Each participant has many visits, and each visit has one participant
