@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:49:10 (PST)
+Last modified: 2026-12-24 18:09:09 (PST)
 
 This page collects learning resources for scientific computing. Several chapters keep their own resource lists, so this page points to those lists rather than repeating them:
 
@@ -13,15 +13,27 @@ This page collects learning resources for scientific computing. Several chapters
 - [Continuous Integration](../chapters/continuous-integration.llms.md#sec-r-ci) - CI services and tools for R packages
 - [Quarto](../chapters/quarto.llms.md) - Quarto documentation, templates, and `{litedown}`
 - [Git and GitHub](../chapters/github.llms.md#sec-github) - GitHub Learn, the UC Davis DataLab Git sandbox, and graphical Git clients
-- [Unix](../chapters/unix.llms.md#sec-unix) - shell tools and The Missing CS Quarter at UC Davis
+- [Unix](../chapters/unix.llms.md#sec-unix) - shell tools, The Missing CS Quarter at UC Davis, and Stanford’s CS 104
 
 ## 1 Resources for R
 
 - [Awesome R Package Development Tools](https://github.com/IndrajeetPatil/awesome-r-pkgtools) - curated list of tools for R package development
+
 - [Tidyverse style guide](https://style.tidyverse.org/) - the style guide behind [R Code Style](../chapters/coding-style.llms.md)
+
 - [Tidyverse Skeptic](https://matloff.github.io/TidyverseSkeptic/Skeptic.html) - Norm Matloff’s essay arguing that beginners should learn base R before the Tidyverse ([source](https://github.com/matloff/TidyverseSkeptic); summarized in [A Skeptical View](../chapters/coding-practices.llms.md#sec-tidyverse-skeptic))
+
 - [Hadley Wickham’s R Style Guide](http://adv-r.had.co.nz/Style.html) - the style chapter of the first edition of *Advanced R*
+
 - [Tidyverse data-dict](https://data-dict.tidyverse.org/) - open specification and CLI tool for creating, validating, and documenting data dictionaries in YAML format
+
+- [`{ggview}`](https://github.com/idmn/ggview) - previews a [`{ggplot2}`](https://ggplot2.tidyverse.org/) figure at the size it will have when saved: add `canvas()` to the plot to set the dimensions, then save it at those dimensions with `save_ggplot()`
+
+- [ArData manuals and books](https://www.ardata.fr/en/) - ArData’s guides to the R packages it develops:
+
+  - [The flextable book](https://ardata-fr.github.io/flextable-book/) and [gallery](https://www.ardata.fr/flextable-gallery/), for formatted tables
+  - [officeverse](https://ardata-fr.github.io/officeverse/), for creating Word and PowerPoint files from R
+  - [The ggiraph book](https://www.ardata.fr/ggiraph-book/), for interactive `{ggplot2}` graphics
 
 ### 1.1 UC Davis DataLab workshops and tutorials
 
@@ -49,6 +61,7 @@ The [UC Davis DataLab](https://github.com/ucdavisdatalab) provides workshops and
 - [UC Davis DataLab Python Basics Workshop](https://github.com/ucdavisdatalab/workshop_python_basics) - foundational Python programming
 - [Natural Language Processing with Python](https://github.com/ucdavisdatalab/workshop_nlp_with_python) - text analysis and NLP techniques
 - [Jupyter Notebooks in a Git Repository](https://mgeier.github.io/git-jupyter.html) - guide by Matthias Geier on managing Jupyter notebooks in Git repositories, including workflows for stripping cell outputs before committing and strategies for sharing executed notebooks
+- [Great Docs](https://posit-dev.github.io/great-docs/) - Posit’s documentation site generator for Python packages, which builds API reference pages from docstrings, renders the site with Quarto, and also publishes each page as Markdown for AI agents
 
 ## 4 Resources for Julia
 

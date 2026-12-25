@@ -50,7 +50,7 @@
     "href": "chapters/resources.html#sec-resources-r",
     "title": "Resources",
     "section": "1 Resources for R",
-    "text": "1 Resources for R\n\nAwesome R Package Development Tools - curated list of tools for R package development\nTidyverse style guide - the style guide behind R Code Style\nTidyverse Skeptic - Norm Matloff’s essay arguing that beginners should learn base R before the Tidyverse (source; summarized in A Skeptical View)\nHadley Wickham’s R Style Guide - the style chapter of the first edition of Advanced R\nTidyverse data-dict - open specification and CLI tool for creating, validating, and documenting data dictionaries in YAML format\n\n\n1.1 UC Davis DataLab workshops and tutorials\nThe UC Davis DataLab provides workshops and learning materials for data science:\n\nWorkshop Index - catalog of all DataLab workshops\nR Basics Workshop - foundational R programming for beginners\nResearch Toolkits - guides for research tools and methods\nInstall Guides - setup instructions for data science software\n\n\n\n1.2 Cheat sheets\n\nData transformation with dplyr cheat sheet\nData tidying with tidyr cheat sheet\nData visualization with ggplot2 cheat sheet\ndata.table cheat sheet\nR Markdown cheat sheet",
+    "text": "1 Resources for R\n\nAwesome R Package Development Tools - curated list of tools for R package development\nTidyverse style guide - the style guide behind R Code Style\nTidyverse Skeptic - Norm Matloff’s essay arguing that beginners should learn base R before the Tidyverse (source; summarized in A Skeptical View)\nHadley Wickham’s R Style Guide - the style chapter of the first edition of Advanced R\nTidyverse data-dict - open specification and CLI tool for creating, validating, and documenting data dictionaries in YAML format\n{ggview} - previews a {ggplot2} figure at the size it will have when saved: add canvas() to the plot to set the dimensions, then save it at those dimensions with save_ggplot()\nArData manuals and books - ArData’s guides to the R packages it develops:\n\nThe flextable book and gallery, for formatted tables\nofficeverse, for creating Word and PowerPoint files from R\nThe ggiraph book, for interactive {ggplot2} graphics\n\n\n\n1.1 UC Davis DataLab workshops and tutorials\nThe UC Davis DataLab provides workshops and learning materials for data science:\n\nWorkshop Index - catalog of all DataLab workshops\nR Basics Workshop - foundational R programming for beginners\nResearch Toolkits - guides for research tools and methods\nInstall Guides - setup instructions for data science software\n\n\n\n1.2 Cheat sheets\n\nData transformation with dplyr cheat sheet\nData tidying with tidyr cheat sheet\nData visualization with ggplot2 cheat sheet\ndata.table cheat sheet\nR Markdown cheat sheet",
     "crumbs": [
       "Home",
       "Resources"
@@ -72,7 +72,7 @@
     "href": "chapters/resources.html#sec-resources-python",
     "title": "Resources",
     "section": "3 Resources for Python",
-    "text": "3 Resources for Python\n\nUC Davis DataLab Python Basics Workshop - foundational Python programming\nNatural Language Processing with Python - text analysis and NLP techniques\nJupyter Notebooks in a Git Repository - guide by Matthias Geier on managing Jupyter notebooks in Git repositories, including workflows for stripping cell outputs before committing and strategies for sharing executed notebooks",
+    "text": "3 Resources for Python\n\nUC Davis DataLab Python Basics Workshop - foundational Python programming\nNatural Language Processing with Python - text analysis and NLP techniques\nJupyter Notebooks in a Git Repository - guide by Matthias Geier on managing Jupyter notebooks in Git repositories, including workflows for stripping cell outputs before committing and strategies for sharing executed notebooks\nGreat Docs - Posit’s documentation site generator for Python packages, which builds API reference pages from docstrings, renders the site with Quarto, and also publishes each page as Markdown for AI agents",
     "crumbs": [
       "Home",
       "Resources"
@@ -1952,7 +1952,7 @@
     "href": "chapters/unix.html#sec-external-resources",
     "title": "Unix",
     "section": "11 External Resources",
-    "text": "11 External Resources\nFor a comprehensive introduction to practical computing skills, shell tools, command-line workflows, and version control, see The Missing CS Quarter at UC Davis (GitLab repository).",
+    "text": "11 External Resources\nFor a comprehensive introduction to practical computing skills, shell tools, command-line workflows, and version control, see The Missing CS Quarter at UC Davis (GitLab repository). Stanford’s CS 104: Introduction to Essential Software Systems and Tools covers the shell and shell scripting, text editors, version control, debugging, build systems, containers, and cloud computing.",
     "crumbs": [
       "Home",
       "Tools",

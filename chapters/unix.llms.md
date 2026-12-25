@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:49:10 (PST)
+Last modified: 2026-12-24 18:09:09 (PST)
 
 We typically use Unix commands in Terminal (for Mac users) or Git Bash (for Windows users) to
 
@@ -575,6 +575,6 @@ rm runFileSaveLogs
 
 ## 11 External Resources
 
-For a comprehensive introduction to practical computing skills, shell tools, command-line workflows, and version control, see [The Missing CS Quarter at UC Davis](https://missing.cs.ucdavis.edu/) ([GitLab repository](https://gitlab.com/missing-cs-quarter-ucd/)).
+For a comprehensive introduction to practical computing skills, shell tools, command-line workflows, and version control, see [The Missing CS Quarter at UC Davis](https://missing.cs.ucdavis.edu/) ([GitLab repository](https://gitlab.com/missing-cs-quarter-ucd/)). Stanford’s [CS 104: Introduction to Essential Software Systems and Tools](https://saraachour.github.io/stanford-cs104.github.io/) covers the shell and shell scripting, text editors, version control, debugging, build systems, containers, and cloud computing.
 
 Back to top
