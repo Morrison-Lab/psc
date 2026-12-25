@@ -84,6 +84,10 @@ and it replaces the add-on packages
 that R Markdown needed for books, websites, and slides
 [@wickham2023r4ds, ch. 28].
 
+### Quarto Files and Jupyter Notebooks {#sec-quarto-jupyter-notebooks}
+
+{{< include /chapters/quarto/_jupyter-notebooks.qmd >}}
+
 ### Getting Started
 
 To get started with Quarto:
