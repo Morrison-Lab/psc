@@ -12,7 +12,7 @@ format:
 
 []{#sec-pipelines}
 
-## Why use a pipeline tool? {#sec-why-pipelines}
+# Benefits of a pipeline tool {#sec-pipeline-benefits}
 
 An analysis usually has several steps:
 read the data, clean it, fit models, and make tables and figures.
@@ -21,9 +21,8 @@ but then you have to remember which steps to run again after each change.
 If you skip one, your results no longer match your code.
 If you run everything to be safe, you wait for steps that did not change.
 
-A pipeline tool keeps track of this for you.
-It records which steps depend on which,
-and it runs only the ones that are out of date.
+A pipeline tool records which steps depend on which,
+and it runs only the steps that are out of date.
 In R, we recommend [`{targets}`](https://docs.ropensci.org/targets/).
 
 A pipeline is worth setting up when:
@@ -35,7 +34,7 @@ A pipeline is worth setting up when:
 For a short analysis that runs in seconds,
 one Quarto document is simpler.
 
-## A small example {#sec-targets-example}
+# A small example {#sec-targets-example}
 
 A `{targets}` project has a file named `_targets.R` in its top folder.
 The functions that do the work go in the `R/` folder:
@@ -51,9 +50,17 @@ fit_model <- function(visits) {
 }
 ```
 
-The `_targets.R` file lists the steps.
-Each step is called a **target**.
-It has a name and a command, which is the R code that makes it:
+::: {#def-target}
+
+# Target
+
+A **target** is one step of a `{targets}` pipeline.
+It has a name and a command,
+which is the R code that computes its value.
+
+:::
+
+The `_targets.R` file lists the targets:
 
 ```r
 # _targets.R
@@ -105,7 +112,7 @@ and runs `coefficients` again only if the value of `model` changed.
 
 The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer [walkthrough](https://books.ropensci.org/targets/walkthrough.html).
 
-## Good habits {#sec-targets-habits}
+# Good habits {#sec-targets-habits}
 
 - **Write each step as a function.**
   Short commands that call named functions keep `_targets.R` readable,
@@ -119,7 +126,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   return the file's path and use `format = "file"`.
 - **Record your package versions separately.**
   By default, `{targets}` does not rerun a step because a package was updated.
-  Use a tool such as `{renv}` (see [Reproducible Environments](reproducible-environments.qmd)),
+  Use a tool such as `{renv}` (see the chapter on [reproducible environments](reproducible-environments.qmd)),
   and run the pipeline again from the start after a major update.
 - **Do not commit the `_targets/` folder.**
   It holds the saved results, which can be large and can contain private data.
@@ -127,7 +134,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   `_targets/meta/meta`,
   which you can commit or leave out.
 
-## Run steps in parallel {#sec-targets-parallel}
+# Run steps in parallel {#sec-targets-parallel}
 
 Targets that do not depend on each other can run at the same time.
 Add a controller from [`{crew}`](https://wlandau.github.io/crew/) to `_targets.R`:
@@ -153,7 +160,7 @@ It has one for each of these job schedulers:
 `{crew.cluster}` cannot always stop leftover jobs,
 so check the queue yourself after a run ends or fails.
 
-## Related packages {#sec-targetopia}
+# Related packages {#sec-targetopia}
 
 Other packages build on `{targets}`.
 Its author lists them on the [R Targetopia](https://wlandau.github.io/targetopia/packages.html) site.
