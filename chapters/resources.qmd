@@ -41,6 +41,9 @@ so this page points to those lists rather than repeating them:
   summarized in [A Skeptical View](coding-practices.qmd#sec-tidyverse-skeptic))
 - [Hadley Wickham's R Style Guide](http://adv-r.had.co.nz/Style.html) -
   the style chapter of the first edition of *Advanced R*
+- [Software Engineering and R Programming: A Call for Research](https://journal.r-project.org/articles/RJ-2021-108/) (Melina Vidoni) -
+  an *R Journal* article that reviews studies of how people write, test, and review R code,
+  and proposes good practices for R developers
 - [Tidyverse data-dict](https://data-dict.tidyverse.org/) -
   open specification and CLI tool for creating, validating, and documenting
   data dictionaries in YAML format
