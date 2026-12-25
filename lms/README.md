@@ -52,7 +52,10 @@ It exports:
   when two of its arguments share a line, as in `read_csv(file = path, show_col_types = FALSE)`,
   except that a multi-line `{` block, or a function or formula whose body is one,
   may start on the line of the argument before it.
-  All eight are off by default while existing code is swept;
+  `join_relationship_linter()` is a ninth: it flags a dplyr mutating join (`left_join()`, `right_join()`, `inner_join()`, or `full_join()`)
+  that does not set `relationship`,
+  so say how many rows you expect to match, as in `relationship = "many-to-one"`.
+  All nine are off by default while existing code is swept;
   turn them on with `lms::default_linters(nested_calls = TRUE)`.
 - `undesirable_functions()` --- the underlying undesirable-function map,
   if a repo needs to extend it.

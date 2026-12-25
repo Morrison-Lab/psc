@@ -63,4 +63,61 @@ Base `[]` stays for vectors, lists and matrices,
 where `filter()` and `select()` do not apply.
 When a matrix needs `x[i, ]`, mark the line `# nolint`.
 
+### Joining data frames {#sec-join-relationship}
+
+Set `relationship` in every join that adds columns:
+
+- `left_join()`
+- `right_join()`
+- `inner_join()`
+- `full_join()`
+
+It says how many rows you expect to match on each side.
+When you join data frames,
+[`{dplyr}`](https://dplyr.tidyverse.org/reference/mutate-joins.html) stops with an error
+if the tables disagree:
+
+```r
+# Each participant has many visits, and each visit has one participant
+visits |>
+  dplyr::left_join(
+    participants,
+    by = "participant_id",
+    relationship = "many-to-one"
+  )
+```
+
+Suppose a participant is listed twice in `participants` by mistake.
+Without `relationship`, the join copies that participant's visits,
+and every later count and model includes the copies.
+`{dplyr}` warns only
+if that participant has two or more visits,
+because rows then repeat on both sides (a many-to-many match).
+With one visit, the join gives no warning.
+With `relationship = "many-to-one"`, the join fails right away.
+
+The other choices are:
+
+- `"one-to-one"`
+- `"one-to-many"`
+- `"many-to-many"`, only when you do want every combination
+
+`semi_join()` and `anti_join()` do not need it,
+because they only filter rows.
+
+Two kinds of tables do not support the check:
+
+- Joins of database tables stop with an error for every choice but `"many-to-many"`.
+- Joins of [`{dtplyr}`](https://dtplyr.tidyverse.org/) tables ignore `relationship` without a message.
+
+For both kinds, leave `relationship` out
+and check for repeated keys with `dplyr::count()`
+before you join.
+
+`lms::join_relationship_linter()` flags a join that does not set `relationship`.
+It is off by default while existing code is swept.
+Turn it on with `lms::default_linters(nested_calls = TRUE)`.
+It cannot tell a database or `{dtplyr}` table from a data frame,
+so mark those joins `# nolint: join_relationship_linter.`
+
 See also [Tidyverse](coding-practices.qmd#sec-tidyverse).
