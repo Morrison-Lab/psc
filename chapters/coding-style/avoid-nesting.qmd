@@ -145,7 +145,8 @@ and `default` in `recode_values()`.
 ### Give `aes()` its own layer {#sec-aes-own-layer}
 
 Pipe the data into an empty `ggplot()` call,
-and add the mapping that the whole plot shares as its own layer:
+and add the mapping that the whole plot shares as its own layer.
+R 4.5 and later include the [`penguins`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html) data used here:
 
 ```r
 # Good: the data, the mapping, and the points are separate steps
