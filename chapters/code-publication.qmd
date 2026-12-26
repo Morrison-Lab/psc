@@ -43,6 +43,9 @@ The project should be configured to be entirely reproducible by running a master
 
 See usage and documentation [here.](unix.qmd#example-code-for-runfilesavelogs)
 
+If the project uses a [`{targets}` pipeline](pipelines.qmd),
+`run-project.sh` needs only one command, `Rscript -e 'targets::tar_make()'`.
+
 ## Complete the README {#sec-complete-the-readme}
 
 A `README.md` should live at the top directory of the project.
