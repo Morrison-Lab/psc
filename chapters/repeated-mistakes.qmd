@@ -28,10 +28,10 @@ After you fix a mistake, ask:
 - **Dissemination**: does everyone who could make the mistake see the rule when it matters?
   Keep the rule in one place that every project reads, so that no copy goes out of date.
 
-For example, definitions on our websites sometimes move from one page to another.
+For example, one group keeps several websites of course notes, where a definition sometimes moves from one page to another.
 A link that names the page, such as `big-ideas.qmd#def-risk`, breaks when the definition moves.
 A link that names only the definition, such as `#def-risk`, survives the move on a site that looks up the page when it is built.
-One such site adopted the second form as a rule and added an automated check for it.
+One of the sites adopted the second form as a rule and added an automated check for it.
 That defense had depth but no breadth:
 [the rule and its check were in one repository](https://github.com/Morrison-Lab/ai-config/issues/7498), and another site went on adding links that name the page.
 The repair added [the check to the set that all the sites share](https://github.com/Morrison-Lab/gha/pull/2936).
@@ -60,8 +60,8 @@ keep an example of each mistake it was written to catch, and run the check on th
 
 # Plan the response {#sec-plan-response}
 
-Erik Hollnagel names four abilities that let an organization cope with surprises.
-@chuang2020measurement, who include Hollnagel, use them to assess hospital emergency departments:
+@chuang2020measurement assess how well hospital emergency departments cope with surprises.
+They rate four abilities, which one of the authors, Erik Hollnagel, had proposed earlier:
 responding to what happens, monitoring for changes, learning from experience, and anticipating what could come next.
 Applied to a mistake in research code, they suggest these steps:
 
