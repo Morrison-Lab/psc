@@ -75,6 +75,8 @@ website:
             href: chapters/collaborative-software-development.qmd
           - text: "Continuous Integration"
             href: chapters/continuous-integration.qmd
+          - text: "Preventing Repeated Mistakes"
+            href: chapters/repeated-mistakes.qmd
       - text: "Tools"
         menu:
           - text: "Unix"
@@ -120,6 +122,7 @@ website:
           - chapters/github.qmd
           - chapters/collaborative-software-development.qmd
           - chapters/continuous-integration.qmd
+          - chapters/repeated-mistakes.qmd
       - section: "Tools"
         contents:
           - chapters/unix.qmd
