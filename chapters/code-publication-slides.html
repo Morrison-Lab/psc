@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:03:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:09:38 (PST)</p>
 </section>
 <section id="sec-checklist-overview" class="slide level2 scrollable" data-number="1">
 <h2><span class="header-section-number">1</span> Checklist overview</h2>
@@ -348,6 +348,7 @@
 <h2><span class="header-section-number">6</span> Ensure project runs via bash</h2>
 <p>The project should be configured to be entirely reproducible by running a master bash script, run-project.sh, which should live at the top directory. This bash script can call other bash scripts in subfolders, if necessary. Bash scripts should use the runFileSaveLogs utility script, which is a wrapper around the Rscript command, allowing you to specify where .Rout log files are moved after the R scripts are run.</p>
 <p>See usage and documentation <a href="../chapters/unix.html#example-code-for-runfilesavelogs">here.</a></p>
+<p>If the project uses a <a href="../chapters/pipelines.html"><code>{targets}</code> pipeline</a>, <code>run-project.sh</code> needs only one command, <code>Rscript -e 'targets::tar_make()'</code>.</p>
 </section>
 <section id="sec-complete-the-readme" class="slide level2" data-number="7">
 <h2><span class="header-section-number">7</span> Complete the README</h2>

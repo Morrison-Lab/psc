@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 We typically use Unix commands in Terminal (for Mac users) or Git Bash (for Windows users) to
 
@@ -80,7 +80,7 @@ Figure 1: Example desktop with folders and files
 A terminal emulator is the application window that runs your shell (such as `zsh`, `bash`, or `fish`). While macOS ships with Terminal.app and Windows includes Command Prompt, modern terminal emulators provide significant advantages:
 
 - **GPU acceleration**: Rendering text on the GPU keeps scrolling and large output streams smooth and responsive.
-- **Modern font rendering**: Full support for true color, ligatures, and powerline or nerd font symbols.
+- **Modern font rendering**: Full support for true color, [ligatures](../chapters/coding-style.llms.md#sec-font-ligatures), and powerline or nerd font symbols.
 - **Window management**: Native support for tabs, split panes, and multiple windows without requiring a separate multiplexer like `tmux`.
 - **Cross-platform consistency**: Several modern emulators use identical configuration files across macOS, Linux, and Windows.
 

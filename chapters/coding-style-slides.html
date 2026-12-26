@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:03:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:09:38 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -935,6 +935,14 @@
 <span id="cb26-63"><a aria-label="63"></a>  ) <span class="sc">+</span></span>
 <span id="cb26-64"><a aria-label="64"></a>  <span class="fu">ggtitle</span>(title)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Imagine (or perhaps mournfully recall) the mess that can occur when you don’t strictly style a complicated <code>ggplot</code> call. Trying to fix bugs and ensure your code is working can be a nightmare. Now imagine trying to do it with the same code 6 months after you’ve written it. Invest the time now and reap the rewards as the code practically explains itself, line by line.</p>
+<h3 id="sec-font-ligatures">Fonts with Ligatures</h3>
+<p>Some coding fonts draw operators of two or more characters as one symbol. For example, <code>&lt;=</code> can look like a single “less than or equal to” sign, and <code>-&gt;</code> can look like an arrow. These combined symbols are called ligatures. They change only what you see on screen: the file still holds the original characters, so collaborators who use another font are not affected.</p>
+<p><a href="https://github.com/tonsky/FiraCode">Fira Code</a> is a free font with ligatures for code. First <a href="https://github.com/tonsky/FiraCode/wiki/Installing">install the font</a> on your computer. Then turn it on in your editor:</p>
+<ul>
+<li><strong>RStudio:</strong> go to Tools &gt; Global Options &gt; Appearance, and choose Fira Code as the editor font. In an older version, also select “Use Ligatures” (<a href="https://github.com/tonsky/FiraCode/wiki/RStudio-instructions">RStudio instructions</a>).</li>
+<li><strong>VS Code:</strong> set <code>editor.fontFamily</code> to <code>Fira Code</code> and <code>editor.fontLigatures</code> to <code>true</code> (<a href="https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions">VS Code instructions</a>).</li>
+</ul>
+<p>Ligatures do not affect how the code runs, so use them only if they make code clearer to you. When you teach or share your screen, turn them off, because beginners need to see which keys to type. In VS Code, set <code>editor.fontLigatures</code> to <code>false</code>. In RStudio, choose a font without ligatures.</p>
 </section>
 <section id="sec-markdown-and-quarto-formatting" class="slide level2" data-number="13">
 <h2><span class="header-section-number">13</span> Markdown and Quarto Formatting</h2>

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 ## 1 Understanding GitHub Actions
 
@@ -263,6 +263,8 @@ If [GitHub Status](https://www.githubstatus.com/) shows all services operational
 - **Platform-specific issues**: Code works on your machine but not on other platforms
 - **Missing dependencies**: System libraries needed for packages aren’t installed
 - **Linting errors**: Code style issues detected by automated checks
+
+Fix the step that caused the failure, and do not add a later step that repairs its output. If a workaround needs a second workaround, go back to the first one. The Quarto chapter has [examples from our own workflows](../chapters/quarto.llms.md#sec-quarto-fix-at-the-cause).
 
 For help addressing workflow failures, see the [wai site’s “Addressing Failing GitHub Actions Workflows” section](https://morrison-lab.github.io/wai/chapters/coding-agents.html#sec-ai-addressing-failing-workflows).
 

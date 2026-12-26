@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 ## 1 Checklist overview
 
@@ -38,6 +38,8 @@ All file paths should be defined in 0-config.R, and should be set relative to th
 The project should be configured to be entirely reproducible by running a master bash script, run-project.sh, which should live at the top directory. This bash script can call other bash scripts in subfolders, if necessary. Bash scripts should use the runFileSaveLogs utility script, which is a wrapper around the Rscript command, allowing you to specify where .Rout log files are moved after the R scripts are run.
 
 See usage and documentation [here.](../chapters/unix.llms.md#example-code-for-runfilesavelogs)
+
+If the project uses a [`{targets}` pipeline](../chapters/pipelines.llms.md), `run-project.sh` needs only one command, `Rscript -e 'targets::tar_make()'`.
 
 ## 7 Complete the README
 

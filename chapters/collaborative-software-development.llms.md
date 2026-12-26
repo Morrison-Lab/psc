@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -187,6 +187,20 @@ Stacked pull requests provide several practical advantages:
 - **Structured dependency tracking**: Foundational changes (such as database schemas, data structures, or shared utilities) live in lower layers, while dependent features (such as API endpoints, UI components, or specialized tests) live in higher layers.
 - **Agent and high-volume compatibility**: When coding agents or developers generate modular increments in sequence, stacks give each logical task a dedicated, isolated pull request.
 
+#### Costs, and when to skip a stack
+
+A stack also adds work and risk:
+
+- **A change near the bottom spreads upward**: When you revise a lower pull request, every branch that sits on it has to be updated. GitHub or `gh stack rebase` can do the update, but you still have to resolve any conflicts ([“Troubleshooting Stacked Pull Requests,” n.d.](#ref-githubstackedprstroubleshooting)).
+- **One pull request can hold up the rest**: A pull request can merge only after it and every pull request below it have their required reviews and passing checks. If you close one in the middle, every pull request above it is blocked until you take the stack apart and create it again.
+- **Reviewers need the lower layers**: The diff of a higher pull request shows only its own changes, so the reviewer has to know what the branches under it do.
+
+Use a stack only when a later change needs an earlier one that is still in review, and keep the stack short. In other cases, a simpler choice works better:
+
+- **The changes do not depend on each other**: Open a separate pull request to `main` for each one.
+- **A reviewer cannot judge one change without the other**: Put both in one pull request.
+- **The earlier pull request will merge soon**: Wait for it, then branch from `main`.
+
 #### Core principles for stacking
 
 When using stacked pull requests, follow these guidelines:
@@ -347,3 +361,5 @@ Back to top
 “About Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/get-started/about-stacked-prs>.
 
 Tidyverse Team. 2023. *Tidyverse Code Review Principles*. <https://code-review.tidyverse.org/>.
+
+“Troubleshooting Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests>.

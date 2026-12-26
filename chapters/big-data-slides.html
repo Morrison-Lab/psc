@@ -34,6 +34,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -247,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:03:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:09:38 (PST)</p>
 </section>
 <section id="sec-the-data-table-package" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> The data.table package</h2>
@@ -259,8 +325,47 @@
 <h2><span class="header-section-number">2</span> Using downsampled data</h2>
 <p>In our studies with very large datasets, we save “downsampled” data that usually includes a 1% random sample stratified by any important variables, such as year or household id. This allows us to efficiently write and test our code without having to load in large, slow datasets that can cause RStudio to freeze. Be very careful to be sure which dataset you are working with and to label results output accordingly.</p>
 </section>
-<section id="sec-optimal-rstudio-set-up" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Optimal RStudio set up</h2>
+<section id="sec-regression-in-chunks" class="slide level2" data-number="3">
+<h2><span class="header-section-number">3</span> Regression on data that does not fit in memory</h2>
+<p><code>lm()</code> and <code>glm()</code> need the whole dataset in memory, and the model they return keeps a copy of much of it. In our test with 100,000 simulated rows and two predictors, the <code>glm()</code> result took about 54 MB.</p>
+<p><a href="https://cran.r-project.org/package=biglm"><code>{biglm}</code></a> fits the same models one chunk of rows at a time. The memory it needs depends on the chunk size and the number of coefficients, not on the number of rows. In the same test, the result from <code>{biglm}</code> 0.9-3 took about 0.2 MB, and the coefficients agreed with those from <code>glm()</code> to 10 decimal places.</p>
+<p>Before you switch, check whether you need every row or every column at once. Dropping the columns that the model does not use, or developing on <a href="#/sec-using-downsampled-data">downsampled data</a>, is often enough.</p>
+<h3 id="sec-biglm-database">Fit a model from a database</h3>
+<p><code>bigglm()</code> can read its chunks from a database table, so the data never has to fit in memory. It asks the database only for the columns in the formula. This example needs the <code>{biglm}</code>, <code>{DBI}</code>, and <code>{RSQLite}</code> packages, and a database file <code>visits.sqlite</code> that has a table named <code>visits</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(biglm)</span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a>connection <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="at">drv =</span> RSQLite<span class="sc">::</span><span class="fu">SQLite</span>(),</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="at">dbname =</span> <span class="st">"visits.sqlite"</span></span>
+<span id="cb1-6"><a aria-label="6"></a>)</span>
+<span id="cb1-7"><a aria-label="7"></a></span>
+<span id="cb1-8"><a aria-label="8"></a>model <span class="ot">&lt;-</span> <span class="fu">bigglm</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="at">formula =</span> infected <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)),</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="at">data =</span> connection,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(),</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="at">tablename =</span> <span class="st">"visits"</span>,</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="at">chunksize =</span> <span class="dv">50000</span></span>
+<span id="cb1-14"><a aria-label="14"></a>)</span>
+<span id="cb1-15"><a aria-label="15"></a></span>
+<span id="cb1-16"><a aria-label="16"></a><span class="fu">summary</span>(model)</span>
+<span id="cb1-17"><a aria-label="17"></a></span>
+<span id="cb1-18"><a aria-label="18"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>List the levels of <code>site</code> inside the formula, as here. <code>bigglm()</code> treats every name in the formula as a column to read, so a variable such as <code>site_levels</code> stops it with a “no such column” error.</p>
+<p><code>bigglm()</code> also accepts a data frame, or a function that returns the next chunk each time it is called. Its <a href="https://cran.r-project.org/web/packages/biglm/biglm.pdf">reference manual</a> has an example of such a function, which reads a text file in pieces.</p>
+<p>For a linear model, you can add the chunks yourself with <code>biglm()</code> and <code>update()</code>. Here <code>first_chunk</code> and <code>second_chunk</code> are data frames with the same columns:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>model <span class="ot">&lt;-</span> <span class="fu">biglm</span>(<span class="at">formula =</span> weight <span class="sc">~</span> age, <span class="at">data =</span> first_chunk)</span>
+<span id="cb2-2"><a aria-label="2"></a>model <span class="ot">&lt;-</span> <span class="fu">update</span>(model, <span class="at">moredata =</span> second_chunk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="sec-biglm-checks">Checks before you trust the result</h3>
+<ul>
+<li><strong>Give every factor its full set of levels.</strong> The levels must be the same in every chunk, and <code>{biglm}</code> checks only that each chunk gives the same number of coefficients. In our test, a text column held sites A and B in the first chunk and sites B and C in the second. The model came back with no error or warning, but it had only one site coefficient instead of two, and its value was wrong. To get the right model, list the levels in the formula, as in the <a href="#/sec-biglm-database">database example</a>.</li>
+<li><strong>Leave out terms that depend on the data.</strong> A term such as <code>scale(age)</code> is computed separately in each chunk, so it means something different each time. Compute the mean and standard deviation first, and write them into the formula as constants.</li>
+<li><strong>Look for the convergence warning.</strong> <code>bigglm()</code> stops after 8 iterations by default and warns if it has not converged. Raise <code>maxit</code>, or supply <code>start</code> values, and fit it again.</li>
+<li><strong>Plan for fewer tools afterward.</strong> The result holds no residuals or fitted values, because the rows are gone. <code>anova()</code> does not work on it either.</li>
+</ul>
+<p>To check your setup, fit the model to a sample that does fit in memory with both <code>glm()</code> and <code>bigglm()</code>, and compare the coefficients.</p>
+</section>
+<section id="sec-optimal-rstudio-set-up" class="slide level2" data-number="4">
+<h2><span class="header-section-number">4</span> Optimal RStudio set up</h2>
 <p>Using the following settings will help ensure a smooth experience when working with big data. In RStudio, go to the “Tools” menu, then select “Global Options”. Under “General”:</p>
 <p><strong>Workspace</strong></p>
 <ul>

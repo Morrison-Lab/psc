@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 ## 1 Introduction
 
@@ -36,7 +36,32 @@ Quarto files are designed to be used in three ways:
 
 Quarto is the successor to R Markdown. Quarto runs Python and Julia as well as R, and it replaces the add-on packages that R Markdown needed for books, websites, and slides ([Wickham et al. 2023](#ref-wickham2023r4ds), ch. 28).
 
-### 1.3 Getting Started
+### 1.3 Quarto Files and Jupyter Notebooks
+
+A [Jupyter](https://jupyter.org/) notebook (`.ipynb` file) holds prose, blocks of code called cells, and the results of the code. A Quarto file (`.qmd`) holds only the prose and the code, and the results go in the document that Quarto renders from it.
+
+Notebooks work well for a first look at a dataset or for learning a language, because each result appears right under the code that made it. The results also stay in the file, so a reader can see them without running anything.
+
+Notebooks cause problems in longer projects:
+
+- **You can run the cells in any order.** A result on the page can depend on a cell that you later changed or deleted, so another person may not be able to get it again.
+- **The file is hard to compare in Git.** An `.ipynb` file stores the code and the results together in [JSON](https://nbformat.readthedocs.io/en/latest/format_description.html), so a pull request mixes the changes to the code with the changes to the output.
+
+In either format, code inside the document is hard to test or reuse. Put longer code in [functions](../chapters/coding-practices.llms.md#sec-function-decomposition) in separate files.
+
+Yihui Xie’s essay [The First Notebook War](https://yihui.org/en/2018/09/notebook-war/) discusses more arguments for and against notebooks.
+
+For work that you will share or keep, we recommend a `.qmd` file. A pull request shows its changes line by line, without the output, and by default Quarto runs all of its code in order each time you render it. With a `.qmd` file, you must render the file to see the results.
+
+If your project does use Jupyter notebooks:
+
+- Before you share one, restart the kernel (the process that runs the code) and run all the cells in order.
+- If you render one with Quarto, add `--execute`. By default, Quarto [does not run the code](https://quarto.org/docs/projects/code-execution.html) in an `.ipynb` file and shows the saved results.
+- Compare versions with a tool that understands notebooks, such as [`nbdime`](https://nbdime.readthedocs.io/).
+- Follow a guide to [keeping notebooks in Git](../chapters/resources.llms.md#sec-resources-python).
+- To switch to Quarto, run [`quarto convert notebook.ipynb`](https://quarto.org/docs/tools/jupyter-lab.html). The new `.qmd` file has the text and the code but not the results, so keep the notebook until you have rendered the new file.
+
+### 1.4 Getting Started
 
 To get started with Quarto:
 
@@ -845,7 +870,51 @@ website:
 
 The `check-search-shortcut` check in [`gha`](https://github.com/Morrison-Lab/gha/tree/main/check-search-shortcut) fails a site whose search opens on these keys.
 
-### 8.4 Advanced Troubleshooting
+### 8.4 Fix Build Problems at the Cause
+
+When a build gives the wrong output, it is tempting to add a script that repairs the output afterward. First, find out which step made the output wrong. Often a project setting or a simpler build avoids the problem, and then you have no script to maintain.
+
+**Go back when a workaround needs its own workaround.** Our shared [publishing workflow](https://github.com/Morrison-Lab/gha/issues/2255) is an example, as of December 2026:
+
+1.  A large website ran out of memory while it rendered all its formats, so the workflow rendered one format at a time.
+2.  The slides render, `quarto render --to revealjs --no-clean`, then deleted the files in `site_libs` that only the web pages use. The web pages lost their styles and menus.
+3.  So the workflow gained another step, which saved every format’s `site_libs` and put them back at the end.
+
+Step 3 repairs damage that step 1 caused. Only the web pages and the slides share `site_libs`, and a render that makes both together keeps all the files (tested with Quarto 1.11.10). A better fix would render those two together and split off only the formats that need the memory. A profile can hold that pair of formats, as in the next example.
+
+**Choose what to build with settings, not by editing source files.** We wanted pull request previews to skip the slow formats. Each page listed every format in its own header, only to give each output file its own name, and a [profile](#sec-quarto-profiles) cannot remove a format that a page lists. So several of our sites run a script that [edits the source files before each preview](https://github.com/Morrison-Lab/gha/issues/2256).
+
+Quarto can name the files from the project settings instead. With `output-ext`, no page has to list a format:
+
+``` yaml
+# _quarto.yml
+profile:
+  default: handouts
+format:
+  html: default
+  revealjs:
+    output-ext: slides.html
+```
+
+``` yaml
+# _quarto-handouts.yml
+format:
+  docx: default
+```
+
+`quarto render` makes all three formats, with the slides in `index.slides.html`. `quarto render --profile preview` leaves out the Word files, and no source file changes. Naming any profile replaces the default one, so `handouts` is not used and `preview` needs no file of its own.
+
+On an existing site, `output-ext` changes the addresses of the slides, for example from `index-slides.html` to `index.slides.html`. Redirect the old addresses, or links to them will break.
+
+**Share one fix for a real gap in the tool.** Sometimes Quarto cannot do what you need. Then:
+
+- Search the [Quarto issue tracker](https://github.com/quarto-dev/quarto-cli/issues), and report the gap if nobody has.
+- Build the fix once, as a [Quarto extension](https://quarto.org/docs/extensions/) with version numbers, and install it in each project that needs it.
+- Link the issue in the extension’s README, so that you know when you can remove the extension.
+
+If each project writes its own fix, the fixes drift apart, and authors have to follow different rules on each site.
+
+### 8.5 Advanced Troubleshooting
 
 For more specialized issues, consult the [official Quarto Troubleshooting Guide](https://quarto.org/docs/troubleshooting/), which covers:
 

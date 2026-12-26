@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:03:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:09:38 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -356,6 +356,25 @@
 <p><strong>Project Management:</strong> Organize large projects and integrate with version control tools like Git. Use Quarto projects to group related documents, manage dependencies, and orchestrate rendering.</p>
 <h3 id="why-quarto">Why Quarto?</h3>
 <p>Quarto is the successor to R Markdown. Quarto runs Python and Julia as well as R, and it replaces the add-on packages that R Markdown needed for books, websites, and slides <span class="citation" data-cites="wickham2023r4ds">(<a href="#/sec-quarto-additional-resources" role="doc-biblioref" onclick="">Wickham et al. 2023</a>, ch.&nbsp;28)</span>.</p>
+<h3 id="sec-quarto-jupyter-notebooks">Quarto Files and Jupyter Notebooks</h3>
+<p>A <a href="https://jupyter.org/">Jupyter</a> notebook (<code>.ipynb</code> file) holds prose, blocks of code called cells, and the results of the code. A Quarto file (<code>.qmd</code>) holds only the prose and the code, and the results go in the document that Quarto renders from it.</p>
+<p>Notebooks work well for a first look at a dataset or for learning a language, because each result appears right under the code that made it. The results also stay in the file, so a reader can see them without running anything.</p>
+<p>Notebooks cause problems in longer projects:</p>
+<ul>
+<li><strong>You can run the cells in any order.</strong> A result on the page can depend on a cell that you later changed or deleted, so another person may not be able to get it again.</li>
+<li><strong>The file is hard to compare in Git.</strong> An <code>.ipynb</code> file stores the code and the results together in <a href="https://nbformat.readthedocs.io/en/latest/format_description.html">JSON</a>, so a pull request mixes the changes to the code with the changes to the output.</li>
+</ul>
+<p>In either format, code inside the document is hard to test or reuse. Put longer code in <a href="../chapters/coding-practices.html#sec-function-decomposition">functions</a> in separate files.</p>
+<p>Yihui Xie’s essay <a href="https://yihui.org/en/2018/09/notebook-war/">The First Notebook War</a> discusses more arguments for and against notebooks.</p>
+<p>For work that you will share or keep, we recommend a <code>.qmd</code> file. A pull request shows its changes line by line, without the output, and by default Quarto runs all of its code in order each time you render it. With a <code>.qmd</code> file, you must render the file to see the results.</p>
+<p>If your project does use Jupyter notebooks:</p>
+<ul>
+<li>Before you share one, restart the kernel (the process that runs the code) and run all the cells in order.</li>
+<li>If you render one with Quarto, add <code>--execute</code>. By default, Quarto <a href="https://quarto.org/docs/projects/code-execution.html">does not run the code</a> in an <code>.ipynb</code> file and shows the saved results.</li>
+<li>Compare versions with a tool that understands notebooks, such as <a href="https://nbdime.readthedocs.io/"><code>nbdime</code></a>.</li>
+<li>Follow a guide to <a href="../chapters/resources.html#sec-resources-python">keeping notebooks in Git</a>. <!-- check-forward-crossrefs: allow: the linked list only points to further reading --></li>
+<li>To switch to Quarto, run <a href="https://quarto.org/docs/tools/jupyter-lab.html"><code>quarto convert notebook.ipynb</code></a>. The new <code>.qmd</code> file has the text and the code but not the results, so keep the notebook until you have rendered the new file.</li>
+</ul>
 <h3 id="getting-started">Getting Started</h3>
 <p>To get started with Quarto:</p>
 <ul>
@@ -912,7 +931,7 @@ Table&nbsp;2: Pandoc citation syntax
 <li>Prefer HTML output when mermaid diagrams are important to your document</li>
 </ul>
 </section>
-<section id="sec-troubleshooting" class="slide level2" data-number="8">
+<section id="sec-troubleshooting" class="slide level2 scrollable" data-number="8">
 <h2><span class="header-section-number">8</span> Troubleshooting</h2>
 <p>When encountering issues with Quarto, the official <a href="https://quarto.org/docs/troubleshooting/">Quarto Troubleshooting Guide</a> provides comprehensive diagnostic tools and strategies. This section summarizes key troubleshooting approaches.</p>
 <h3 id="checking-your-setup">Checking Your Setup</h3>
@@ -974,6 +993,36 @@ Table&nbsp;2: Pandoc citation syntax
 <li><strong>Don’t:</strong> leave the default, or add <code>f</code> or <code>s</code> back.</li>
 </ul>
 <p>The <code>check-search-shortcut</code> check in <a href="https://github.com/Morrison-Lab/gha/tree/main/check-search-shortcut"><code>gha</code></a> fails a site whose search opens on these keys.</p>
+<h3 id="sec-quarto-fix-at-the-cause">Fix Build Problems at the Cause</h3>
+<p>When a build gives the wrong output, it is tempting to add a script that repairs the output afterward. First, find out which step made the output wrong. Often a project setting or a simpler build avoids the problem, and then you have no script to maintain.</p>
+<p><strong>Go back when a workaround needs its own workaround.</strong> Our shared <a href="https://github.com/Morrison-Lab/gha/issues/2255">publishing workflow</a> is an example, as of December 2026:</p>
+<ol type="1">
+<li>A large website ran out of memory while it rendered all its formats, so the workflow rendered one format at a time.</li>
+<li>The slides render, <code>quarto render --to revealjs --no-clean</code>, then deleted the files in <code>site_libs</code> that only the web pages use. The web pages lost their styles and menus.</li>
+<li>So the workflow gained another step, which saved every format’s <code>site_libs</code> and put them back at the end.</li>
+</ol>
+<p>Step 3 repairs damage that step 1 caused. Only the web pages and the slides share <code>site_libs</code>, and a render that makes both together keeps all the files (tested with Quarto 1.11.10). A better fix would render those two together and split off only the formats that need the memory. A profile can hold that pair of formats, as in the next example.</p>
+<p><strong>Choose what to build with settings, not by editing source files.</strong> We wanted pull request previews to skip the slow formats. Each page listed every format in its own header, only to give each output file its own name, and a <a href="#/sec-quarto-profiles">profile</a> cannot remove a format that a page lists. So several of our sites run a script that <a href="https://github.com/Morrison-Lab/gha/issues/2256">edits the source files before each preview</a>.</p>
+<p>Quarto can name the files from the project settings instead. With <code>output-ext</code>, no page has to list a format:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb39-1"><a aria-label="1"></a><span class="co"># _quarto.yml</span></span>
+<span id="cb39-2"><a aria-label="2"></a><span class="fu">profile</span><span class="kw">:</span></span>
+<span id="cb39-3"><a aria-label="3"></a><span class="at">  </span><span class="fu">default</span><span class="kw">:</span><span class="at"> handouts</span></span>
+<span id="cb39-4"><a aria-label="4"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb39-5"><a aria-label="5"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span><span class="at"> default</span></span>
+<span id="cb39-6"><a aria-label="6"></a><span class="at">  </span><span class="fu">revealjs</span><span class="kw">:</span></span>
+<span id="cb39-7"><a aria-label="7"></a><span class="at">    </span><span class="fu">output-ext</span><span class="kw">:</span><span class="at"> slides.html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb40-1"><a aria-label="1"></a><span class="co"># _quarto-handouts.yml</span></span>
+<span id="cb40-2"><a aria-label="2"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb40-3"><a aria-label="3"></a><span class="at">  </span><span class="fu">docx</span><span class="kw">:</span><span class="at"> default</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>quarto render</code> makes all three formats, with the slides in <code>index.slides.html</code>. <code>quarto render --profile preview</code> leaves out the Word files, and no source file changes. Naming any profile replaces the default one, so <code>handouts</code> is not used and <code>preview</code> needs no file of its own.</p>
+<p>On an existing site, <code>output-ext</code> changes the addresses of the slides, for example from <code>index-slides.html</code> to <code>index.slides.html</code>. Redirect the old addresses, or links to them will break.</p>
+<p><strong>Share one fix for a real gap in the tool.</strong> Sometimes Quarto cannot do what you need. Then:</p>
+<ul>
+<li>Search the <a href="https://github.com/quarto-dev/quarto-cli/issues">Quarto issue tracker</a>, and report the gap if nobody has.</li>
+<li>Build the fix once, as a <a href="https://quarto.org/docs/extensions/">Quarto extension</a> with version numbers, and install it in each project that needs it.</li>
+<li>Link the issue in the extension’s README, so that you know when you can remove the extension.</li>
+</ul>
+<p>If each project writes its own fix, the fixes drift apart, and authors have to follow different rules on each site.</p>
 <h3 id="advanced-troubleshooting">Advanced Troubleshooting</h3>
 <p>For more specialized issues, consult the <a href="https://quarto.org/docs/troubleshooting/">official Quarto Troubleshooting Guide</a>, which covers:</p>
 <ul>

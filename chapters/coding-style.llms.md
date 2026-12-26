@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:03:40 (PST)
+Last modified: 2026-12-25 16:09:38 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -753,6 +753,17 @@ data |>
 ```
 
 Imagine (or perhaps mournfully recall) the mess that can occur when you don’t strictly style a complicated `ggplot` call. Trying to fix bugs and ensure your code is working can be a nightmare. Now imagine trying to do it with the same code 6 months after you’ve written it. Invest the time now and reap the rewards as the code practically explains itself, line by line.
+
+### 12.4 Fonts with Ligatures
+
+Some coding fonts draw operators of two or more characters as one symbol. For example, `<=` can look like a single “less than or equal to” sign, and `->` can look like an arrow. These combined symbols are called ligatures. They change only what you see on screen: the file still holds the original characters, so collaborators who use another font are not affected.
+
+[Fira Code](https://github.com/tonsky/FiraCode) is a free font with ligatures for code. First [install the font](https://github.com/tonsky/FiraCode/wiki/Installing) on your computer. Then turn it on in your editor:
+
+- **RStudio:** go to Tools \> Global Options \> Appearance, and choose Fira Code as the editor font. In an older version, also select “Use Ligatures” ([RStudio instructions](https://github.com/tonsky/FiraCode/wiki/RStudio-instructions)).
+- **VS Code:** set `editor.fontFamily` to `Fira Code` and `editor.fontLigatures` to `true` ([VS Code instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions)).
+
+Ligatures do not affect how the code runs, so use them only if they make code clearer to you. When you teach or share your screen, turn them off, because beginners need to see which keys to type. In VS Code, set `editor.fontLigatures` to `false`. In RStudio, choose a font without ligatures.
 
 ## 13 Markdown and Quarto Formatting
 
