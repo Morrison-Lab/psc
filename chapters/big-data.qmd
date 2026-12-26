@@ -29,6 +29,9 @@ If you want to test whether using a certain coding approach increases speed, con
 ## Using downsampled data {#sec-using-downsampled-data}
 In our studies with very large datasets, we save "downsampled" data that usually includes a 1% random sample stratified by any important variables, such as year or household id. This allows us to efficiently write and test our code without having to load in large, slow datasets that can cause RStudio to freeze. Be very careful to be sure which dataset you are working with and to label results output accordingly. 
 
+## Regression on data that does not fit in memory {#sec-regression-in-chunks}
+
+{{< include big-data/regression-in-chunks.qmd >}}
 
 ## Optimal RStudio set up {#sec-optimal-rstudio-set-up}
 
