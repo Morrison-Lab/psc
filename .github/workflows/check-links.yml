@@ -31,3 +31,7 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-links.yml@v3
     with:
       lychee-config: lychee.toml
+      # gha's default file list, plus the resource lists.
+      lychee-args: >-
+        --verbose --no-progress
+        './**/*.qmd' './**/*.md' './**/*.html' './chapters/data/*.yml'

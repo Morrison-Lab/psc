@@ -20,6 +20,9 @@ Write for a general audience: these pages serve SERG and non-SERG projects alike
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `lms/` --- the shared `{lintr}` configuration package (moved here from the UCD-SERG lab manual); a separate R package, excluded from the root R package build by `.Rbuildignore`. See `lms/README.md` for installing and tagging it
 - `references.bib` --- BibTeX bibliography
+- `chapters/data/resources.yml` --- every learning resource that the pages list, one record each.
+  A page prints one list with `{{< resources KEY >}}` (`chapters/data/resources.lua`).
+  Add a resource there, not in a page
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes).
   The choice is saved under `lds-theme`, and `mln-theme` is read as a fallback for older visits.
   It is shared with the slides and with the other sites on this origin
