@@ -57,6 +57,8 @@ website:
             href: chapters/data-masking.qmd
           - text: "Big data"
             href: chapters/big-data.qmd
+          - text: "Analysis pipelines"
+            href: chapters/pipelines.qmd
       - text: "Projects"
         menu:
           - text: "Code repositories"
@@ -107,6 +109,7 @@ website:
           - chapters/coding-practices.qmd
           - chapters/data-masking.qmd
           - chapters/big-data.qmd
+          - chapters/pipelines.qmd
       - section: "Projects"
         contents:
           - chapters/code-repositories.qmd
