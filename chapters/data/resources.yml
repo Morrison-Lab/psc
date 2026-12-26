@@ -358,12 +358,6 @@ r-programming:
       about: |
         how R grew out of S at Bell Labs,
         and why its design suits interactive data analysis
-    - name: 'Evaluating the Design of the R Language'
-      url: https://doi.org/10.1007/978-3-642-31057-7_6
-      note: 'Floréal Morandat, Brandon Hill, Leo Osvald, and Jan Vitek'
-      about: |
-        a 2012 paper that analyzes a large body of R code
-        to judge how well the language's features work
     - name: 'Debugging R code'
       url: https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html
       note: 'Simon Wood'

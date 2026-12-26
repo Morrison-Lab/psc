@@ -1,4 +1,5 @@
--- repo-only: only this site's pages print lists from resources.yml.
+-- repo-only: the field names and list layout below fit this site's resource
+-- lists; the other notes sites keep further reading in each page.
 -- {{< resources KEY >}} prints one list of learning resources from
 -- chapters/data/resources.yml, which says what each field holds.
 -- Pandoc reads the file as a metadata block, so names, notes and
