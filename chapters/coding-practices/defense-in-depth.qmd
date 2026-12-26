@@ -57,3 +57,5 @@ and several layers guarding a trivial guarantee are over-engineered
 (see [KISS](#sec-kiss)).
 Reserve defense in depth for guarantees whose failure is costly or hard to notice,
 such as a wrong result in a published analysis.
+
+The [Preventing Repeated Mistakes](repeated-mistakes.qmd) page covers what to ask about a defense besides its depth.

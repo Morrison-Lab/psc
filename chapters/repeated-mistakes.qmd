@@ -1,0 +1,82 @@
+---
+title: "Preventing Repeated Mistakes"
+format:
+  html: default
+  revealjs:
+    output-file: repeated-mistakes-slides.html
+  pdf:
+    output-file: repeated-mistakes-handout.pdf
+  docx:
+    output-file: repeated-mistakes.docx
+---
+
+[]{#sec-repeated-mistakes}
+
+# Questions to ask after a mistake {#sec-mistake-questions}
+
+When you fix a mistake, you usually fix one copy of it, in the place where someone noticed it.
+The same mistake can come back in another file, in another form, or after a check has quietly stopped working.
+[Several independent layers of defense](coding-practices.qmd#sec-defense-in-depth) help, but the number of layers is only one property of a defense.
+After you fix a mistake, ask:
+
+- **Depth**: if one defense fails, what catches the mistake next?
+- **Breadth**: where else could the same mistake happen?
+  Look in the other files, repositories, and projects that share the pattern.
+- **Height**: is there a more general rule, or a design in which the mistake cannot be made?
+- **Durability**: how will you find out that a defense has stopped working?
+- **Response**: when a mistake gets through, who finds out, how fast, and what changes afterward?
+- **Dissemination**: does everyone who could make the mistake see the rule when it matters?
+  Keep the rule in one place that every project reads, so that no copy goes out of date.
+
+For example, one group keeps several websites of course notes, where a definition sometimes moves from one page to another.
+A link that names the page, such as `big-ideas.qmd#def-risk`, breaks when the definition moves.
+A link that names only the definition, such as `#def-risk`, survives the move on a site that looks up the page when it is built.
+One of the sites adopted the second form as a rule and added an automated check for it.
+That defense had depth but no breadth:
+[the rule and its check were in one repository](https://github.com/Morrison-Lab/ai-config/issues/7498), and another site went on adding links that name the page.
+The repair added [the check to the set that all the sites share](https://github.com/Morrison-Lab/gha/pull/2936).
+
+# Prefer the defense that needs the least attention {#sec-least-attention}
+
+Workplace safety ranks its defenses in a [hierarchy of controls](https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html):
+eliminate the hazard, substitute something safer, isolate people from it, change how they work, and, last, give them protective equipment.
+The first three are preferred because they work without much human effort.
+
+Software has a similar order:
+
+1. Make the mistake impossible, such as by computing a number in the text from the data instead of typing it.
+2. Block it automatically, such as with a check that fails the pull request.
+3. Ask people to avoid it, such as with a written rule or a review checklist.
+
+A written rule still matters, because it explains what the check enforces and covers what no check can see.
+
+# Keep testing the defenses {#sec-test-defenses}
+
+[Test each defense when you add it](coding-practices.qmd#sec-defense-in-depth), and then keep testing it.
+@basiri2016chaos describe chaos engineering, which tests a running system by making parts of it fail on purpose.
+They recommend automating those experiments, because confidence in an old result fades as the system changes.
+The same applies to a check:
+keep an example of each mistake it was written to catch, and run the check on those examples on a schedule.
+
+# Plan the response {#sec-plan-response}
+
+@chuang2020measurement assess how well hospital emergency departments cope with surprises.
+They rate four abilities, which one of the authors, Erik Hollnagel, had proposed earlier:
+responding to what happens, monitoring for changes, learning from experience, and anticipating what could come next.
+Applied to a mistake in research code, they suggest these steps:
+
+- **Respond**: correct the mistake and whatever it affected, and tell the people who used the result.
+- **Monitor**: watch for signs that something has changed, such as a check that suddenly reports nothing.
+- **Learn**: ask why each defense missed the mistake, and fix the defenses too.
+- **Anticipate**: ask what similar mistake the defenses would miss next.
+
+# Design each defense well {#sec-design-defenses}
+
+@saltzer1975protection list design principles for protecting the information in computers.
+Four of them carry over to a check on code or prose:
+
+- **Economy of mechanism**: keep the check small and simple, so that a reader can see whether it works.
+- **Fail-safe defaults**: they advise refusing access unless a rule permits it.
+  For a check, that means failing when it cannot decide, instead of passing.
+- **Complete mediation**: send every change through the check, no matter who makes it or how it arrives.
+- **Psychological acceptability**: make the check take little effort to run and its message plain, so that people apply it correctly as a matter of routine.

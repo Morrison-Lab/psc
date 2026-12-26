@@ -41,7 +41,8 @@ but the principles carry over to other languages.
 - **Collaboration**:
   [Git and GitHub](chapters/github.qmd),
   [collaborative software development](chapters/collaborative-software-development.qmd),
-  and [continuous integration](chapters/continuous-integration.qmd).
+  [continuous integration](chapters/continuous-integration.qmd),
+  and [preventing repeated mistakes](chapters/repeated-mistakes.qmd).
 
 - **Tools**:
   [the Unix command line](chapters/unix.qmd),
