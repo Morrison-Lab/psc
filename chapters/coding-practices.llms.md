@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 00:37:01 (PST)
+Last modified: 2026-12-26 06:44:30 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -2119,6 +2119,8 @@ A check that reports success should also show that it ran. A check that finds no
 ### 29.3 Layers have a cost
 
 Each layer costs time to build, maintain and wait for, and several layers guarding a trivial guarantee are over-engineered (see [KISS](#sec-kiss)). Reserve defense in depth for guarantees whose failure is costly or hard to notice, such as a wrong result in a published analysis.
+
+The [Preventing Repeated Mistakes](../chapters/repeated-mistakes.llms.md) page covers what to ask about a defense besides its depth.
 
 ## 30 Decomposing Code Chunks in Quarto Documents
 

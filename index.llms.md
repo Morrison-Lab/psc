@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 00:37:01 (PST)
+Last modified: 2026-12-26 06:44:30 (PST)
 
 # Welcome
 
@@ -18,7 +18,7 @@ The guidance applies to any research project, whether it is a lab analysis, a co
 
 - **Projects**: [code repositories](chapters/code-repositories.llms.md), [reproducible environments](chapters/reproducible-environments.llms.md), and [code publication](chapters/code-publication.llms.md).
 
-- **Collaboration**: [Git and GitHub](chapters/github.llms.md), [collaborative software development](chapters/collaborative-software-development.llms.md), and [continuous integration](chapters/continuous-integration.llms.md).
+- **Collaboration**: [Git and GitHub](chapters/github.llms.md), [collaborative software development](chapters/collaborative-software-development.llms.md), [continuous integration](chapters/continuous-integration.llms.md), and [preventing repeated mistakes](chapters/repeated-mistakes.llms.md).
 
 - **Tools**: [the Unix command line](chapters/unix.llms.md), [keyboard shortcuts](chapters/keyboard-shortcuts.llms.md), and [Quarto](chapters/quarto.llms.md).
 
