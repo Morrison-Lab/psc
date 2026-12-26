@@ -23,5 +23,11 @@ Common causes of CI failures include:
 - **Missing dependencies**: System libraries needed for packages aren't installed
 - **Linting errors**: Code style issues detected by automated checks
 
+Fix the step that caused the failure,
+and do not add a later step that repairs its output.
+If a workaround needs a second workaround,
+go back to the first one.
+The Quarto chapter has [examples from our own workflows](quarto.qmd#sec-quarto-fix-at-the-cause). <!-- check-forward-crossrefs: allow: the linked section only adds examples, and nothing here depends on it -->
+
 For help addressing workflow failures,
 see the [wai site's "Addressing Failing GitHub Actions Workflows" section](https://morrison-lab.github.io/wai/chapters/coding-agents.html#sec-ai-addressing-failing-workflows).
