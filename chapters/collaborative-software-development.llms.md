@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 10:40:25 (PST)
+Last modified: 2026-12-26 11:08:18 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -183,7 +183,7 @@ Each pull request in the stack isolates the diff for its specific layer, display
 Stacked pull requests provide several practical advantages:
 
 - **Unblocked continuous development**: You can begin and publish changes that build upon unmerged work without waiting for prior pull requests to complete review.
-- **Smaller, faster code reviews**: Reviewers inspect focused, self-contained layers instead of reviewing an overwhelming monolithic diff.
+- **Smaller, faster code reviews**: Reviewers inspect focused, self-contained layers instead of reviewing an overwhelming monolithic diff. Google’s guide for code authors says that small changes are reviewed sooner and more thoroughly, and are less likely to add bugs ([“Small CLs,” n.d.](#ref-googlesmallcls)).
 - **Structured dependency tracking**: Foundational changes (such as database schemas, data structures, or shared utilities) live in lower layers, while dependent features (such as API endpoints, UI components, or specialized tests) live in higher layers.
 - **Agent and high-volume compatibility**: When coding agents or developers generate modular increments in sequence, stacks give each logical task a dedicated, isolated pull request.
 
@@ -207,6 +207,7 @@ When using stacked pull requests, follow these guidelines:
 
 - **Enforce dependency order**: If code in one layer relies on code from another, that dependency must reside in the same branch or a lower branch in the stack.
 - **Split at distinct concerns**: Start a new layer whenever shifting to a different concern (for example, moving from core data models to analysis scripts, or from backend logic to documentation and tests) or when the diff exceeds reviewable size guidelines.
+- **Divide a feature by layer, by part, or both**: Dividing by layer gives one pull request each to the data model, the functions that use it, and the report that calls them. Dividing by part gives one pull request to each smaller feature, with all of its layers inside. Parts that do not need each other can be separate pull requests to `main`, with no stack ([“Small CLs,” n.d.](#ref-googlesmallcls)).
 - **Keep branches in the same repository**: Stacked pull requests require all branches to live in the same repository; cross-fork stacks are not supported.
 
 #### CI, rebasing, and merging
@@ -216,6 +217,49 @@ GitHub provides native platform support for managing and merging pull request st
 - **Rules and CI enforcement**: Branch protection rules (such as required approvals) and GitHub Actions CI checks configured for the base branch (`main`) automatically apply to every pull request in the stack, ensuring consistent quality across every layer.
 - **Bottom-up merging**: Pull requests merge in sequential order from the bottom up. When the bottom-most pull request merges into the default branch, the pull request immediately above it automatically retargets onto the default branch so each successive layer can land cleanly in turn.
 - **Automated cascading rebases**: When lower branches in a stack are updated with review revisions or upstream changes, rebasing or merging those updates propagates them upward through dependent branches to keep the entire stack in sync and resolve conflicts early.
+
+#### Updating a stack with Git
+
+Keeping every branch up to date is the hard part of stacking by hand ([“Understanding the Stacked Pull Requests Workflow” 2024](#ref-towerstackedprs)): the direct way is to check out and rebase each branch in turn, from the bottom up. Git can move them all in one step. Check out the top branch of the stack, and rebase it with [`--update-refs`](https://git-scm.com/docs/git-rebase#Documentation/git-rebase.txt---update-refs), which also moves each lower branch whose commits are being rebased.
+
+For the stack drawn at the start of this section, these commands bring all three branches up to date with `main`:
+
+``` bash
+git fetch origin
+git switch feat/frontend-ui
+git rebase --update-refs origin/main
+```
+
+After a review adds commits to `feat/auth-layer`, rebase the two branches that sit on it onto its new commits:
+
+``` bash
+git switch feat/frontend-ui
+git rebase --update-refs feat/auth-layer
+```
+
+If you amended or rebased `feat/auth-layer` instead, the upper branches still hold its old commits. Name the commit it pointed to before the change, so that Git leaves the old commits behind. Right after a single amend or rebase, that commit is `feat/auth-layer@{1}`:
+
+``` bash
+git rebase --update-refs --onto feat/auth-layer \
+  feat/auth-layer@{1} feat/frontend-ui
+```
+
+A rebase replaces the commits that you already pushed, so the next push has to overwrite each branch that moved. These two options stop the push if someone else has added commits that you do not have:
+
+``` bash
+git push --force-with-lease --force-if-includes origin \
+  feat/auth-layer feat/api-endpoints feat/frontend-ui
+```
+
+Git does not move a branch that is checked out in another worktree, so switch that worktree to another branch first. To make `--update-refs` the default, run `git config --global rebase.updateRefs true`.
+
+#### Further reading on stacks
+
+- [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), from Google’s engineering practices, says why small changes help and shows ways to divide a large one. A *CL* (changelist) is Google’s name for one change under review.
+- [Understanding the Stacked Pull Requests Workflow](https://www.git-tower.com/blog/stacked-prs) compares a stack with ordinary feature branches.
+- [Stacked diffs](https://graphite.com/guides/stacked-diffs) tells where the idea came from, and lists practices for keeping a stack healthy.
+
+Tower and Graphite each sell a tool that manages stacks, so read their claims about the benefits with that in mind.
 
 ## 2 Code Review
 
@@ -360,6 +404,10 @@ Back to top
 
 “About Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/get-started/about-stacked-prs>.
 
+“Small CLs.” n.d. Google. <https://google.github.io/eng-practices/review/developer/small-cls.html>.
+
 Tidyverse Team. 2023. *Tidyverse Code Review Principles*. <https://code-review.tidyverse.org/>.
 
 “Troubleshooting Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests>.
+
+“Understanding the Stacked Pull Requests Workflow.” 2024. Tower, May 31. <https://www.git-tower.com/blog/stacked-prs>.

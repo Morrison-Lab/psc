@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 10:40:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 11:08:18 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -469,7 +469,7 @@
 <p>Stacked pull requests provide several practical advantages:</p>
 <ul>
 <li><strong>Unblocked continuous development</strong>: You can begin and publish changes that build upon unmerged work without waiting for prior pull requests to complete review.</li>
-<li><strong>Smaller, faster code reviews</strong>: Reviewers inspect focused, self-contained layers instead of reviewing an overwhelming monolithic diff.</li>
+<li><strong>Smaller, faster code reviews</strong>: Reviewers inspect focused, self-contained layers instead of reviewing an overwhelming monolithic diff. Google’s guide for code authors says that small changes are reviewed sooner and more thoroughly, and are less likely to add bugs <span class="citation" data-cites="googlesmallcls">(<a href="#/sec-code-review" role="doc-biblioref" onclick=""><span>“Small <span>CLs</span>,”</span> n.d.</a>)</span>.</li>
 <li><strong>Structured dependency tracking</strong>: Foundational changes (such as database schemas, data structures, or shared utilities) live in lower layers, while dependent features (such as API endpoints, UI components, or specialized tests) live in higher layers.</li>
 <li><strong>Agent and high-volume compatibility</strong>: When coding agents or developers generate modular increments in sequence, stacks give each logical task a dedicated, isolated pull request.</li>
 </ul>
@@ -491,6 +491,7 @@
 <ul>
 <li><strong>Enforce dependency order</strong>: If code in one layer relies on code from another, that dependency must reside in the same branch or a lower branch in the stack.</li>
 <li><strong>Split at distinct concerns</strong>: Start a new layer whenever shifting to a different concern (for example, moving from core data models to analysis scripts, or from backend logic to documentation and tests) or when the diff exceeds reviewable size guidelines.</li>
+<li><strong>Divide a feature by layer, by part, or both</strong>: Dividing by layer gives one pull request each to the data model, the functions that use it, and the report that calls them. Dividing by part gives one pull request to each smaller feature, with all of its layers inside. Parts that do not need each other can be separate pull requests to <code>main</code>, with no stack <span class="citation" data-cites="googlesmallcls">(<a href="#/sec-code-review" role="doc-biblioref" onclick=""><span>“Small <span>CLs</span>,”</span> n.d.</a>)</span>.</li>
 <li><strong>Keep branches in the same repository</strong>: Stacked pull requests require all branches to live in the same repository; cross-fork stacks are not supported.</li>
 </ul>
 <h4 id="ci-rebasing-and-merging">CI, rebasing, and merging</h4>
@@ -500,6 +501,29 @@
 <li><strong>Bottom-up merging</strong>: Pull requests merge in sequential order from the bottom up. When the bottom-most pull request merges into the default branch, the pull request immediately above it automatically retargets onto the default branch so each successive layer can land cleanly in turn.</li>
 <li><strong>Automated cascading rebases</strong>: When lower branches in a stack are updated with review revisions or upstream changes, rebasing or merging those updates propagates them upward through dependent branches to keep the entire stack in sync and resolve conflicts early.</li>
 </ul>
+<h4 id="sec-update-stack-with-git">Updating a stack with Git</h4>
+<p>Keeping every branch up to date is the hard part of stacking by hand <span class="citation" data-cites="towerstackedprs">(<a href="#/sec-code-review" role="doc-biblioref" onclick=""><span>“Understanding the Stacked Pull Requests Workflow”</span> 2024</a>)</span>: the direct way is to check out and rebase each branch in turn, from the bottom up. Git can move them all in one step. Check out the top branch of the stack, and rebase it with <a href="https://git-scm.com/docs/git-rebase#Documentation/git-rebase.txt---update-refs"><code>--update-refs</code></a>, which also moves each lower branch whose commits are being rebased.</p>
+<p>For the stack drawn at the start of this section, these commands bring all three branches up to date with <code>main</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">git</span> switch feat/frontend-ui</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> origin/main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After a review adds commits to <code>feat/auth-layer</code>, rebase the two branches that sit on it onto its new commits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="fu">git</span> switch feat/frontend-ui</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> feat/auth-layer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you amended or rebased <code>feat/auth-layer</code> instead, the upper branches still hold its old commits. Name the commit it pointed to before the change, so that Git leaves the old commits behind. Right after a single amend or rebase, that commit is <code>feat/auth-layer@{1}</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> <span class="at">--onto</span> feat/auth-layer <span class="dt">\</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  feat/auth-layer@{1} feat/frontend-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A rebase replaces the commits that you already pushed, so the next push has to overwrite each branch that moved. These two options stop the push if someone else has added commits that you do not have:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span> <span class="at">--force-if-includes</span> origin <span class="dt">\</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  feat/auth-layer feat/api-endpoints feat/frontend-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Git does not move a branch that is checked out in another worktree, so switch that worktree to another branch first. To make <code>--update-refs</code> the default, run <code>git config --global rebase.updateRefs true</code>.</p>
+<h4 id="further-reading-on-stacks">Further reading on stacks</h4>
+<ul>
+<li><a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Small CLs</a>, from Google’s engineering practices, says why small changes help and shows ways to divide a large one. A <em>CL</em> (changelist) is Google’s name for one change under review.</li>
+<li><a href="https://www.git-tower.com/blog/stacked-prs">Understanding the Stacked Pull Requests Workflow</a> compares a stack with ordinary feature branches.</li>
+<li><a href="https://graphite.com/guides/stacked-diffs">Stacked diffs</a> tells where the idea came from, and lists practices for keeping a stack healthy.</li>
+</ul>
+<p>Tower and Graphite each sell a tool that manages stacks, so read their claims about the benefits with that in mind.</p>
 </section>
 <section id="sec-code-review" class="slide level2 smaller scrollable" data-number="2">
 <h2><span class="header-section-number">2</span> Code Review</h2>
@@ -815,11 +839,17 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
 <div id="ref-githubstackedprs" class="csl-entry" role="listitem">
 <span>“About Stacked Pull Requests.”</span> n.d. GitHub. <a href="https://docs.github.com/en/pull-requests/get-started/about-stacked-prs">https://docs.github.com/en/pull-requests/get-started/about-stacked-prs</a>.
 </div>
+<div id="ref-googlesmallcls" class="csl-entry" role="listitem">
+<span>“Small <span>CLs</span>.”</span> n.d. Google. <a href="https://google.github.io/eng-practices/review/developer/small-cls.html">https://google.github.io/eng-practices/review/developer/small-cls.html</a>.
+</div>
 <div id="ref-tidyverse2023codereview" class="csl-entry" role="listitem">
 Tidyverse Team. 2023. <em>Tidyverse Code Review Principles</em>. <a href="https://code-review.tidyverse.org/">https://code-review.tidyverse.org/</a>.
 </div>
 <div id="ref-githubstackedprstroubleshooting" class="csl-entry" role="listitem">
 <span>“Troubleshooting Stacked Pull Requests.”</span> n.d. GitHub. <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests">https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests</a>.
+</div>
+<div id="ref-towerstackedprs" class="csl-entry" role="listitem">
+<span>“Understanding the Stacked Pull Requests Workflow.”</span> 2024. Tower, May 31. <a href="https://www.git-tower.com/blog/stacked-prs">https://www.git-tower.com/blog/stacked-prs</a>.
 </div>
 </div>
 </section>
