@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 10:49:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 10:58:33 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -507,12 +507,15 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">git</span> fetch origin</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="fu">git</span> switch feat/frontend-ui</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> origin/main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>After a review changes <code>feat/auth-layer</code>, rebase the two branches that sit on it onto its new commits:</p>
+<p>After a review adds commits to <code>feat/auth-layer</code>, rebase the two branches that sit on it onto its new commits:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="fu">git</span> switch feat/frontend-ui</span>
 <span id="cb4-2"><a aria-label="2"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> feat/auth-layer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you amended or rebased <code>feat/auth-layer</code> instead, the upper branches still hold its old commits. Name the commit it pointed to before the change, so that Git leaves the old commits behind. Right after a single amend or rebase, that commit is <code>feat/auth-layer@{1}</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="fu">git</span> rebase <span class="at">--update-refs</span> <span class="at">--onto</span> feat/auth-layer <span class="dt">\</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  feat/auth-layer@{1} feat/frontend-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A rebase replaces the commits that you already pushed, so the next push has to overwrite each branch that moved. These two options stop the push if someone else has added commits that you do not have:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span> <span class="at">--force-if-includes</span> origin <span class="dt">\</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  feat/auth-layer feat/api-endpoints feat/frontend-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span> <span class="at">--force-if-includes</span> origin <span class="dt">\</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  feat/auth-layer feat/api-endpoints feat/frontend-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Git does not move a branch that is checked out in another worktree, so switch that worktree to another branch first. To make <code>--update-refs</code> the default, run <code>git config --global rebase.updateRefs true</code>.</p>
 <h4 id="further-reading-on-stacks">Further reading on stacks</h4>
 <ul>

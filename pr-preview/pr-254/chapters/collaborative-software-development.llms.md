@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 10:49:07 (PST)
+Last modified: 2026-12-26 10:58:33 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -230,11 +230,18 @@ git switch feat/frontend-ui
 git rebase --update-refs origin/main
 ```
 
-After a review changes `feat/auth-layer`, rebase the two branches that sit on it onto its new commits:
+After a review adds commits to `feat/auth-layer`, rebase the two branches that sit on it onto its new commits:
 
 ``` bash
 git switch feat/frontend-ui
 git rebase --update-refs feat/auth-layer
+```
+
+If you amended or rebased `feat/auth-layer` instead, the upper branches still hold its old commits. Name the commit it pointed to before the change, so that Git leaves the old commits behind. Right after a single amend or rebase, that commit is `feat/auth-layer@{1}`:
+
+``` bash
+git rebase --update-refs --onto feat/auth-layer \
+  feat/auth-layer@{1} feat/frontend-ui
 ```
 
 A rebase replaces the commits that you already pushed, so the next push has to overwrite each branch that moved. These two options stop the push if someone else has added commits that you do not have:
