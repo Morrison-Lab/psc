@@ -1,0 +1,42 @@
+A [Jupyter](https://jupyter.org/) notebook (`.ipynb` file) holds prose, blocks of code called cells, and the results of the code.
+A Quarto file (`.qmd`) holds only the prose and the code,
+and the results go in the document that Quarto renders from it.
+
+Notebooks work well for a first look at a dataset or for learning a language,
+because each result appears right under the code that made it.
+The results also stay in the file,
+so a reader can see them without running anything.
+
+Notebooks cause problems in longer projects:
+
+- **You can run the cells in any order.**
+  A result on the page can depend on a cell that you later changed or deleted,
+  so another person may not be able to get it again.
+- **The file is hard to compare in Git.**
+  An `.ipynb` file stores the code and the results together in [JSON](https://nbformat.readthedocs.io/en/latest/format_description.html),
+  so a pull request mixes the changes to the code with the changes to the output.
+
+In either format, code inside the document is hard to test or reuse.
+Put longer code in [functions](coding-practices.qmd#sec-function-decomposition) in separate files.
+
+Yihui Xie's essay [The First Notebook War](https://yihui.org/en/2018/09/notebook-war/) discusses more arguments for and against notebooks.
+
+For work that you will share or keep, we recommend a `.qmd` file.
+A pull request shows its changes line by line, without the output,
+and by default Quarto runs all of its code in order each time you render it.
+With a `.qmd` file, you must render the file to see the results.
+
+If your project does use Jupyter notebooks:
+
+- Before you share one,
+  restart the kernel (the process that runs the code)
+  and run all the cells in order.
+- If you render one with Quarto, add `--execute`.
+  By default, Quarto [does not run the code](https://quarto.org/docs/projects/code-execution.html) in an `.ipynb` file
+  and shows the saved results.
+- Compare versions with a tool that understands notebooks,
+  such as [`nbdime`](https://nbdime.readthedocs.io/).
+- Follow a guide to [keeping notebooks in Git](resources.qmd#sec-resources-python). <!-- check-forward-crossrefs: allow: the linked list only points to further reading -->
+- To switch to Quarto, run [`quarto convert notebook.ipynb`](https://quarto.org/docs/tools/jupyter-lab.html).
+  The new `.qmd` file has the text and the code but not the results,
+  so keep the notebook until you have rendered the new file.
