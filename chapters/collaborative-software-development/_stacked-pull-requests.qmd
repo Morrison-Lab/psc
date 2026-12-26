@@ -143,12 +143,23 @@ git switch feat/frontend-ui
 git rebase --update-refs origin/main
 ```
 
-After a review changes `feat/auth-layer`,
+After a review adds commits to `feat/auth-layer`,
 rebase the two branches that sit on it onto its new commits:
 
 ```bash
 git switch feat/frontend-ui
 git rebase --update-refs feat/auth-layer
+```
+
+If you amended or rebased `feat/auth-layer` instead,
+the upper branches still hold its old commits.
+Name the commit it pointed to before the change,
+so that Git leaves the old commits behind.
+Right after a single amend or rebase, that commit is `feat/auth-layer@{1}`:
+
+```bash
+git rebase --update-refs --onto feat/auth-layer \
+  feat/auth-layer@{1} feat/frontend-ui
 ```
 
 A rebase replaces the commits that you already pushed,
