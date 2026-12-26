@@ -124,24 +124,56 @@ Follow semantic versioning (MAJOR.MINOR.PATCH):
 - New features: increment MINOR (e.g., `0.1.1` → `0.2.0`)
 - Breaking changes: increment MAJOR (e.g., `0.2.0` → `1.0.0`)
 
-::: {.callout-important}
-#### Keep the development version ahead
+[]{#sec-development-version}
 
-Always keep the development version ahead of the main branch version.
-When working on a development branch,
-ensure the version in `DESCRIPTION` is higher than the version on `main`.
+::: {.callout-important}
+#### Agree on who raises the development version
+
+Every merged change needs its own development version,
+so that a bug report can name the code it came from.
+If each pull request raises the version itself,
+any two open pull requests edit the same line of `DESCRIPTION`.
+If they raise it to different numbers, the second one to merge has a conflict.
+If they raise it to the same number, both merge,
+and two changes share one version.
+Choose one of these two ways for each repository:
+
+- **Automation raises the version after each merge (preferred).**
+  Leave `Version:` alone in your pull request.
+  For example,
+  [`bump-dev-version`](https://morrison-lab.github.io/gha/reference/bump-dev-version.html) raises the development version on `main` after a merge,
+  and [`version-check`](https://morrison-lab.github.io/gha/reference/version-check.html) fails a pull request that changes it.
+- **Each pull request raises the version.**
+  Use this method where no automation exists.
+  Before you merge,
+  check that the version in `DESCRIPTION` is higher than the one on `main`.
+
+Either way, a maintainer sets the version for a release.
+With `version-check`, the release pull request needs the `no version increment` label.
 :::
 
 ```r
-# Increment version
+# Raise the version by hand: for a release,
+# or for a pull request in a repository without the automation
 usethis::use_version()
 ```
 
 See [R Packages - Version numbers](https://r-pkgs.org/lifecycle.html#sec-lifecycle-version-number) for full guidelines.
 
-### NEWS File
+### NEWS File {#sec-news-file}
 
 Document all user-facing changes in `NEWS.md`.
+
+If every pull request adds a line at the top of `NEWS.md`,
+the pull requests can conflict with each other there too.
+A busy repository can avoid the conflicts with news fragments:
+each pull request adds one small file of its own,
+such as `news.d/faster-validation.changed.md`,
+and a maintainer collects the files into `NEWS.md` at release time.
+The [`assemble-news`](https://morrison-lab.github.io/gha/reference/assemble-news.html) action does the collecting.
+If the repository has a `news.d/` or `changelog.d/` folder,
+add a fragment there and do not edit `NEWS.md`.
+Otherwise, edit `NEWS.md` directly.
 
 **Formatting conventions:**
 
