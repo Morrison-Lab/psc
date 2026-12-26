@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 09:58:34 (PST)
+Last modified: 2026-12-26 10:40:25 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -216,7 +216,7 @@ When writing code, do not nest function calls. Where feasible, also avoid nested
 - Do not pass one function call’s result straight into another call, as in `f(g(h(x)))`. Give each intermediate result a name, or chain the steps with a pipe (`|>` in R); pipes are fine. Naming each step makes the data flow read top-to-bottom and leaves intermediate values inspectable in a debugger.
 - Prefer standalone, top-level function definitions over functions defined inside other functions. Nested definitions hide reusable logic, complicate unit testing, and obscure scope.
 
-The nested-call rule is a policy, not a default: a nested call is a code-review finding. It covers a call whose result is a value handed to the outer call as an argument. It does not cover the steps of a pipe chain, which already name their order, nor an argument the outer function captures and interprets itself, as in these examples, which are not a closed list: [`{tidyselect}`](https://tidyselect.r-lib.org/) helpers (`all_of()`, `any_of()`, `starts_with()`), data-masked expressions inside data-masking verbs such as `mutate()`, `filter()`, or `summarise()`, `aes()` mappings, and formulas. Those are part of the outer call’s own syntax, and pulling them out would break or obscure it. The exemption stops at the captured argument itself. In `select(df, all_of(names(x)))`, `select()` captures `all_of()`, but `all_of()` evaluates `names(x)` as an ordinary value, so that inner call still gets a name:
+The nested-call rule is a policy, not a default: a nested call is a code-review finding. It covers a call whose result is a value handed to the outer call as an argument. It does not cover the steps of a pipe chain, which already name their order, nor an argument the outer function captures and interprets itself, as in these examples, which are not a closed list: [`{tidyselect}`](https://tidyselect.r-lib.org/) helpers (`all_of()`, `any_of()`, `starts_with()`), data-masked expressions inside data-masking verbs such as `mutate()`, `filter()`, or `summarise()`, `aes()` mappings inside a layer such as `geom_point()` (the mapping for the whole plot [gets its own layer](#sec-aes-own-layer)), and formulas. Those are part of the outer call’s own syntax, and pulling them out would break or obscure it. The exemption stops at the captured argument itself. In `select(df, all_of(names(x)))`, `select()` captures `all_of()`, but `all_of()` evaluates `names(x)` as an ordinary value, so that inner call still gets a name:
 
 ``` r
 keep_cols <- names(x)
@@ -291,7 +291,32 @@ survey |>
 
 `recode_values()` and `replace_values()` need [`{dplyr}` 1.2.0](https://tidyverse.org/blog/2026/02/dplyr-1-2-0/) or later. In `case_when()` and `recode_values()`, a row that matches no case becomes `NA` unless you name another value. The argument is `.default` in `case_when()`, and `default` in `recode_values()`.
 
-### 5.3 Prefer more, simpler steps over fewer, denser ones
+### 5.3 Give `aes()` its own layer
+
+Pipe the data into an empty `ggplot()` call, and add the mapping that the whole plot shares as its own layer. R 4.5 and later include the [`penguins`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html) data used here:
+
+``` r
+# Good: the data, the mapping, and the points are separate steps
+penguins |>
+  ggplot() +
+  aes(
+    x = flipper_len,
+    y = body_mass
+  ) +
+  geom_point()
+
+# Avoid: the mapping is nested in ggplot()
+ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
+  geom_point()
+```
+
+Each step then sits on its own line, so a change to the mapping does not touch the line that names the data. `{ggplot2}` allows this: [adding an `aes()` object](https://ggplot2.tidyverse.org/reference/gg-add.html) to a plot replaces the plot’s default mapping.
+
+A mapping that only one layer uses stays inside that layer, as in `geom_point(aes(color = species))`, because no other layer reads it.
+
+[`lms::ggplot_args_linter()`](https://github.com/Morrison-Lab/psc/blob/main/lms/R/ggplot_args_linter.R) flags every argument of `ggplot()`. Turn it on with `lms::default_linters(nested_calls = TRUE)`.
+
+### 5.4 Prefer more, simpler steps over fewer, denser ones
 
 The named-intermediate rule above operates within one expression. The same trade runs one level up, across a pipeline: given a choice, do less per step and take more steps.
 
@@ -301,7 +326,7 @@ The named-intermediate rule above operates within one expression. The same trade
 
 The gain is the same one named intermediates buy: each step is separately readable, separately testable, and separately replaceable, and a change lands in one step rather than in the middle of a compound one. Cost only shows up when a step is traversed enough times for the extra passes to matter — which is a claim to settle with performance benchmarking, not by assumption.
 
-### 5.4 Lambdas in map() and apply-family calls
+### 5.5 Lambdas in map() and apply-family calls
 
 The nested-definition rule applies to `purrr::map*()` / `pmap*()` / `lapply()`-family call sites too: do not wrap a named function in an anonymous function (lambda) just to fix constant arguments. Pass the mapped elements positionally and the constants through the mapping function’s `...`:
 
@@ -472,13 +497,15 @@ fit <- lm(reformulate(c("age", "sex", "titer"), response = "outcome"), data = st
 A pipe is the other idiomatic way to avoid an inline-constructed argument, when the input is the result of a short sequence of transformations:
 
 ``` r
-# Good: build the input with a pipe, then pass it
+# Good: build the input with a pipe, then plot it
 recent_cases <-
   case_data |>
   filter(year >= 2017) |>
   arrange(onset_date)
 
-ggplot(recent_cases, aes(x = onset_date)) +
+recent_cases |>
+  ggplot() +
+  aes(x = onset_date) +
   geom_histogram()
 ```
 
@@ -539,11 +566,17 @@ Use comments to explain *why*, not *what*:
 ``` r
 # Good: Explains reasoning
 # Use log scale because distribution is highly skewed
-ggplot(data, aes(x = log10(income))) + geom_histogram()
+data |>
+  ggplot() +
+  aes(x = log10(income)) +
+  geom_histogram(bins = 20)
 
 # Bad: States the obvious
 # Create a histogram
-ggplot(data, aes(x = income)) + geom_histogram()
+data |>
+  ggplot() +
+  aes(x = income) +
+  geom_histogram(bins = 20)
 ```
 
 **File headers** (for scripts in `data-raw/` or `inst/analyses/`):
