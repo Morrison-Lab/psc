@@ -20,7 +20,9 @@ nor an argument the outer function captures and interprets itself,
 as in these examples, which are not a closed list:
 [`{tidyselect}`](https://tidyselect.r-lib.org/) helpers (`all_of()`, `any_of()`, `starts_with()`),
 data-masked expressions inside data-masking verbs such as `mutate()`, `filter()`, or `summarise()`,
-`aes()` mappings, and formulas.
+`aes()` mappings inside a layer such as `geom_point()`
+(the mapping for the whole plot [gets its own layer](#sec-aes-own-layer)),
+and formulas.
 Those are part of the outer call's own syntax,
 and pulling them out would break or obscure it.
 The exemption stops at the captured argument itself.
@@ -139,6 +141,40 @@ a row that matches no case becomes `NA`
 unless you name another value.
 The argument is `.default` in `case_when()`,
 and `default` in `recode_values()`.
+
+### Give `aes()` its own layer {#sec-aes-own-layer}
+
+Pipe the data into an empty `ggplot()` call,
+and add the mapping that the whole plot shares as its own layer.
+R 4.5 and later include the [`penguins`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html) data used here:
+
+```r
+# Good: the data, the mapping, and the points are separate steps
+penguins |>
+  ggplot() +
+  aes(
+    x = flipper_len,
+    y = body_mass
+  ) +
+  geom_point()
+
+# Avoid: the mapping is nested in ggplot()
+ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
+  geom_point()
+```
+
+Each step then sits on its own line,
+so a change to the mapping does not touch the line that names the data.
+`{ggplot2}` allows this:
+[adding an `aes()` object](https://ggplot2.tidyverse.org/reference/gg-add.html) to a plot replaces the plot's default mapping.
+
+A mapping that only one layer uses stays inside that layer,
+as in `geom_point(aes(color = species))`,
+because no other layer reads it.
+
+[`lms::ggplot_args_linter()`](https://github.com/Morrison-Lab/psc/blob/main/lms/R/ggplot_args_linter.R)
+flags every argument of `ggplot()`.
+Turn it on with `lms::default_linters(nested_calls = TRUE)`.
 
 ### Prefer more, simpler steps over fewer, denser ones
 

@@ -18,13 +18,15 @@ A pipe is the other idiomatic way to avoid an inline-constructed argument,
 when the input is the result of a short sequence of transformations:
 
 ```r
-# Good: build the input with a pipe, then pass it
+# Good: build the input with a pipe, then plot it
 recent_cases <-
   case_data |>
   filter(year >= 2017) |>
   arrange(onset_date)
 
-ggplot(recent_cases, aes(x = onset_date)) +
+recent_cases |>
+  ggplot() +
+  aes(x = onset_date) +
   geom_histogram()
 ```
 
