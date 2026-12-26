@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 15:53:17 (PST)
+Last modified: 2026-12-25 16:03:40 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -58,7 +58,7 @@ usethis::use_data_raw("dataset")    # Create data processing script
 usethis::use_package("dplyr")       # Add a dependency
 usethis::use_pipe()                 # Import magrittr pipe operator (no longer recommended)
 
-# Increment version
+# Increment version (for a release, or where pull requests raise it)
 usethis::use_version()              # Increment package version
 ```
 
@@ -1364,10 +1364,16 @@ Follow semantic versioning (MAJOR.MINOR.PATCH):
 
 > **IMPORTANT:**
 >
-> Always keep the development version ahead of the main branch version. When working on a development branch, ensure the version in `DESCRIPTION` is higher than the version on `main`.
+> Every merged change needs its own development version, so that a bug report can name the code it came from. If each pull request raises the version itself, any two open pull requests edit the same line of `DESCRIPTION`. If they raise it to different numbers, the second one to merge has a conflict. If they raise it to the same number, both merge, and two changes share one version. Choose one of these two ways for each repository:
+>
+> - **Automation raises the version after each merge (preferred).** Leave `Version:` alone in your pull request. For example, [`bump-dev-version`](https://morrison-lab.github.io/gha/reference/bump-dev-version.html) raises the development version on `main` after a merge, and [`version-check`](https://morrison-lab.github.io/gha/reference/version-check.html) fails a pull request that changes it.
+> - **Each pull request raises the version.** Use this method where no automation exists. Before you merge, check that the version in `DESCRIPTION` is higher than the one on `main`.
+>
+> Either way, a maintainer sets the version for a release. With `version-check`, the release pull request needs the `no version increment` label.
 
 ``` r
-# Increment version
+# Raise the version by hand: for a release,
+# or for a pull request in a repository without the automation
 usethis::use_version()
 ```
 
@@ -1376,6 +1382,8 @@ See [R Packages - Version numbers](https://r-pkgs.org/lifecycle.html#sec-lifecyc
 ### 11.4 NEWS File
 
 Document all user-facing changes in `NEWS.md`.
+
+If every pull request adds a line at the top of `NEWS.md`, the pull requests can conflict with each other there too. A busy repository can avoid the conflicts with news fragments: each pull request adds one small file of its own, such as `news.d/faster-validation.changed.md`, and a maintainer collects the files into `NEWS.md` at release time. The [`assemble-news`](https://morrison-lab.github.io/gha/reference/assemble-news.html) action does the collecting. If the repository has a `news.d/` or `changelog.d/` folder, add a fragment there and do not edit `NEWS.md`. Otherwise, edit `NEWS.md` directly.
 
 **Formatting conventions:**
 
@@ -1428,9 +1436,9 @@ All functions have corresponding tests
 
 `spelling::spell_check_package()` passes
 
-Version number has been incremented
+Development version has been raised, if [this repository asks pull requests to raise it](#sec-development-version)
 
-`NEWS.md` has been updated with changes
+`NEWS.md` has been updated with changes, or a [news fragment](#sec-news-file) has been added
 
 `README.Rmd` has been updated (if needed) and `README.md` regenerated via `devtools::build_readme()`
 

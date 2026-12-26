@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 15:53:17 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:03:40 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -385,7 +385,7 @@
 <span id="cb1-15"><a aria-label="15"></a>usethis<span class="sc">::</span><span class="fu">use_package</span>(<span class="st">"dplyr"</span>)       <span class="co"># Add a dependency</span></span>
 <span id="cb1-16"><a aria-label="16"></a>usethis<span class="sc">::</span><span class="fu">use_pipe</span>()                 <span class="co"># Import magrittr pipe operator (no longer recommended)</span></span>
 <span id="cb1-17"><a aria-label="17"></a></span>
-<span id="cb1-18"><a aria-label="18"></a><span class="co"># Increment version</span></span>
+<span id="cb1-18"><a aria-label="18"></a><span class="co"># Increment version (for a release, or where pull requests raise it)</span></span>
 <span id="cb1-19"><a aria-label="19"></a>usethis<span class="sc">::</span><span class="fu">use_version</span>()              <span class="co"># Increment package version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="devtools-development-workflow">devtools: Development Workflow</h3>
 <p><code>devtools</code> provides the core development workflow:</p>
@@ -1575,24 +1575,32 @@ Table&nbsp;2: Git submodule commands
 <li>New features: increment MINOR (e.g., <code>0.1.1</code> → <code>0.2.0</code>)</li>
 <li>Breaking changes: increment MAJOR (e.g., <code>0.2.0</code> → <code>1.0.0</code>)</li>
 </ul>
+<p><span id="sec-development-version"></span></p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Keep the development version ahead</strong></p>
+<p><strong>Agree on who raises the development version</strong></p>
 </div>
 <div class="callout-content">
-<p>Always keep the development version ahead of the main branch version. When working on a development branch, ensure the version in <code>DESCRIPTION</code> is higher than the version on <code>main</code>.</p>
+<p>Every merged change needs its own development version, so that a bug report can name the code it came from. If each pull request raises the version itself, any two open pull requests edit the same line of <code>DESCRIPTION</code>. If they raise it to different numbers, the second one to merge has a conflict. If they raise it to the same number, both merge, and two changes share one version. Choose one of these two ways for each repository:</p>
+<ul>
+<li><strong>Automation raises the version after each merge (preferred).</strong> Leave <code>Version:</code> alone in your pull request. For example, <a href="https://morrison-lab.github.io/gha/reference/bump-dev-version.html"><code>bump-dev-version</code></a> raises the development version on <code>main</code> after a merge, and <a href="https://morrison-lab.github.io/gha/reference/version-check.html"><code>version-check</code></a> fails a pull request that changes it.</li>
+<li><strong>Each pull request raises the version.</strong> Use this method where no automation exists. Before you merge, check that the version in <code>DESCRIPTION</code> is higher than the one on <code>main</code>.</li>
+</ul>
+<p>Either way, a maintainer sets the version for a release. With <code>version-check</code>, the release pull request needs the <code>no version increment</code> label.</p>
 </div>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="co"># Increment version</span></span>
-<span id="cb49-2"><a aria-label="2"></a>usethis<span class="sc">::</span><span class="fu">use_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="co"># Raise the version by hand: for a release,</span></span>
+<span id="cb49-2"><a aria-label="2"></a><span class="co"># or for a pull request in a repository without the automation</span></span>
+<span id="cb49-3"><a aria-label="3"></a>usethis<span class="sc">::</span><span class="fu">use_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="https://r-pkgs.org/lifecycle.html#sec-lifecycle-version-number">R Packages - Version numbers</a> for full guidelines.</p>
-<h3 id="news-file">NEWS File</h3>
+<h3 id="sec-news-file">NEWS File</h3>
 <p>Document all user-facing changes in <code>NEWS.md</code>.</p>
+<p>If every pull request adds a line at the top of <code>NEWS.md</code>, the pull requests can conflict with each other there too. A busy repository can avoid the conflicts with news fragments: each pull request adds one small file of its own, such as <code>news.d/faster-validation.changed.md</code>, and a maintainer collects the files into <code>NEWS.md</code> at release time. The <a href="https://morrison-lab.github.io/gha/reference/assemble-news.html"><code>assemble-news</code></a> action does the collecting. If the repository has a <code>news.d/</code> or <code>changelog.d/</code> folder, add a fragment there and do not edit <code>NEWS.md</code>. Otherwise, edit <code>NEWS.md</code> directly.</p>
 <p><strong>Formatting conventions:</strong></p>
 <ul>
 <li>Use <code>(#123)</code> notation to link to related issues and pull requests (GitHub uses a shared number space for both)</li>
@@ -1627,8 +1635,8 @@ Table&nbsp;2: Git submodule commands
 <li><label><input type="checkbox"><code>devtools::check()</code> passes with no errors, warnings, or notes</label></li>
 <li><label><input type="checkbox"><code>lintr::lint_package()</code> shows no issues (or only acceptable ones); run <code>pkgload::load_all()</code> first so <code>object_usage_linter()</code> checks current source</label></li>
 <li><label><input type="checkbox"><code>spelling::spell_check_package()</code> passes</label></li>
-<li><label><input type="checkbox">Version number has been incremented</label></li>
-<li><label><input type="checkbox"><code>NEWS.md</code> has been updated with changes</label></li>
+<li><label><input type="checkbox">Development version has been raised, if <a href="#/sec-development-version">this repository asks pull requests to raise it</a></label></li>
+<li><label><input type="checkbox"><code>NEWS.md</code> has been updated with changes, or a <a href="#/sec-news-file">news fragment</a> has been added</label></li>
 <li><label><input type="checkbox"><code>README.Rmd</code> has been updated (if needed) and <code>README.md</code> regenerated via <code>devtools::build_readme()</code></label></li>
 <li><label><input type="checkbox"><code>pkgdown::build_site()</code> builds successfully</label></li>
 <li><label><input type="checkbox">All changes committed and pushed to GitHub</label></li>
