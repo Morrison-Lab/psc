@@ -1,3 +1,6 @@
+<!-- `chapters/unix.qmd` includes this file, so links here resolve from `chapters/`:
+write `coding-style.qmd`, not `../coding-style.qmd`. -->
+
 A terminal emulator is the application window that runs your shell
 (such as `zsh`,
 `bash`,
@@ -9,7 +12,7 @@ modern terminal emulators provide significant advantages:
   Rendering text on the GPU keeps scrolling and large output streams smooth and responsive.
 - **Modern font rendering**:
   Full support for true color,
-  ligatures,
+  [ligatures](coding-style.qmd#sec-font-ligatures),
   and powerline or nerd font symbols.
 - **Window management**:
   Native support for tabs,

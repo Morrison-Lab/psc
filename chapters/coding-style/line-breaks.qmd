@@ -176,3 +176,6 @@ data |>
 
   Imagine (or perhaps mournfully recall) the mess that can occur when you don't strictly style a complicated `ggplot` call. Trying to fix bugs and ensure your code is working can be a nightmare. Now imagine trying to do it with the same code 6 months after you've written it. Invest the time now and reap the rewards as the code practically explains itself, line by line.
 
+### Fonts with Ligatures {#sec-font-ligatures}
+
+{{< include /chapters/coding-style/_font-ligatures.qmd >}}
