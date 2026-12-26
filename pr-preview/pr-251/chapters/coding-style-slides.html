@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 09:43:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 10:06:23 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -567,7 +567,7 @@
 <span id="cb8-27"><a aria-label="27"></a>  <span class="fu">mutate</span>(<span class="at">site_name =</span> <span class="fu">replace_values</span>(site_name, <span class="st">"Nroth"</span> <span class="sc">~</span> <span class="st">"North"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>recode_values()</code> and <code>replace_values()</code> need <a href="https://tidyverse.org/blog/2026/02/dplyr-1-2-0/"><code>{dplyr}</code> 1.2.0</a> or later. In <code>case_when()</code> and <code>recode_values()</code>, a row that matches no case becomes <code>NA</code> unless you name another value. The argument is <code>.default</code> in <code>case_when()</code>, and <code>default</code> in <code>recode_values()</code>.</p>
 <h3 id="sec-aes-own-layer">Give <code>aes()</code> its own layer</h3>
-<p>Pipe the data into an empty <code>ggplot()</code> call, and add the mapping that the whole plot shares as its own layer:</p>
+<p>Pipe the data into an empty <code>ggplot()</code> call, and add the mapping that the whole plot shares as its own layer. R 4.5 and later include the <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html"><code>penguins</code></a> data used here:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Good: the data, the mapping, and the points are separate steps</span></span>
 <span id="cb9-2"><a aria-label="2"></a>penguins <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>

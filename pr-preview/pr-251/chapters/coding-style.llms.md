@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 09:43:15 (PST)
+Last modified: 2026-12-26 10:06:23 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -293,7 +293,7 @@ survey |>
 
 ### 5.3 Give `aes()` its own layer
 
-Pipe the data into an empty `ggplot()` call, and add the mapping that the whole plot shares as its own layer:
+Pipe the data into an empty `ggplot()` call, and add the mapping that the whole plot shares as its own layer. R 4.5 and later include the [`penguins`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html) data used here:
 
 ``` r
 # Good: the data, the mapping, and the points are separate steps
