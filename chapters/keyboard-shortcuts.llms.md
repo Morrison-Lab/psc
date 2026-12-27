@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 11:08:18 (PST)
+Last modified: 2026-12-26 16:40:19 (PST)
 
 This page lists shortcuts that save time in everyday computing work, with a link to the full list for each program.
 

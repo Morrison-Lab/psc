@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 11:08:18 (PST)
+Last modified: 2026-12-26 16:40:19 (PST)
 
 ## 1 Introduction
 
@@ -946,7 +946,7 @@ When seeking help on the [Quarto issue tracker](https://github.com/quarto-dev/qu
 - [Regression Models for Epidemiology](https://d-morrison.github.io/rme/) - example of a Quarto book with profiles for rendering chapters as slides
 - [UCD-SERG Lab Manual Source](https://github.com/UCD-SERG/lab-manual) - a Quarto book whose source provides examples of:
   - Book structure and organization
-  - Using includes for modular content\
+  - Using includes for modular content
   - Configuring multiple output formats (HTML, PDF, ePub, Word)
   - Cross-references for figures, tables, and sections
 

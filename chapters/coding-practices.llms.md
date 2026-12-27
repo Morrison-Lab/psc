@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 11:08:18 (PST)
+Last modified: 2026-12-26 16:40:19 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -2790,6 +2790,7 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 - [Deep R Programming](https://deepr.gagolewski.com/) (Marek Gagolewski) - a free textbook on base R, from vectors and functions to environments and compiled code
 - [Mastering Software Development in R](https://bookdown.org/rdpeng/RProgDA/) (Roger Peng, Sean Kross, and Brooke Anderson) - how to write functions, build packages, and make new kinds of graphics
 - [Software Engineering and R Programming: A Call for Research](https://journal.r-project.org/articles/RJ-2021-108/) (Melina Vidoni) - reviews studies of how people write, test, and review R code
+- [S, R, and Data Science](https://journal.r-project.org/articles/RJ-2020-028/) (John Chambers) - how R grew out of S at Bell Labs, and why its design suits interactive data analysis
 - [Debugging R code](https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html) (Simon Wood) - debugging R and compiled code called from R
 - [Differences between the base R and `{magrittr}` pipes](https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/) - how `|>` and `%>%` behave differently
 - [Spatial Data Science: With Applications in R](https://r-spatial.org/book) - spatial data analysis in R

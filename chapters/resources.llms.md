@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 11:08:18 (PST)
+Last modified: 2026-12-26 16:40:19 (PST)
 
 This page collects learning resources for scientific computing. Several chapters keep their own resource lists, so this page points to those lists rather than repeating them:
 
@@ -18,27 +18,16 @@ This page collects learning resources for scientific computing. Several chapters
 ## 1 Resources for R
 
 - [Awesome R Package Development Tools](https://github.com/IndrajeetPatil/awesome-r-pkgtools) - curated list of tools for R package development
-
 - [Tidyverse style guide](https://style.tidyverse.org/) - the style guide behind [R Code Style](../chapters/coding-style.llms.md)
-
 - [Tidyverse Skeptic](https://matloff.github.io/TidyverseSkeptic/Skeptic.html) - Norm Matloff’s essay arguing that beginners should learn base R before the Tidyverse ([source](https://github.com/matloff/TidyverseSkeptic); summarized in [A Skeptical View](../chapters/coding-practices.llms.md#sec-tidyverse-skeptic))
-
 - [Hadley Wickham’s R Style Guide](http://adv-r.had.co.nz/Style.html) - the style chapter of the first edition of *Advanced R*
-
 - [Tidyverse data-dict](https://data-dict.tidyverse.org/) - open specification and CLI tool for creating, validating, and documenting data dictionaries in YAML format
-
 - [`{ggview}`](https://github.com/idmn/ggview) - previews a [`{ggplot2}`](https://ggplot2.tidyverse.org/) figure at the size it will have when saved: add `canvas()` to the plot to set the dimensions, then save it at those dimensions with `save_ggplot()`
-
 - [`{consort}`](https://adayim.github.io/consort/) - draws CONSORT diagrams, which show how many trial participants were screened, assigned, and analyzed
-
 - [`{qs2}`](https://github.com/qsbase/qs2) - saves and reads R objects, and aims to do both quickly. It replaces the deprecated [`{qs}`](https://github.com/qsbase/qs) package, but it cannot read files that `{qs}` saved.
-
 - [`{beepr}`](https://github.com/rasmusab/beepr) - plays a sound when you call `beep()`, so a call after a long computation tells you when the computation ends. The sound plays on the computer that runs R, so you will not hear it from a remote server.
-
 - [`{genzplyr}`](https://github.com/hadley/genzplyr) - Hadley Wickham’s joke version of [`{dplyr}`](https://dplyr.tidyverse.org/) with slang verb names, not meant for project code
-
 - [ArData manuals and books](https://www.ardata.fr/en/) - ArData’s guides to the R packages it develops:
-
   - [The flextable book](https://ardata-fr.github.io/flextable-book/) and [gallery](https://www.ardata.fr/flextable-gallery/), for formatted tables
   - [officeverse](https://ardata-fr.github.io/officeverse/), for creating Word and PowerPoint files from R
   - [The ggiraph book](https://www.ardata.fr/ggiraph-book/), for interactive `{ggplot2}` graphics
