@@ -1,0 +1,632 @@
+# The learning resources that the pages of this site list.
+# Each key below names one list, which a page prints with
+# {{< resources KEY >}} (chapters/data/resources.lua).
+#
+# language: the language the list is about, or left out
+# items: one record per resource, in the order the page prints them
+#   name:  its title, in Markdown
+#   url:   its address; left out when a citation stands in for it
+#   cite:  its key in references.bib
+#   note:  what goes in parentheses after the name, such as its authors
+#   about: what it is, in Markdown, after a | so that it can hold a nested list
+
+r:
+  language: R
+  items:
+    - name: 'Awesome R Package Development Tools'
+      url: https://github.com/IndrajeetPatil/awesome-r-pkgtools
+      about: |
+        curated list of tools for R package development
+    - name: 'Tidyverse style guide'
+      url: https://style.tidyverse.org/
+      about: |
+        the style guide behind [R Code Style](coding-style.qmd)
+    - name: 'Tidyverse Skeptic'
+      url: https://matloff.github.io/TidyverseSkeptic/Skeptic.html
+      about: |
+        Norm Matloff's essay arguing that beginners should learn base R before the Tidyverse
+        ([source](https://github.com/matloff/TidyverseSkeptic);
+        summarized in [A Skeptical View](coding-practices.qmd#sec-tidyverse-skeptic))
+    - name: 'Hadley Wickham''s R Style Guide'
+      url: http://adv-r.had.co.nz/Style.html
+      about: |
+        the style chapter of the first edition of *Advanced R*
+    - name: 'Tidyverse data-dict'
+      url: https://data-dict.tidyverse.org/
+      about: |
+        open specification and CLI tool for creating, validating, and documenting
+        data dictionaries in YAML format
+    - name: '`{ggview}`'
+      url: https://github.com/idmn/ggview
+      about: |
+        previews a [`{ggplot2}`](https://ggplot2.tidyverse.org/) figure at the size it will have when saved:
+        add `canvas()` to the plot to set the dimensions,
+        then save it at those dimensions with `save_ggplot()`
+    - name: '`{consort}`'
+      url: https://adayim.github.io/consort/
+      about: |
+        draws CONSORT diagrams,
+        which show how many trial participants were screened, assigned, and analyzed
+    - name: '`{qs2}`'
+      url: https://github.com/qsbase/qs2
+      about: |
+        saves and reads R objects,
+        and aims to do both quickly.
+        It replaces the deprecated [`{qs}`](https://github.com/qsbase/qs) package,
+        but it cannot read files that `{qs}` saved.
+    - name: '`{beepr}`'
+      url: https://github.com/rasmusab/beepr
+      about: |
+        plays a sound when you call `beep()`,
+        so a call after a long computation tells you when the computation ends.
+        The sound plays on the computer that runs R,
+        so you will not hear it from a remote server.
+    - name: '`{genzplyr}`'
+      url: https://github.com/hadley/genzplyr
+      about: |
+        Hadley Wickham's joke version of [`{dplyr}`](https://dplyr.tidyverse.org/) with slang verb names,
+        not meant for project code
+    - name: 'ArData manuals and books'
+      url: https://www.ardata.fr/en/
+      about: |
+        ArData's guides to the R packages it develops:
+
+        - [The flextable book](https://ardata-fr.github.io/flextable-book/)
+          and [gallery](https://www.ardata.fr/flextable-gallery/), for formatted tables
+        - [officeverse](https://ardata-fr.github.io/officeverse/),
+          for creating Word and PowerPoint files from R
+        - [The ggiraph book](https://www.ardata.fr/ggiraph-book/),
+          for interactive `{ggplot2}` graphics
+
+datalab:
+  language: R
+  items:
+    - name: 'Workshop Index'
+      url: https://ucdavisdatalab.github.io/workshop_index/
+      about: |
+        catalog of all DataLab workshops
+    - name: 'R Basics Workshop'
+      url: https://github.com/ucdavisdatalab/workshop_r_basics
+      about: |
+        foundational R programming for beginners
+    - name: 'Research Toolkits'
+      url: https://github.com/ucdavisdatalab/research-toolkits
+      about: |
+        guides for research tools and methods
+    - name: 'Install Guides'
+      url: https://ucdavisdatalab.github.io/install_guides/
+      about: |
+        setup instructions for data science software
+
+cheat-sheets:
+  language: R
+  items:
+    - name: 'Data transformation with dplyr cheat sheet'
+      url: https://rstudio.github.io/cheatsheets/html/data-transformation.html
+    - name: 'Data tidying with tidyr cheat sheet'
+      url: https://rstudio.github.io/cheatsheets/html/tidyr.html
+    - name: 'Data visualization with ggplot2 cheat sheet'
+      url: https://rstudio.github.io/cheatsheets/html/data-visualization.html
+    - name: 'data.table cheat sheet'
+      url: https://s3.amazonaws.com/assets.datacamp.com/blog_assets/datatable_Cheat_Sheet_R.pdf
+    - name: 'R Markdown cheat sheet'
+      url: https://rstudio.github.io/cheatsheets/html/rmarkdown.html
+
+git:
+  items:
+    - name: 'GitHub Skills: Introduction to GitHub'
+      url: https://github.com/skills/introduction-to-github
+      about: |
+        an interactive exercise, under an hour long,
+        on branches, commits, and pull requests
+
+python:
+  language: Python
+  items:
+    - name: 'UC Davis DataLab Python Basics Workshop'
+      url: https://github.com/ucdavisdatalab/workshop_python_basics
+      about: |
+        foundational Python programming
+    - name: 'Natural Language Processing with Python'
+      url: https://github.com/ucdavisdatalab/workshop_nlp_with_python
+      about: |
+        text analysis and NLP techniques
+    - name: 'Jupyter Notebooks in a Git Repository'
+      url: https://mgeier.github.io/git-jupyter.html
+      about: |
+        guide by Matthias Geier on managing Jupyter notebooks in Git repositories,
+        including workflows for stripping cell outputs before committing
+        and strategies for sharing executed notebooks
+    - name: 'Python for Data Analysis'
+      url: https://wesmckinney.com/book/
+      note: 'Wes McKinney'
+      about: |
+        the third edition, free to read online,
+        on NumPy, pandas, and preparing data for analysis
+    - name: 'CodingBat'
+      url: https://codingbat.com/python
+      note: 'Nick Parlante'
+      about: |
+        short practice problems in Python and Java that run in the browser and give immediate feedback.
+        They teach general programming, not data analysis.
+    - name: 'Research software development modules'
+      url: https://kyleniemeyer.github.io/research-software-dev-modules/
+      about: |
+        how to package, test, document, and cite research software written in Python
+    - name: 'Great Docs'
+      url: https://posit-dev.github.io/great-docs/
+      about: |
+        Posit's documentation site generator for Python packages,
+        which builds API reference pages from docstrings,
+        renders the site with Quarto,
+        and also publishes each page as Markdown for AI agents
+
+julia:
+  language: Julia
+  items:
+    - name: 'UC Davis Julia Users Group Julia Basics Workshop'
+      url: https://ucjug.github.io/workshop_julia_basics/
+      about: |
+        foundational Julia programming
+
+latex-mathematica:
+  items:
+    - name: 'Getting Started with LaTeX'
+      url: https://faculty.curgus.wwu.edu/Courses/LaTeX/Getting_Started_with_LaTeX.html
+      about: |
+        Branko Curgus's guide to getting started with LaTeX
+    - name: 'MATH 307'
+      url: https://faculty.curgus.wwu.edu/Courses/307_202610/307.html
+      about: |
+        Branko Curgus's course page for a Mathematica course at Western Washington University (Winter 2026)
+
+open-science:
+  items:
+    - name: 'The Open Science Manual'
+      url: https://arca-dpss.github.io/manual-open-science/
+      about: |
+        an open-source guide from the [ARCA group](https://github.com/arca-dpss) at the University of Padova
+        covering programming good practices,
+        version control,
+        and reproducible workflow tools.
+    - name: 'Openscapes'
+      url: https://openscapes.org/
+      about: |
+        an open science mentorship and community initiative founded by Dr. Julia Stewart Lowndes,
+        focused on helping research groups transition to data-intensive, reproducible,
+        and collaborative scientific practices through cohort-based Champions programs
+        and shared open tooling.
+
+learning-r:
+  language: R
+  items:
+    - name: 'R for Data Science'
+      cite: wickham2023r4ds
+      about: |
+        learn data science with the tidyverse
+    - name: 'R for Epidemiology'
+      url: https://www.r4epi.com/
+      about: |
+        an introduction to R, with epidemiology examples
+    - name: 'The Epidemiologist R Handbook'
+      url: https://epirhandbook.com/
+      about: |
+        task-oriented reference for applied epidemiology
+    - name: 'R Graphics Cookbook'
+      url: https://r-graphics.org/
+      about: |
+        recipes for common `{ggplot2}` figures
+    - name: 'R for Reproducible Scientific Analysis'
+      url: https://swcarpentry.github.io/r-novice-gapminder/
+      about: |
+        Software Carpentry's introductory lesson
+    - name: 'Building reproducible analytical pipelines with R'
+      url: https://raps-with-r.dev/
+      about: |
+        project-level reproducibility in R
+    - name: 'Posit Recipes'
+      url: https://posit.cloud/learn/recipes
+      about: |
+        short, task-focused R code snippets
+    - name: 'The Tidyverse Cookbook'
+      url: https://rstudio-education.github.io/tidyverse-cookbook/
+      note: 'edited by Garrett Grolemund'
+      about: |
+        tidyverse code recipes from 2020, each for one common task
+    - name: 'Reproducible Medical Research with R'
+      url: https://bookdown.org/pdr_higgins/rmrwr/
+      note: 'Peter Higgins'
+      about: |
+        a self-teaching book for clinicians and other health researchers
+    - name: 'R Workflow'
+      url: https://hbiostat.org/rflow/
+      note: 'Frank Harrell'
+      about: |
+        reproducible analysis and reporting for biostatistics,
+        with Quarto, [`{data.table}`](https://rdatatable.gitlab.io/data.table/), and `{ggplot2}`
+    - name: 'Modern R with the tidyverse'
+      url: https://modern-rstats.eu/
+      note: 'Bruno Rodrigues'
+      about: |
+        for beginners, from importing data to regression, machine learning, and reports.
+        The 2022 version is unfinished, and two of its chapters are empty.
+    - name: 'R for Graduate Students'
+      url: https://bookdown.org/yih_huynh/Guide-to-R-Book/
+      note: 'Y. Wendy Huynh'
+      about: |
+        a beginner's guide from 2019 to managing and graphing data with the tidyverse
+    - name: 'Notes for people teaching R for Data Science'
+      url: https://github.com/rstudio-education/r4ds-instructors
+      about: |
+        draft learning objectives and key points for most chapters of the book's first edition
+
+base-r:
+  language: R
+  items:
+    - name: 'Getting Started in R: Tinyverse'
+      url: https://eddelbuettel.github.io/gsir-te/Getting-Started-in-R-2e.pdf
+      note: 'Saghir Bashir and Dirk Eddelbuettel'
+      about: |
+        an eight-page introduction that uses base R, `{data.table}`, and [`{tinyplot}`](https://grantmcdermott.com/tinyplot/)
+    - name: 'R for Beginners'
+      url: https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf
+      note: 'Emmanuel Paradis'
+      about: |
+        an older introduction to base R
+    - name: 'Atomic R'
+      url: https://book.stat385.org/
+      note: 'David Dalpiaz'
+      about: |
+        a book in progress for a university course,
+        on base R vectors, subsetting, control flow, and iteration
+
+sas-stata:
+  language: R
+  items:
+    - name: 'The sassy system'
+      url: https://r-sassy.org/
+      about: |
+        packages that bring familiar SAS concepts to R;
+        its [`{procs}`](https://cran.r-project.org/package=procs) package
+        provides versions of `proc freq`, `proc means`, `proc ttest`, `proc reg`, and other common procedures
+    - name: 'R for SAS and SPSS Users'
+      url: https://link.springer.com/book/10.1007/978-1-4614-0685-3
+      note: 'Muenchen'
+      about: |
+        common SAS and SPSS tasks, done in R
+    - name: 'SAS and R'
+      url: https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495
+      note: 'Kleinman and Horton'
+      about: |
+        side-by-side SAS and R code for data management and analysis
+    - name: 'How to learn R as a SAS user'
+      url: https://posit.co/blog/how-to-learn-r-as-a-sas-user/
+      about: |
+        which R packages match familiar SAS tasks, and where to start
+    - name: 'Foundation of the R Workflow / SAS to R'
+      url: https://github.com/philbowsher/Foundation-of-the-R-Workflow-SAS-to-R
+      about: |
+        slides from a 2020 workshop for SAS users
+    - name: 'SAS Programming for R Users'
+      url: https://github.com/sascommunities/sas-prog-for-r-users
+      about: |
+        a free course for the opposite direction, for R users who need to work in SAS
+    - name: 'Translating Stata to R'
+      url: https://stata2r.github.io/
+      about: |
+        Stata commands beside their R equivalents,
+        with `{data.table}` for managing data and [`{fixest}`](https://lrberge.github.io/fixest/) for regression
+
+learning-python:
+  language: Python
+  items:
+    - name: 'Python Tutor'
+      url: https://pythontutor.com/
+      about: |
+        steps through a short program one line at a time
+        and draws each variable and object in memory;
+        it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
+
+r-programming:
+  language: R
+  items:
+    - name: 'Advanced R'
+      cite: wickham2019advr
+      about: |
+        deep dive into R programming and internals, including
+        [functions](https://adv-r.hadley.nz/functions.html),
+        [object-oriented systems](https://adv-r.hadley.nz/oo.html#oop-systems),
+        and [debugging](https://adv-r.hadley.nz/debugging.html)
+    - name: 'Deep R Programming'
+      url: https://deepr.gagolewski.com/
+      note: 'Marek Gagolewski'
+      about: |
+        a free textbook on base R, from vectors and functions to environments and compiled code
+    - name: 'Mastering Software Development in R'
+      url: https://bookdown.org/rdpeng/RProgDA/
+      note: 'Roger Peng, Sean Kross, and Brooke Anderson'
+      about: |
+        how to write functions, build packages, and make new kinds of graphics
+    - name: 'Software Engineering and R Programming: A Call for Research'
+      url: https://journal.r-project.org/articles/RJ-2021-108/
+      note: 'Melina Vidoni'
+      about: |
+        reviews studies of how people write, test, and review R code
+    - name: 'S, R, and Data Science'
+      url: https://journal.r-project.org/articles/RJ-2020-028/
+      note: 'John Chambers'
+      about: |
+        how R grew out of S at Bell Labs,
+        and why its design suits interactive data analysis
+    - name: 'Debugging R code'
+      url: https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html
+      note: 'Simon Wood'
+      about: |
+        debugging R and compiled code called from R
+    - name: 'Differences between the base R and `{magrittr}` pipes'
+      url: https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/
+      about: |
+        how `|>` and `%>%` behave differently
+    - name: 'Spatial Data Science: With Applications in R'
+      url: https://r-spatial.org/book
+      about: |
+        spatial data analysis in R
+
+summary-tables:
+  language: R
+  items:
+    - name: '`{gtsummary}`'
+      url: https://www.danieldsjoberg.com/gtsummary/
+      about: |
+        flexible demographics and summary tables; start here
+    - name: '`{table1}`'
+      url: https://cran.r-project.org/package=table1
+      about: |
+        HTML "Table 1" demographics tables
+    - name: '`{arsenal}`'
+      url: https://cran.r-project.org/package=arsenal
+      about: |
+        summary tables, from the Mayo Clinic
+    - name: '`{procs}`'
+      note: 'under "Coming to R from SAS or Stata" above'
+      about: |
+        SAS-style frequency and means tables
+
+r-packages:
+  language: R
+  items:
+    - name: 'R Packages'
+      cite: wickham2023rpkgs
+      about: |
+        comprehensive guide to R package development
+    - name: 'Tidyverse design guide'
+      cite: wickham2023tidydesign
+      about: |
+        principles for designing R packages and APIs that are intuitive, composable, and consistent with tidyverse philosophy
+    - name: 'usethis documentation'
+      url: https://usethis.r-lib.org/
+      about: |
+        workflow automation for R projects
+    - name: 'devtools documentation'
+      url: https://devtools.r-lib.org/
+      about: |
+        essential development tools
+    - name: 'pkgdown documentation'
+      url: https://pkgdown.r-lib.org/
+      about: |
+        create package websites
+    - name: 'testthat documentation'
+      url: https://testthat.r-lib.org/
+      about: |
+        unit testing framework
+    - name: 'R package workshop'
+      url: https://combine-australia.github.io/r-pkg-dev/
+      note: 'COMBINE'
+      about: |
+        the steps to build a small package for your own functions,
+        written for R 3.6
+    - name: '[Releasing to CRAN](https://r-pkgs.org/release.html) and the [CRAN Cookbook](https://contributor.r-project.org/cran-cookbook/)'
+      about: |
+        preparing a CRAN submission
+        (see also [Code Publication](code-publication.qmd))
+    - name: 'CRAN incoming dashboard'
+      url: https://r-hub.github.io/cransays/index.html
+      about: |
+        an hourly view of which stage of CRAN's review queue each submitted package is in
+    - name: 'Contributing to R'
+      url: https://contributor.r-project.org/
+      about: |
+        getting involved with base R itself
+
+shiny:
+  language: R
+  items:
+    - name: 'Mastering Shiny'
+      cite: wickham2021shiny
+      about: |
+        comprehensive guide to building web applications with Shiny
+    - name: 'Engineering Production-Grade Shiny Apps'
+      cite: fay2021engineering
+      about: |
+        best practices for production Shiny applications
+
+git-for-r:
+  language: R
+  items:
+    - name: 'Happy Git and GitHub for the useR'
+      cite: bryan2023happygit
+      about: |
+        essential guide to using Git and GitHub with R
+    - name: 'Pull request helpers in `{usethis}`'
+      url: https://usethis.r-lib.org/articles/pr-functions.html
+      about: |
+        the `pr_*()` workflow from R
+    - name: 'Oh Shit, Git!?!'
+      url: https://ohshitgit.com/
+      about: |
+        plain-language fixes for common Git mistakes
+    - name: '`{saperlipopette}`'
+      url: https://maelle.github.io/saperlipopette/
+      about: |
+        practice Git rescue exercises from R
+    - name: 'Git Magic'
+      url: https://github.com/blynn/gitmagic
+      about: |
+        source repository of a short, free Git book
+    - name: '`{gitdown}`'
+      url: https://thinkr-open.github.io/gitdown/
+      about: |
+        R package for documenting git commit history as a bookdown report,
+        organized by patterns like tags or issues
+
+continuous-integration:
+  language: R
+  items:
+    - name: 'GitHub Actions features overview'
+      url: https://github.com/features/actions
+    - name: 'r-lib/actions repository'
+      url: https://github.com/r-lib/actions
+      about: |
+        R-specific actions and example workflows
+    - name: 'GitHub Actions for R developers, v2'
+      url: https://tidyverse.org/blog/2022/06/actions-2-0-0/
+      about: |
+        the 2022 post that announced version 2 of r-lib/actions,
+        with advice on which version tag to use
+    - name: 'R Packages book: Continuous Integration'
+      url: https://r-pkgs.org/software-development-practices.html#sec-sw-dev-practices-ci
+    - name: 'GitHub Actions documentation'
+      url: https://docs.github.com/en/actions
+    - name: 'Where to find help with r-lib/actions'
+      url: https://github.com/r-lib/actions#where-to-find-help
+    - name: 'r-ci: Easy and portable CI for R packages'
+      url: https://eddelbuettel.github.io/r-ci/
+      about: |
+        a portable shell script by Dirk Eddelbuettel
+        for running R package CI across GitHub Actions, Azure Pipelines, CircleCI, and Docker
+    - name: 'r-codeberg'
+      url: https://codeberg.org/r-codeberg
+      about: |
+        community organization supporting R package development and hosting on Codeberg
+    - name: 'r-codeberg migration guide'
+      url: https://codeberg.org/r-codeberg/migration-guide
+      about: |
+        step-by-step tutorial on porting R package development,
+        documentation, and CI workflows from GitHub to Codeberg
+    - name: 'Woodpecker CI'
+      url: https://woodpecker-ci.org/
+      about: |
+        community-driven, container-based continuous integration system
+        that integrates with Codeberg, Forgejo, and Gitea for R package checks
+    - name: 'shinycoreci: CI Testing for shiny'
+      url: https://rstudio.github.io/shinycoreci/
+      about: |
+        R package developed by the Posit Shiny team
+        for testing the Shiny ecosystem across GitHub Actions runner environments
+    - name: 'GitHub Status'
+      url: https://www.githubstatus.com/
+      about: |
+        real-time status of GitHub services
+
+quarto-documentation:
+  items:
+    - name: 'Quarto Official Guide'
+      url: https://quarto.org/docs/guide/
+      about: |
+        comprehensive official documentation
+    - name: 'Quarto Books Guide'
+      url: https://quarto.org/docs/books/
+      about: |
+        documentation specific to creating books
+    - name: 'Quarto Publishing Guide'
+      url: https://quarto.org/docs/publishing/
+      about: |
+        how to publish your Quarto content online
+    - name: 'Quarto Getting Started'
+      url: https://quarto.org/docs/get-started/
+      about: |
+        installation and basic usage
+
+learning-quarto:
+  items:
+    - name: 'Quarto for Scientists'
+      url: https://github.com/njtierney/qmd4sci
+      about: |
+        Nicholas Tierney's course,
+        for people who know some R or Python but have not used Quarto
+    - name: 'R for Data Science - Quarto Chapter'
+      url: https://r4ds.hadley.nz/quarto.html
+      cite: wickham2023r4ds
+      about: |
+        excellent introduction to using Quarto with R
+    - name: 'Quarto: The Practical Guide'
+      url: https://quarto-tpg.com/
+      about: |
+        a book in progress by Mine Cetinkaya-Rundel and Charlotte Wickham, for both new and experienced users
+    - name: 'A Quarto tip a day'
+      url: https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/
+      about: |
+        31 short tips from 2022 on citations, slides, websites, and code chunks
+    - name: 'Quarto for amsmath LaTeX users'
+      url: https://nmfs-opensci.github.io/quarto-amsmath/
+      about: |
+        how to write and number complex equations so that they work in both HTML and PDF
+    - name: 'litedown: R Markdown Reimagined'
+      url: https://pkg.yihui.org/litedown/book/
+      about: |
+        a book by Yihui Xie on [`{litedown}`](https://pkg.yihui.org/litedown/), a lightweight R Markdown implementation aimed at simplicity and speed
+    - name: 'Regression Models for Epidemiology'
+      url: https://d-morrison.github.io/rme/
+      about: |
+        example of a Quarto book with profiles for rendering chapters as slides
+    - name: 'UCD-SERG Lab Manual Source'
+      url: https://github.com/UCD-SERG/lab-manual
+      about: |
+        a Quarto book whose source provides examples of:
+
+        - Book structure and organization
+        - Using includes for modular content
+        - Configuring multiple output formats (HTML, PDF, ePub, Word)
+        - Cross-references for figures, tables, and sections
+
+quarto-templates:
+  items:
+    - name: 'Quarto Book Template (`qbt`)'
+      url: https://github.com/Morrison-Lab/qbt
+      about: |
+        our recommended book template
+    - name: 'Quarto Website Template (`qwt`)'
+      url: https://github.com/Morrison-Lab/qwt
+      about: |
+        our recommended website template, with slide, PDF, and Word output for each page
+    - name: 'Coatless Tutorials Quarto Book Template'
+      url: https://github.com/coatless-tutorials/quarto-book-template
+      about: |
+        another frequently-used template with helpful examples
+    - name: 'DataLab Quarto Template'
+      url: https://github.com/d-rug/datalab_template_quarto
+      about: |
+        template from the UC Davis DataLab and Davis R Users Group
+
+quarto-extensions:
+  items:
+    - name: '`include-code-files`'
+      url: https://github.com/quarto-ext/include-code-files
+      about: |
+        Quarto filter extension to include external code files directly inside fenced code blocks with syntax highlighting and line slicing
+    - name: '`quarto-webr`'
+      url: https://quarto-webr.thecoatlessprofessor.com/
+      about: |
+        community extension that lets readers edit and run R code in their browser, with no R server.
+        Its site points to `quarto-live` as the official alternative.
+
+quarto-roadmap:
+  items:
+    - name: 'All open Quarto epics'
+      url: https://github.com/quarto-dev/quarto-cli/issues?q=is%3Aopen+is%3Aissue+label%3Aepic
+      about: |
+        index of all open epic issues in the Quarto CLI repository
+    - name: 'reveal.js bugs & improvements epic'
+      url: https://github.com/quarto-dev/quarto-cli/issues/4894
+      about: |
+        example epic tracking reveal.js-related issues

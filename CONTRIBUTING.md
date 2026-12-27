@@ -68,6 +68,12 @@ If you're working on content for this site:
    ![Caption text](../assets/images/your-image.png){#fig-label}
    ```
 
+### Adding a learning resource
+
+Add a record to the list it belongs to in `chapters/data/resources.yml`.
+The comment at the top of that file says what each field holds.
+A page prints a list with `{{< resources KEY >}}`.
+
 ### Adding URLs
 
 When adding external links to your content, please ensure:
