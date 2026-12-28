@@ -74,6 +74,15 @@ Add a record to the list it belongs to in `chapters/data/resources.yml`.
 The comment at the top of that file says what each field holds.
 A page prints a list with `{{< resources KEY >}}`.
 
+### Adding an R style rule
+
+Add a row for the rule to `chapters/data/style-rules.csv`,
+which the "Rules that a linter checks" section of the R Code Style page prints.
+The comment at the top of `chapters/data/style-rules.lua` says what each column holds.
+Update the row when a linter in `lms/` starts to check the rule.
+The `lms` tests fail
+when the file and the linters disagree about what is on by default.
+
 ### Adding URLs
 
 When adding external links to your content, please ensure:

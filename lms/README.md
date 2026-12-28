@@ -144,6 +144,7 @@ and starts a "development version" section at the top of `lms/NEWS.md`.
 Later changes add to that section.
 Say whether the change is on by default,
 because that decides whether other repositories see new findings.
+Update the rule's row in `chapters/data/style-rules.csv` in the same pull request.
 
 To release the changes collected there:
 

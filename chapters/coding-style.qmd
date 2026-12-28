@@ -1,5 +1,8 @@
 ---
 title: "R Code Style"
+shortcodes:
+  # {{< style-rules STATUS >}} prints a table from data/style-rules.csv.
+  - data/style-rules.lua
 format:
   html: default
   revealjs:

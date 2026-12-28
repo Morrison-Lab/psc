@@ -1,0 +1,39 @@
+The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds the linters
+that check the rules on this page and in [Coding Practices](coding-practices.qmd).
+A repository uses them by calling `lms::default_linters()` in its `.lintr.R`.
+That set joins the package's own linters with others from [`{lintr}`](https://lintr.r-lib.org/).
+The tables list the main rules, not every rule.
+
+@tbl-rules-default lists the rules that `lms::default_linters()` checks.
+
+::: {#tbl-rules-default}
+
+{{< style-rules default >}}
+
+Rules that a linter checks by default
+:::
+
+{{< slidebreak >}}
+
+@tbl-rules-opt-in lists the rules that only `lms::default_linters(nested_calls = TRUE)` checks.
+They are off by default
+while existing code is brought into line.
+
+::: {#tbl-rules-opt-in}
+
+{{< style-rules opt-in >}}
+
+Rules that a linter checks when you turn it on
+:::
+
+{{< slidebreak >}}
+
+@tbl-rules-none lists rules that no linter in `{lms}` checks.
+A reviewer has to look for violations of these rules.
+
+::: {#tbl-rules-none}
+
+{{< style-rules none >}}
+
+Rules that a reviewer checks
+:::
