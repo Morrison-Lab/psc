@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 16:40:19 (PST)
+Last modified: 2026-12-27 16:34:52 (PST)
 
 ## 1 Introduction
 
@@ -428,7 +428,13 @@ Quarto provides a powerful cross-reference system for figures, tables, equations
 #| fig-cap: "Caption text describing the plot"
 
 # R code to generate plot
-ggplot(data, aes(x, y)) + geom_point()
+data |>
+  ggplot() +
+  aes(
+    x = x,
+    y = y
+  ) +
+  geom_point()
 ```
 ````
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 16:40:19 (PST)
+Last modified: 2026-12-27 16:34:52 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -1573,7 +1573,12 @@ The `...` argument (pronounced “dots” or “ellipsis”) is a special R cons
 #' plot_with_style(my_data, "age", "height", color = "blue", size = 3)
 #'
 plot_with_style <- function(data, x, y, ...) {
-  ggplot2::ggplot(data, ggplot2::aes(.data[[x]], .data[[y]])) +
+  data |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = .data[[x]],
+      y = .data[[y]]
+    ) +
     ggplot2::geom_point(...) +
     ggplot2::theme_minimal()  # Apply a minimal theme
 }
@@ -1600,7 +1605,12 @@ While the example above documents `...` with a simple description, roxygen2 prov
 #' plot_with_style(my_data, "age", "height", color = "blue", size = 3)
 #'
 plot_with_style <- function(data, x, y, ...) {
-  ggplot2::ggplot(data, ggplot2::aes(.data[[x]], .data[[y]])) +
+  data |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = .data[[x]],
+      y = .data[[y]]
+    ) +
     ggplot2::geom_point(...) +
     ggplot2::theme_minimal()  # Apply a minimal theme
 }
