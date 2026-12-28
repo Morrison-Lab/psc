@@ -70,7 +70,12 @@ This is particularly useful when creating wrapper functions that call other func
 #' plot_with_style(my_data, "age", "height", color = "blue", size = 3)
 #'
 plot_with_style <- function(data, x, y, ...) {
-  ggplot2::ggplot(data, ggplot2::aes(.data[[x]], .data[[y]])) +
+  data |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = .data[[x]],
+      y = .data[[y]]
+    ) +
     ggplot2::geom_point(...) +
     ggplot2::theme_minimal()  # Apply a minimal theme
 }
@@ -99,7 +104,12 @@ This is more robust and maintainable because it automatically stays synchronized
 #' plot_with_style(my_data, "age", "height", color = "blue", size = 3)
 #'
 plot_with_style <- function(data, x, y, ...) {
-  ggplot2::ggplot(data, ggplot2::aes(.data[[x]], .data[[y]])) +
+  data |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = .data[[x]],
+      y = .data[[y]]
+    ) +
     ggplot2::geom_point(...) +
     ggplot2::theme_minimal()  # Apply a minimal theme
 }

@@ -29,7 +29,13 @@ Cross-references automatically number your content and create clickable links in
 #| fig-cap: "Caption text describing the plot"
 
 # R code to generate plot
-ggplot(data, aes(x, y)) + geom_point()
+data |>
+  ggplot() +
+  aes(
+    x = x,
+    y = y
+  ) +
+  geom_point()
 ```
 ````
 
