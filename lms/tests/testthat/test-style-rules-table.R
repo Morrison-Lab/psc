@@ -1,11 +1,11 @@
 # The R Code Style page prints chapters/data/style-rules.csv, which says which
 # linter checks each rule and whether that linter is on by default. The file is
 # outside this package, so the tests skip when lms is tested on its own.
+# They use base R functions, because lms depends on neither readr nor stringr.
 rules_path <- test_path("../../../chapters/data/style-rules.csv")
 
 read_rules <- function() {
   skip_if_not(file.exists(rules_path), "the psc repository is not here")
-  # Base R, because lms does not depend on readr.
   utils::read.csv(rules_path) # nolint: undesirable_function_linter.
 }
 
