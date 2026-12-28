@@ -16,6 +16,14 @@
 
 {{< include /chapters/coding-style/_jarl-summary.qmd >}}
 
+{{< slidebreak >}}
+
+### Rules that a linter checks {#sec-rules-and-linters}
+
+{{< include /chapters/coding-style/_rules-and-linters.qmd >}}
+
+{{< slidebreak >}}
+
 ### Linting Changed Files vs. the Whole Project in CI
 
 {{< include /chapters/coding-style/_lint-changed-files-in-ci.qmd >}} 
