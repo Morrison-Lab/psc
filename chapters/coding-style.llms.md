@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:30:32 (PST)
+Last modified: 2026-12-28 07:21:02 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -1273,7 +1273,7 @@ We recommend a custom `.lintr.R` configuration file in each repository to enforc
 - `pipe_consistency_linter(pipe = "|>")`: Enforces use of native pipe `|>` instead of `%>%`
 - `object_name_linter()`: Enforces `snake_case` with custom regexes allowing uppercase acronyms and backticked math notation such as `` `Pr(y)` ``
 - `undesirable_function_linter()`: Prohibits base messaging functions and `library()` in package code
-- `redundant_equals_linter()`: Catches redundant `= TRUE` when `TRUE` is the default
+- `redundant_equals_linter()`: Catches comparisons with `TRUE` or `FALSE`, such as `x == TRUE`
 
 **Linters to disable:**
 
@@ -1329,7 +1329,64 @@ jarl check . --fix
 >
 > We recommend [`{lintr}`](https://lintr.r-lib.org/) with a custom `.lintr.R` configuration and a shared linter package (for example, the UCD-SERG lab manual’s [`.lintr.R`](https://github.com/UCD-SERG/lab-manual/blob/main/.lintr.R) and this guide’s [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms)) as the primary standard for CI pipelines and package validation. However, `{jarl}` is an excellent choice for local pre-commit hooks and interactive developer workflows where instant lint feedback saves time on large repositories.
 
-### 19.4 Linting Changed Files vs. the Whole Project in CI
+### 19.4 Rules that a linter checks
+
+The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds the linters that check the rules on this page and in [Coding Practices](../chapters/coding-practices.llms.md). A repository uses them by calling `lms::default_linters()` in its `.lintr.R`. That set joins the package’s own linters with others from [`{lintr}`](https://lintr.r-lib.org/). The tables list the main rules, not every rule.
+
+[Table 1](#tbl-rules-default) lists the rules that `lms::default_linters()` checks.
+
+| Rule | Section | Linter |
+|:---|:---|:---|
+| Name functions and variables in `snake_case`; acronyms may be uppercase | [General Principles](#sec-general-principles) | `object_name_linter` |
+| Pipe with `|>`, not `%>%` | [General Principles](#sec-general-principles) | `pipe_consistency_linter` |
+| Use a logical variable directly, not `x == TRUE` | [General Principles](#sec-general-principles) | `redundant_equals_linter` |
+| Delete commented-out code | [Clean Code Principles](#sec-clean-code) | `commented_code_linter` |
+| Keep lines to 80 characters, comments included | [Comments](#sec-comments) | `line_length_linter` |
+| Send messages, warnings and errors with `{cli}` | [Messaging and User Communication](#sec-messaging-and-user-communication) | `undesirable_function_linter` |
+| Write `::` instead of `library()` in package code | [Package Code Practices](#sec-package-code-practices) | `undesirable_function_linter` |
+| Replace `data.frame()`, `read.csv()`, `rbind()`, `gsub()` and similar functions with their tidyverse versions | [Tidyverse Replacements](#sec-tidyverse-replacements) | `undesirable_function_linter` |
+| Keep a function under 150 lines | [Function length limits](../chapters/coding-practices.llms.md#sec-function-length-limits) | `function_length_linter` |
+| Define named functions in `R/`, not in a script or a document | [Complete Package Development Workflow](../chapters/coding-practices.llms.md#sec-r-workflow) | `function_location_linter` |
+| Test for a condition by its class, not only by its message | [Testing Requirements](../chapters/coding-practices.llms.md#sec-r-testing) | `condition_class_linter` |
+
+Table 1: Rules that a linter checks by default
+
+[Table 2](#tbl-rules-opt-in) lists the rules that only `lms::default_linters(nested_calls = TRUE)` checks. They are off by default while existing code is brought into line.
+
+| Rule | Section | Linter |
+|:---|:---|:---|
+| Name a call’s result, or pipe it, before passing it to another call | [Avoiding Deep Nesting](#sec-avoid-nesting) | `nested_call_linter` |
+| Name each `if()` and `while()` condition before testing it | [Avoiding Deep Nesting](#sec-precompute-conditions) | `bare_condition_linter` |
+| Pipe the data into an empty `ggplot()`, and give `aes()` its own layer | [Avoiding Deep Nesting](#sec-aes-own-layer) | `ggplot_args_linter` |
+| Group one operation with `.by`, not with `group_by()` and `ungroup()` | [Prefer Per-Operation Grouping](#sec-per-operation-grouping) | `per_operation_grouping_linter` |
+| Name every argument of `aes()` | [Name Function Arguments](#sec-name-arguments) | `aes_args_named_linter` |
+| Put each argument on its own line when two or more are named | [Name Function Arguments](#sec-name-arguments) | `one_argument_per_line_linter` |
+| Subset a data frame with `filter()`, `select()` and `pull()`, not `[` | [Tidyverse Replacements](#sec-tidyverse-replacements) | `base_subset_linter` |
+| Set `relationship` in every join that adds columns | [Tidyverse Replacements](#sec-join-relationship) | `join_relationship_linter` |
+| Label variables in the data, not in plot or table code | [Documenting your code](../chapters/coding-practices.llms.md#sec-documenting-code) | `hardcoded_label_linter` |
+
+Table 2: Rules that a linter checks when you turn it on
+
+[Table 3](#tbl-rules-none) lists rules that no linter in `{lms}` checks. A reviewer has to look for violations of these rules.
+
+| Rule | Section |
+|:---|:---|
+| Choose names that say why a variable or function exists | [Clean Code Principles](#sec-clean-code) |
+| Write each piece of logic and each fact once | [Clean Code Principles](#sec-clean-code) |
+| End every function with an explicit `return()` | [Function Structure and Documentation](#sec-function-docs) |
+| Check a function’s inputs before using them | [Assertions and Input Validation](#sec-assertions-input-validation) |
+| Replace an `if_else()` inside another with `case_when()` | [Avoiding Deep Nesting](#sec-avoid-nesting) |
+| Look for a packaged function before writing one | [Prefer Existing Packaged Functions](#sec-prefer-packaged-functions) |
+| Read external data from its source instead of copying it | [Avoid Hard-Coding Data with an External Source of Truth](#sec-avoid-hardcoding-external-data) |
+| Name the arguments of calls other than `aes()` | [Name Function Arguments](#sec-name-arguments) |
+| Say why in a comment, not what | [Comments](#sec-comments) |
+| Break lines of prose and comments at the ends of phrases | [Line Breaks and Formatting](#sec-semantic-line-breaks) |
+| Replace `ifelse()`, `match.arg()` and `as.Date(NA)` with their tidyverse versions | [Tidyverse Replacements](#sec-tidyverse-replacements) |
+| Build file paths with `here()` | [The here Package](#sec-here-package-style) |
+
+Table 3: Rules that a reviewer checks
+
+### 19.5 Linting Changed Files vs. the Whole Project in CI
 
 Whenever the linting rules change, any file in the project can fall out of compliance. The rules change without any edit to the file itself: [`{lintr}`](https://lintr.r-lib.org/) releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update. A change to the project’s own `.lintr` configuration has the same effect.
 

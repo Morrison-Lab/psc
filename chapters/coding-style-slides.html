@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 18:30:32 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 07:21:02 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1424,7 +1424,7 @@
 <li><code>pipe_consistency_linter(pipe = "|&gt;")</code>: Enforces use of native pipe <code>|&gt;</code> instead of <code>%&gt;%</code></li>
 <li><code>object_name_linter()</code>: Enforces <code>snake_case</code> with custom regexes allowing uppercase acronyms and backticked math notation such as <code>`Pr(y)`</code></li>
 <li><code>undesirable_function_linter()</code>: Prohibits base messaging functions and <code>library()</code> in package code</li>
-<li><code>redundant_equals_linter()</code>: Catches redundant <code>= TRUE</code> when <code>TRUE</code> is the default</li>
+<li><code>redundant_equals_linter()</code>: Catches comparisons with <code>TRUE</code> or <code>FALSE</code>, such as <code>x == TRUE</code></li>
 </ul>
 <p><strong>Linters to disable:</strong></p>
 <ul>
@@ -1507,6 +1507,230 @@
 </div>
 </div>
 </div>
+</section>
+<section class="slide level2">
+
+<h3 id="sec-rules-and-linters">Rules that a linter checks</h3>
+<p>The <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>{lms}</code></a> package holds the linters that check the rules on this page and in <a href="../chapters/coding-practices.html">Coding Practices</a>. A repository uses them by calling <code>lms::default_linters()</code> in its <code>.lintr.R</code>. That set joins the package’s own linters with others from <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a>. The tables list the main rules, not every rule.</p>
+<p><a href="#/tbl-rules-default" class="quarto-xref">Table&nbsp;1</a> lists the rules that <code>lms::default_linters()</code> checks.</p>
+<div id="tbl-rules-default" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rules-default-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Rules that a linter checks by default
+</figcaption>
+<div aria-describedby="tbl-rules-default-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><p>Rule</p></th>
+<th style="text-align: left;"><p>Section</p></th>
+<th style="text-align: left;"><p>Linter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p>Name functions and variables in <code>snake_case</code>; acronyms may be uppercase</p></td>
+<td style="text-align: left;"><a href="#/sec-general-principles">General Principles</a></td>
+<td style="text-align: left;"><p><code>object_name_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Pipe with <code>|&gt;</code>, not <code>%&gt;%</code></p></td>
+<td style="text-align: left;"><a href="#/sec-general-principles">General Principles</a></td>
+<td style="text-align: left;"><p><code>pipe_consistency_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Use a logical variable directly, not <code>x == TRUE</code></p></td>
+<td style="text-align: left;"><a href="#/sec-general-principles">General Principles</a></td>
+<td style="text-align: left;"><p><code>redundant_equals_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Delete commented-out code</p></td>
+<td style="text-align: left;"><a href="#/sec-clean-code">Clean Code Principles</a></td>
+<td style="text-align: left;"><p><code>commented_code_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Keep lines to 80 characters, comments included</p></td>
+<td style="text-align: left;"><a href="#/sec-comments">Comments</a></td>
+<td style="text-align: left;"><p><code>line_length_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Send messages, warnings and errors with <code>{cli}</code></p></td>
+<td style="text-align: left;"><a href="#/sec-messaging-and-user-communication">Messaging and User Communication</a></td>
+<td style="text-align: left;"><p><code>undesirable_function_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Write <code>::</code> instead of <code>library()</code> in package code</p></td>
+<td style="text-align: left;"><a href="#/sec-package-code-practices">Package Code Practices</a></td>
+<td style="text-align: left;"><p><code>undesirable_function_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Replace <code>data.frame()</code>, <code>read.csv()</code>, <code>rbind()</code>, <code>gsub()</code> and similar functions with their tidyverse versions</p></td>
+<td style="text-align: left;"><a href="#/sec-tidyverse-replacements">Tidyverse Replacements</a></td>
+<td style="text-align: left;"><p><code>undesirable_function_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Keep a function under 150 lines</p></td>
+<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-function-length-limits">Function length limits</a></td>
+<td style="text-align: left;"><p><code>function_length_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Define named functions in <code>R/</code>, not in a script or a document</p></td>
+<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-r-workflow">Complete Package Development Workflow</a></td>
+<td style="text-align: left;"><p><code>function_location_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Test for a condition by its class, not only by its message</p></td>
+<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-r-testing">Testing Requirements</a></td>
+<td style="text-align: left;"><p><code>condition_class_linter</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+
+<p><a href="#/tbl-rules-opt-in" class="quarto-xref">Table&nbsp;2</a> lists the rules that only <code>lms::default_linters(nested_calls = TRUE)</code> checks. They are off by default while existing code is brought into line.</p>
+<div id="tbl-rules-opt-in" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rules-opt-in-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Rules that a linter checks when you turn it on
+</figcaption>
+<div aria-describedby="tbl-rules-opt-in-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><p>Rule</p></th>
+<th style="text-align: left;"><p>Section</p></th>
+<th style="text-align: left;"><p>Linter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p>Name a call’s result, or pipe it, before passing it to another call</p></td>
+<td style="text-align: left;"><a href="#/sec-avoid-nesting">Avoiding Deep Nesting</a></td>
+<td style="text-align: left;"><p><code>nested_call_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Name each <code>if()</code> and <code>while()</code> condition before testing it</p></td>
+<td style="text-align: left;"><a href="#/sec-precompute-conditions">Avoiding Deep Nesting</a></td>
+<td style="text-align: left;"><p><code>bare_condition_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Pipe the data into an empty <code>ggplot()</code>, and give <code>aes()</code> its own layer</p></td>
+<td style="text-align: left;"><a href="#/sec-aes-own-layer">Avoiding Deep Nesting</a></td>
+<td style="text-align: left;"><p><code>ggplot_args_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Group one operation with <code>.by</code>, not with <code>group_by()</code> and <code>ungroup()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-per-operation-grouping">Prefer Per-Operation Grouping</a></td>
+<td style="text-align: left;"><p><code>per_operation_grouping_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Name every argument of <code>aes()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-name-arguments">Name Function Arguments</a></td>
+<td style="text-align: left;"><p><code>aes_args_named_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Put each argument on its own line when two or more are named</p></td>
+<td style="text-align: left;"><a href="#/sec-name-arguments">Name Function Arguments</a></td>
+<td style="text-align: left;"><p><code>one_argument_per_line_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Subset a data frame with <code>filter()</code>, <code>select()</code> and <code>pull()</code>, not <code>[</code></p></td>
+<td style="text-align: left;"><a href="#/sec-tidyverse-replacements">Tidyverse Replacements</a></td>
+<td style="text-align: left;"><p><code>base_subset_linter</code></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Set <code>relationship</code> in every join that adds columns</p></td>
+<td style="text-align: left;"><a href="#/sec-join-relationship">Tidyverse Replacements</a></td>
+<td style="text-align: left;"><p><code>join_relationship_linter</code></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Label variables in the data, not in plot or table code</p></td>
+<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-documenting-code">Documenting your code</a></td>
+<td style="text-align: left;"><p><code>hardcoded_label_linter</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+
+<p><a href="#/tbl-rules-none" class="quarto-xref">Table&nbsp;3</a> lists rules that no linter in <code>{lms}</code> checks. A reviewer has to look for violations of these rules.</p>
+<div id="tbl-rules-none" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rules-none-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Rules that a reviewer checks
+</figcaption>
+<div aria-describedby="tbl-rules-none-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><p>Rule</p></th>
+<th style="text-align: left;"><p>Section</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p>Choose names that say why a variable or function exists</p></td>
+<td style="text-align: left;"><a href="#/sec-clean-code">Clean Code Principles</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Write each piece of logic and each fact once</p></td>
+<td style="text-align: left;"><a href="#/sec-clean-code">Clean Code Principles</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>End every function with an explicit <code>return()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-function-docs">Function Structure and Documentation</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Check a function’s inputs before using them</p></td>
+<td style="text-align: left;"><a href="#/sec-assertions-input-validation">Assertions and Input Validation</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Replace an <code>if_else()</code> inside another with <code>case_when()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-avoid-nesting">Avoiding Deep Nesting</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Look for a packaged function before writing one</p></td>
+<td style="text-align: left;"><a href="#/sec-prefer-packaged-functions">Prefer Existing Packaged Functions</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Read external data from its source instead of copying it</p></td>
+<td style="text-align: left;"><a href="#/sec-avoid-hardcoding-external-data">Avoid Hard-Coding Data with an External Source of Truth</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Name the arguments of calls other than <code>aes()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-name-arguments">Name Function Arguments</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Say why in a comment, not what</p></td>
+<td style="text-align: left;"><a href="#/sec-comments">Comments</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Break lines of prose and comments at the ends of phrases</p></td>
+<td style="text-align: left;"><a href="#/sec-semantic-line-breaks">Line Breaks and Formatting</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>Replace <code>ifelse()</code>, <code>match.arg()</code> and <code>as.Date(NA)</code> with their tidyverse versions</p></td>
+<td style="text-align: left;"><a href="#/sec-tidyverse-replacements">Tidyverse Replacements</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>Build file paths with <code>here()</code></p></td>
+<td style="text-align: left;"><a href="#/sec-here-package-style">The here Package</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+
 <h3 id="linting-changed-files-vs.-the-whole-project-in-ci">Linting Changed Files vs.&nbsp;the Whole Project in CI</h3>
 <p>Whenever the linting rules change, any file in the project can fall out of compliance. The rules change without any edit to the file itself: <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a> releases sometimes add default linters or tighten existing ones, so code that passed yesterday can fail after a routine package update. A change to the project’s own <code>.lintr</code> configuration has the same effect.</p>
 <p>When a continuous-integration job lints the whole project (for example, <code>lintr::lint_dir()</code> on every pull request), those newly introduced findings surface on whatever pull request happens to run CI next. That pull request then has to expand into unrelated files just to turn the lint check green, which conflicts with the expectation that a pull request stays scoped to one concern.</p>
