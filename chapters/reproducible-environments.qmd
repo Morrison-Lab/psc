@@ -83,13 +83,13 @@ If you're starting to work on an ongoing project that already has `renv` set up,
 
 ## Fast Package Installation on Ubuntu with r2u {#sec-fast-package-installation-on-ubuntu-with-r2u}
 
-{{< include reproducible-environments/r2u-ubuntu-alternative.qmd >}}
+{{< include reproducible-environments/_r2u-ubuntu-alternative.qmd >}}
 
 ## Managing R Versions with rig {#sec-managing-r-versions-with-rig}
 
-{{< include reproducible-environments/rig-r-installation-manager.qmd >}}
+{{< include reproducible-environments/_rig-r-installation-manager.qmd >}}
 
 ## Clearing Docker Cache {#sec-clearing-docker-cache}
 
-{{< include reproducible-environments/docker-cache.qmd >}}
+{{< include reproducible-environments/_docker-cache.qmd >}}
 

@@ -1,7 +1,7 @@
 
 ### Function headers
 
-{{< include /chapters/coding-practices/function-documentation.qmd >}}
+{{< include /chapters/coding-practices/_function-documentation.qmd >}}
 
 ### Script headers
 
