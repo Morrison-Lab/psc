@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 10:21:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:20:02 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -322,7 +322,7 @@
 <section id="sec-package-version-control-with-renv" class="slide level2 scrollable" data-number="1">
 <h2><span class="header-section-number">1</span> Package Version Control with renv</h2>
 <h3 id="introduction">Introduction</h3>
-<p>Replicable code should produce the same results, regardless of when or where it’s run. However, our analyses often leverage open-source R packages that are developed by other teams. These packages continue to be developed after research projects are completed, which may include changes to analysis functions that could impact how code runs for both other team members and external replicators.</p>
+<p>Replicable code should produce the same results whenever and wherever it runs. However, analyses often leverage open-source R packages that are developed by other teams. These packages continue to be developed after research projects are completed. Changes to their functions could affect how code runs, both for other team members and for external replicators.</p>
 <p>For example, suppose we had used a function that took in one argument, such that our code contained <code>example_function(arg_a = "a")</code>. A few months after we publish our code, the package developers update the function to take in another mandatory argument <code>arg_b</code>. If someone runs our code, but has the most recent version of the package, they’ll receive an error message that the argument <code>arg_b</code> is missing and will not be able to fully reproduce our results.</p>
 <p>To ensure that the right functions are used in replication efforts, it is important for us to keep track of package versions used in each project.</p>
 <p><code>renv</code> can be to promote reproducible environments within R projects. <code>renv</code> creates individual package libraries for each project instead of having all projects, which may use different versions of the same package, share the same package library. However, for projects that use many packages, this process can be memory intensive and increase the time needed for a new users to start running code.</p>

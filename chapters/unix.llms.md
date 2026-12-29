@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:21:56 (PST)
+Last modified: 2026-12-28 18:20:02 (PST)
 
 We typically use Unix commands in Terminal (for Mac users) or Git Bash (for Windows users) to
 
-1.  Run a series of scripts in parallel or in a specific order to reproduce our work
+1.  Run a series of scripts in parallel or in a specific order to reproduce an analysis
 2.  To check on the progress of a batch of jobs
 3.  To use git and push to github
 

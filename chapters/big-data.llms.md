@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:21:56 (PST)
+Last modified: 2026-12-28 18:20:02 (PST)
 
 ## 1 The data.table package
 
@@ -16,7 +16,7 @@ If you want to test whether using a certain coding approach increases speed, con
 
 ## 2 Using downsampled data
 
-In our studies with very large datasets, we save “downsampled” data that usually includes a 1% random sample stratified by any important variables, such as year or household id. This allows us to efficiently write and test our code without having to load in large, slow datasets that can cause RStudio to freeze. Be very careful to be sure which dataset you are working with and to label results output accordingly.
+When a dataset is very large, save a “downsampled” copy of it to develop your code with. For example, draw 1% of its rows at random, stratified by any important variables, such as year or household id. You can then write and test your code efficiently, without loading a dataset so large that RStudio freezes. Check which dataset you are working with, and label output accordingly.
 
 ## 3 Regression on data that does not fit in memory
 

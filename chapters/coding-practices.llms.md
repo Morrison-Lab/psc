@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:21:56 (PST)
+Last modified: 2026-12-28 18:20:02 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -56,7 +56,7 @@ usethis::use_vignette("intro")      # Create a vignette (shipped with package)
 usethis::use_article("case-study")  # Create an article (website-only)
 usethis::use_data_raw("dataset")    # Create data processing script
 usethis::use_package("dplyr")       # Add a dependency
-usethis::use_pipe()                 # Import magrittr pipe operator (no longer recommended)
+usethis::use_pipe()                 # No longer recommended: magrittr pipe
 
 # Increment version (for a release, or where pull requests raise it)
 usethis::use_version()              # Increment package version
@@ -2150,7 +2150,7 @@ The `here` package is one great R package that helps multiple collaborators deal
 
 ## 32 Integrating Box and Dropbox
 
-Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files. When our scripts generate large output files, the files can slow down the workflow if they are pushed to GitHub. This makes collaboration difficult when not everyone has a copy of the file, unless we decide to duplicate files and share them manually. The files might also take up a lot of local storage. Box and Dropbox help us avoid these issues by automatically storing the files, reading data, and writing data back to the cloud.
+Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files. When scripts generate large output files, the files can slow down the workflow if they are pushed to GitHub. If nobody pushes them, collaboration is difficult, since not everyone has a copy of each file, unless we duplicate files and share them manually. The files might also take up a lot of local storage. Box and Dropbox help us avoid these issues by automatically storing the files, reading data, and writing data back to the cloud.
 
 Box and Dropbox are separate platforms, but we can use either one to store and share files. To use them, we can install the packages that have been created to integrate Box and Dropbox into R. The set-up instructions are detailed below.
 
@@ -2379,7 +2379,7 @@ These actions are widely used across R packages hosted on GitHub.
 
 ## 41 Tidyverse
 
-Throughout this document there have been references to the Tidyverse, but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse (or Data.Table, Tidyverse’s performance-optimized competitor). For most of our work that does not utilize very large datasets, we recommend that you code in Tidyverse rather than Base R. Tidyverse is quickly becoming [the gold standard](https://rviews.rstudio.com/2017/06/08/what-is-the-tidyverse/) in R data analysis and modern data science packages and code should use Tidyverse style and packages unless there’s a significant reason not to (i.e. big data pipelines that would benefit from Data.Table’s performance optimizations). Note that [`{dtplyr}`](https://dtplyr.tidyverse.org/) provides a data.table backend for dplyr, enabling you to use most of dplyr’s tidy syntax with data.table’s performance optimizations.
+Throughout this document there have been references to the Tidyverse, but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse (or Data.Table, Tidyverse’s performance-optimized competitor). Unless your dataset is very large, we recommend that you code in Tidyverse rather than Base R. Tidyverse is quickly becoming [the gold standard](https://rviews.rstudio.com/2017/06/08/what-is-the-tidyverse/) in R data analysis and modern data science packages and code should use Tidyverse style and packages unless there’s a significant reason not to (i.e. big data pipelines that would benefit from Data.Table’s performance optimizations). Note that [`{dtplyr}`](https://dtplyr.tidyverse.org/) provides a data.table backend for dplyr, enabling you to use most of dplyr’s tidy syntax with data.table’s performance optimizations.
 
 The package author has published R for Data Science ([Wickham et al. 2023](#ref-wickham2023r4ds)), which leans heavily on many Tidyverse packages and may be worth checking out.
 
