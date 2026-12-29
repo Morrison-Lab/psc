@@ -2,7 +2,7 @@
 Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files.
 When scripts generate large output files,
 the files can slow down the workflow if they are pushed to GitHub.
-Without pushing them, collaboration is difficult,
+If nobody pushes them, collaboration is difficult,
 since not everyone has a copy of each file,
 unless we duplicate files and share them manually.
 The files might also take up a lot of local storage.
