@@ -27,7 +27,14 @@ A `lazy_dt()` pipeline is lazy: nothing runs until you collect the result with `
 If you want to test whether using a certain coding approach increases speed, consider the `tictoc` package. Run `tic()` before a code chunk and `toc()` after to measure the amount of system time it takes to run the chunk. For example, you might use this to decide if you *really* need to switch a code chunk from `dplyr` to `data.table`. 
 
 ## Using downsampled data {#sec-using-downsampled-data}
-In our studies with very large datasets, we save "downsampled" data that usually includes a 1% random sample stratified by any important variables, such as year or household id. This allows us to efficiently write and test our code without having to load in large, slow datasets that can cause RStudio to freeze. Be very careful to be sure which dataset you are working with and to label results output accordingly. 
+When a dataset is very large,
+save a "downsampled" copy of it to develop your code with.
+For example, draw 1% of its rows at random,
+stratified by any important variables, such as year or household id.
+You can then write and test your code efficiently,
+without loading a dataset so large that RStudio freezes.
+Check which dataset you are working with,
+and label output accordingly.
 
 ## Regression on data that does not fit in memory {#sec-regression-in-chunks}
 
