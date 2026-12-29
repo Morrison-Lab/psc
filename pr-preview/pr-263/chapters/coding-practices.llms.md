@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 16:14:48 (PST)
+Last modified: 2026-12-28 16:24:30 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -56,7 +56,7 @@ usethis::use_vignette("intro")      # Create a vignette (shipped with package)
 usethis::use_article("case-study")  # Create an article (website-only)
 usethis::use_data_raw("dataset")    # Create data processing script
 usethis::use_package("dplyr")       # Add a dependency
-usethis::use_pipe()                 # Import magrittr pipe operator (no longer recommended)
+usethis::use_pipe()                 # No longer recommended: magrittr pipe
 
 # Increment version (for a release, or where pull requests raise it)
 usethis::use_version()              # Increment package version
@@ -2150,7 +2150,7 @@ The `here` package is one great R package that helps multiple collaborators deal
 
 ## 32 Integrating Box and Dropbox
 
-Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files. When scripts generate large output files, the files can slow down the workflow if they are pushed to GitHub. Without pushing them, collaboration is difficult, since not everyone has a copy of each file, unless we duplicate files and share them manually. The files might also take up a lot of local storage. Box and Dropbox help us avoid these issues by automatically storing the files, reading data, and writing data back to the cloud.
+Box and Dropbox are cloud-based file sharing systems that are useful when dealing with large files. When scripts generate large output files, the files can slow down the workflow if they are pushed to GitHub. If nobody pushes them, collaboration is difficult, since not everyone has a copy of each file, unless we duplicate files and share them manually. The files might also take up a lot of local storage. Box and Dropbox help us avoid these issues by automatically storing the files, reading data, and writing data back to the cloud.
 
 Box and Dropbox are separate platforms, but we can use either one to store and share files. To use them, we can install the packages that have been created to integrate Box and Dropbox into R. The set-up instructions are detailed below.
 
