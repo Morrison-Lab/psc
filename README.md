@@ -3,9 +3,6 @@
 
 # psc (Principles of Scientific Computing)
 
-<!-- badges: start -->
-<!-- badges: end -->
-
 Practical guidance on writing, organizing, sharing, and maintaining code
 for research projects.
 Read it at <https://morrison-lab.github.io/psc/>.

@@ -15,7 +15,10 @@ format:
 ## Package Version Control with renv {#sec-package-version-control-with-renv}
 
 ### Introduction 
-Replicable code should produce the same results, regardless of when or where it's run. However, our analyses often leverage open-source R packages that are developed by other teams. These packages continue to be developed after research projects are completed, which may include changes to analysis functions that could impact how code runs for both other team members and external replicators. 
+Replicable code should produce the same results whenever and wherever it runs.
+However, analyses often leverage open-source R packages that are developed by other teams.
+These packages continue to be developed after research projects are completed.
+Changes to their functions could affect how code runs, both for other team members and for external replicators.
 
 For example, suppose we had used a function that took in one argument, such that our code contained `example_function(arg_a = "a")`. A few months after we publish our code, the package developers update the function to take in another mandatory argument `arg_b`. If someone runs our code, but has the most recent version of the package, they'll receive an error message that the argument `arg_b` is missing and will not be able to fully reproduce our results. 
 

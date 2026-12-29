@@ -1,7 +1,7 @@
 Throughout this document there have been references to the Tidyverse,
 but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse
 (or Data.Table, Tidyverse's performance-optimized competitor).
-For most of our work that does not utilize very large datasets,
+Unless your dataset is very large,
 we recommend that you code in Tidyverse rather than Base R.
 Tidyverse is quickly becoming [the gold standard](https://rviews.rstudio.com/2017/06/08/what-is-the-tidyverse/)
 in R data analysis and modern data science packages and code should use Tidyverse style and packages
