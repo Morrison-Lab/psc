@@ -256,6 +256,12 @@ format:
     number-depth: 3
     df-print: paged
   docx:
+    filters:
+      # A handout is read away from the site: this gives each link to another
+      # page its published address. From the qwx extension (qwx#54).
+      # At post-quarto, so it also sees the links that a shortcode prints.
+      - path: _extensions/Morrison-Lab/qwx/cross-page-refs.lua
+        at: post-quarto
     number-sections: true
     number-depth: 3
     df-print: tibble
