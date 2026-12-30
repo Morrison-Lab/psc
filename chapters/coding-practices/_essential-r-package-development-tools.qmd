@@ -154,4 +154,4 @@ articles:
 
 ### Alternatives to pkgdown
 
-{{< include /chapters/coding-practices/pkgdown-alternatives.qmd >}}
+{{< include /chapters/coding-practices/_pkgdown-alternatives.qmd >}}

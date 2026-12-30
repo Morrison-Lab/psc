@@ -19,20 +19,20 @@ This provides benefits for reproducibility, collaboration, and code quality even
 
 ## Template repositories {#sec-template-repositories}
 
-{{< include code-repositories/template-repositories.qmd >}}
+{{< include code-repositories/_template-repositories.qmd >}}
 
 ## Package Structure {#sec-package-structure}
 
-{{< include code-repositories/package-structure.qmd >}}
+{{< include code-repositories/_package-structure.qmd >}}
 
 ## `.Rproj` files {#sec-rproj-files}
 
-{{< include code-repositories/rproj-files.qmd >}}
+{{< include code-repositories/_rproj-files.qmd >}}
 
 ## Organizing the `data-raw` folder {#sec-organizing-the-data-raw-folder}
 
-{{< include code-repositories/project-structure.qmd >}}
+{{< include code-repositories/_project-structure.qmd >}}
 
 ## Repository Status Badges {#sec-repostatus}
 
-{{< include code-repositories/repository-status.qmd >}}
+{{< include code-repositories/_repository-status.qmd >}}
