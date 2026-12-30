@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:45:45 (PST)
+Last modified: 2026-12-30 10:15:19 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -1241,9 +1241,9 @@ A [simulation study](https://morrison-lab.github.io/sds/simulation-studies.html#
 Organize the code around that structure:
 
 - **Write one function for each step.** One function simulates a data set. Another analyzes a data set, and never sees the true values. A third runs one replication by calling the other two.
-- **Return one row per replication, and save the rows.** Then you can add a new summary without running the simulation again.
-- **Set the seed once, for the whole study.** [Setting it again inside each replication](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/) can make replications share random numbers.
-- **Start small.** Run a few replications, and read their rows, before you run thousands.
+- **Return and save one row per replication.** Then you can add a new summary without running the simulation again.
+- **Set the seed once, for the whole study.** Setting it again inside each replication can make replications share random numbers ([Morris et al. 2019](#ref-morris2019simulation)).
+- **Start small.** Run a few replications. Read their rows before you run thousands.
 
 This study asks how often a 95% confidence interval for a mean contains the true mean, when the data are 20 waiting times from an exponential distribution, which is skewed. First, write the three functions:
 
@@ -1261,6 +1261,7 @@ estimate_mean <- function(times) {
   )
 }
 
+# future_map() passes the replication's number as the first argument
 run_replication <- function(replication, sample_size) {
   times <- simulate_waiting_times(sample_size)
   estimate_mean(times)
@@ -1283,7 +1284,7 @@ replications <- furrr::future_map(
 saveRDS(replications, "replications.rds")
 ```
 
-Last, compare the rows with the true mean, which is 1:
+Last, compare the rows with the true mean of 1:
 
 ``` r
 performance <- replications |>
@@ -1296,7 +1297,7 @@ performance <- replications |>
 
 The intervals contain the true mean in 91.8% of the replications, not 95%. The [Monte Carlo standard error](https://morrison-lab.github.io/sds/simulation-studies.html#def-monte-carlo-standard-error) is 0.4 percentage points, so 5000 replications are enough to show the shortfall.
 
-[The tutorial by Morris, White, and Crowther](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/) explains how to plan a simulation study, code it, and report its results.
+[A tutorial in *Statistics in Medicine*](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/) explains how to plan a simulation study, code it, and report its results ([Morris et al. 2019](#ref-morris2019simulation)).
 
 ## 10 Reading and Saving Data
 
@@ -2914,6 +2915,8 @@ Bryan, Jennifer, Jim Hester, David Robinson, Hadley Wickham, and Christophe Derv
 Fay, Colin, Sébastien Rochette, Vincent Guyader, and Cervan Girard. 2021. *Engineering Production-Grade Shiny Apps*. Chapman; Hall/CRC. <https://doi.org/10.1201/9781003029878>.
 
 Matloff, Norm. 2019. “Tidyverse Skeptic: Why the Tidyverse Is Not a Good Vehicle for Teaching Noncoders.” <https://matloff.github.io/TidyverseSkeptic/Skeptic.html>.
+
+Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. “Using Simulation Studies to Evaluate Statistical Methods.” *Statistics in Medicine* 38 (11): 2074–102. <https://doi.org/10.1002/sim.8086>.
 
 Parnas, D. L. 1972. “On the Criteria to Be Used in Decomposing Systems into Modules.” *Communications of the ACM* 15 (12): 1053–58. <https://doi.org/10.1145/361598.361623>.
 
