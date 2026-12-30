@@ -73,7 +73,7 @@ if (!requireNamespace("lms", quietly = TRUE)) {
     "Package 'lms' is required to lint this project. Install it with:\n",
     "  install.packages('remotes')\n",
     "  remotes::install_github(\n",
-    "    'Morrison-Lab/psc/lms@lms-v0.4.0'\n",
+    "    'Morrison-Lab/psc/lms@lms-v0.5.0'\n",
     "  )",
     call. = FALSE
   )
@@ -94,7 +94,7 @@ before linting:
   run: |
     install.packages("remotes")
     remotes::install_github(
-      "Morrison-Lab/psc/lms@lms-v0.4.0"
+      "Morrison-Lab/psc/lms@lms-v0.5.0"
     )
   shell: Rscript {0}
 ```
