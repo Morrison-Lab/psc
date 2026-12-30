@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 13:16:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 14:09:40 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1426,17 +1426,66 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <span id="cb45-6"><a aria-label="6"></a></span>
 <span id="cb45-7"><a aria-label="7"></a><span class="co"># Parallel version of map()</span></span>
 <span id="cb45-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">future_map</span>(large_list, time_consuming_function, <span class="at">.progress =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="sec-simulation-studies">Simulation Studies</h3>
+<p>A <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study" class="cross-site-xref">simulation study</a> applies a statistical method to many simulated data sets whose true values are known, to measure how well the method works. Each simulated data set and its analysis form one replication, so you can run the replications <a href="#/sec-iteration">at the same time</a>.</p>
+<p>Organize the code around that structure:</p>
+<ul>
+<li><strong>Write one function for each step.</strong> One function simulates a data set. Another analyzes a data set, and never sees the true values. A third runs one replication by calling the other two.</li>
+<li><strong>Return and save one row per replication.</strong> Then you can add a new summary without running the simulation again.</li>
+<li><strong>Set the seed once, for the whole study.</strong> Setting it again inside each replication can make replications share random numbers <span class="citation" data-cites="morris2019simulation">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</li>
+<li><strong>Start small.</strong> Run a few replications. Read their rows before you run thousands.</li>
+</ul>
+<p>This study asks how often a 95% confidence interval for a mean contains the true mean, when the data are 20 waiting times from an exponential distribution, which is skewed. First, write the three functions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>simulate_waiting_times <span class="ot">&lt;-</span> <span class="cf">function</span>(sample_size) {</span>
+<span id="cb46-2"><a aria-label="2"></a>  stats<span class="sc">::</span><span class="fu">rexp</span>(sample_size, <span class="at">rate =</span> <span class="dv">1</span>)</span>
+<span id="cb46-3"><a aria-label="3"></a>}</span>
+<span id="cb46-4"><a aria-label="4"></a></span>
+<span id="cb46-5"><a aria-label="5"></a>estimate_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(times) {</span>
+<span id="cb46-6"><a aria-label="6"></a>  test <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(times)</span>
+<span id="cb46-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb46-8"><a aria-label="8"></a>    <span class="at">estimate =</span> <span class="fu">mean</span>(times),</span>
+<span id="cb46-9"><a aria-label="9"></a>    <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb46-10"><a aria-label="10"></a>    <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb46-11"><a aria-label="11"></a>  )</span>
+<span id="cb46-12"><a aria-label="12"></a>}</span>
+<span id="cb46-13"><a aria-label="13"></a></span>
+<span id="cb46-14"><a aria-label="14"></a><span class="co"># future_map() passes the replication's number as the first argument</span></span>
+<span id="cb46-15"><a aria-label="15"></a>run_replication <span class="ot">&lt;-</span> <span class="cf">function</span>(replication, sample_size) {</span>
+<span id="cb46-16"><a aria-label="16"></a>  times <span class="ot">&lt;-</span> <span class="fu">simulate_waiting_times</span>(sample_size)</span>
+<span id="cb46-17"><a aria-label="17"></a>  <span class="fu">estimate_mean</span>(times)</span>
+<span id="cb46-18"><a aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then run the replications in parallel, and save their rows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>future<span class="sc">::</span><span class="fu">plan</span>(future<span class="sc">::</span>multisession, <span class="at">workers =</span> <span class="dv">2</span>)</span>
+<span id="cb47-2"><a aria-label="2"></a></span>
+<span id="cb47-3"><a aria-label="3"></a>replications <span class="ot">&lt;-</span> furrr<span class="sc">::</span><span class="fu">future_map</span>(</span>
+<span id="cb47-4"><a aria-label="4"></a>  <span class="fu">seq_len</span>(<span class="dv">5000</span>),</span>
+<span id="cb47-5"><a aria-label="5"></a>  run_replication,</span>
+<span id="cb47-6"><a aria-label="6"></a>  <span class="at">sample_size =</span> <span class="dv">20</span>,</span>
+<span id="cb47-7"><a aria-label="7"></a>  <span class="at">.options =</span> furrr<span class="sc">::</span><span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb47-8"><a aria-label="8"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb47-9"><a aria-label="9"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"replication"</span>)</span>
+<span id="cb47-10"><a aria-label="10"></a></span>
+<span id="cb47-11"><a aria-label="11"></a><span class="fu">saveRDS</span>(replications, <span class="st">"replications.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Last, compare the rows with the true mean of 1:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>performance <span class="ot">&lt;-</span> replications <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb48-3"><a aria-label="3"></a>    <span class="at">n_replications =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb48-4"><a aria-label="4"></a>    <span class="at">coverage =</span> <span class="fu">mean</span>(lower <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">&amp;</span> <span class="dv">1</span> <span class="sc">&lt;=</span> upper),</span>
+<span id="cb48-5"><a aria-label="5"></a>    <span class="at">monte_carlo_se =</span> <span class="fu">sqrt</span>(coverage <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> coverage) <span class="sc">/</span> n_replications)</span>
+<span id="cb48-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The intervals contain the true mean in 91.8% of the replications, not 95%. The <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-monte-carlo-standard-error" class="cross-site-xref">Monte Carlo standard error</a> is 0.4 percentage points, so 5000 replications are enough to show the shortfall.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/">A tutorial in <em>Statistics in Medicine</em></a> explains how to plan a simulation study, code it, and report its results <span class="citation" data-cites="morris2019simulation">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</p>
 </section>
 <section id="sec-data-io" class="slide level2" data-number="10">
 <h2><span class="header-section-number">10</span> Reading and Saving Data</h2>
 <p><span id="sec-readingsaving-data"></span></p>
 <h3 id="rds-files-preferred">RDS Files (Preferred)</h3>
 <p>Use RDS format for R objects:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a><span class="co"># Save single object</span></span>
-<span id="cb46-2"><a aria-label="2"></a>readr<span class="sc">::</span><span class="fu">write_rds</span>(analysis_results, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"analysis.rds"</span>))</span>
-<span id="cb46-3"><a aria-label="3"></a></span>
-<span id="cb46-4"><a aria-label="4"></a><span class="co"># Read back</span></span>
-<span id="cb46-5"><a aria-label="5"></a>results <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_rds</span>(<span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"analysis.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="co"># Save single object</span></span>
+<span id="cb49-2"><a aria-label="2"></a>readr<span class="sc">::</span><span class="fu">write_rds</span>(analysis_results, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"analysis.rds"</span>))</span>
+<span id="cb49-3"><a aria-label="3"></a></span>
+<span id="cb49-4"><a aria-label="4"></a><span class="co"># Read back</span></span>
+<span id="cb49-5"><a aria-label="5"></a>results <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_rds</span>(<span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"analysis.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Avoid <code>.RData</code> files</strong>. The base R function <code>save()</code> serializes several objects into one <code>.RData</code> file, and <code>load()</code> restores every object in it under its original name. That causes three problems:</p>
 <ul>
 <li>You can’t control object names when loading.</li>
@@ -1467,15 +1516,15 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 <p>Never put private data in a package, because everyone who installs the package gets a copy. Keep it outside the repository, and read it with <code>readr::read_rds()</code>, so that the script shows the step.</p>
 <h3 id="csv-files">CSV Files</h3>
 <p>For tabular data that may be shared with non-R users:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="co"># Write</span></span>
-<span id="cb47-2"><a aria-label="2"></a>readr<span class="sc">::</span><span class="fu">write_csv</span>(data, <span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"clean_data.csv"</span>))</span>
-<span id="cb47-3"><a aria-label="3"></a></span>
-<span id="cb47-4"><a aria-label="4"></a><span class="co"># Read</span></span>
-<span id="cb47-5"><a aria-label="5"></a>data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"clean_data.csv"</span>))</span>
-<span id="cb47-6"><a aria-label="6"></a></span>
-<span id="cb47-7"><a aria-label="7"></a><span class="co"># For very large files, use data.table</span></span>
-<span id="cb47-8"><a aria-label="8"></a>data.table<span class="sc">::</span><span class="fu">fwrite</span>(large_data, <span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"big_file.csv"</span>))</span>
-<span id="cb47-9"><a aria-label="9"></a>data <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">fread</span>(<span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"big_file.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="co"># Write</span></span>
+<span id="cb50-2"><a aria-label="2"></a>readr<span class="sc">::</span><span class="fu">write_csv</span>(data, <span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"clean_data.csv"</span>))</span>
+<span id="cb50-3"><a aria-label="3"></a></span>
+<span id="cb50-4"><a aria-label="4"></a><span class="co"># Read</span></span>
+<span id="cb50-5"><a aria-label="5"></a>data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"clean_data.csv"</span>))</span>
+<span id="cb50-6"><a aria-label="6"></a></span>
+<span id="cb50-7"><a aria-label="7"></a><span class="co"># For very large files, use data.table</span></span>
+<span id="cb50-8"><a aria-label="8"></a>data.table<span class="sc">::</span><span class="fu">fwrite</span>(large_data, <span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"big_file.csv"</span>))</span>
+<span id="cb50-9"><a aria-label="9"></a>data <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">fread</span>(<span class="fu">here</span>(<span class="st">"data-raw"</span>, <span class="st">"big_file.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>readr::read_csv()</code> and <code>readr::write_csv()</code> are much faster than base R’s <code>read.csv()</code> and <code>write.csv()</code>. For very large files (several gigabytes), <code>data.table::fread()</code> and <code>data.table::fwrite()</code> are faster still.</p>
 </section>
 <section id="sec-r-version-control" class="slide level2" data-number="11">
@@ -1488,26 +1537,26 @@ Table&nbsp;1: Trade-offs between snapshot and explicit tests
 </ul>
 <p>For deeper background on Git’s object model and branching mechanisms, consult the official <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell">Git Branching in a Nutshell</a> and <a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging">Git Tagging</a> guides in <em>Pro Git</em> by Scott Chacon and Ben Straub.</p>
 <h4 id="practical-branch-and-tag-commands">Practical branch and tag commands</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a aria-label="1"></a><span class="co"># Create and switch to a new feature branch</span></span>
-<span id="cb48-2"><a aria-label="2"></a><span class="fu">git</span> switch <span class="at">-c</span> feat/new-analysis</span>
-<span id="cb48-3"><a aria-label="3"></a></span>
-<span id="cb48-4"><a aria-label="4"></a><span class="co"># Publish the feature branch to GitHub and set upstream tracking</span></span>
-<span id="cb48-5"><a aria-label="5"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat/new-analysis</span>
-<span id="cb48-6"><a aria-label="6"></a></span>
-<span id="cb48-7"><a aria-label="7"></a><span class="co"># View all local and remote-tracking branches</span></span>
-<span id="cb48-8"><a aria-label="8"></a><span class="fu">git</span> branch <span class="at">-a</span></span>
-<span id="cb48-9"><a aria-label="9"></a></span>
-<span id="cb48-10"><a aria-label="10"></a><span class="co"># Create a lightweight tag at the current commit</span></span>
-<span id="cb48-11"><a aria-label="11"></a><span class="fu">git</span> tag v0.1.0</span>
-<span id="cb48-12"><a aria-label="12"></a></span>
-<span id="cb48-13"><a aria-label="13"></a><span class="co"># Create an annotated tag with a release message (recommended for releases)</span></span>
-<span id="cb48-14"><a aria-label="14"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.0.0 <span class="at">-m</span> <span class="st">"Release version 1.0.0"</span></span>
-<span id="cb48-15"><a aria-label="15"></a></span>
-<span id="cb48-16"><a aria-label="16"></a><span class="co"># Push a specific tag to GitHub</span></span>
-<span id="cb48-17"><a aria-label="17"></a><span class="fu">git</span> push origin v1.0.0</span>
-<span id="cb48-18"><a aria-label="18"></a></span>
-<span id="cb48-19"><a aria-label="19"></a><span class="co"># Push reachable annotated tags alongside branch commits (safer than pushing all tags)</span></span>
-<span id="cb48-20"><a aria-label="20"></a><span class="fu">git</span> push <span class="at">--follow-tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a aria-label="1"></a><span class="co"># Create and switch to a new feature branch</span></span>
+<span id="cb51-2"><a aria-label="2"></a><span class="fu">git</span> switch <span class="at">-c</span> feat/new-analysis</span>
+<span id="cb51-3"><a aria-label="3"></a></span>
+<span id="cb51-4"><a aria-label="4"></a><span class="co"># Publish the feature branch to GitHub and set upstream tracking</span></span>
+<span id="cb51-5"><a aria-label="5"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat/new-analysis</span>
+<span id="cb51-6"><a aria-label="6"></a></span>
+<span id="cb51-7"><a aria-label="7"></a><span class="co"># View all local and remote-tracking branches</span></span>
+<span id="cb51-8"><a aria-label="8"></a><span class="fu">git</span> branch <span class="at">-a</span></span>
+<span id="cb51-9"><a aria-label="9"></a></span>
+<span id="cb51-10"><a aria-label="10"></a><span class="co"># Create a lightweight tag at the current commit</span></span>
+<span id="cb51-11"><a aria-label="11"></a><span class="fu">git</span> tag v0.1.0</span>
+<span id="cb51-12"><a aria-label="12"></a></span>
+<span id="cb51-13"><a aria-label="13"></a><span class="co"># Create an annotated tag with a release message (recommended for releases)</span></span>
+<span id="cb51-14"><a aria-label="14"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.0.0 <span class="at">-m</span> <span class="st">"Release version 1.0.0"</span></span>
+<span id="cb51-15"><a aria-label="15"></a></span>
+<span id="cb51-16"><a aria-label="16"></a><span class="co"># Push a specific tag to GitHub</span></span>
+<span id="cb51-17"><a aria-label="17"></a><span class="fu">git</span> push origin v1.0.0</span>
+<span id="cb51-18"><a aria-label="18"></a></span>
+<span id="cb51-19"><a aria-label="19"></a><span class="co"># Push reachable annotated tags alongside branch commits (safer than pushing all tags)</span></span>
+<span id="cb51-20"><a aria-label="20"></a><span class="fu">git</span> push <span class="at">--follow-tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="sec-git-submodules">Git Submodules</h3>
 <p>A submodule is a Git repository inside another Git repository. Use one when several projects need the same files and you want each project to choose when it takes a new version. For example, this site keeps its shared math macros in a submodule called <a href="https://github.com/Morrison-Lab/macros"><code>macros</code></a>.</p>
 <p>The outer repository does not store the submodule’s files. It stores only the submodule’s address and the ID of one commit. This design explains most of the surprises below.</p>
@@ -1589,9 +1638,9 @@ Table&nbsp;2: Git submodule commands
 </div>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="co"># Raise the version by hand: for a release,</span></span>
-<span id="cb49-2"><a aria-label="2"></a><span class="co"># or for a pull request in a repository without the automation</span></span>
-<span id="cb49-3"><a aria-label="3"></a>usethis<span class="sc">::</span><span class="fu">use_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a><span class="co"># Raise the version by hand: for a release,</span></span>
+<span id="cb52-2"><a aria-label="2"></a><span class="co"># or for a pull request in a repository without the automation</span></span>
+<span id="cb52-3"><a aria-label="3"></a>usethis<span class="sc">::</span><span class="fu">use_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="https://r-pkgs.org/lifecycle.html#sec-lifecycle-version-number">R Packages - Version numbers</a> for full guidelines.</p>
 <h3 id="sec-news-file">NEWS File</h3>
 <p>Document all user-facing changes in <code>NEWS.md</code>.</p>
@@ -1601,22 +1650,22 @@ Table&nbsp;2: Git submodule commands
 <li>Use <code>(#123)</code> notation to link to related issues and pull requests (GitHub uses a shared number space for both)</li>
 <li>Use <code>@username</code> to credit <strong>external</strong> contributors only (not internal team members)</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb50-1"><a aria-label="1"></a><span class="fu"># myproject 0.2.0</span></span>
-<span id="cb50-2"><a aria-label="2"></a></span>
-<span id="cb50-3"><a aria-label="3"></a><span class="fu">## New features</span></span>
-<span id="cb50-4"><a aria-label="4"></a></span>
-<span id="cb50-5"><a aria-label="5"></a><span class="ss">- </span>Added function for data validation (#45).</span>
-<span id="cb50-6"><a aria-label="6"></a><span class="ss">- </span>Improved error messages (#52, @external-contributor).</span>
-<span id="cb50-7"><a aria-label="7"></a></span>
-<span id="cb50-8"><a aria-label="8"></a><span class="fu">## Bug fixes</span></span>
-<span id="cb50-9"><a aria-label="9"></a></span>
-<span id="cb50-10"><a aria-label="10"></a><span class="ss">- </span>Fixed issue with missing values (#38).</span>
-<span id="cb50-11"><a aria-label="11"></a><span class="ss">- </span>Corrected calculation error in summary stats (#41).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb53-1"><a aria-label="1"></a><span class="fu"># myproject 0.2.0</span></span>
+<span id="cb53-2"><a aria-label="2"></a></span>
+<span id="cb53-3"><a aria-label="3"></a><span class="fu">## New features</span></span>
+<span id="cb53-4"><a aria-label="4"></a></span>
+<span id="cb53-5"><a aria-label="5"></a><span class="ss">- </span>Added function for data validation (#45).</span>
+<span id="cb53-6"><a aria-label="6"></a><span class="ss">- </span>Improved error messages (#52, @external-contributor).</span>
+<span id="cb53-7"><a aria-label="7"></a></span>
+<span id="cb53-8"><a aria-label="8"></a><span class="fu">## Bug fixes</span></span>
+<span id="cb53-9"><a aria-label="9"></a></span>
+<span id="cb53-10"><a aria-label="10"></a><span class="ss">- </span>Fixed issue with missing values (#38).</span>
+<span id="cb53-11"><a aria-label="11"></a><span class="ss">- </span>Corrected calculation error in summary stats (#41).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="https://r-pkgs.org/other-markdown.html#sec-news">R Packages - NEWS.md</a> for full conventions.</p>
 <h3 id="readme.rmd-and-readme.md">README.Rmd and README.md</h3>
 <p>If your project uses <code>README.Rmd</code> (a README with executable R code), <strong>always edit <code>README.Rmd</code>, never <code>README.md</code> directly.</strong> <code>README.md</code> is auto-generated from <code>README.Rmd</code>.</p>
 <p>To regenerate <code>README.md</code> after editing <code>README.Rmd</code>, use <code>devtools::build_readme()</code> (preferred for R packages):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">build_readme</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>devtools<span class="sc">::</span><span class="fu">build_readme</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Alternatively, you can use <a href="https://rmarkdown.rstudio.com/"><code>{rmarkdown}</code></a>’s <code>rmarkdown::render("README.Rmd")</code> if <a href="https://devtools.r-lib.org/"><code>{devtools}</code></a> is not available.</p>
 </section>
 <section id="sec-r-qa-checklist" class="slide level2" data-number="12">
@@ -1644,31 +1693,31 @@ Table&nbsp;2: Git submodule commands
 <p>Use RStudio’s built-in autoformatter (keyboard shortcut: <code>CMD-Shift-A</code> or <code>Ctrl-Shift-A</code>) to quickly format highlighted code.</p>
 <h3 id="styler-package">styler Package</h3>
 <p>For automated styling of entire projects:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a><span class="co"># Install styler</span></span>
-<span id="cb52-2"><a aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"styler"</span>)</span>
-<span id="cb52-3"><a aria-label="3"></a></span>
-<span id="cb52-4"><a aria-label="4"></a><span class="co"># Style all files in R/ directory</span></span>
-<span id="cb52-5"><a aria-label="5"></a>styler<span class="sc">::</span><span class="fu">style_dir</span>(<span class="st">"R/"</span>)</span>
-<span id="cb52-6"><a aria-label="6"></a></span>
-<span id="cb52-7"><a aria-label="7"></a><span class="co"># Style entire package</span></span>
-<span id="cb52-8"><a aria-label="8"></a>styler<span class="sc">::</span><span class="fu">style_pkg</span>()</span>
-<span id="cb52-9"><a aria-label="9"></a></span>
-<span id="cb52-10"><a aria-label="10"></a><span class="co"># Note: styler modifies files in-place</span></span>
-<span id="cb52-11"><a aria-label="11"></a><span class="co"># Always use with version control so you can review changes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="co"># Install styler</span></span>
+<span id="cb55-2"><a aria-label="2"></a><span class="fu">install.packages</span>(<span class="st">"styler"</span>)</span>
+<span id="cb55-3"><a aria-label="3"></a></span>
+<span id="cb55-4"><a aria-label="4"></a><span class="co"># Style all files in R/ directory</span></span>
+<span id="cb55-5"><a aria-label="5"></a>styler<span class="sc">::</span><span class="fu">style_dir</span>(<span class="st">"R/"</span>)</span>
+<span id="cb55-6"><a aria-label="6"></a></span>
+<span id="cb55-7"><a aria-label="7"></a><span class="co"># Style entire package</span></span>
+<span id="cb55-8"><a aria-label="8"></a>styler<span class="sc">::</span><span class="fu">style_pkg</span>()</span>
+<span id="cb55-9"><a aria-label="9"></a></span>
+<span id="cb55-10"><a aria-label="10"></a><span class="co"># Note: styler modifies files in-place</span></span>
+<span id="cb55-11"><a aria-label="11"></a><span class="co"># Always use with version control so you can review changes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="lintr-package">lintr Package</h3>
 <p>For checking code style without modifying files:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a><span class="co"># Install lintr (and pkgload, used below)</span></span>
-<span id="cb53-2"><a aria-label="2"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"lintr"</span>, <span class="st">"pkgload"</span>))</span>
-<span id="cb53-3"><a aria-label="3"></a></span>
-<span id="cb53-4"><a aria-label="4"></a><span class="co"># For package code, load the package first so object_usage_linter()</span></span>
-<span id="cb53-5"><a aria-label="5"></a><span class="co"># checks your current source (see the style guide for details)</span></span>
-<span id="cb53-6"><a aria-label="6"></a>pkgload<span class="sc">::</span><span class="fu">load_all</span>()</span>
-<span id="cb53-7"><a aria-label="7"></a></span>
-<span id="cb53-8"><a aria-label="8"></a><span class="co"># Lint the entire package</span></span>
-<span id="cb53-9"><a aria-label="9"></a>lintr<span class="sc">::</span><span class="fu">lint_package</span>()</span>
-<span id="cb53-10"><a aria-label="10"></a></span>
-<span id="cb53-11"><a aria-label="11"></a><span class="co"># Lint a specific file</span></span>
-<span id="cb53-12"><a aria-label="12"></a>lintr<span class="sc">::</span><span class="fu">lint</span>(<span class="st">"R/my_function.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="co"># Install lintr (and pkgload, used below)</span></span>
+<span id="cb56-2"><a aria-label="2"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"lintr"</span>, <span class="st">"pkgload"</span>))</span>
+<span id="cb56-3"><a aria-label="3"></a></span>
+<span id="cb56-4"><a aria-label="4"></a><span class="co"># For package code, load the package first so object_usage_linter()</span></span>
+<span id="cb56-5"><a aria-label="5"></a><span class="co"># checks your current source (see the style guide for details)</span></span>
+<span id="cb56-6"><a aria-label="6"></a>pkgload<span class="sc">::</span><span class="fu">load_all</span>()</span>
+<span id="cb56-7"><a aria-label="7"></a></span>
+<span id="cb56-8"><a aria-label="8"></a><span class="co"># Lint the entire package</span></span>
+<span id="cb56-9"><a aria-label="9"></a>lintr<span class="sc">::</span><span class="fu">lint_package</span>()</span>
+<span id="cb56-10"><a aria-label="10"></a></span>
+<span id="cb56-11"><a aria-label="11"></a><span class="co"># Lint a specific file</span></span>
+<span id="cb56-12"><a aria-label="12"></a>lintr<span class="sc">::</span><span class="fu">lint</span>(<span class="st">"R/my_function.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The linter checks for:</p>
 <ul>
 <li>Unused variables</li>
@@ -1687,26 +1736,26 @@ Table&nbsp;2: Git submodule commands
 <p>Every function you write must include documentation to describe its purpose, inputs, and outputs. For any reproducible workflows, this is essential, because R is dynamically typed. This means you can pass a <code>string</code> into an argument that is meant to be a <code>data.table</code>, or a <code>list</code> into an argument meant for a <code>tibble</code>. It is the responsibility of a function’s author to document what each argument is meant to do and its basic type.</p>
 <p>We recommend <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> <span class="citation" data-cites="R-roxygen2">(<a href="#/sec-r-resources" role="doc-biblioref" onclick="">Wickham et al. 2024</a>)</span> for function documentation. Roxygen2 allows you to describe your functions in special comments next to their definitions, and automatically generates R documentation files (<code>.Rd</code> files) and helps manage your package <code>NAMESPACE</code>. The roxygen2 format uses <code>#'</code> comments placed immediately before the function definition.</p>
 <p>Here is an example of documenting a function using roxygen2:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a><span class="co">#' Calculate flu season means by site</span></span>
-<span id="cb54-2"><a aria-label="2"></a><span class="co">#'</span></span>
-<span id="cb54-3"><a aria-label="3"></a><span class="co">#' Make a dataframe with rows for flu season and site</span></span>
-<span id="cb54-4"><a aria-label="4"></a><span class="co">#' containing the number of patients with an outcome, the total patients,</span></span>
-<span id="cb54-5"><a aria-label="5"></a><span class="co">#' and the percent of patients with the outcome.</span></span>
-<span id="cb54-6"><a aria-label="6"></a><span class="co">#'</span></span>
-<span id="cb54-7"><a aria-label="7"></a><span class="co">#' @param data A data frame with variables flu_season, site, studyID, and yname</span></span>
-<span id="cb54-8"><a aria-label="8"></a><span class="co">#' @param yname A string for the outcome name</span></span>
-<span id="cb54-9"><a aria-label="9"></a><span class="co">#' @param silent A boolean specifying whether to suppress console output </span></span>
-<span id="cb54-10"><a aria-label="10"></a><span class="co">#'   (default: TRUE)</span></span>
-<span id="cb54-11"><a aria-label="11"></a><span class="co">#'</span></span>
-<span id="cb54-12"><a aria-label="12"></a><span class="co">#' @returns A dataframe as described above</span></span>
-<span id="cb54-13"><a aria-label="13"></a><span class="co">#'</span></span>
-<span id="cb54-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
-<span id="cb54-15"><a aria-label="15"></a><span class="co">#' calc_fluseas_mean(my_data, "hospitalized", silent = FALSE)</span></span>
-<span id="cb54-16"><a aria-label="16"></a><span class="co">#'</span></span>
-<span id="cb54-17"><a aria-label="17"></a>calc_fluseas_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(data, yname, <span class="at">silent =</span> <span class="cn">TRUE</span>) {</span>
-<span id="cb54-18"><a aria-label="18"></a>  <span class="do">### function code here</span></span>
-<span id="cb54-19"><a aria-label="19"></a>  </span>
-<span id="cb54-20"><a aria-label="20"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a><span class="co">#' Calculate flu season means by site</span></span>
+<span id="cb57-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb57-3"><a aria-label="3"></a><span class="co">#' Make a dataframe with rows for flu season and site</span></span>
+<span id="cb57-4"><a aria-label="4"></a><span class="co">#' containing the number of patients with an outcome, the total patients,</span></span>
+<span id="cb57-5"><a aria-label="5"></a><span class="co">#' and the percent of patients with the outcome.</span></span>
+<span id="cb57-6"><a aria-label="6"></a><span class="co">#'</span></span>
+<span id="cb57-7"><a aria-label="7"></a><span class="co">#' @param data A data frame with variables flu_season, site, studyID, and yname</span></span>
+<span id="cb57-8"><a aria-label="8"></a><span class="co">#' @param yname A string for the outcome name</span></span>
+<span id="cb57-9"><a aria-label="9"></a><span class="co">#' @param silent A boolean specifying whether to suppress console output </span></span>
+<span id="cb57-10"><a aria-label="10"></a><span class="co">#'   (default: TRUE)</span></span>
+<span id="cb57-11"><a aria-label="11"></a><span class="co">#'</span></span>
+<span id="cb57-12"><a aria-label="12"></a><span class="co">#' @returns A dataframe as described above</span></span>
+<span id="cb57-13"><a aria-label="13"></a><span class="co">#'</span></span>
+<span id="cb57-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
+<span id="cb57-15"><a aria-label="15"></a><span class="co">#' calc_fluseas_mean(my_data, "hospitalized", silent = FALSE)</span></span>
+<span id="cb57-16"><a aria-label="16"></a><span class="co">#'</span></span>
+<span id="cb57-17"><a aria-label="17"></a>calc_fluseas_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(data, yname, <span class="at">silent =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb57-18"><a aria-label="18"></a>  <span class="do">### function code here</span></span>
+<span id="cb57-19"><a aria-label="19"></a>  </span>
+<span id="cb57-20"><a aria-label="20"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The roxygen2 header tells you what the function does, its various inputs, and how you might use it. Also notice that all optional arguments (i.e.&nbsp;ones with pre-specified defaults) follow arguments that require user input.</p>
 <p>For more information on roxygen2 syntax and features, see <a href="https://roxygen2.r-lib.org/" class="uri">https://roxygen2.r-lib.org/</a>.</p>
 <h3 id="using-...-dots-and-inheritdotparams">Using <code>...</code> (dots) and <code>@inheritDotParams</code></h3>
@@ -1718,59 +1767,59 @@ Table&nbsp;2: Git submodule commands
 <li>You want to provide flexibility without explicitly listing all possible arguments</li>
 </ul>
 <p><strong>Basic example with <code>...</code>:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
-<span id="cb55-2"><a aria-label="2"></a><span class="co">#'</span></span>
-<span id="cb55-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
-<span id="cb55-4"><a aria-label="4"></a><span class="co">#' Additional arguments are passed to ggplot2::geom_point().</span></span>
-<span id="cb55-5"><a aria-label="5"></a><span class="co">#'</span></span>
-<span id="cb55-6"><a aria-label="6"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
-<span id="cb55-7"><a aria-label="7"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
-<span id="cb55-8"><a aria-label="8"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
-<span id="cb55-9"><a aria-label="9"></a><span class="co">#' @param ... Additional arguments passed to ggplot2::geom_point()</span></span>
-<span id="cb55-10"><a aria-label="10"></a><span class="co">#'</span></span>
-<span id="cb55-11"><a aria-label="11"></a><span class="co">#' @returns A ggplot2 object</span></span>
-<span id="cb55-12"><a aria-label="12"></a><span class="co">#'</span></span>
-<span id="cb55-13"><a aria-label="13"></a><span class="co">#' @examples</span></span>
-<span id="cb55-14"><a aria-label="14"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
-<span id="cb55-15"><a aria-label="15"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
-<span id="cb55-16"><a aria-label="16"></a><span class="co">#'</span></span>
-<span id="cb55-17"><a aria-label="17"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
-<span id="cb55-18"><a aria-label="18"></a>  data <span class="sc">|&gt;</span></span>
-<span id="cb55-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb55-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb55-21"><a aria-label="21"></a>      <span class="at">x =</span> .data[[x]],</span>
-<span id="cb55-22"><a aria-label="22"></a>      <span class="at">y =</span> .data[[y]]</span>
-<span id="cb55-23"><a aria-label="23"></a>    ) <span class="sc">+</span></span>
-<span id="cb55-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
-<span id="cb55-25"><a aria-label="25"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
-<span id="cb55-26"><a aria-label="26"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
+<span id="cb58-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb58-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
+<span id="cb58-4"><a aria-label="4"></a><span class="co">#' Additional arguments are passed to ggplot2::geom_point().</span></span>
+<span id="cb58-5"><a aria-label="5"></a><span class="co">#'</span></span>
+<span id="cb58-6"><a aria-label="6"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
+<span id="cb58-7"><a aria-label="7"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
+<span id="cb58-8"><a aria-label="8"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
+<span id="cb58-9"><a aria-label="9"></a><span class="co">#' @param ... Additional arguments passed to ggplot2::geom_point()</span></span>
+<span id="cb58-10"><a aria-label="10"></a><span class="co">#'</span></span>
+<span id="cb58-11"><a aria-label="11"></a><span class="co">#' @returns A ggplot2 object</span></span>
+<span id="cb58-12"><a aria-label="12"></a><span class="co">#'</span></span>
+<span id="cb58-13"><a aria-label="13"></a><span class="co">#' @examples</span></span>
+<span id="cb58-14"><a aria-label="14"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
+<span id="cb58-15"><a aria-label="15"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
+<span id="cb58-16"><a aria-label="16"></a><span class="co">#'</span></span>
+<span id="cb58-17"><a aria-label="17"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
+<span id="cb58-18"><a aria-label="18"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb58-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb58-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb58-21"><a aria-label="21"></a>      <span class="at">x =</span> .data[[x]],</span>
+<span id="cb58-22"><a aria-label="22"></a>      <span class="at">y =</span> .data[[y]]</span>
+<span id="cb58-23"><a aria-label="23"></a>    ) <span class="sc">+</span></span>
+<span id="cb58-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
+<span id="cb58-25"><a aria-label="25"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
+<span id="cb58-26"><a aria-label="26"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>While the example above documents <code>...</code> with a simple description, roxygen2 provides <code>@inheritDotParams</code> to automatically inherit parameter documentation from the function you’re calling. This is more robust and maintainable because it automatically stays synchronized with the target function’s documentation.</p>
 <p><strong>Using <code>@inheritDotParams</code>:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
-<span id="cb56-2"><a aria-label="2"></a><span class="co">#'</span></span>
-<span id="cb56-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
-<span id="cb56-4"><a aria-label="4"></a><span class="co">#'</span></span>
-<span id="cb56-5"><a aria-label="5"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
-<span id="cb56-6"><a aria-label="6"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
-<span id="cb56-7"><a aria-label="7"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
-<span id="cb56-8"><a aria-label="8"></a><span class="co">#' @inheritDotParams ggplot2::geom_point -mapping -data -stat -position</span></span>
-<span id="cb56-9"><a aria-label="9"></a><span class="co">#'</span></span>
-<span id="cb56-10"><a aria-label="10"></a><span class="co">#' @returns A ggplot2 object</span></span>
-<span id="cb56-11"><a aria-label="11"></a><span class="co">#'</span></span>
-<span id="cb56-12"><a aria-label="12"></a><span class="co">#' @examples</span></span>
-<span id="cb56-13"><a aria-label="13"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
-<span id="cb56-14"><a aria-label="14"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
-<span id="cb56-15"><a aria-label="15"></a><span class="co">#'</span></span>
-<span id="cb56-16"><a aria-label="16"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
-<span id="cb56-17"><a aria-label="17"></a>  data <span class="sc">|&gt;</span></span>
-<span id="cb56-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb56-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb56-20"><a aria-label="20"></a>      <span class="at">x =</span> .data[[x]],</span>
-<span id="cb56-21"><a aria-label="21"></a>      <span class="at">y =</span> .data[[y]]</span>
-<span id="cb56-22"><a aria-label="22"></a>    ) <span class="sc">+</span></span>
-<span id="cb56-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
-<span id="cb56-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
-<span id="cb56-25"><a aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
+<span id="cb59-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb59-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
+<span id="cb59-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb59-5"><a aria-label="5"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
+<span id="cb59-6"><a aria-label="6"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
+<span id="cb59-7"><a aria-label="7"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
+<span id="cb59-8"><a aria-label="8"></a><span class="co">#' @inheritDotParams ggplot2::geom_point -mapping -data -stat -position</span></span>
+<span id="cb59-9"><a aria-label="9"></a><span class="co">#'</span></span>
+<span id="cb59-10"><a aria-label="10"></a><span class="co">#' @returns A ggplot2 object</span></span>
+<span id="cb59-11"><a aria-label="11"></a><span class="co">#'</span></span>
+<span id="cb59-12"><a aria-label="12"></a><span class="co">#' @examples</span></span>
+<span id="cb59-13"><a aria-label="13"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
+<span id="cb59-14"><a aria-label="14"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
+<span id="cb59-15"><a aria-label="15"></a><span class="co">#'</span></span>
+<span id="cb59-16"><a aria-label="16"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
+<span id="cb59-17"><a aria-label="17"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb59-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb59-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb59-20"><a aria-label="20"></a>      <span class="at">x =</span> .data[[x]],</span>
+<span id="cb59-21"><a aria-label="21"></a>      <span class="at">y =</span> .data[[y]]</span>
+<span id="cb59-22"><a aria-label="22"></a>    ) <span class="sc">+</span></span>
+<span id="cb59-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
+<span id="cb59-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
+<span id="cb59-25"><a aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>@inheritDotParams</code> tag:</p>
 <ul>
 <li>Automatically imports parameter documentation from <code>ggplot2::geom_point()</code></li>
@@ -1784,13 +1833,13 @@ Table&nbsp;2: Git submodule commands
 <li><p><strong>Exclude irrelevant parameters</strong>: Use the <code>-param_name</code> syntax to exclude parameters that don’t apply</p></li>
 <li><!-- no-figure: ellipsis is a package name here, not a shape -->
 <p><strong>Validate unexpected arguments</strong>: Use <a href="https://rlang.r-lib.org/reference/check_dots_used.html"><code>rlang::check_dots_used()</code></a> to catch misspelled argument names (<a href="https://rlang.r-lib.org/"><code>{rlang}</code></a> replaces the older <a href="https://ellipsis.r-lib.org/"><code>{ellipsis}</code></a> package):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>my_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, ...) {</span>
-<span id="cb57-2"><a aria-label="2"></a>  rlang<span class="sc">::</span><span class="fu">check_dots_used</span>()</span>
-<span id="cb57-3"><a aria-label="3"></a>  <span class="fu">mean</span>(x, ...)</span>
-<span id="cb57-4"><a aria-label="4"></a>}</span>
-<span id="cb57-5"><a aria-label="5"></a></span>
-<span id="cb57-6"><a aria-label="6"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb57-7"><a aria-label="7"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rmm =</span> <span class="cn">TRUE</span>) <span class="co"># an error: nothing used `na.rmm`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a>my_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, ...) {</span>
+<span id="cb60-2"><a aria-label="2"></a>  rlang<span class="sc">::</span><span class="fu">check_dots_used</span>()</span>
+<span id="cb60-3"><a aria-label="3"></a>  <span class="fu">mean</span>(x, ...)</span>
+<span id="cb60-4"><a aria-label="4"></a>}</span>
+<span id="cb60-5"><a aria-label="5"></a></span>
+<span id="cb60-6"><a aria-label="6"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb60-7"><a aria-label="7"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rmm =</span> <span class="cn">TRUE</span>) <span class="co"># an error: nothing used `na.rmm`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Without the check, the misspelled call returns <code>NA</code> and says nothing about the typing error.</p></li>
 <li><p><strong>Consider alternatives</strong>: If you’re only passing a few specific arguments, it may be clearer to list them explicitly rather than using <code>...</code></p></li>
 <li><p><strong>Name only the arguments your function works with</strong>: Name an argument when your function reads it, changes it, or gives it a different default. Leave an argument in <code>...</code> when your function only hands it to the inner function. A named copy has its own default and its own description, and either one can come to disagree with the inner function’s.</p></li>
@@ -1843,17 +1892,17 @@ Table&nbsp;3: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <p>For more on these tags, see the <a href="https://roxygen2.r-lib.org/articles/rd.html">roxygen2 documentation</a> and <a href="https://r-pkgs.org/man.html">R Packages (2e): Function documentation</a>. You still get a real <code>.Rd</code> file — so future maintainers (or future-you) can run <code>?pkg:::internal_helper</code> and see the documentation — but the function stays out of the pkgdown reference and the package’s main help page.</p>
 <p><code>@noRd</code> is for cases where you genuinely don’t want documentation to exist at all (e.g., a one-line internal shim where the docstring would be longer than the function). Reach for it sparingly.</p>
 <p><strong>Example:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="co">#' Compute the per-row score</span></span>
-<span id="cb58-2"><a aria-label="2"></a><span class="co">#'</span></span>
-<span id="cb58-3"><a aria-label="3"></a><span class="co">#' Internal worker for [public_summary()].</span></span>
-<span id="cb58-4"><a aria-label="4"></a><span class="co">#'</span></span>
-<span id="cb58-5"><a aria-label="5"></a><span class="co">#' @param row A one-row data frame.</span></span>
-<span id="cb58-6"><a aria-label="6"></a><span class="co">#' @returns A numeric scalar.</span></span>
-<span id="cb58-7"><a aria-label="7"></a><span class="co">#'</span></span>
-<span id="cb58-8"><a aria-label="8"></a><span class="co">#' @keywords internal</span></span>
-<span id="cb58-9"><a aria-label="9"></a>score_one_row <span class="ot">&lt;-</span> <span class="cf">function</span>(row) {</span>
-<span id="cb58-10"><a aria-label="10"></a>  <span class="do">### function code here</span></span>
-<span id="cb58-11"><a aria-label="11"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a><span class="co">#' Compute the per-row score</span></span>
+<span id="cb61-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb61-3"><a aria-label="3"></a><span class="co">#' Internal worker for [public_summary()].</span></span>
+<span id="cb61-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb61-5"><a aria-label="5"></a><span class="co">#' @param row A one-row data frame.</span></span>
+<span id="cb61-6"><a aria-label="6"></a><span class="co">#' @returns A numeric scalar.</span></span>
+<span id="cb61-7"><a aria-label="7"></a><span class="co">#'</span></span>
+<span id="cb61-8"><a aria-label="8"></a><span class="co">#' @keywords internal</span></span>
+<span id="cb61-9"><a aria-label="9"></a>score_one_row <span class="ot">&lt;-</span> <span class="cf">function</span>(row) {</span>
+<span id="cb61-10"><a aria-label="10"></a>  <span class="do">### function code here</span></span>
+<span id="cb61-11"><a aria-label="11"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1903,63 +1952,63 @@ Table&nbsp;3: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <h3 id="sec-variable-labels">Variable labels</h3>
 <p>Add a descriptive label as soon as you create each key variable (any variable that might end up in a figure, table, or output model). The label should explicitly include measurement units where applicable.</p>
 <p>In R, prefer the <a href="https://larmarange.github.io/labelled/"><code>{labelled}</code></a> package over raw base R attributes. <code>{labelled}</code> integrates seamlessly with tidyverse pipelines:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a><span class="fu">library</span>(labelled)</span>
-<span id="cb62-2"><a aria-label="2"></a></span>
-<span id="cb62-3"><a aria-label="3"></a><span class="co"># Set variable labels directly in a pipeline</span></span>
-<span id="cb62-4"><a aria-label="4"></a>data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb62-5"><a aria-label="5"></a>  <span class="fu">set_variable_labels</span>(</span>
-<span id="cb62-6"><a aria-label="6"></a>    <span class="at">blood_lead_level =</span> <span class="st">"Blood lead concentration (ug/dL)"</span>,</span>
-<span id="cb62-7"><a aria-label="7"></a>    <span class="at">pm25_exposure =</span> <span class="st">"Annual average PM2.5 exposure (ug/m^3)"</span></span>
-<span id="cb62-8"><a aria-label="8"></a>  )</span>
-<span id="cb62-9"><a aria-label="9"></a></span>
-<span id="cb62-10"><a aria-label="10"></a><span class="co"># Set a single variable label using var_label()</span></span>
-<span id="cb62-11"><a aria-label="11"></a><span class="fu">var_label</span>(data<span class="sc">$</span>blood_lead_level) <span class="ot">&lt;-</span> <span class="st">"Blood lead concentration (ug/dL)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a><span class="fu">library</span>(labelled)</span>
+<span id="cb65-2"><a aria-label="2"></a></span>
+<span id="cb65-3"><a aria-label="3"></a><span class="co"># Set variable labels directly in a pipeline</span></span>
+<span id="cb65-4"><a aria-label="4"></a>data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb65-5"><a aria-label="5"></a>  <span class="fu">set_variable_labels</span>(</span>
+<span id="cb65-6"><a aria-label="6"></a>    <span class="at">blood_lead_level =</span> <span class="st">"Blood lead concentration (ug/dL)"</span>,</span>
+<span id="cb65-7"><a aria-label="7"></a>    <span class="at">pm25_exposure =</span> <span class="st">"Annual average PM2.5 exposure (ug/m^3)"</span></span>
+<span id="cb65-8"><a aria-label="8"></a>  )</span>
+<span id="cb65-9"><a aria-label="9"></a></span>
+<span id="cb65-10"><a aria-label="10"></a><span class="co"># Set a single variable label using var_label()</span></span>
+<span id="cb65-11"><a aria-label="11"></a><span class="fu">var_label</span>(data<span class="sc">$</span>blood_lead_level) <span class="ot">&lt;-</span> <span class="st">"Blood lead concentration (ug/dL)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Labeling key variables at the point of creation ensures that downstream table generators (such as <a href="https://www.danieldsjoberg.com/gtsummary/"><code>{gtsummary}</code></a>) can automatically display human-readable descriptions and correct units without error-prone manual relabeling.</p>
 <h4 id="sec-labels-from-data">Read labels from the data in plots and tables</h4>
 <p>Set each label once, on the data, in preprocessing, and let every plot and table read it from there. Don’t type a variable’s label again while building a plot or table: a second copy can drift from the first, and the next plot of the same variable needs a third.</p>
 <p>ggplot2 (version 4.0.0 and later) titles each axis and legend with the label of the variable mapped to it, so a plot of labeled data needs no <code>labs()</code> call:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a><span class="co"># Preprocessing</span></span>
-<span id="cb63-2"><a aria-label="2"></a>wages <span class="ot">&lt;-</span> wages <span class="sc">|&gt;</span></span>
-<span id="cb63-3"><a aria-label="3"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb63-4"><a aria-label="4"></a>    <span class="at">age =</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb63-5"><a aria-label="5"></a>    <span class="at">wage =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
-<span id="cb63-6"><a aria-label="6"></a>  )</span>
-<span id="cb63-7"><a aria-label="7"></a></span>
-<span id="cb63-8"><a aria-label="8"></a><span class="co"># Plotting: the axis titles come from the labels</span></span>
-<span id="cb63-9"><a aria-label="9"></a>wages <span class="sc">|&gt;</span></span>
-<span id="cb63-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb63-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb63-12"><a aria-label="12"></a>    <span class="at">x =</span> age,</span>
-<span id="cb63-13"><a aria-label="13"></a>    <span class="at">y =</span> wage</span>
-<span id="cb63-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb63-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a><span class="co"># Preprocessing</span></span>
+<span id="cb66-2"><a aria-label="2"></a>wages <span class="ot">&lt;-</span> wages <span class="sc">|&gt;</span></span>
+<span id="cb66-3"><a aria-label="3"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb66-4"><a aria-label="4"></a>    <span class="at">age =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb66-5"><a aria-label="5"></a>    <span class="at">wage =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
+<span id="cb66-6"><a aria-label="6"></a>  )</span>
+<span id="cb66-7"><a aria-label="7"></a></span>
+<span id="cb66-8"><a aria-label="8"></a><span class="co"># Plotting: the axis titles come from the labels</span></span>
+<span id="cb66-9"><a aria-label="9"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb66-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb66-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb66-12"><a aria-label="12"></a>    <span class="at">x =</span> age,</span>
+<span id="cb66-13"><a aria-label="13"></a>    <span class="at">y =</span> wage</span>
+<span id="cb66-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb66-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Not:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>wages <span class="sc">|&gt;</span></span>
-<span id="cb64-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb64-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb64-4"><a aria-label="4"></a>    <span class="at">x =</span> age,</span>
-<span id="cb64-5"><a aria-label="5"></a>    <span class="at">y =</span> wage</span>
-<span id="cb64-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb64-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb64-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb64-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb64-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
-<span id="cb64-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb67-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb67-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb67-4"><a aria-label="4"></a>    <span class="at">x =</span> age,</span>
+<span id="cb67-5"><a aria-label="5"></a>    <span class="at">y =</span> wage</span>
+<span id="cb67-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb67-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb67-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb67-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb67-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
+<span id="cb67-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A variable that a layer computes, such as the <code>count</code> of a histogram, is not a column of the data, so it has no label attribute. Name its label in a vector made in preprocessing, and pass that vector as the plot’s <code>dictionary</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a>wage_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">count =</span> <span class="st">"Number of workers"</span>)</span>
-<span id="cb65-2"><a aria-label="2"></a></span>
-<span id="cb65-3"><a aria-label="3"></a>wages <span class="sc">|&gt;</span></span>
-<span id="cb65-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb65-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> wage) <span class="sc">+</span></span>
-<span id="cb65-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
-<span id="cb65-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">dictionary =</span> wage_labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a>wage_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">count =</span> <span class="st">"Number of workers"</span>)</span>
+<span id="cb68-2"><a aria-label="2"></a></span>
+<span id="cb68-3"><a aria-label="3"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb68-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb68-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> wage) <span class="sc">+</span></span>
+<span id="cb68-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb68-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">dictionary =</span> wage_labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A table function that does not read the label attribute takes the labels from the data:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a>wage_names <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">var_label</span>(</span>
-<span id="cb66-2"><a aria-label="2"></a>  wages,</span>
-<span id="cb66-3"><a aria-label="3"></a>  <span class="at">unlist =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb66-4"><a aria-label="4"></a>  <span class="at">null_action =</span> <span class="st">"fill"</span></span>
-<span id="cb66-5"><a aria-label="5"></a>)</span>
-<span id="cb66-6"><a aria-label="6"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(wages, <span class="at">col.names =</span> wage_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a>wage_names <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">var_label</span>(</span>
+<span id="cb69-2"><a aria-label="2"></a>  wages,</span>
+<span id="cb69-3"><a aria-label="3"></a>  <span class="at">unlist =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb69-4"><a aria-label="4"></a>  <span class="at">null_action =</span> <span class="st">"fill"</span></span>
+<span id="cb69-5"><a aria-label="5"></a>)</span>
+<span id="cb69-6"><a aria-label="6"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(wages, <span class="at">col.names =</span> wage_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A plot’s <code>title</code>, <code>subtitle</code>, <code>caption</code>, and <code>alt</code> text describe the plot, not a variable, so they stay in the plotting code.</p>
 <p><code>lms::hardcoded_label_linter()</code> flags a string literal given as a variable’s label in <code>labs()</code>, <code>xlab()</code>, <code>ylab()</code>, a scale’s <code>name</code>, a guide’s <code>title</code>, a base graphics <code>xlab</code> or <code>ylab</code>, <code>knitr::kable(col.names = )</code>, <code>DT::datatable(colnames = )</code>, <code>gt::cols_label()</code>, or <code>flextable::set_header_labels()</code> (see <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>lms</code></a>).</p>
 <p><em>See also <a href="../chapters/coding-style.html#sec-function-docs">Function Structure and Documentation</a> for function documentation style guidelines.</em></p>
@@ -2027,13 +2076,13 @@ Table&nbsp;3: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <h2><span class="header-section-number">17</span> Function calls</h2>
 <p>Name the arguments in a function call, and put each argument on its own line when the call has two or more named arguments. The <a href="../chapters/coding-style.html#sec-name-arguments">Name Function Arguments</a> section gives the full rule and its exceptions.</p>
 <p>Here’s an example of what not to do when calling the function <code>calc_fluseas_mean()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(flu_data, <span class="st">"maari_yn"</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(flu_data, <span class="st">"maari_yn"</span>, <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>And here it is again using the best practices we’ve outlined:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(</span>
-<span id="cb68-2"><a aria-label="2"></a>  <span class="at">data =</span> flu_data,</span>
-<span id="cb68-3"><a aria-label="3"></a>  <span class="at">yname =</span> <span class="st">"maari_yn"</span>,</span>
-<span id="cb68-4"><a aria-label="4"></a>  <span class="at">silent =</span> <span class="cn">FALSE</span></span>
-<span id="cb68-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a>mean_Y <span class="ot">&lt;-</span> <span class="fu">calc_fluseas_mean</span>(</span>
+<span id="cb71-2"><a aria-label="2"></a>  <span class="at">data =</span> flu_data,</span>
+<span id="cb71-3"><a aria-label="3"></a>  <span class="at">yname =</span> <span class="st">"maari_yn"</span>,</span>
+<span id="cb71-4"><a aria-label="4"></a>  <span class="at">silent =</span> <span class="cn">FALSE</span></span>
+<span id="cb71-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-modular-design" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Modular design</h2>
@@ -2053,13 +2102,13 @@ Table&nbsp;3: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <li>which model is fitted.</li>
 </ul>
 <p>Give each decision its own function or file. For example, suppose that only <code>read_survey_data()</code> knows that the survey arrives as a CSV file:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a>read_survey_data <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
-<span id="cb69-2"><a aria-label="2"></a>  readr<span class="sc">::</span><span class="fu">read_csv</span>(path, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb69-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a aria-label="1"></a>read_survey_data <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
+<span id="cb72-2"><a aria-label="2"></a>  readr<span class="sc">::</span><span class="fu">read_csv</span>(path, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb72-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If the survey later moves into a database, you change only <code>read_survey_data()</code>, and the code that calls it keeps working:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a>raw_data <span class="ot">&lt;-</span> <span class="fu">read_survey_data</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"survey.csv"</span>))</span>
-<span id="cb70-2"><a aria-label="2"></a>clean_data <span class="ot">&lt;-</span> <span class="fu">clean_survey_data</span>(raw_data)</span>
-<span id="cb70-3"><a aria-label="3"></a>model <span class="ot">&lt;-</span> <span class="fu">fit_coverage_model</span>(clean_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a>raw_data <span class="ot">&lt;-</span> <span class="fu">read_survey_data</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"survey.csv"</span>))</span>
+<span id="cb73-2"><a aria-label="2"></a>clean_data <span class="ot">&lt;-</span> <span class="fu">clean_survey_data</span>(raw_data)</span>
+<span id="cb73-3"><a aria-label="3"></a>model <span class="ot">&lt;-</span> <span class="fu">fit_coverage_model</span>(clean_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="when-to-make-something-a-module">When to make something a module</h3>
 <p>A useful test is whether you can state the code’s job in one sentence and name its inputs and outputs. If you can, it is a candidate for its own function. Move a set of functions into a package only once several projects use them, since a package adds documentation, tests and releases to maintain (see <a href="#/sec-r-workflow">Complete Package Development Workflow</a>).</p>
 </section>
@@ -2110,56 +2159,56 @@ Table&nbsp;3: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <section id="sec-decompose-validation" class="slide level2" data-number="23">
 <h2><span class="header-section-number">23</span> Decomposing validation blocks</h2>
 <p>A common case for decomposition is a function that opens with a long sequence of input-validation checks. When the same validation pattern repeats for multiple inputs, extract it into a helper:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a><span class="co"># Before: repeated validation blocks inline</span></span>
-<span id="cb71-2"><a aria-label="2"></a>build_analysis_cache <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
-<span id="cb71-3"><a aria-label="3"></a>    rebuild_signal, signal_files, signal_dir,</span>
-<span id="cb71-4"><a aria-label="4"></a>    rebuild_finance, finance_files, finance_dir,</span>
-<span id="cb71-5"><a aria-label="5"></a>    ...) {</span>
-<span id="cb71-6"><a aria-label="6"></a>  <span class="cf">if</span> (rebuild_signal <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(signal_files) <span class="sc">==</span> <span class="dv">0</span>L) {</span>
-<span id="cb71-7"><a aria-label="7"></a>    cli<span class="sc">::</span><span class="fu">cli_abort</span>(<span class="fu">c</span>(</span>
-<span id="cb71-8"><a aria-label="8"></a>      <span class="st">"Cannot rebuild Signal source data."</span>,</span>
-<span id="cb71-9"><a aria-label="9"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw files found in {.path {signal_dir}}."</span>,</span>
-<span id="cb71-10"><a aria-label="10"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing RDS."</span></span>
-<span id="cb71-11"><a aria-label="11"></a>    ))</span>
-<span id="cb71-12"><a aria-label="12"></a>  }</span>
-<span id="cb71-13"><a aria-label="13"></a>  <span class="cf">if</span> (rebuild_finance <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(finance_files) <span class="sc">==</span> <span class="dv">0</span>L) {</span>
-<span id="cb71-14"><a aria-label="14"></a>    cli<span class="sc">::</span><span class="fu">cli_abort</span>(<span class="fu">c</span>(</span>
-<span id="cb71-15"><a aria-label="15"></a>      <span class="st">"Cannot rebuild finance source data."</span>,</span>
-<span id="cb71-16"><a aria-label="16"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw files found in {.path {finance_dir}}."</span>,</span>
-<span id="cb71-17"><a aria-label="17"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing RDS."</span></span>
-<span id="cb71-18"><a aria-label="18"></a>    ))</span>
-<span id="cb71-19"><a aria-label="19"></a>  }</span>
-<span id="cb71-20"><a aria-label="20"></a>  <span class="co"># ... same pattern for mapping, then more for cached-RDS checks ...</span></span>
-<span id="cb71-21"><a aria-label="21"></a>}</span>
-<span id="cb71-22"><a aria-label="22"></a></span>
-<span id="cb71-23"><a aria-label="23"></a><span class="co"># After: extract the repeated pattern into a helper</span></span>
-<span id="cb71-24"><a aria-label="24"></a>validate_source_rebuild <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
-<span id="cb71-25"><a aria-label="25"></a>    rebuild,</span>
-<span id="cb71-26"><a aria-label="26"></a>    source_files,</span>
-<span id="cb71-27"><a aria-label="27"></a>    label,</span>
-<span id="cb71-28"><a aria-label="28"></a>    search_path,</span>
-<span id="cb71-29"><a aria-label="29"></a>    <span class="at">call =</span> rlang<span class="sc">::</span><span class="fu">caller_env</span>()) {</span>
-<span id="cb71-30"><a aria-label="30"></a>  <span class="cf">if</span> (<span class="sc">!</span>rebuild <span class="sc">||</span> <span class="fu">length</span>(source_files) <span class="sc">&gt;</span> <span class="dv">0</span>L) <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
-<span id="cb71-31"><a aria-label="31"></a>  cli<span class="sc">::</span><span class="fu">cli_abort</span>(</span>
-<span id="cb71-32"><a aria-label="32"></a>    <span class="fu">c</span>(</span>
-<span id="cb71-33"><a aria-label="33"></a>      <span class="st">"Cannot rebuild {label} source data."</span>,</span>
-<span id="cb71-34"><a aria-label="34"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw {label} files were found in {.path {search_path}}."</span>,</span>
-<span id="cb71-35"><a aria-label="35"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing source RDS."</span></span>
-<span id="cb71-36"><a aria-label="36"></a>    ),</span>
-<span id="cb71-37"><a aria-label="37"></a>    <span class="at">call =</span> call</span>
-<span id="cb71-38"><a aria-label="38"></a>  )</span>
-<span id="cb71-39"><a aria-label="39"></a>}</span>
-<span id="cb71-40"><a aria-label="40"></a></span>
-<span id="cb71-41"><a aria-label="41"></a>build_analysis_cache <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
-<span id="cb71-42"><a aria-label="42"></a>    rebuild_signal, signal_files, signal_dir,</span>
-<span id="cb71-43"><a aria-label="43"></a>    rebuild_finance, finance_files, finance_dir,</span>
-<span id="cb71-44"><a aria-label="44"></a>    rebuild_mapping, mapping_files, s_drive_path,</span>
-<span id="cb71-45"><a aria-label="45"></a>    ...) {</span>
-<span id="cb71-46"><a aria-label="46"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_signal, signal_files, <span class="st">"Signal"</span>, signal_dir)</span>
-<span id="cb71-47"><a aria-label="47"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_finance, finance_files, <span class="st">"finance"</span>, finance_dir)</span>
-<span id="cb71-48"><a aria-label="48"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_mapping, mapping_files, <span class="st">"mapping"</span>, s_drive_path)</span>
-<span id="cb71-49"><a aria-label="49"></a>  <span class="co"># ... main logic is now immediately visible</span></span>
-<span id="cb71-50"><a aria-label="50"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a><span class="co"># Before: repeated validation blocks inline</span></span>
+<span id="cb74-2"><a aria-label="2"></a>build_analysis_cache <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
+<span id="cb74-3"><a aria-label="3"></a>    rebuild_signal, signal_files, signal_dir,</span>
+<span id="cb74-4"><a aria-label="4"></a>    rebuild_finance, finance_files, finance_dir,</span>
+<span id="cb74-5"><a aria-label="5"></a>    ...) {</span>
+<span id="cb74-6"><a aria-label="6"></a>  <span class="cf">if</span> (rebuild_signal <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(signal_files) <span class="sc">==</span> <span class="dv">0</span>L) {</span>
+<span id="cb74-7"><a aria-label="7"></a>    cli<span class="sc">::</span><span class="fu">cli_abort</span>(<span class="fu">c</span>(</span>
+<span id="cb74-8"><a aria-label="8"></a>      <span class="st">"Cannot rebuild Signal source data."</span>,</span>
+<span id="cb74-9"><a aria-label="9"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw files found in {.path {signal_dir}}."</span>,</span>
+<span id="cb74-10"><a aria-label="10"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing RDS."</span></span>
+<span id="cb74-11"><a aria-label="11"></a>    ))</span>
+<span id="cb74-12"><a aria-label="12"></a>  }</span>
+<span id="cb74-13"><a aria-label="13"></a>  <span class="cf">if</span> (rebuild_finance <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(finance_files) <span class="sc">==</span> <span class="dv">0</span>L) {</span>
+<span id="cb74-14"><a aria-label="14"></a>    cli<span class="sc">::</span><span class="fu">cli_abort</span>(<span class="fu">c</span>(</span>
+<span id="cb74-15"><a aria-label="15"></a>      <span class="st">"Cannot rebuild finance source data."</span>,</span>
+<span id="cb74-16"><a aria-label="16"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw files found in {.path {finance_dir}}."</span>,</span>
+<span id="cb74-17"><a aria-label="17"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing RDS."</span></span>
+<span id="cb74-18"><a aria-label="18"></a>    ))</span>
+<span id="cb74-19"><a aria-label="19"></a>  }</span>
+<span id="cb74-20"><a aria-label="20"></a>  <span class="co"># ... same pattern for mapping, then more for cached-RDS checks ...</span></span>
+<span id="cb74-21"><a aria-label="21"></a>}</span>
+<span id="cb74-22"><a aria-label="22"></a></span>
+<span id="cb74-23"><a aria-label="23"></a><span class="co"># After: extract the repeated pattern into a helper</span></span>
+<span id="cb74-24"><a aria-label="24"></a>validate_source_rebuild <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
+<span id="cb74-25"><a aria-label="25"></a>    rebuild,</span>
+<span id="cb74-26"><a aria-label="26"></a>    source_files,</span>
+<span id="cb74-27"><a aria-label="27"></a>    label,</span>
+<span id="cb74-28"><a aria-label="28"></a>    search_path,</span>
+<span id="cb74-29"><a aria-label="29"></a>    <span class="at">call =</span> rlang<span class="sc">::</span><span class="fu">caller_env</span>()) {</span>
+<span id="cb74-30"><a aria-label="30"></a>  <span class="cf">if</span> (<span class="sc">!</span>rebuild <span class="sc">||</span> <span class="fu">length</span>(source_files) <span class="sc">&gt;</span> <span class="dv">0</span>L) <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
+<span id="cb74-31"><a aria-label="31"></a>  cli<span class="sc">::</span><span class="fu">cli_abort</span>(</span>
+<span id="cb74-32"><a aria-label="32"></a>    <span class="fu">c</span>(</span>
+<span id="cb74-33"><a aria-label="33"></a>      <span class="st">"Cannot rebuild {label} source data."</span>,</span>
+<span id="cb74-34"><a aria-label="34"></a>      <span class="st">"x"</span> <span class="ot">=</span> <span class="st">"No raw {label} files were found in {.path {search_path}}."</span>,</span>
+<span id="cb74-35"><a aria-label="35"></a>      <span class="st">"i"</span> <span class="ot">=</span> <span class="st">"Use {.val auto} to reuse an existing source RDS."</span></span>
+<span id="cb74-36"><a aria-label="36"></a>    ),</span>
+<span id="cb74-37"><a aria-label="37"></a>    <span class="at">call =</span> call</span>
+<span id="cb74-38"><a aria-label="38"></a>  )</span>
+<span id="cb74-39"><a aria-label="39"></a>}</span>
+<span id="cb74-40"><a aria-label="40"></a></span>
+<span id="cb74-41"><a aria-label="41"></a>build_analysis_cache <span class="ot">&lt;-</span> <span class="cf">function</span>(</span>
+<span id="cb74-42"><a aria-label="42"></a>    rebuild_signal, signal_files, signal_dir,</span>
+<span id="cb74-43"><a aria-label="43"></a>    rebuild_finance, finance_files, finance_dir,</span>
+<span id="cb74-44"><a aria-label="44"></a>    rebuild_mapping, mapping_files, s_drive_path,</span>
+<span id="cb74-45"><a aria-label="45"></a>    ...) {</span>
+<span id="cb74-46"><a aria-label="46"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_signal, signal_files, <span class="st">"Signal"</span>, signal_dir)</span>
+<span id="cb74-47"><a aria-label="47"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_finance, finance_files, <span class="st">"finance"</span>, finance_dir)</span>
+<span id="cb74-48"><a aria-label="48"></a>  <span class="fu">validate_source_rebuild</span>(rebuild_mapping, mapping_files, <span class="st">"mapping"</span>, s_drive_path)</span>
+<span id="cb74-49"><a aria-label="49"></a>  <span class="co"># ... main logic is now immediately visible</span></span>
+<span id="cb74-50"><a aria-label="50"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Benefits of this pattern:</p>
 <ul>
 <li>The main function reads as a workflow outline rather than a wall of <code>if</code>/<code>cli_abort</code> blocks.</li>
@@ -2436,25 +2485,25 @@ drop_auth(rdstoken = "/path/to/tokenfile.RDS")
 <h3 id="sec-lubridate"><a href="https://lubridate.tidyverse.org/">lubridate</a></h3>
 <p><a href="https://lubridate.tidyverse.org/"><code>{lubridate}</code></a> provides a set of functions for working with date-times, extending and improving on R’s existing support for them. Key functions include <code>ymd()</code>, <code>mdy()</code>, <code>dmy()</code> for parsing dates, and <code>year()</code>, <code>month()</code>, <code>day()</code> for extracting components.</p>
 <p>State the units whenever you subtract two times. R picks the units of the result from its size, so the same line of code can return minutes for one pair of times and hours for another:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a>start <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 08:00:00"</span>)</span>
-<span id="cb73-2"><a aria-label="2"></a><span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 08:45:00"</span>) <span class="sc">-</span> start <span class="co"># 45 mins</span></span>
-<span id="cb73-3"><a aria-label="3"></a><span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 14:00:00"</span>) <span class="sc">-</span> start <span class="co"># 6 hours</span></span>
-<span id="cb73-4"><a aria-label="4"></a></span>
-<span id="cb73-5"><a aria-label="5"></a><span class="co"># Choose the units with difftime()</span></span>
-<span id="cb73-6"><a aria-label="6"></a>end <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 14:00:00"</span>)</span>
-<span id="cb73-7"><a aria-label="7"></a>elapsed <span class="ot">&lt;-</span> <span class="fu">difftime</span>(end, start, <span class="at">units =</span> <span class="st">"hours"</span>)</span>
-<span id="cb73-8"><a aria-label="8"></a></span>
-<span id="cb73-9"><a aria-label="9"></a><span class="co"># Change the units later</span></span>
-<span id="cb73-10"><a aria-label="10"></a><span class="fu">units</span>(elapsed) <span class="ot">&lt;-</span> <span class="st">"mins"</span> <span class="co"># 360 mins</span></span>
-<span id="cb73-11"><a aria-label="11"></a></span>
-<span id="cb73-12"><a aria-label="12"></a><span class="co"># as.numeric() drops the units, so name them there too</span></span>
-<span id="cb73-13"><a aria-label="13"></a><span class="fu">as.numeric</span>(elapsed, <span class="at">units =</span> <span class="st">"hours"</span>) <span class="co"># 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a>start <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 08:00:00"</span>)</span>
+<span id="cb76-2"><a aria-label="2"></a><span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 08:45:00"</span>) <span class="sc">-</span> start <span class="co"># 45 mins</span></span>
+<span id="cb76-3"><a aria-label="3"></a><span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 14:00:00"</span>) <span class="sc">-</span> start <span class="co"># 6 hours</span></span>
+<span id="cb76-4"><a aria-label="4"></a></span>
+<span id="cb76-5"><a aria-label="5"></a><span class="co"># Choose the units with difftime()</span></span>
+<span id="cb76-6"><a aria-label="6"></a>end <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 14:00:00"</span>)</span>
+<span id="cb76-7"><a aria-label="7"></a>elapsed <span class="ot">&lt;-</span> <span class="fu">difftime</span>(end, start, <span class="at">units =</span> <span class="st">"hours"</span>)</span>
+<span id="cb76-8"><a aria-label="8"></a></span>
+<span id="cb76-9"><a aria-label="9"></a><span class="co"># Change the units later</span></span>
+<span id="cb76-10"><a aria-label="10"></a><span class="fu">units</span>(elapsed) <span class="ot">&lt;-</span> <span class="st">"mins"</span> <span class="co"># 360 mins</span></span>
+<span id="cb76-11"><a aria-label="11"></a></span>
+<span id="cb76-12"><a aria-label="12"></a><span class="co"># as.numeric() drops the units, so name them there too</span></span>
+<span id="cb76-13"><a aria-label="13"></a><span class="fu">as.numeric</span>(elapsed, <span class="at">units =</span> <span class="st">"hours"</span>) <span class="co"># 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>difftime()</code> has no months or years, because their lengths vary.</p>
 <p>To compute an age or another length in years, use <a href="https://lubridate.tidyverse.org/reference/time_length.html"><code>time_length()</code></a> on an interval, which follows the calendar. Do not use it on a difference between two dates. A difference is a number of days, and <code>time_length()</code> divides that number by 365.25, so a child can appear to be a year too young on a birthday once you round the age down:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a>birth_date <span class="ot">&lt;-</span> <span class="fu">ymd</span>(<span class="st">"2018-03-15"</span>)</span>
-<span id="cb74-2"><a aria-label="2"></a>visit_date <span class="ot">&lt;-</span> <span class="fu">ymd</span>(<span class="st">"2019-03-15"</span>)</span>
-<span id="cb74-3"><a aria-label="3"></a><span class="fu">time_length</span>(<span class="fu">interval</span>(birth_date, visit_date), <span class="st">"years"</span>) <span class="co"># 1</span></span>
-<span id="cb74-4"><a aria-label="4"></a><span class="fu">time_length</span>(visit_date <span class="sc">-</span> birth_date, <span class="st">"years"</span>) <span class="co"># 0.9993</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a aria-label="1"></a>birth_date <span class="ot">&lt;-</span> <span class="fu">ymd</span>(<span class="st">"2018-03-15"</span>)</span>
+<span id="cb77-2"><a aria-label="2"></a>visit_date <span class="ot">&lt;-</span> <span class="fu">ymd</span>(<span class="st">"2019-03-15"</span>)</span>
+<span id="cb77-3"><a aria-label="3"></a><span class="fu">time_length</span>(<span class="fu">interval</span>(birth_date, visit_date), <span class="st">"years"</span>) <span class="co"># 1</span></span>
+<span id="cb77-4"><a aria-label="4"></a><span class="fu">time_length</span>(visit_date <span class="sc">-</span> birth_date, <span class="st">"years"</span>) <span class="co"># 0.9993</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="base-r-to-tidyverse-translation" class="slide level2" data-number="43">
 <h2><span class="header-section-number">43</span> Base R to Tidyverse Translation</h2>
@@ -2622,54 +2671,54 @@ Table&nbsp;4: Base R functions and their Tidyverse or other replacements
 <p>Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.</p>
 <h3 id="lapply-and-sapply-1"><code>lapply()</code> and <code>sapply()</code></h3>
 <p><code>lapply()</code> is a function in the base R package that applies a function to each element of a list and returns a list. It’s typically faster than <code>for</code>. Here is a simple generic example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a aria-label="1"></a>result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb75-2"><a aria-label="2"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb75-3"><a aria-label="3"></a>  <span class="at">FUN =</span> func</span>
-<span id="cb75-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a>result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb78-2"><a aria-label="2"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb78-3"><a aria-label="3"></a>  <span class="at">FUN =</span> func</span>
+<span id="cb78-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There is another very similar function called <code>sapply()</code>. It also takes a list as its input, but if the output of the <code>func</code> is of the same length for each element in the input list, then <code>sapply()</code> will simplify the output to the simplest data structure possible, which will usually be a vector.</p>
 <h3 id="mapply-and-pmap"><code>mapply()</code> and <code>pmap()</code></h3>
 <p>Sometimes, we’d like to employ a wrapper function that takes arguments from multiple different lists/vectors. Then, we can consider using <code>mapply()</code> from the base R package or <code>pmap()</code> from the <code>purrr</code> package.</p>
 <p>Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a>mylist1 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb76-2"><a aria-label="2"></a>mylist2 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">9</span>)</span>
-<span id="cb76-3"><a aria-label="3"></a>mylists <span class="ot">=</span> <span class="fu">list</span>(mylist1, mylist2)</span>
-<span id="cb76-4"><a aria-label="4"></a></span>
-<span id="cb76-5"><a aria-label="5"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
-<span id="cb76-6"><a aria-label="6"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb76-7"><a aria-label="7"></a>}</span>
-<span id="cb76-8"><a aria-label="8"></a></span>
-<span id="cb76-9"><a aria-label="9"></a><span class="co">#Use `mapply()`</span></span>
-<span id="cb76-10"><a aria-label="10"></a>result1 <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="at">FUN =</span> square_sum, mylist1, mylist2)</span>
-<span id="cb76-11"><a aria-label="11"></a></span>
-<span id="cb76-12"><a aria-label="12"></a><span class="co">#Use `pmap()`</span></span>
-<span id="cb76-13"><a aria-label="13"></a><span class="fu">library</span>(purrr)</span>
-<span id="cb76-14"><a aria-label="14"></a>result2 <span class="ot">&lt;-</span> <span class="fu">pmap</span>(</span>
-<span id="cb76-15"><a aria-label="15"></a>  <span class="at">.l =</span> mylists,</span>
-<span id="cb76-16"><a aria-label="16"></a>  <span class="at">.f =</span> square_sum</span>
-<span id="cb76-17"><a aria-label="17"></a>)</span>
-<span id="cb76-18"><a aria-label="18"></a></span>
-<span id="cb76-19"><a aria-label="19"></a><span class="co">#unlist(as.list(result1)) = result2 = [36 50 68 90]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a>mylist1 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb79-2"><a aria-label="2"></a>mylist2 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">9</span>)</span>
+<span id="cb79-3"><a aria-label="3"></a>mylists <span class="ot">=</span> <span class="fu">list</span>(mylist1, mylist2)</span>
+<span id="cb79-4"><a aria-label="4"></a></span>
+<span id="cb79-5"><a aria-label="5"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb79-6"><a aria-label="6"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb79-7"><a aria-label="7"></a>}</span>
+<span id="cb79-8"><a aria-label="8"></a></span>
+<span id="cb79-9"><a aria-label="9"></a><span class="co">#Use `mapply()`</span></span>
+<span id="cb79-10"><a aria-label="10"></a>result1 <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="at">FUN =</span> square_sum, mylist1, mylist2)</span>
+<span id="cb79-11"><a aria-label="11"></a></span>
+<span id="cb79-12"><a aria-label="12"></a><span class="co">#Use `pmap()`</span></span>
+<span id="cb79-13"><a aria-label="13"></a><span class="fu">library</span>(purrr)</span>
+<span id="cb79-14"><a aria-label="14"></a>result2 <span class="ot">&lt;-</span> <span class="fu">pmap</span>(</span>
+<span id="cb79-15"><a aria-label="15"></a>  <span class="at">.l =</span> mylists,</span>
+<span id="cb79-16"><a aria-label="16"></a>  <span class="at">.f =</span> square_sum</span>
+<span id="cb79-17"><a aria-label="17"></a>)</span>
+<span id="cb79-18"><a aria-label="18"></a></span>
+<span id="cb79-19"><a aria-label="19"></a><span class="co">#unlist(as.list(result1)) = result2 = [36 50 68 90]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There are two major differences between <code>mapply()</code> and <code>pmap()</code>. The first difference is that <code>mapply()</code> takes separate lists as its input arguments, while <code>pmap()</code> takes a list of lists. Secondly, <code>mapply()</code> simplifies its output to a vector, matrix, or array when it can (<code>SIMPLIFY = TRUE</code> is the default) and otherwise returns a list, but <code>pmap()</code> always returns a list.</p>
 <p>However, when <strong>the input lists, or the vectors inside them, are of different lengths AND/OR the wrapper function doesn’t take arguments in pairs, <code>mapply()</code> and <code>pmap()</code> may not give the preferable results.</strong></p>
 <p><code>mapply()</code> recycles shorter inputs to the length of the longest input, while <code>pmap()</code> recycles only inputs of length 1 and requires all other inputs to have the same length. In the example above, <code>mylist1</code> and <code>mylist2</code> each hold a single element (a vector), so both functions make a single call, <code>square_sum(0:3, 6:9)</code>. Assume that now <code>mylist2 = list(6:12)</code>. Then, <code>pmap(mylists, square_sum)</code> calls <code>square_sum(0:3, 6:12)</code>, and R’s vector arithmetic inside <code>square_sum()</code> recycles <code>0:3</code>, generating <code>[36  50  68  90 100 122 148]</code> where elements 0, 1, and 2 are recycled to match 10, 11, and 12. R also gives the warning “longer object length is not a multiple of shorter object length.”</p>
 <p>Thus, unless the recycling pattern described above is a desirable feature for a certain experiment design, <strong>when the input lists, or the vectors inside them, are of different lengths, the best practice is probably to use <code>lapply()</code> and then combine the results.</strong></p>
 <p>Here is an example where we’d like to find the <code>square_sum</code> for every element combination of <code>mylist1</code> and <code>mylist2</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a aria-label="1"></a>mylist1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb77-2"><a aria-label="2"></a>mylist2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">12</span>)</span>
-<span id="cb77-3"><a aria-label="3"></a></span>
-<span id="cb77-4"><a aria-label="4"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
-<span id="cb77-5"><a aria-label="5"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb77-6"><a aria-label="6"></a>}</span>
-<span id="cb77-7"><a aria-label="7"></a></span>
-<span id="cb77-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb77-9"><a aria-label="9"></a></span>
-<span id="cb77-10"><a aria-label="10"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(mylist1[[<span class="dv">1</span>]])) {</span>
-<span id="cb77-11"><a aria-label="11"></a>  result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb77-12"><a aria-label="12"></a>    <span class="at">X =</span> mylist2,</span>
-<span id="cb77-13"><a aria-label="13"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(y) <span class="fu">square_sum</span>(mylist1[[<span class="dv">1</span>]][i], y)</span>
-<span id="cb77-14"><a aria-label="14"></a>  )</span>
-<span id="cb77-15"><a aria-label="15"></a>  results[[i]] <span class="ot">&lt;-</span> result</span>
-<span id="cb77-16"><a aria-label="16"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a>mylist1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb80-2"><a aria-label="2"></a>mylist2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">12</span>)</span>
+<span id="cb80-3"><a aria-label="3"></a></span>
+<span id="cb80-4"><a aria-label="4"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb80-5"><a aria-label="5"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb80-6"><a aria-label="6"></a>}</span>
+<span id="cb80-7"><a aria-label="7"></a></span>
+<span id="cb80-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb80-9"><a aria-label="9"></a></span>
+<span id="cb80-10"><a aria-label="10"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(mylist1[[<span class="dv">1</span>]])) {</span>
+<span id="cb80-11"><a aria-label="11"></a>  result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb80-12"><a aria-label="12"></a>    <span class="at">X =</span> mylist2,</span>
+<span id="cb80-13"><a aria-label="13"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(y) <span class="fu">square_sum</span>(mylist1[[<span class="dv">1</span>]][i], y)</span>
+<span id="cb80-14"><a aria-label="14"></a>  )</span>
+<span id="cb80-15"><a aria-label="15"></a>  results[[i]] <span class="ot">&lt;-</span> result</span>
+<span id="cb80-16"><a aria-label="16"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This example doesn’t work in the way that 0 is paired to 6, 1 is paired to 7, and so on. Instead, every element in <code>mylist1</code> will be paired with every element in <code>mylist2</code>. Thus, the “unlisted” results from the example will have <span class="math inline">\(4*7 = 28\)</span> elements.</p>
 <p>We can use <code>flatten()</code> or <code>unlist()</code> functions to decrease the depths of our results. If the results are data frames, then we will need to use <code>bind_rows()</code> to combine them.</p>
 <h3 id="parallel-processing-with-parallel-and-future-packages">Parallel processing with <code>parallel</code> and <code>future</code> packages</h3>
@@ -2678,39 +2727,39 @@ Table&nbsp;4: Base R functions and their Tidyverse or other replacements
 <p>In practice, using functions under the <code>parallel</code> and the <code>future</code> packages, we can split <code>mylist</code> into smaller chunks and apply the function to each element of the several chunks in parallel in different cores to significantly reduce the run time.</p>
 <h4 id="parlapply"><code>parLapply()</code></h4>
 <p>Below is a generic example of <code>parLapply()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a><span class="fu">library</span>(parallel)</span>
-<span id="cb78-2"><a aria-label="2"></a></span>
-<span id="cb78-3"><a aria-label="3"></a><span class="co"># Set how many processors will be used to process the list and make cluster</span></span>
-<span id="cb78-4"><a aria-label="4"></a>n_cores <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb78-5"><a aria-label="5"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(n_cores)</span>
-<span id="cb78-6"><a aria-label="6"></a></span>
-<span id="cb78-7"><a aria-label="7"></a><span class="co">#Use parLapply() to apply func to each element in mylist</span></span>
-<span id="cb78-8"><a aria-label="8"></a>result <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(</span>
-<span id="cb78-9"><a aria-label="9"></a>  <span class="at">cl =</span> cl,</span>
-<span id="cb78-10"><a aria-label="10"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb78-11"><a aria-label="11"></a>  <span class="at">fun =</span> func</span>
-<span id="cb78-12"><a aria-label="12"></a>)</span>
-<span id="cb78-13"><a aria-label="13"></a></span>
-<span id="cb78-14"><a aria-label="14"></a><span class="co">#Stop the parallel processing</span></span>
-<span id="cb78-15"><a aria-label="15"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a aria-label="1"></a><span class="fu">library</span>(parallel)</span>
+<span id="cb81-2"><a aria-label="2"></a></span>
+<span id="cb81-3"><a aria-label="3"></a><span class="co"># Set how many processors will be used to process the list and make cluster</span></span>
+<span id="cb81-4"><a aria-label="4"></a>n_cores <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb81-5"><a aria-label="5"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(n_cores)</span>
+<span id="cb81-6"><a aria-label="6"></a></span>
+<span id="cb81-7"><a aria-label="7"></a><span class="co">#Use parLapply() to apply func to each element in mylist</span></span>
+<span id="cb81-8"><a aria-label="8"></a>result <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(</span>
+<span id="cb81-9"><a aria-label="9"></a>  <span class="at">cl =</span> cl,</span>
+<span id="cb81-10"><a aria-label="10"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb81-11"><a aria-label="11"></a>  <span class="at">fun =</span> func</span>
+<span id="cb81-12"><a aria-label="12"></a>)</span>
+<span id="cb81-13"><a aria-label="13"></a></span>
+<span id="cb81-14"><a aria-label="14"></a><span class="co">#Stop the parallel processing</span></span>
+<span id="cb81-15"><a aria-label="15"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Let’s still assume <code>mylist</code> is of length 1000. The <code>parLapply</code> above splits <code>mylist</code> into 4 sub-lists each of length 250 and applies the function to the elements of each sub-list in parallel. To be more specific, first apply the function to element 1, 251, 501, 751; second apply to element 2, 252, 502, 752; so on and so forth. As such, the computation time will be greatly reduced.</p>
 <p>You can use <code>parallel::detectCores()</code> to test how many cores your machine has and to help decide what to put for <code>n_cores</code>. It would be a good idea to leave at least one core free for the operating system to use.</p>
 <p>We will always start <code>parLapply()</code> with <code>makeCluster()</code>. <strong><code>stopCluster()</code> is not fully necessary but follows the best practices.</strong> If not stopped, the processing will continue in the back end and consuming the computation capacity for other software in your machine. But keep in mind that stopping the cluster is similar quitting R, meaning that you will need to re-load the packages needed when you need to do parallel processing use <code>parLapply()</code> again.</p>
 <h4 id="future_lapply"><code>future_lapply()</code></h4>
 <p>Below is a generic example of <code>future_lapply()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
-<span id="cb79-2"><a aria-label="2"></a><span class="fu">library</span>(future.apply)</span>
-<span id="cb79-3"><a aria-label="3"></a></span>
-<span id="cb79-4"><a aria-label="4"></a><span class="co"># First, plan how the future_lapply() will be resolved</span></span>
-<span id="cb79-5"><a aria-label="5"></a>future<span class="sc">::</span><span class="fu">plan</span>(</span>
-<span id="cb79-6"><a aria-label="6"></a>  multisession, <span class="at">workers =</span> future<span class="sc">::</span><span class="fu">availableCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb79-7"><a aria-label="7"></a>)</span>
-<span id="cb79-8"><a aria-label="8"></a></span>
-<span id="cb79-9"><a aria-label="9"></a><span class="co"># Use future_lapply() to apply func to each element in mylist</span></span>
-<span id="cb79-10"><a aria-label="10"></a><span class="fu">future_lapply</span>(</span>
-<span id="cb79-11"><a aria-label="11"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb79-12"><a aria-label="12"></a>  <span class="at">FUN =</span> func</span>
-<span id="cb79-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
+<span id="cb82-2"><a aria-label="2"></a><span class="fu">library</span>(future.apply)</span>
+<span id="cb82-3"><a aria-label="3"></a></span>
+<span id="cb82-4"><a aria-label="4"></a><span class="co"># First, plan how the future_lapply() will be resolved</span></span>
+<span id="cb82-5"><a aria-label="5"></a>future<span class="sc">::</span><span class="fu">plan</span>(</span>
+<span id="cb82-6"><a aria-label="6"></a>  multisession, <span class="at">workers =</span> future<span class="sc">::</span><span class="fu">availableCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb82-7"><a aria-label="7"></a>)</span>
+<span id="cb82-8"><a aria-label="8"></a></span>
+<span id="cb82-9"><a aria-label="9"></a><span class="co"># Use future_lapply() to apply func to each element in mylist</span></span>
+<span id="cb82-10"><a aria-label="10"></a><span class="fu">future_lapply</span>(</span>
+<span id="cb82-11"><a aria-label="11"></a>  <span class="at">X =</span> mylist,</span>
+<span id="cb82-12"><a aria-label="12"></a>  <span class="at">FUN =</span> func</span>
+<span id="cb82-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here, <code>future::availableCores()</code> checks how many cores your machine has. Similar to <code>parLapply()</code> showed above, <code>future_lapply()</code> parallelizes the computation of <code>lapply()</code> by executing the function <code>func</code> simultaneously on different sub-lists of <code>mylist</code>.</p>
 </section>
 <section id="sec-reviewing-code" class="slide level2 scrollable" data-number="48">
@@ -2786,7 +2835,7 @@ Table&nbsp;4: Base R functions and their Tidyverse or other replacements
 </ul>
 <p><strong>Include your session information.</strong> The person helping you often needs to know which versions of R and of each package you use. <code>reprex::reprex(session_info = TRUE)</code> adds them at the end of the example. Read the result before you post it in public, because it lists the folders where your packages are installed, and a folder name often contains your username.</p>
 <p>To add session information by default, open your personal <code>.Rprofile</code> with <code>usethis::edit_r_profile()</code>, and add this line:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="at">reprex.session_info =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="at">reprex.session_info =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>R skips your personal <code>.Rprofile</code> in a project that has its own, as projects that use <a href="https://rstudio.github.io/renv/"><code>{renv}</code></a> do. There, set <code>session_info = TRUE</code> in the call. See the <a href="https://reprex.tidyverse.org/reference/reprex_options.html">reprex options</a> for other defaults you can set.</p>
 <p><strong>Resources:</strong></p>
 <ul>
@@ -3283,6 +3332,9 @@ Fay, Colin, Sébastien Rochette, Vincent Guyader, and Cervan Girard. 2021. <em>E
 </div>
 <div id="ref-matloff-tidyverse-skeptic" class="csl-entry" role="listitem">
 Matloff, Norm. 2019. <span>“Tidyverse Skeptic: Why the Tidyverse Is Not a Good Vehicle for Teaching Noncoders.”</span> <a href="https://matloff.github.io/TidyverseSkeptic/Skeptic.html">https://matloff.github.io/TidyverseSkeptic/Skeptic.html</a>.
+</div>
+<div id="ref-morris2019simulation" class="csl-entry" role="listitem">
+Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. <span>“Using Simulation Studies to Evaluate Statistical Methods.”</span> <em>Statistics in Medicine</em> 38 (11): 2074–102. <a href="https://doi.org/10.1002/sim.8086">https://doi.org/10.1002/sim.8086</a>.
 </div>
 <div id="ref-parnas1972criteria" class="csl-entry" role="listitem">
 Parnas, D. L. 1972. <span>“On the Criteria to Be Used in Decomposing Systems into Modules.”</span> <em>Communications of the ACM</em> 15 (12): 1053–58. <a href="https://doi.org/10.1145/361598.361623">https://doi.org/10.1145/361598.361623</a>.
