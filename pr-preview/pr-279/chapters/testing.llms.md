@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:23:20 (PST)
+Last modified: 2026-12-30 13:38:13 (PST)
 
 # 1 Your First Test
 
@@ -57,7 +57,9 @@ def rescale(x):
 # src/MyPackage.jl, inside the module, which also has `export rescale`
 function rescale(x)
     low, high = extrema(x)
-    low == high && throw(ArgumentError("x needs at least two different values"))
+    if low == high
+        throw(ArgumentError("x needs at least two different values"))
+    end
     return (x .- low) ./ (high - low)
 end
 ```
@@ -129,7 +131,7 @@ The R and Julia commands expect your code to be in a package:
 
 - In R, `usethis::create_package()` makes a package, `usethis::use_testthat()` sets up its test folder, and `usethis::use_test("rescale")` creates the test file. `usethis::use_package("cli")` records that `rescale()` needs `{cli}`.
 
-- In Julia, `Pkg.generate("MyPackage")` makes a package. Create the file `test/runtests.jl` yourself. Then start Julia in the package folder, and add each package that your tests load to the [test dependencies](https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages):
+- In Julia, `Pkg.generate("MyPackage")` makes a package. In its folder, create the file `test/runtests.jl` yourself. Then start Julia in the package folder, and add each package that your tests load to the [test dependencies](https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages):
 
   ``` julia
   using Pkg

@@ -332,7 +332,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 13:23:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 13:38:13 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -387,9 +387,11 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a aria-label="1"></a><span class="co"># src/MyPackage.jl, inside the module, which also has `export rescale`</span></span>
 <span id="cb3-2"><a aria-label="2"></a><span class="kw">function</span> <span class="fu">rescale</span>(x)</span>
 <span id="cb3-3"><a aria-label="3"></a>    low, high <span class="op">=</span> <span class="fu">extrema</span>(x)</span>
-<span id="cb3-4"><a aria-label="4"></a>    low <span class="op">==</span> high <span class="op">&amp;&amp;</span> <span class="fu">throw</span>(<span class="fu">ArgumentError</span>(<span class="st">"x needs at least two different values"</span>))</span>
-<span id="cb3-5"><a aria-label="5"></a>    <span class="cf">return</span> (x <span class="op">.-</span> low) <span class="op">./</span> (high <span class="op">-</span> low)</span>
-<span id="cb3-6"><a aria-label="6"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="cf">if</span> low <span class="op">==</span> high</span>
+<span id="cb3-5"><a aria-label="5"></a>        <span class="fu">throw</span>(<span class="fu">ArgumentError</span>(<span class="st">"x needs at least two different values"</span>))</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="cf">end</span></span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="cf">return</span> (x <span class="op">.-</span> low) <span class="op">./</span> (high <span class="op">-</span> low)</span>
+<span id="cb3-8"><a aria-label="8"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -442,13 +444,19 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 </section>
 <section id="run-the-tests" class="slide level2" data-number="1.2">
 <h2><span class="header-section-number">1.2</span> Run the tests</h2>
-<div id="tbl-test-tools" class="quarto-float quarto-figure quarto-figure-center">
+<div id="tbl-test-tools" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[12,20,38,30]">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-test-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Test tools for three languages
 </figcaption>
 <div aria-describedby="tbl-test-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 38%">
+<col style="width: 30%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Language</th>
@@ -484,7 +492,7 @@ Table&nbsp;1: Test tools for three languages
 <p>The R and Julia commands expect your code to be in a package:</p>
 <ul>
 <li><p>In R, <code>usethis::create_package()</code> makes a package, <code>usethis::use_testthat()</code> sets up its test folder, and <code>usethis::use_test("rescale")</code> creates the test file. <code>usethis::use_package("cli")</code> records that <code>rescale()</code> needs <code>{cli}</code>.</p></li>
-<li><p>In Julia, <code>Pkg.generate("MyPackage")</code> makes a package. Create the file <code>test/runtests.jl</code> yourself. Then start Julia in the package folder, and add each package that your tests load to the <a href="https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages">test dependencies</a>:</p>
+<li><p>In Julia, <code>Pkg.generate("MyPackage")</code> makes a package. In its folder, create the file <code>test/runtests.jl</code> yourself. Then start Julia in the package folder, and add each package that your tests load to the <a href="https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages">test dependencies</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">Pkg</span></span>
 <span id="cb7-2"><a aria-label="2"></a><span class="bu">Pkg</span>.<span class="fu">activate</span>(<span class="st">"test"</span>)</span>
 <span id="cb7-3"><a aria-label="3"></a><span class="bu">Pkg</span>.<span class="fu">add</span>(<span class="st">"Test"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
