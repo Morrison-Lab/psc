@@ -18,7 +18,8 @@ Organize the code around that structure:
   [@morris2019simulation].
 - **Start small.**
   Run a few replications.
-  Read their rows before you run thousands.
+  Read their rows
+  before you run thousands.
 
 This study asks how often a 95% confidence interval for a mean contains the true mean,
 when the data are 20 waiting times from an exponential distribution,
