@@ -41,6 +41,9 @@ format:
         at: post-quarto
       - sun123zxy/callouty-theorem
       - coatless-quarto/custom-callout
+      # Prints check marks, folder-tree lines, and other characters that the
+      # PDF font lacks; LaTeX otherwise leaves them out (psw#395).
+      - _extensions/Morrison-Lab/qwx/handout-symbols.lua
     include-in-header:
       text: |
         \usepackage{needspace}
