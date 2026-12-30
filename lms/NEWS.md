@@ -1,6 +1,11 @@
-# lms (development version)
+# lms 0.5.0
+
+No default linter changed, so code that passed with 0.4.0 still passes.
 
 ## Linters that are off by default
+
+These run only with `default_linters(nested_calls = TRUE)`.
+A repository that uses that option may see new findings.
 
 - New `one_argument_per_line_linter()` flags a call with two or more named arguments
   when two of its arguments share a line,
