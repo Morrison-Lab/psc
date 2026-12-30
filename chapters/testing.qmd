@@ -16,7 +16,7 @@ format:
 
 {{< include testing/_first-test.qmd >}}
 
-# Testing Requirements {#sec-testing-requirements}
+# Testing Requirements {#sec-r-testing}
 
 The examples in this section are in R.
 @sec-testing-python-julia has Python and Julia versions
@@ -30,6 +30,6 @@ and compares later runs with that saved copy.
 
 {{< include testing/_python-and-julia.qmd >}}
 
-# Test-Driven Development {#sec-test-driven-development}
+# Test-Driven Development {#sec-tdd}
 
 {{< include testing/_test-driven-development.qmd >}}

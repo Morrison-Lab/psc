@@ -122,7 +122,7 @@ end
 
 Computers round most decimal numbers,
 so two calculations that should agree can differ in the last digits.
-`expect_equal()`, `pytest.approx()`, and `isapprox()` allow for a small difference;
+`expect_equal()`, `pytest.approx()`, and `isapprox()` allow for a small difference.
 `identical()` in R does not,
 and neither does a plain `==` between numbers in Python or Julia.
 

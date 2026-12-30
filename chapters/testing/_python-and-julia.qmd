@@ -1,4 +1,4 @@
-The advice in @sec-testing-requirements applies in any language,
+The advice in @sec-r-testing applies in any language,
 but its examples use R.
 Python and Julia have their own forms of three of those practices.
 The examples use the `rescale()` function from @sec-first-test.

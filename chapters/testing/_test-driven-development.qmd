@@ -34,7 +34,7 @@ Why it helps:
   [function-decomposition guidance](coding-practices.qmd#sec-function-decomposition) pushes toward.
 
 You do not have to practice strict TDD to benefit from it.
-The testing guidance (@sec-testing-requirements) already applies its core move ---
+The testing guidance (@sec-r-testing) already applies its core move ---
 establish tests *before* modifying existing functions ---
 and writing the test first is just that same discipline
 applied to new code as well.
