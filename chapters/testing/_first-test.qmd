@@ -57,7 +57,9 @@ def rescale(x):
 # src/MyPackage.jl, inside the module, which also has `export rescale`
 function rescale(x)
     low, high = extrema(x)
-    low == high && throw(ArgumentError("x needs at least two different values"))
+    if low == high
+        throw(ArgumentError("x needs at least two different values"))
+    end
     return (x .- low) ./ (high - low)
 end
 ```
@@ -134,7 +136,7 @@ and neither does a plain `==` between numbers in Python or Julia.
 | Python | [pytest](https://docs.pytest.org/) | `test_*.py` | `python -m pytest` in the terminal |
 | Julia | [Test](https://docs.julialang.org/en/v1/stdlib/Test/), which comes with Julia | `test/runtests.jl` | `Pkg.test()` in the Julia console |
 
-: Test tools for three languages {#tbl-test-tools}
+: Test tools for three languages {#tbl-test-tools tbl-colwidths="[12,20,38,30]"}
 
 The R and Julia commands expect your code to be in a package:
 
@@ -143,7 +145,7 @@ The R and Julia commands expect your code to be in a package:
   and `usethis::use_test("rescale")` creates the test file.
   `usethis::use_package("cli")` records that `rescale()` needs `{cli}`.
 - In Julia, `Pkg.generate("MyPackage")` makes a package.
-  Create the file `test/runtests.jl` yourself.
+  In its folder, create the file `test/runtests.jl` yourself.
   Then start Julia in the package folder,
   and add each package that your tests load to the
   [test dependencies](https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages):
