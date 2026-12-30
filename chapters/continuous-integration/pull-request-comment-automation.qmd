@@ -4,7 +4,7 @@ or deployment previews.
 This section compares commonly used actions for managing PR comments,
 helping you choose the right tool for your workflow.
 
-#### Common Use Cases
+### Common Use Cases
 
 PR comment automation is particularly useful for:
 
@@ -13,7 +13,7 @@ PR comment automation is particularly useful for:
 - **Deployment previews**: Share links to preview deployments (e.g., documentation sites, app previews)
 - **Bot feedback**: Provide automated feedback without cluttering the PR conversation
 
-#### Comparison of Popular Actions
+### Comparison of Popular Actions
 
 **[marocchino/sticky-pull-request-comment](https://github.com/marocchino/sticky-pull-request-comment)**
 
@@ -163,7 +163,7 @@ web apps,
 or other static sites where stakeholders benefit from previewing changes before merging.
 Essential when you want reviewers to see the rendered output (e.g., documentation sites, UI changes) rather than just the source code.
 
-#### Feature Comparison {#tbl-pr-comment-features}
+### Feature Comparison {#tbl-pr-comment-features}
 
 | Feature | marocchino/sticky | hasura/comment-progress | thollander/actions-comment | rossjrw/pr-preview |
 |---------|-------------------|------------------------|----------------------------|--------------------|
@@ -182,7 +182,7 @@ Essential when you want reviewers to see the rendered output (e.g., documentatio
 
 : Comparison of PR comment action features
 
-#### Choosing the Right Action
+### Choosing the Right Action
 
 **Use marocchino/sticky-pull-request-comment when:**
 
@@ -213,7 +213,7 @@ Essential when you want reviewers to see the rendered output (e.g., documentatio
 - You want to preserve previews of merged PRs for historical reference
 - Your project uses GitHub Pages and benefits from preview environments
 
-#### Security Considerations
+### Security Considerations
 
 ::: {.callout-warning}
 **Important: PR Comment Permissions**
