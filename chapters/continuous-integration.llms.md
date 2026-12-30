@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 08:12:41 (PST)
+Last modified: 2026-12-30 10:25:24 (PST)
 
 ## 1 Understanding GitHub Actions
 
@@ -210,7 +210,7 @@ A pipeline step is *idempotent* when running it twice has the same effect as run
 
 Common CI applications:
 
-- **Bot comments**: update one “sticky” comment in place instead of appending a new comment per run (see 1).
+- **Bot comments**: update one “sticky” comment in place instead of appending a new comment per run (see [Section 8](#sec-pr-comment-automation)).
 - **Deploys**: overwrite the target with the built artifact (`rsync --delete`, a force-push to `gh-pages`) rather than applying increments to it.
 - **Releases and tags**: check whether the tag already exists and skip cleanly, rather than failing on the collision.
 
@@ -244,8 +244,7 @@ Debugging a failed pipeline run is archaeology: all evidence must have been capt
 - **Log decisions, not just actions.** When a guard skips a step, a retry fires, or a fail-open path activates, print *why* — the condition checked and the value found.
 - **Structure long logs.** Group related output (`::group::` / `::endgroup::` in GitHub Actions, collapsible sections in GitLab) so a reader can scan to the failing step.
 - **Upload artifacts for anything a re-run can’t reproduce** — rendered output, test snapshots, the exact `renv.lock` used — with a retention period matched to how long debugging normally lags (the platform defaults, 90 days on GitHub, are usually more than enough).
-- **Summarize outcomes** where reviewers look: a step summary (`$GITHUB_STEP_SUMMARY`) or a sticky PR comment
-  1.  beats a verdict buried in a thousand-line log.
+- **Summarize outcomes** where reviewers look: a step summary (`$GITHUB_STEP_SUMMARY`) or a sticky PR comment ([Section 8](#sec-pr-comment-automation)) beats a verdict buried in a thousand-line log.
 
 ## 7 Troubleshooting Failed Workflows
 
@@ -272,7 +271,7 @@ For help addressing workflow failures, see the [wai site’s “Addressing Faili
 
 GitHub Actions can automatically comment on pull requests to provide feedback, status updates, or deployment previews. This section compares commonly used actions for managing PR comments, helping you choose the right tool for your workflow.
 
-#### Common Use Cases
+### 8.1 Common Use Cases
 
 PR comment automation is particularly useful for:
 
@@ -281,7 +280,7 @@ PR comment automation is particularly useful for:
 - **Deployment previews**: Share links to preview deployments (e.g., documentation sites, app previews)
 - **Bot feedback**: Provide automated feedback without cluttering the PR conversation
 
-#### Comparison of Popular Actions
+### 8.2 Comparison of Popular Actions
 
 **[marocchino/sticky-pull-request-comment](https://github.com/marocchino/sticky-pull-request-comment)**
 
@@ -411,7 +410,7 @@ This selective cleanup pattern (from the [pr-preview-action documentation](https
 
 *Best for:* Projects using GitHub Pages for documentation, web apps, or other static sites where stakeholders benefit from previewing changes before merging. Essential when you want reviewers to see the rendered output (e.g., documentation sites, UI changes) rather than just the source code.
 
-#### Feature Comparison
+### 8.3 Feature Comparison
 
 | Feature | marocchino/sticky | hasura/comment-progress | thollander/actions-comment | rossjrw/pr-preview |
 |----|----|----|----|----|
@@ -430,7 +429,7 @@ This selective cleanup pattern (from the [pr-preview-action documentation](https
 
 Comparison of PR comment action features {.caption-top .table}
 
-#### Choosing the Right Action
+### 8.4 Choosing the Right Action
 
 **Use marocchino/sticky-pull-request-comment when:**
 
@@ -461,7 +460,7 @@ Comparison of PR comment action features {.caption-top .table}
 - You want to preserve previews of merged PRs for historical reference
 - Your project uses GitHub Pages and benefits from preview environments
 
-#### Security Considerations
+### 8.5 Security Considerations
 
 > **WARNING:**
 >
