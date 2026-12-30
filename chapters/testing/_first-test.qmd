@@ -1,0 +1,178 @@
+A test is a short piece of code that runs your code on an input
+whose correct answer you already know,
+and reports a failure if the result is different.
+You run all your tests after each change,
+so a change that breaks something shows up right away.
+
+Most research code already gets checked once, by hand:
+you call the function in the console and look at the answer.
+A test saves that check, so you can repeat it with one command.
+
+## Write a function and its test
+
+This function maps the values in `x` onto the range from 0 to 1.
+It stops with an error when all the values are the same,
+because the range would then be zero.
+
+::: {.panel-tabset}
+
+#### R
+
+```r
+# R/rescale.R
+rescale <- function(x) {
+  low <- min(x)
+  high <- max(x)
+  is_constant <- low == high
+  if (is_constant) {
+    cli::cli_abort(
+      message = "{.arg x} needs at least two different values.",
+      class = "rescale_constant_input_error"
+    )
+  }
+  scaled <- (x - low) / (high - low)
+  return(scaled)
+}
+```
+
+#### Python
+
+```python
+# rescale.py
+"""Rescale numeric values."""
+
+
+def rescale(x):
+    """Map the values in x onto the range from 0 to 1."""
+    low = min(x)
+    high = max(x)
+    if low == high:
+        raise ValueError("x needs at least two different values")
+    return [(value - low) / (high - low) for value in x]
+```
+
+#### Julia
+
+```julia
+# src/MyPackage.jl, inside the module, which also has `export rescale`
+function rescale(x)
+    low, high = extrema(x)
+    low == high && throw(ArgumentError("x needs at least two different values"))
+    return (x .- low) ./ (high - low)
+end
+```
+
+:::
+
+The numbers 2, 4, and 6 should become 0, 0.5, and 1.
+The test says so:
+
+::: {.panel-tabset}
+
+#### R
+
+```r
+# tests/testthat/test-rescale.R
+test_that("rescale() maps the range to 0 and 1", {
+  x <- c(2, 4, 6)
+  result <- rescale(x)
+  expected <- c(0, 0.5, 1)
+  expect_equal(result, expected)
+})
+
+test_that("rescale() rejects constant input", {
+  x <- c(3, 3, 3)
+  expect_error(
+    object = rescale(x),
+    class = "rescale_constant_input_error"
+  )
+})
+```
+
+The second test checks that bad input stops with the right error.
+
+#### Python
+
+```python
+# test_rescale.py
+import pytest
+
+from rescale import rescale
+
+
+def test_rescale_maps_range_to_0_and_1():
+    result = rescale([2, 4, 6])
+    assert result == pytest.approx([0, 0.5, 1])
+```
+
+#### Julia
+
+```julia
+# test/runtests.jl
+using MyPackage
+using Test
+
+@testset "rescale" begin
+    result = rescale([2, 4, 6])
+    @test isapprox(result, [0, 0.5, 1])
+end
+```
+
+:::
+
+Computers round most decimal numbers,
+so two calculations that should agree can differ in the last digits.
+`expect_equal()`, `pytest.approx()`, and `isapprox()` allow for a small difference;
+`identical()` in R does not,
+and neither does a plain `==` between numbers in Python or Julia.
+
+## Run the tests
+
+| Language | Test tool | Where the tests go | Command |
+|---|---|---|---|
+| R | [`{testthat}`](https://testthat.r-lib.org/) | `tests/testthat/test-*.R` | `devtools::test()` in the R console |
+| Python | [pytest](https://docs.pytest.org/) | `test_*.py` | `python -m pytest` in the terminal |
+| Julia | [Test](https://docs.julialang.org/en/v1/stdlib/Test/), which comes with Julia | `test/runtests.jl` | `Pkg.test()` in the Julia console |
+
+: Test tools for three languages {#tbl-test-tools}
+
+The R and Julia commands expect your code to be in a package:
+
+- In R, `usethis::create_package()` makes a package,
+  `usethis::use_testthat()` sets up its test folder,
+  and `usethis::use_test("rescale")` creates the test file.
+  `usethis::use_package("cli")` records that `rescale()` needs `{cli}`.
+- In Julia, `Pkg.generate("MyPackage")` makes a package.
+  Create the file `test/runtests.jl` yourself.
+  Then start Julia in the package folder,
+  and add each package that your tests load to the
+  [test dependencies](https://pkgdocs.julialang.org/v1/creating-packages/#adding-tests-to-packages):
+
+  ```julia
+  using Pkg
+  Pkg.activate("test")
+  Pkg.add("Test")
+  ```
+
+  To run the tests, switch back to the package itself:
+
+  ```julia
+  Pkg.activate(".")
+  Pkg.test()
+  ```
+
+The Python command works in any folder that holds the code and its tests.
+Install pytest first, with `python -m pip install pytest`.
+
+## Choose what to test first
+
+You do not need a test for every line.
+Start with the code whose mistakes would be hard to see in the results:
+
+- a function that many other steps use
+- a calculation you wrote yourself, such as a score or a rate
+- a step that joins, filters, or reshapes data
+- a bug, when you fix it, so that it cannot come back unnoticed
+
+Run the tests on every pull request too,
+as the [continuous integration](continuous-integration.qmd) chapter explains.

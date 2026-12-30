@@ -34,11 +34,20 @@ format:
 
 ## Testing Requirements {#sec-r-testing}
 
-{{< include coding-practices/_testing-requirements.qmd >}}
+The [Testing](testing.qmd) page now holds this guidance:
+
+- [Writing a first test](testing.qmd#sec-first-test), in R, Python, or Julia
+- [Testing requirements](testing.qmd#sec-testing-requirements)
+- [Adding new tests for new features](testing.qmd#sec-dont-repurpose-tests){#sec-dont-repurpose-tests}
+- [Choosing between snapshot and explicit tests](testing.qmd#sec-snapshot-vs-explicit){#sec-snapshot-vs-explicit}
+  []{#when-to-use-snapshot-tests}[]{#when-to-use-explicit-value-tests}[]{#tbl-snapshot-vs-explicit}
+- [Testing plots](testing.qmd#sec-testing-plots){#sec-testing-plots}
+- [Testing best practices](testing.qmd#sec-testing-best-practices){#sec-testing-best-practices}
+- [Setting a seed inside a function](testing.qmd#sec-local-seed){#sec-local-seed}
 
 ## Test-Driven Development {#sec-tdd}
 
-{{< include coding-practices/_test-driven-development.qmd >}}
+See the [Test-Driven Development](testing.qmd#sec-test-driven-development) section of the Testing page.
 
 ## Benchmarking {#sec-benchmarking}
 

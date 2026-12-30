@@ -474,7 +474,7 @@ test_that("analysis scales linearly with sample size", {
 - Tests that would be flaky due to system variability
 - Development environments with limited resources
 
-See @sec-r-testing for more on testing with [`{testthat}`](https://testthat.r-lib.org/).
+See the [Testing](testing.qmd) page for more on testing with [`{testthat}`](https://testthat.r-lib.org/).
 
 ### Best Practices
 

@@ -53,6 +53,8 @@ website:
             href: chapters/python-style.qmd
           - text: "R Coding Practices"
             href: chapters/coding-practices.qmd
+          - text: "Testing"
+            href: chapters/testing.qmd
           - text: "Data masking"
             href: chapters/data-masking.qmd
           - text: "Big data"
@@ -109,6 +111,7 @@ website:
           - chapters/coding-style.qmd
           - chapters/python-style.qmd
           - chapters/coding-practices.qmd
+          - chapters/testing.qmd
           - chapters/data-masking.qmd
           - chapters/big-data.qmd
           - chapters/pipelines.qmd

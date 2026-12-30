@@ -29,6 +29,7 @@ but the principles carry over to other languages.
   [coding style](chapters/coding-style.qmd),
   [Python code style](chapters/python-style.qmd),
   [coding practices](chapters/coding-practices.qmd),
+  [testing](chapters/testing.qmd),
   [data masking](chapters/data-masking.qmd),
   [working with big data](chapters/big-data.qmd),
   and [analysis pipelines](chapters/pipelines.qmd).
