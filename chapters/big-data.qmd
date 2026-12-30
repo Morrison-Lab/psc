@@ -38,7 +38,7 @@ and label output accordingly.
 
 ## Regression on data that does not fit in memory {#sec-regression-in-chunks}
 
-{{< include big-data/regression-in-chunks.qmd >}}
+{{< include big-data/_regression-in-chunks.qmd >}}
 
 ## Optimal RStudio set up {#sec-optimal-rstudio-set-up}
 

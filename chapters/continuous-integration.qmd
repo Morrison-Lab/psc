@@ -14,44 +14,44 @@ format:
 
 ## Understanding GitHub Actions {#sec-understanding-github-actions}
 
-{{< include continuous-integration/understanding-github-actions.qmd >}}
+{{< include continuous-integration/_understanding-github-actions.qmd >}}
 
 ### Action Versioning
 
-{{< include continuous-integration/action-versioning.qmd >}}
+{{< include continuous-integration/_action-versioning.qmd >}}
 
 ## Setting Up GitHub Actions {#sec-setting-up-github-actions}
 
-{{< include continuous-integration/setting-up-github-actions.qmd >}}
+{{< include continuous-integration/_setting-up-github-actions.qmd >}}
 
 ## Reusable Workflow Collections {#sec-reusable-workflow-collections}
 
-{{< include continuous-integration/reusable-workflow-collections.qmd >}}
+{{< include continuous-integration/_reusable-workflow-collections.qmd >}}
 
 ## How GitHub Actions Workflows Work {#sec-how-github-actions-workflows-work}
 
-{{< include continuous-integration/how-workflows-work.qmd >}}
+{{< include continuous-integration/_how-workflows-work.qmd >}}
 
 ## Workflow Files and Security {#sec-workflow-files-and-security}
 
-{{< include continuous-integration/workflow-files-and-security.qmd >}}
+{{< include continuous-integration/_workflow-files-and-security.qmd >}}
 
 ## Pipeline Design Patterns {#sec-ci-design-patterns}
 
-{{< include continuous-integration/pipeline-design-patterns.qmd >}}
+{{< include continuous-integration/_pipeline-design-patterns.qmd >}}
 
 ## Troubleshooting Failed Workflows {#sec-troubleshooting-failed-workflows}
 
-{{< include continuous-integration/troubleshooting-workflows.qmd >}}
+{{< include continuous-integration/_troubleshooting-workflows.qmd >}}
 
 ## Pull Request Comment Automation {#sec-pr-comment-automation}
 
-{{< include continuous-integration/pull-request-comment-automation.qmd >}}
+{{< include continuous-integration/_pull-request-comment-automation.qmd >}}
 
 ## Fast Package Installation with r2u {#sec-fast-package-installation-with-r2u}
 
-{{< include continuous-integration/r2u-for-fast-ci.qmd >}}
+{{< include continuous-integration/_r2u-for-fast-ci.qmd >}}
 
 ## Additional Resources {#sec-continuous-integration-additional-resources}
 
-{{< include continuous-integration/additional-resources.qmd >}}
+{{< include continuous-integration/_additional-resources.qmd >}}

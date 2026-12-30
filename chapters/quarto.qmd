@@ -14,36 +14,36 @@ format:
 
 ## Introduction {#sec-quarto-introduction}
 
-{{< include quarto/introduction.qmd >}}
+{{< include quarto/_introduction.qmd >}}
 
 ## Quarto Basics {#sec-quarto-basics}
 
-{{< include quarto/basics.qmd >}}
+{{< include quarto/_basics.qmd >}}
 
 ## Building Quarto Books {#sec-building-quarto-books}
 
-{{< include quarto/books.qmd >}}
+{{< include quarto/_books.qmd >}}
 
 ## Dashboards {#sec-quarto-dashboards}
 
-{{< include quarto/dashboards.qmd >}}
+{{< include quarto/_dashboards.qmd >}}
 
 ## Quarto Profiles {#sec-quarto-profiles}
 
-{{< include quarto/profiles.qmd >}}
+{{< include quarto/_profiles.qmd >}}
 
 ## Advanced Features {#sec-advanced-features}
 
-{{< include quarto/advanced-features.qmd >}}
+{{< include quarto/_advanced-features.qmd >}}
 
 ## Mermaid Diagrams {#sec-mermaid-diagrams}
 
-{{< include quarto/mermaid-diagrams.qmd >}}
+{{< include quarto/_mermaid-diagrams.qmd >}}
 
 ## Troubleshooting {#sec-troubleshooting}
 
-{{< include quarto/troubleshooting.qmd >}}
+{{< include quarto/_troubleshooting.qmd >}}
 
 ## Additional Resources {#sec-quarto-additional-resources}
 
-{{< include quarto/resources.qmd >}}
+{{< include quarto/_resources.qmd >}}

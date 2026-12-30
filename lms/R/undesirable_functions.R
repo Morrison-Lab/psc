@@ -34,7 +34,7 @@ undesirable_functions <- function() {
     "cli_alert_warning" = "use cli::cli_inform()",
 
     # Tidyverse replacements, as listed in the coding-style chapter
-    # (chapters/coding-style/tidyverse-replacements.qmd).
+    # (chapters/coding-style/_tidyverse-replacements.qmd).
     "data.frame" = "use tibble::tibble()",
     "read.csv" = "use readr::read_csv()",
     "write.csv" = "use readr::write_csv()",
