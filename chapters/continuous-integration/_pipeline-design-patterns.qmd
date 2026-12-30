@@ -203,6 +203,6 @@ all evidence must have been captured at run time.
   with a retention period matched to how long debugging normally lags
   (the platform defaults, 90 days on GitHub, are usually more than enough).
 - **Summarize outcomes** where reviewers look:
-  a step summary (`$GITHUB_STEP_SUMMARY`) or a sticky PR comment
-  (@sec-pr-comment-automation)
+  a step summary (`$GITHUB_STEP_SUMMARY`)
+  or a sticky PR comment (@sec-pr-comment-automation)
   beats a verdict buried in a thousand-line log.

@@ -33,6 +33,10 @@ filters:
 
 format:
   pdf:
+    # Number the sections as the web page and the Word file do.
+    # Without numbers, `@sec-` references print "Section" and nothing more (psc#271).
+    number-sections: true
+    number-depth: 3
     filters:
       # A handout is read away from the site: this gives each link to another
       # page its published address. From the qwx extension (qwx#54).
@@ -41,6 +45,10 @@ format:
         at: post-quarto
       - sun123zxy/callouty-theorem
       - coatless-quarto/custom-callout
+      # Numbers definitions, examples, and the like 1, 2, 3, ... through the
+      # whole handout, as the web page does. Without it, each section restarts
+      # them. From the qwx extension (qwx#38).
+      - _extensions/Morrison-Lab/qwx/handout-numbers.lua
       # Prints check marks, folder-tree lines, and other characters that the
       # PDF font lacks; LaTeX otherwise leaves them out (psw#395).
       - _extensions/Morrison-Lab/qwx/handout-symbols.lua
