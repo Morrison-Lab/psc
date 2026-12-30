@@ -128,8 +128,9 @@ There are two reasons:
    There is no CRAN footprint,
    and a linter config has no place in a package's declared dependency graph.
 
-The version pin lives in the CI `install_github(...@<ref>)` step,
-not in DESCRIPTION.
+The version pin lives in the CI configuration, not in DESCRIPTION:
+in an `install_github(...@<ref>)` step,
+or in a setting such as `lms-ref`, as [`consumers.csv`](consumers.csv) shows.
 
 ## Versioning
 
@@ -152,7 +153,25 @@ To release the changes collected there:
    and rename the "development version" heading in `lms/NEWS.md` to match.
 2. In the same pull request, update the tag in this README's install examples.
 3. After it merges, tag the merge commit on `main` and push the tag.
-4. Update the `@<ref>` in each consuming repository's `.lintr.R` and lint workflow.
+4. Open a pull request in each consuming repository that moves its pin to the new tag.
+   [`consumers.csv`](consumers.csv) lists the public repositories,
+   and `lds`, which is private but whose notes are public.
+   Each row names the file that holds the pin and the setting to change.
+5. Search for consumers the list lacks, private repositories included.
+   Skip the hits in `psc` itself.
+   Move the pins of the others too.
+   Add each public one to `consumers.csv`:
+
+   ```bash
+   gh api -X GET search/code -f q='"lms-ref" org:Morrison-Lab' \
+     --jq '.items[] | .repository.name + " " + .path'
+   gh api -X GET search/code -f q='"psc/lms@" org:Morrison-Lab' \
+     --jq '.items[] | .repository.name + " " + .path'
+   ```
+
+The pins themselves are not in the list,
+because they change with each bump.
+Read the current one in the file.
 
 Pinning to a tag or commit (not `main`)
 means routine edits to the guide never churn downstream linting.
