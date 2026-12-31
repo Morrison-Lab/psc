@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:59:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 15:17:04 (PST)</p>
 </section>
 <section>
 <section id="sec-iteration" class="title-slide slide level1 center" data-number="1">
@@ -348,228 +348,141 @@
 </ul>
 <p>One program can hold both. When you run four MCMC chains, the chains are replications and can run at the same time, but the draws inside each chain are iterations.</p>
 <p>People often call any repeated computation “iteration”, but <code>lapply()</code>, <code>purrr::map()</code>, and the similar functions in this section run replications. Write iterations as a loop, or with <a href="https://purrr.tidyverse.org/reference/accumulate.html"><code>purrr::accumulate()</code></a>, which passes each result to the next step.</p>
-<p>When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:</p>
+<p>For replications, such as one analysis for each outcome, exposure, or subgroup, write a function that runs one of them, then call it once for each case with one of the functions in this section. These functions are not faster than a well-written <code>for</code> loop. <a href="https://adv-r.hadley.nz/functionals.html">Their advantage is clarity</a>: a loop says only that something repeats, but <code>lapply()</code> also says that each element gives one result.</p>
 </section>
 <section id="lapply-and-sapply" class="slide level2" data-number="1.1">
 <h2><span class="header-section-number">1.1</span> <code>lapply()</code> and <code>sapply()</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Apply function to each element</span></span>
-<span id="cb1-2"><a aria-label="2"></a>results <span class="ot">&lt;-</span> <span class="fu">lapply</span>(outcomes, <span class="cf">function</span>(y) {</span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="fu">run_analysis</span>(data, <span class="at">outcome =</span> y)</span>
-<span id="cb1-4"><a aria-label="4"></a>})</span>
-<span id="cb1-5"><a aria-label="5"></a></span>
-<span id="cb1-6"><a aria-label="6"></a><span class="co"># Simplify to vector if possible</span></span>
-<span id="cb1-7"><a aria-label="7"></a>summary_stats <span class="ot">&lt;-</span> <span class="fu">sapply</span>(data_list, mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>lapply()</code> is in base R. It calls a function on each element of a list or vector, and always returns a list:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>results <span class="ot">&lt;-</span> <span class="fu">lapply</span>(outcomes, <span class="cf">function</span>(y) {</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="fu">run_analysis</span>(data, <span class="at">outcome =</span> y)</span>
+<span id="cb1-3"><a aria-label="3"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>sapply()</code> does the same, then simplifies the list to a vector or matrix when it can. The type of its result therefore depends on the data, so use <code>sapply()</code> only at the console. In a script or package, use <a href="https://adv-r.hadley.nz/functionals.html#map-atomic"><code>vapply()</code></a>, which stops with an error when a result does not have the type and length that you state:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>means <span class="ot">&lt;-</span> <span class="fu">vapply</span>(data_list, mean, <span class="at">FUN.VALUE =</span> <span class="fu">numeric</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="purrrmap-family" class="slide level2" data-number="1.2">
 <h2><span class="header-section-number">1.2</span> <code>purrr::map()</code> Family</h2>
-<p>The <code>purrr</code> package provides type-stable alternatives:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">library</span>(purrr)</span>
-<span id="cb2-2"><a aria-label="2"></a></span>
-<span id="cb2-3"><a aria-label="3"></a><span class="co"># Always returns a list</span></span>
-<span id="cb2-4"><a aria-label="4"></a>results <span class="ot">&lt;-</span> <span class="fu">map</span>(outcomes, <span class="sc">~</span> <span class="fu">run_analysis</span>(data, <span class="at">outcome =</span> .x))</span>
-<span id="cb2-5"><a aria-label="5"></a></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="co"># Type-specific variants</span></span>
-<span id="cb2-7"><a aria-label="7"></a>means <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(data_list, mean)        <span class="co"># Returns numeric vector</span></span>
-<span id="cb2-8"><a aria-label="8"></a>models <span class="ot">&lt;-</span> <span class="fu">map</span>(splits, <span class="sc">~</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> .x))  <span class="co"># Returns list of models</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The functions in <a href="https://purrr.tidyverse.org/"><code>{purrr}</code></a> state the type of the result in their names:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">library</span>(purrr)</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="co"># Always returns a list</span></span>
+<span id="cb3-4"><a aria-label="4"></a>results <span class="ot">&lt;-</span> <span class="fu">map</span>(outcomes, \(y) <span class="fu">run_analysis</span>(data, <span class="at">outcome =</span> y))</span>
+<span id="cb3-5"><a aria-label="5"></a></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co"># Returns a numeric vector, or stops with an error</span></span>
+<span id="cb3-7"><a aria-label="7"></a>means <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(data_list, mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="basevectorize-vs-purrrmap_" class="slide level2" data-number="1.3">
 <h2><span class="header-section-number">1.3</span> <code>base::Vectorize()</code> vs <code>purrr::map_*()</code></h2>
-<p><code>base::Vectorize()</code> and <a href="https://purrr.tidyverse.org/"><code>{purrr}</code></a> solve different problems.</p>
+<p><code>base::Vectorize()</code> and <code>{purrr}</code> solve different problems.</p>
 <ul>
-<li>Use <code>base::Vectorize()</code> when you already have a scalar function and want a quick base-R wrapper that accepts vector inputs.</li>
-<li>Use <code>purrr::map_*()</code> when you are iterating over lists or list-columns and want explicit, type-stable outputs (<code>map_dbl()</code>, <code>map_int()</code>, etc.) that compose naturally in tidyverse pipelines.</li>
+<li>Use <code>base::Vectorize()</code> when you already have a scalar function and want a quick base R wrapper that accepts vector inputs.</li>
+<li>Use <code>purrr::map_*()</code> when you go through a list or a list-column and want results of a known type.</li>
 </ul>
-<p><code>base::Vectorize()</code> is often convenient for small, local wrappers. In contrast, <a href="https://purrr.tidyverse.org/"><code>{purrr}</code></a> is usually more idiomatic for analysis workflows because output types are explicit and iteration intent is clearer.</p>
-<p>Also note that neither approach is parallel by default. For parallel execution, use <code>furrr::future_map()</code> from <a href="https://furrr.futureverse.org/"><code>{furrr}</code></a>. If the function uses random numbers, also pass <a href="https://furrr.futureverse.org/reference/furrr_options.html"><code>.options = furrr::furrr_options(seed = TRUE)</code></a>, which gives each replication its own reproducible stream of random numbers.</p>
 </section>
-<section id="purrrpmap-for-multiple-arguments" class="slide level2" data-number="1.4">
-<h2><span class="header-section-number">1.4</span> <code>purrr::pmap()</code> for Multiple Arguments</h2>
-<p>When iterating over multiple parameter lists:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>params <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="at">outcome =</span> <span class="fu">c</span>(<span class="st">"outcome1"</span>, <span class="st">"outcome2"</span>, <span class="st">"outcome3"</span>),</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="fu">c</span>(<span class="st">"exp1"</span>, <span class="st">"exp2"</span>, <span class="st">"exp3"</span>),</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="at">covariate_set =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>), <span class="fu">c</span>(<span class="st">"age"</span>), <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"bmi"</span>))</span>
-<span id="cb3-5"><a aria-label="5"></a>)</span>
-<span id="cb3-6"><a aria-label="6"></a></span>
-<span id="cb3-7"><a aria-label="7"></a>results <span class="ot">&lt;-</span> <span class="fu">pmap</span>(params, <span class="cf">function</span>(outcome, exposure, covariate_set) {</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="fu">run_analysis</span>(</span>
-<span id="cb3-9"><a aria-label="9"></a>    <span class="at">data =</span> study_data,</span>
-<span id="cb3-10"><a aria-label="10"></a>    <span class="at">outcome =</span> outcome,</span>
-<span id="cb3-11"><a aria-label="11"></a>    <span class="at">exposure =</span> exposure,</span>
-<span id="cb3-12"><a aria-label="12"></a>    <span class="at">covariates =</span> covariate_set</span>
-<span id="cb3-13"><a aria-label="13"></a>  )</span>
-<span id="cb3-14"><a aria-label="14"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="parallel-processing" class="slide level2" data-number="1.5">
-<h2><span class="header-section-number">1.5</span> Parallel Processing</h2>
-<p>For computationally intensive work, use <code>future</code> and <code>furrr</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="fu">library</span>(furrr)</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co"># Set up parallel processing</span></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">plan</span>(multisession, <span class="at">workers =</span> <span class="fu">availableCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
+<section id="sec-repeating-analyses-with-different-variations" class="slide level2" data-number="1.4">
+<h2><span class="header-section-number">1.4</span> Vary several arguments at once</h2>
+<p><span id="purrrpmap-for-multiple-arguments"></span><span id="mapply-and-pmap"></span></p>
+<p>Put the arguments in a data frame, with one row for each analysis. <a href="https://purrr.tidyverse.org/reference/pmap.html"><code>purrr::pmap()</code></a> calls the function once for each row, and matches the columns to the function’s arguments by name:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>params <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="at">outcome =</span> <span class="fu">c</span>(<span class="st">"outcome1"</span>, <span class="st">"outcome2"</span>, <span class="st">"outcome3"</span>),</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="fu">c</span>(<span class="st">"exp1"</span>, <span class="st">"exp2"</span>, <span class="st">"exp3"</span>),</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">covariates =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>), <span class="st">"age"</span>, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"bmi"</span>))</span>
+<span id="cb4-5"><a aria-label="5"></a>)</span>
 <span id="cb4-6"><a aria-label="6"></a></span>
-<span id="cb4-7"><a aria-label="7"></a><span class="co"># Parallel version of map()</span></span>
-<span id="cb4-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">future_map</span>(large_list, time_consuming_function, <span class="at">.progress =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a aria-label="7"></a>results <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">pmap</span>(params, run_analysis, <span class="at">data =</span> study_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To run every combination of the arguments, build the data frame with <a href="https://tidyr.tidyverse.org/reference/expand_grid.html"><code>tidyr::expand_grid()</code></a>. Three outcomes and two exposures give six rows, and so six analyses:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>params <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="at">outcome =</span> <span class="fu">c</span>(<span class="st">"outcome1"</span>, <span class="st">"outcome2"</span>, <span class="st">"outcome3"</span>),</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="fu">c</span>(<span class="st">"exp1"</span>, <span class="st">"exp2"</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The base R function <code>mapply()</code> also takes several arguments, but it differs from <code>pmap()</code> in two ways:</p>
+<ul>
+<li><code>mapply()</code> simplifies its result when it can, as <code>sapply()</code> does. Set <code>SIMPLIFY = FALSE</code> to always get a list.</li>
+<li><code>mapply()</code> recycles a shorter input to the length of the longest one, so it can hide a mistake in the inputs. <code>pmap()</code> recycles only an input of length 1, and stops with an error for any other mismatch.</li>
+</ul>
 </section>
-<section id="sec-simulation-studies" class="slide level2" data-number="1.6">
-<h2><span class="header-section-number">1.6</span> Simulation Studies</h2>
+<section id="combine-the-results" class="slide level2" data-number="1.5">
+<h2><span class="header-section-number">1.5</span> Combine the results</h2>
+<p>When each result is a data frame, stack the results into one data frame with <a href="https://purrr.tidyverse.org/reference/list_c.html"><code>purrr::list_rbind()</code></a>. Its <code>names_to</code> argument adds a column that records which result each row came from. The column holds the names of the list, or the position of each result when the list has no names:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>all_results <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">list_rbind</span>(results, <span class="at">names_to =</span> <span class="st">"analysis"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="parallel-processing" class="slide level2" data-number="1.6">
+<h2><span class="header-section-number">1.6</span> Parallel Processing</h2>
+<p><span id="parallel-processing-with-parallel-and-future-packages"></span></p>
+<p><code>lapply()</code>, <code>map()</code>, and <code>pmap()</code> run one replication at a time. Replications can also run at the same time, on several cores of the computer. With four cores, the best possible run time is a quarter of the original. The real time is longer, because R must start the worker processes and copy the data to them. Measure both versions before you keep the parallel one, since a short job can take longer in parallel.</p>
+<h3 id="future_lapply"><code>furrr::future_map()</code></h3>
+<p><a href="https://furrr.futureverse.org/"><code>{furrr}</code></a> has a parallel version of each <code>purrr::map_*()</code> function. First choose how many workers to use, then replace <code>map()</code> with <code>future_map()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="fu">library</span>(furrr)</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="co"># Leave one core free for the rest of the computer</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="fu">plan</span>(multisession, <span class="at">workers =</span> <span class="fu">availableCores</span>(<span class="at">omit =</span> <span class="dv">1</span>))</span>
+<span id="cb7-6"><a aria-label="6"></a></span>
+<span id="cb7-7"><a aria-label="7"></a>results <span class="ot">&lt;-</span> <span class="fu">future_map</span>(large_list, time_consuming_function, <span class="at">.progress =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-8"><a aria-label="8"></a></span>
+<span id="cb7-9"><a aria-label="9"></a><span class="co"># Stop the workers</span></span>
+<span id="cb7-10"><a aria-label="10"></a><span class="fu">plan</span>(sequential)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the function uses random numbers, also pass <a href="https://furrr.futureverse.org/reference/furrr_options.html"><code>.options = furrr_options(seed = TRUE)</code></a>, which gives each replication its own reproducible stream of random numbers.</p>
+<p>If your code uses <code>lapply()</code>, <a href="https://future.apply.futureverse.org/reference/future_lapply.html"><code>future.apply::future_lapply()</code></a> is the matching parallel version, and it uses the same <code>plan()</code>.</p>
+<h3 id="parlapply"><code>parLapply()</code></h3>
+<p><code>parallel::parLapply()</code> needs no extra package, because <code>{parallel}</code> comes with R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">library</span>(parallel)</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="dv">4</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a>results <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(cl, large_list, time_consuming_function)</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The workers are new R sessions. Load each package that the function needs on them with <code>clusterEvalQ()</code>, and copy other objects to them with <code>clusterExport()</code>. <code>{furrr}</code> and <code>{future.apply}</code> find most of these packages and objects for you.</p>
+<p>Always call <code>stopCluster()</code> at the end. Until then, the workers stay open and keep their memory.</p>
+</section>
+<section id="sec-simulation-studies" class="slide level2 smaller scrollable" data-number="1.7">
+<h2><span class="header-section-number">1.7</span> Simulation Studies</h2>
 <p>A <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study" class="cross-site-xref">simulation study</a> applies a statistical method to many simulated data sets whose true values are known, to measure how well the method works. Each simulated data set and its analysis form one replication, so you can run the replications <a href="#/sec-iteration">at the same time</a>.</p>
 <p>Organize the code around that structure:</p>
 <ul>
 <li><strong>Write one function for each step.</strong> One function simulates a data set. Another analyzes a data set, and never sees the true values. A third runs one replication by calling the other two.</li>
 <li><strong>Return and save one row per replication.</strong> Then you can add a new summary without running the simulation again.</li>
-<li><strong>Set the seed once, for the whole study.</strong> Setting it again inside each replication can make replications share random numbers <span class="citation" data-cites="morris2019simulation">(<a href="#/parallel-processing-with-parallel-and-future-packages" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</li>
+<li><strong>Set the seed once, for the whole study.</strong> Setting it again inside each replication can make replications share random numbers <span class="citation" data-cites="morris2019simulation">(<a href="#/sec-simulation-studies" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</li>
 <li><strong>Start small.</strong> Run a few replications. Read their rows before you run thousands.</li>
 </ul>
 <p>This study asks how often a 95% confidence interval for a mean contains the true mean, when the data are 20 waiting times from an exponential distribution, which is skewed. First, write the three functions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>simulate_waiting_times <span class="ot">&lt;-</span> <span class="cf">function</span>(sample_size) {</span>
-<span id="cb5-2"><a aria-label="2"></a>  stats<span class="sc">::</span><span class="fu">rexp</span>(sample_size, <span class="at">rate =</span> <span class="dv">1</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>}</span>
-<span id="cb5-4"><a aria-label="4"></a></span>
-<span id="cb5-5"><a aria-label="5"></a>estimate_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(times) {</span>
-<span id="cb5-6"><a aria-label="6"></a>  test <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(times)</span>
-<span id="cb5-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb5-8"><a aria-label="8"></a>    <span class="at">estimate =</span> <span class="fu">mean</span>(times),</span>
-<span id="cb5-9"><a aria-label="9"></a>    <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
-<span id="cb5-11"><a aria-label="11"></a>  )</span>
-<span id="cb5-12"><a aria-label="12"></a>}</span>
-<span id="cb5-13"><a aria-label="13"></a></span>
-<span id="cb5-14"><a aria-label="14"></a><span class="co"># future_map() passes the replication's number as the first argument</span></span>
-<span id="cb5-15"><a aria-label="15"></a>run_replication <span class="ot">&lt;-</span> <span class="cf">function</span>(replication, sample_size) {</span>
-<span id="cb5-16"><a aria-label="16"></a>  times <span class="ot">&lt;-</span> <span class="fu">simulate_waiting_times</span>(sample_size)</span>
-<span id="cb5-17"><a aria-label="17"></a>  <span class="fu">estimate_mean</span>(times)</span>
-<span id="cb5-18"><a aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then run the replications in parallel, and save their rows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>future<span class="sc">::</span><span class="fu">plan</span>(future<span class="sc">::</span>multisession, <span class="at">workers =</span> <span class="dv">2</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>replications <span class="ot">&lt;-</span> furrr<span class="sc">::</span><span class="fu">future_map</span>(</span>
-<span id="cb6-4"><a aria-label="4"></a>  <span class="fu">seq_len</span>(<span class="dv">5000</span>),</span>
-<span id="cb6-5"><a aria-label="5"></a>  run_replication,</span>
-<span id="cb6-6"><a aria-label="6"></a>  <span class="at">sample_size =</span> <span class="dv">20</span>,</span>
-<span id="cb6-7"><a aria-label="7"></a>  <span class="at">.options =</span> furrr<span class="sc">::</span><span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">2026</span>)</span>
-<span id="cb6-8"><a aria-label="8"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb6-9"><a aria-label="9"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"replication"</span>)</span>
-<span id="cb6-10"><a aria-label="10"></a></span>
-<span id="cb6-11"><a aria-label="11"></a><span class="fu">saveRDS</span>(replications, <span class="st">"replications.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Last, compare the rows with the true mean of 1:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>performance <span class="ot">&lt;-</span> replications <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="at">n_replications =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="at">coverage =</span> <span class="fu">mean</span>(lower <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">&amp;</span> <span class="dv">1</span> <span class="sc">&lt;=</span> upper),</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="at">monte_carlo_se =</span> <span class="fu">sqrt</span>(coverage <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> coverage) <span class="sc">/</span> n_replications)</span>
-<span id="cb7-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The intervals contain the true mean in 91.8% of the replications, not 95%. The <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-monte-carlo-standard-error" class="cross-site-xref">Monte Carlo standard error</a> is 0.4 percentage points, so 5000 replications are enough to show the shortfall.</p>
-<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/">A tutorial in <em>Statistics in Medicine</em></a> explains how to plan a simulation study, code it, and report its results <span class="citation" data-cites="morris2019simulation">(<a href="#/parallel-processing-with-parallel-and-future-packages" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</p>
-</section></section>
-<section>
-<section id="sec-repeating-analyses-with-different-variations" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> Repeating analyses with different variations</h1>
-
-</section>
-<section class="slide level2">
-
-<p>In many cases, we will need to apply our modeling on different combinations of interests (outcomes, exposures, etc.). We can certainly use a <code>for</code> loop to repeat the execution of a wrapper function, but generally, <code>for</code> loops request high memory usage and produce the results in long computation time.</p>
-<p>Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.</p>
-</section>
-<section id="lapply-and-sapply-1" class="slide level2" data-number="2.1">
-<h2><span class="header-section-number">2.1</span> <code>lapply()</code> and <code>sapply()</code></h2>
-<p><code>lapply()</code> is a function in the base R package that applies a function to each element of a list and returns a list. It’s typically faster than <code>for</code>. Here is a simple generic example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="at">FUN =</span> func</span>
-<span id="cb8-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>There is another very similar function called <code>sapply()</code>. It also takes a list as its input, but if the output of the <code>func</code> is of the same length for each element in the input list, then <code>sapply()</code> will simplify the output to the simplest data structure possible, which will usually be a vector.</p>
-</section>
-<section id="mapply-and-pmap" class="slide level2" data-number="2.2">
-<h2><span class="header-section-number">2.2</span> <code>mapply()</code> and <code>pmap()</code></h2>
-<p>Sometimes, we’d like to employ a wrapper function that takes arguments from multiple different lists/vectors. Then, we can consider using <code>mapply()</code> from the base R package or <code>pmap()</code> from the <code>purrr</code> package.</p>
-<p>Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>mylist1 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>mylist2 <span class="ot">=</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">9</span>)</span>
-<span id="cb9-3"><a aria-label="3"></a>mylists <span class="ot">=</span> <span class="fu">list</span>(mylist1, mylist2)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>simulate_waiting_times <span class="ot">&lt;-</span> <span class="cf">function</span>(sample_size) {</span>
+<span id="cb9-2"><a aria-label="2"></a>  stats<span class="sc">::</span><span class="fu">rexp</span>(sample_size, <span class="at">rate =</span> <span class="dv">1</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>}</span>
 <span id="cb9-4"><a aria-label="4"></a></span>
-<span id="cb9-5"><a aria-label="5"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
-<span id="cb9-6"><a aria-label="6"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb9-7"><a aria-label="7"></a>}</span>
-<span id="cb9-8"><a aria-label="8"></a></span>
-<span id="cb9-9"><a aria-label="9"></a><span class="co">#Use `mapply()`</span></span>
-<span id="cb9-10"><a aria-label="10"></a>result1 <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="at">FUN =</span> square_sum, mylist1, mylist2)</span>
-<span id="cb9-11"><a aria-label="11"></a></span>
-<span id="cb9-12"><a aria-label="12"></a><span class="co">#Use `pmap()`</span></span>
-<span id="cb9-13"><a aria-label="13"></a><span class="fu">library</span>(purrr)</span>
-<span id="cb9-14"><a aria-label="14"></a>result2 <span class="ot">&lt;-</span> <span class="fu">pmap</span>(</span>
-<span id="cb9-15"><a aria-label="15"></a>  <span class="at">.l =</span> mylists,</span>
-<span id="cb9-16"><a aria-label="16"></a>  <span class="at">.f =</span> square_sum</span>
-<span id="cb9-17"><a aria-label="17"></a>)</span>
-<span id="cb9-18"><a aria-label="18"></a></span>
-<span id="cb9-19"><a aria-label="19"></a><span class="co">#unlist(as.list(result1)) = result2 = [36 50 68 90]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>There are two major differences between <code>mapply()</code> and <code>pmap()</code>. The first difference is that <code>mapply()</code> takes separate lists as its input arguments, while <code>pmap()</code> takes a list of lists. Secondly, <code>mapply()</code> simplifies its output to a vector, matrix, or array when it can (<code>SIMPLIFY = TRUE</code> is the default) and otherwise returns a list, but <code>pmap()</code> always returns a list.</p>
-<p>However, when <strong>the input lists, or the vectors inside them, are of different lengths AND/OR the wrapper function doesn’t take arguments in pairs, <code>mapply()</code> and <code>pmap()</code> may not give the preferable results.</strong></p>
-<p><code>mapply()</code> recycles shorter inputs to the length of the longest input, while <code>pmap()</code> recycles only inputs of length 1 and requires all other inputs to have the same length. In the example above, <code>mylist1</code> and <code>mylist2</code> each hold a single element (a vector), so both functions make a single call, <code>square_sum(0:3, 6:9)</code>. Assume that now <code>mylist2 = list(6:12)</code>. Then, <code>pmap(mylists, square_sum)</code> calls <code>square_sum(0:3, 6:12)</code>, and R’s vector arithmetic inside <code>square_sum()</code> recycles <code>0:3</code>, generating <code>[36  50  68  90 100 122 148]</code> where elements 0, 1, and 2 are recycled to match 10, 11, and 12. R also gives the warning “longer object length is not a multiple of shorter object length.”</p>
-<p>Thus, unless the recycling pattern described above is a desirable feature for a certain experiment design, <strong>when the input lists, or the vectors inside them, are of different lengths, the best practice is probably to use <code>lapply()</code> and then combine the results.</strong></p>
-<p>Here is an example where we’d like to find the <code>square_sum</code> for every element combination of <code>mylist1</code> and <code>mylist2</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>mylist1 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb10-2"><a aria-label="2"></a>mylist2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">12</span>)</span>
-<span id="cb10-3"><a aria-label="3"></a></span>
-<span id="cb10-4"><a aria-label="4"></a>square_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
-<span id="cb10-5"><a aria-label="5"></a>  x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb10-6"><a aria-label="6"></a>}</span>
-<span id="cb10-7"><a aria-label="7"></a></span>
-<span id="cb10-8"><a aria-label="8"></a>results <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb10-9"><a aria-label="9"></a></span>
-<span id="cb10-10"><a aria-label="10"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(mylist1[[<span class="dv">1</span>]])) {</span>
-<span id="cb10-11"><a aria-label="11"></a>  result <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb10-12"><a aria-label="12"></a>    <span class="at">X =</span> mylist2,</span>
-<span id="cb10-13"><a aria-label="13"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(y) <span class="fu">square_sum</span>(mylist1[[<span class="dv">1</span>]][i], y)</span>
-<span id="cb10-14"><a aria-label="14"></a>  )</span>
-<span id="cb10-15"><a aria-label="15"></a>  results[[i]] <span class="ot">&lt;-</span> result</span>
-<span id="cb10-16"><a aria-label="16"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This example doesn’t work in the way that 0 is paired to 6, 1 is paired to 7, and so on. Instead, every element in <code>mylist1</code> will be paired with every element in <code>mylist2</code>. Thus, the “unlisted” results from the example will have <span class="math inline">\(4*7 = 28\)</span> elements.</p>
-<p>We can use <code>flatten()</code> or <code>unlist()</code> functions to decrease the depths of our results. If the results are data frames, then we will need to use <code>bind_rows()</code> to combine them.</p>
-</section>
-<section id="parallel-processing-with-parallel-and-future-packages" class="slide level2 smaller scrollable" data-number="2.3">
-<h2><span class="header-section-number">2.3</span> Parallel processing with <code>parallel</code> and <code>future</code> packages</h2>
-<p>One big drawback of <code>lapply()</code> is its long computation time, especially when the list length is long. Fortunately, computers nowadays must have multiple cores which makes parallel processing possible to help make computation much faster.</p>
-<p>Assume you have a list called <code>mylist</code> of length 1000, and <code>lapply(X = mylist, FUN = func)</code> applies the function to each of the 1000 elements one by one in <span class="math inline">\(T\)</span> seconds. If we could execute the <code>func</code> in <span class="math inline">\(n\)</span> processors simultaneously, then ideally, we would shrink the computation time to <span class="math inline">\(T/n\)</span> seconds.</p>
-<p>In practice, using functions under the <code>parallel</code> and the <code>future</code> packages, we can split <code>mylist</code> into smaller chunks and apply the function to each element of the several chunks in parallel in different cores to significantly reduce the run time.</p>
-<h3 id="parlapply"><code>parLapply()</code></h3>
-<p>Below is a generic example of <code>parLapply()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(parallel)</span>
-<span id="cb11-2"><a aria-label="2"></a></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="co"># Set how many processors will be used to process the list and make cluster</span></span>
-<span id="cb11-4"><a aria-label="4"></a>n_cores <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb11-5"><a aria-label="5"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(n_cores)</span>
-<span id="cb11-6"><a aria-label="6"></a></span>
-<span id="cb11-7"><a aria-label="7"></a><span class="co">#Use parLapply() to apply func to each element in mylist</span></span>
-<span id="cb11-8"><a aria-label="8"></a>result <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(</span>
-<span id="cb11-9"><a aria-label="9"></a>  <span class="at">cl =</span> cl,</span>
-<span id="cb11-10"><a aria-label="10"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb11-11"><a aria-label="11"></a>  <span class="at">fun =</span> func</span>
-<span id="cb11-12"><a aria-label="12"></a>)</span>
-<span id="cb11-13"><a aria-label="13"></a></span>
-<span id="cb11-14"><a aria-label="14"></a><span class="co">#Stop the parallel processing</span></span>
-<span id="cb11-15"><a aria-label="15"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Let’s still assume <code>mylist</code> is of length 1000. The <code>parLapply</code> above splits <code>mylist</code> into 4 sub-lists each of length 250 and applies the function to the elements of each sub-list in parallel. To be more specific, first apply the function to element 1, 251, 501, 751; second apply to element 2, 252, 502, 752; so on and so forth. As such, the computation time will be greatly reduced.</p>
-<p>You can use <code>parallel::detectCores()</code> to test how many cores your machine has and to help decide what to put for <code>n_cores</code>. It would be a good idea to leave at least one core free for the operating system to use.</p>
-<p>We will always start <code>parLapply()</code> with <code>makeCluster()</code>. <strong><code>stopCluster()</code> is not fully necessary but follows the best practices.</strong> If not stopped, the processing will continue in the back end and consuming the computation capacity for other software in your machine. But keep in mind that stopping the cluster is similar quitting R, meaning that you will need to re-load the packages needed when you need to do parallel processing use <code>parLapply()</code> again.</p>
-<h3 id="future_lapply"><code>future_lapply()</code></h3>
-<p>Below is a generic example of <code>future_lapply()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">library</span>(future)</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="fu">library</span>(future.apply)</span>
-<span id="cb12-3"><a aria-label="3"></a></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="co"># First, plan how the future_lapply() will be resolved</span></span>
-<span id="cb12-5"><a aria-label="5"></a>future<span class="sc">::</span><span class="fu">plan</span>(</span>
-<span id="cb12-6"><a aria-label="6"></a>  multisession, <span class="at">workers =</span> future<span class="sc">::</span><span class="fu">availableCores</span>() <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb12-7"><a aria-label="7"></a>)</span>
-<span id="cb12-8"><a aria-label="8"></a></span>
-<span id="cb12-9"><a aria-label="9"></a><span class="co"># Use future_lapply() to apply func to each element in mylist</span></span>
-<span id="cb12-10"><a aria-label="10"></a><span class="fu">future_lapply</span>(</span>
-<span id="cb12-11"><a aria-label="11"></a>  <span class="at">X =</span> mylist,</span>
-<span id="cb12-12"><a aria-label="12"></a>  <span class="at">FUN =</span> func</span>
-<span id="cb12-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here, <code>future::availableCores()</code> checks how many cores your machine has. Similar to <code>parLapply()</code> showed above, <code>future_lapply()</code> parallelizes the computation of <code>lapply()</code> by executing the function <code>func</code> simultaneously on different sub-lists of <code>mylist</code>.</p>
+<span id="cb9-5"><a aria-label="5"></a>estimate_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(times) {</span>
+<span id="cb9-6"><a aria-label="6"></a>  test <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(times)</span>
+<span id="cb9-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-8"><a aria-label="8"></a>    <span class="at">estimate =</span> <span class="fu">mean</span>(times),</span>
+<span id="cb9-9"><a aria-label="9"></a>    <span class="at">lower =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb9-10"><a aria-label="10"></a>    <span class="at">upper =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb9-11"><a aria-label="11"></a>  )</span>
+<span id="cb9-12"><a aria-label="12"></a>}</span>
+<span id="cb9-13"><a aria-label="13"></a></span>
+<span id="cb9-14"><a aria-label="14"></a><span class="co"># future_map() passes the replication's number as the first argument</span></span>
+<span id="cb9-15"><a aria-label="15"></a>run_replication <span class="ot">&lt;-</span> <span class="cf">function</span>(replication, sample_size) {</span>
+<span id="cb9-16"><a aria-label="16"></a>  times <span class="ot">&lt;-</span> <span class="fu">simulate_waiting_times</span>(sample_size)</span>
+<span id="cb9-17"><a aria-label="17"></a>  <span class="fu">estimate_mean</span>(times)</span>
+<span id="cb9-18"><a aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then run the replications in parallel, and save their rows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>future<span class="sc">::</span><span class="fu">plan</span>(future<span class="sc">::</span>multisession, <span class="at">workers =</span> <span class="dv">2</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a></span>
+<span id="cb10-3"><a aria-label="3"></a>replications <span class="ot">&lt;-</span> furrr<span class="sc">::</span><span class="fu">future_map</span>(</span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="fu">seq_len</span>(<span class="dv">5000</span>),</span>
+<span id="cb10-5"><a aria-label="5"></a>  run_replication,</span>
+<span id="cb10-6"><a aria-label="6"></a>  <span class="at">sample_size =</span> <span class="dv">20</span>,</span>
+<span id="cb10-7"><a aria-label="7"></a>  <span class="at">.options =</span> furrr<span class="sc">::</span><span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb10-8"><a aria-label="8"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a aria-label="9"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"replication"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a></span>
+<span id="cb10-11"><a aria-label="11"></a><span class="fu">saveRDS</span>(replications, <span class="st">"replications.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Last, compare the rows with the true mean of 1:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>performance <span class="ot">&lt;-</span> replications <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="at">n_replications =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="at">coverage =</span> <span class="fu">mean</span>(lower <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">&amp;</span> <span class="dv">1</span> <span class="sc">&lt;=</span> upper),</span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="at">monte_carlo_se =</span> <span class="fu">sqrt</span>(coverage <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> coverage) <span class="sc">/</span> n_replications)</span>
+<span id="cb11-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The intervals contain the true mean in 91.8% of the replications, not 95%. The <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-monte-carlo-standard-error" class="cross-site-xref">Monte Carlo standard error</a> is 0.4 percentage points, so 5000 replications are enough to show the shortfall.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/">A tutorial in <em>Statistics in Medicine</em></a> explains how to plan a simulation study, code it, and report its results <span class="citation" data-cites="morris2019simulation">(<a href="#/sec-simulation-studies" role="doc-biblioref" onclick="">Morris et al. 2019</a>)</span>.</p>
 
 
 <script>

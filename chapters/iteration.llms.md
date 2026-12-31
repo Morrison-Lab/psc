@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:59:56 (PST)
+Last modified: 2026-12-31 15:17:04 (PST)
 
 # 1 Iterative Operations
 
@@ -17,83 +17,123 @@ One program can hold both. When you run four MCMC chains, the chains are replica
 
 People often call any repeated computation “iteration”, but `lapply()`, `purrr::map()`, and the similar functions in this section run replications. Write iterations as a loop, or with [`purrr::accumulate()`](https://purrr.tidyverse.org/reference/accumulate.html), which passes each result to the next step.
 
-When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:
+For replications, such as one analysis for each outcome, exposure, or subgroup, write a function that runs one of them, then call it once for each case with one of the functions in this section. These functions are not faster than a well-written `for` loop. [Their advantage is clarity](https://adv-r.hadley.nz/functionals.html): a loop says only that something repeats, but `lapply()` also says that each element gives one result.
 
 ## 1.1 `lapply()` and `sapply()`
 
+`lapply()` is in base R. It calls a function on each element of a list or vector, and always returns a list:
+
 ``` r
-# Apply function to each element
 results <- lapply(outcomes, function(y) {
   run_analysis(data, outcome = y)
 })
+```
 
-# Simplify to vector if possible
-summary_stats <- sapply(data_list, mean)
+`sapply()` does the same, then simplifies the list to a vector or matrix when it can. The type of its result therefore depends on the data, so use `sapply()` only at the console. In a script or package, use [`vapply()`](https://adv-r.hadley.nz/functionals.html#map-atomic), which stops with an error when a result does not have the type and length that you state:
+
+``` r
+means <- vapply(data_list, mean, FUN.VALUE = numeric(1))
 ```
 
 ## 1.2 `purrr::map()` Family
 
-The `purrr` package provides type-stable alternatives:
+The functions in [`{purrr}`](https://purrr.tidyverse.org/) state the type of the result in their names:
 
 ``` r
 library(purrr)
 
 # Always returns a list
-results <- map(outcomes, ~ run_analysis(data, outcome = .x))
+results <- map(outcomes, \(y) run_analysis(data, outcome = y))
 
-# Type-specific variants
-means <- map_dbl(data_list, mean)        # Returns numeric vector
-models <- map(splits, ~ lm(y ~ x, data = .x))  # Returns list of models
+# Returns a numeric vector, or stops with an error
+means <- map_dbl(data_list, mean)
 ```
 
 ## 1.3 `base::Vectorize()` vs `purrr::map_*()`
 
-`base::Vectorize()` and [`{purrr}`](https://purrr.tidyverse.org/) solve different problems.
+`base::Vectorize()` and `{purrr}` solve different problems.
 
-- Use `base::Vectorize()` when you already have a scalar function and want a quick base-R wrapper that accepts vector inputs.
-- Use `purrr::map_*()` when you are iterating over lists or list-columns and want explicit, type-stable outputs (`map_dbl()`, `map_int()`, etc.) that compose naturally in tidyverse pipelines.
+- Use `base::Vectorize()` when you already have a scalar function and want a quick base R wrapper that accepts vector inputs.
+- Use `purrr::map_*()` when you go through a list or a list-column and want results of a known type.
 
-`base::Vectorize()` is often convenient for small, local wrappers. In contrast, [`{purrr}`](https://purrr.tidyverse.org/) is usually more idiomatic for analysis workflows because output types are explicit and iteration intent is clearer.
+## 1.4 Vary several arguments at once
 
-Also note that neither approach is parallel by default. For parallel execution, use `furrr::future_map()` from [`{furrr}`](https://furrr.futureverse.org/). If the function uses random numbers, also pass [`.options = furrr::furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html), which gives each replication its own reproducible stream of random numbers.
-
-## 1.4 `purrr::pmap()` for Multiple Arguments
-
-When iterating over multiple parameter lists:
+Put the arguments in a data frame, with one row for each analysis. [`purrr::pmap()`](https://purrr.tidyverse.org/reference/pmap.html) calls the function once for each row, and matches the columns to the function’s arguments by name:
 
 ``` r
-params <- tibble(
+params <- tibble::tibble(
   outcome = c("outcome1", "outcome2", "outcome3"),
   exposure = c("exp1", "exp2", "exp3"),
-  covariate_set = list(c("age", "sex"), c("age"), c("age", "sex", "bmi"))
+  covariates = list(c("age", "sex"), "age", c("age", "sex", "bmi"))
 )
 
-results <- pmap(params, function(outcome, exposure, covariate_set) {
-  run_analysis(
-    data = study_data,
-    outcome = outcome,
-    exposure = exposure,
-    covariates = covariate_set
-  )
-})
+results <- purrr::pmap(params, run_analysis, data = study_data)
 ```
 
-## 1.5 Parallel Processing
+To run every combination of the arguments, build the data frame with [`tidyr::expand_grid()`](https://tidyr.tidyverse.org/reference/expand_grid.html). Three outcomes and two exposures give six rows, and so six analyses:
 
-For computationally intensive work, use `future` and `furrr`:
+``` r
+params <- tidyr::expand_grid(
+  outcome = c("outcome1", "outcome2", "outcome3"),
+  exposure = c("exp1", "exp2")
+)
+```
+
+The base R function `mapply()` also takes several arguments, but it differs from `pmap()` in two ways:
+
+- `mapply()` simplifies its result when it can, as `sapply()` does. Set `SIMPLIFY = FALSE` to always get a list.
+- `mapply()` recycles a shorter input to the length of the longest one, so it can hide a mistake in the inputs. `pmap()` recycles only an input of length 1, and stops with an error for any other mismatch.
+
+## 1.5 Combine the results
+
+When each result is a data frame, stack the results into one data frame with [`purrr::list_rbind()`](https://purrr.tidyverse.org/reference/list_c.html). Its `names_to` argument adds a column that records which result each row came from. The column holds the names of the list, or the position of each result when the list has no names:
+
+``` r
+all_results <- purrr::list_rbind(results, names_to = "analysis")
+```
+
+## 1.6 Parallel Processing
+
+`lapply()`, `map()`, and `pmap()` run one replication at a time. Replications can also run at the same time, on several cores of the computer. With four cores, the best possible run time is a quarter of the original. The real time is longer, because R must start the worker processes and copy the data to them. Measure both versions before you keep the parallel one, since a short job can take longer in parallel.
+
+### 1.6.1 `furrr::future_map()`
+
+[`{furrr}`](https://furrr.futureverse.org/) has a parallel version of each `purrr::map_*()` function. First choose how many workers to use, then replace `map()` with `future_map()`:
 
 ``` r
 library(future)
 library(furrr)
 
-# Set up parallel processing
-plan(multisession, workers = availableCores() - 1)
+# Leave one core free for the rest of the computer
+plan(multisession, workers = availableCores(omit = 1))
 
-# Parallel version of map()
 results <- future_map(large_list, time_consuming_function, .progress = TRUE)
+
+# Stop the workers
+plan(sequential)
 ```
 
-## 1.6 Simulation Studies
+If the function uses random numbers, also pass [`.options = furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html), which gives each replication its own reproducible stream of random numbers.
+
+If your code uses `lapply()`, [`future.apply::future_lapply()`](https://future.apply.futureverse.org/reference/future_lapply.html) is the matching parallel version, and it uses the same `plan()`.
+
+### 1.6.2 `parLapply()`
+
+`parallel::parLapply()` needs no extra package, because `{parallel}` comes with R:
+
+``` r
+library(parallel)
+
+cl <- makeCluster(4)
+results <- parLapply(cl, large_list, time_consuming_function)
+stopCluster(cl)
+```
+
+The workers are new R sessions. Load each package that the function needs on them with `clusterEvalQ()`, and copy other objects to them with `clusterExport()`. `{furrr}` and `{future.apply}` find most of these packages and objects for you.
+
+Always call `stopCluster()` at the end. Until then, the workers stay open and keep their memory.
+
+## 1.7 Simulation Studies
 
 A [simulation study](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) applies a statistical method to many simulated data sets whose true values are known, to measure how well the method works. Each simulated data set and its analysis form one replication, so you can run the replications [at the same time](#sec-iteration).
 
@@ -157,144 +197,6 @@ performance <- replications |>
 The intervals contain the true mean in 91.8% of the replications, not 95%. The [Monte Carlo standard error](https://morrison-lab.github.io/sds/simulation-studies.html#def-monte-carlo-standard-error) is 0.4 percentage points, so 5000 replications are enough to show the shortfall.
 
 [A tutorial in *Statistics in Medicine*](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/) explains how to plan a simulation study, code it, and report its results ([Morris et al. 2019](#ref-morris2019simulation)).
-
-# 2 Repeating analyses with different variations
-
-In many cases, we will need to apply our modeling on different combinations of interests (outcomes, exposures, etc.). We can certainly use a `for` loop to repeat the execution of a wrapper function, but generally, `for` loops request high memory usage and produce the results in long computation time.
-
-Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.
-
-## 2.1 `lapply()` and `sapply()`
-
-`lapply()` is a function in the base R package that applies a function to each element of a list and returns a list. It’s typically faster than `for`. Here is a simple generic example:
-
-``` r
-result <- lapply(
-  X = mylist,
-  FUN = func
-)
-```
-
-There is another very similar function called `sapply()`. It also takes a list as its input, but if the output of the `func` is of the same length for each element in the input list, then `sapply()` will simplify the output to the simplest data structure possible, which will usually be a vector.
-
-## 2.2 `mapply()` and `pmap()`
-
-Sometimes, we’d like to employ a wrapper function that takes arguments from multiple different lists/vectors. Then, we can consider using `mapply()` from the base R package or `pmap()` from the `purrr` package.
-
-Please see the simple specific example below where the two input lists are of the same length and we are doing a pairwise calculation:
-
-``` r
-mylist1 = list(0:3)
-mylist2 = list(6:9)
-mylists = list(mylist1, mylist2)
-
-square_sum <- function(x, y) {
-  x^2 + y^2
-}
-
-#Use `mapply()`
-result1 <- mapply(FUN = square_sum, mylist1, mylist2)
-
-#Use `pmap()`
-library(purrr)
-result2 <- pmap(
-  .l = mylists,
-  .f = square_sum
-)
-
-#unlist(as.list(result1)) = result2 = [36 50 68 90]
-```
-
-There are two major differences between `mapply()` and `pmap()`. The first difference is that `mapply()` takes separate lists as its input arguments, while `pmap()` takes a list of lists. Secondly, `mapply()` simplifies its output to a vector, matrix, or array when it can (`SIMPLIFY = TRUE` is the default) and otherwise returns a list, but `pmap()` always returns a list.
-
-However, when **the input lists, or the vectors inside them, are of different lengths AND/OR the wrapper function doesn’t take arguments in pairs, `mapply()` and `pmap()` may not give the preferable results.**
-
-`mapply()` recycles shorter inputs to the length of the longest input, while `pmap()` recycles only inputs of length 1 and requires all other inputs to have the same length. In the example above, `mylist1` and `mylist2` each hold a single element (a vector), so both functions make a single call, `square_sum(0:3, 6:9)`. Assume that now `mylist2 = list(6:12)`. Then, `pmap(mylists, square_sum)` calls `square_sum(0:3, 6:12)`, and R’s vector arithmetic inside `square_sum()` recycles `0:3`, generating `[36 50 68 90 100 122 148]` where elements 0, 1, and 2 are recycled to match 10, 11, and 12. R also gives the warning “longer object length is not a multiple of shorter object length.”
-
-Thus, unless the recycling pattern described above is a desirable feature for a certain experiment design, **when the input lists, or the vectors inside them, are of different lengths, the best practice is probably to use `lapply()` and then combine the results.**
-
-Here is an example where we’d like to find the `square_sum` for every element combination of `mylist1` and `mylist2`.
-
-``` r
-mylist1 <- list(0:3)
-mylist2 <- list(6:12)
-
-square_sum <- function(x, y) {
-  x^2 + y^2
-}
-
-results <- list()
-
-for (i in seq_along(mylist1[[1]])) {
-  result <- lapply(
-    X = mylist2,
-    FUN = function(y) square_sum(mylist1[[1]][i], y)
-  )
-  results[[i]] <- result
-}
-```
-
-This example doesn’t work in the way that 0 is paired to 6, 1 is paired to 7, and so on. Instead, every element in `mylist1` will be paired with every element in `mylist2`. Thus, the “unlisted” results from the example will have $4*7 = 28$ elements.
-
-We can use `flatten()` or `unlist()` functions to decrease the depths of our results. If the results are data frames, then we will need to use `bind_rows()` to combine them.
-
-## 2.3 Parallel processing with `parallel` and `future` packages
-
-One big drawback of `lapply()` is its long computation time, especially when the list length is long. Fortunately, computers nowadays must have multiple cores which makes parallel processing possible to help make computation much faster.
-
-Assume you have a list called `mylist` of length 1000, and `lapply(X = mylist, FUN = func)` applies the function to each of the 1000 elements one by one in $T$ seconds. If we could execute the `func` in $n$ processors simultaneously, then ideally, we would shrink the computation time to $T/n$ seconds.
-
-In practice, using functions under the `parallel` and the `future` packages, we can split `mylist` into smaller chunks and apply the function to each element of the several chunks in parallel in different cores to significantly reduce the run time.
-
-### 2.3.1 `parLapply()`
-
-Below is a generic example of `parLapply()`:
-
-``` r
-library(parallel)
-
-# Set how many processors will be used to process the list and make cluster
-n_cores <- 4
-cl <- makeCluster(n_cores)
-
-#Use parLapply() to apply func to each element in mylist
-result <- parLapply(
-  cl = cl,
-  X = mylist,
-  fun = func
-)
-
-#Stop the parallel processing
-stopCluster(cl)
-```
-
-Let’s still assume `mylist` is of length 1000. The `parLapply` above splits `mylist` into 4 sub-lists each of length 250 and applies the function to the elements of each sub-list in parallel. To be more specific, first apply the function to element 1, 251, 501, 751; second apply to element 2, 252, 502, 752; so on and so forth. As such, the computation time will be greatly reduced.
-
-You can use `parallel::detectCores()` to test how many cores your machine has and to help decide what to put for `n_cores`. It would be a good idea to leave at least one core free for the operating system to use.
-
-We will always start `parLapply()` with `makeCluster()`. **`stopCluster()` is not fully necessary but follows the best practices.** If not stopped, the processing will continue in the back end and consuming the computation capacity for other software in your machine. But keep in mind that stopping the cluster is similar quitting R, meaning that you will need to re-load the packages needed when you need to do parallel processing use `parLapply()` again.
-
-### 2.3.2 `future_lapply()`
-
-Below is a generic example of `future_lapply()`:
-
-``` r
-library(future)
-library(future.apply)
-
-# First, plan how the future_lapply() will be resolved
-future::plan(
-  multisession, workers = future::availableCores() - 1
-)
-
-# Use future_lapply() to apply func to each element in mylist
-future_lapply(
-  X = mylist,
-  FUN = func
-)
-```
-
-Here, `future::availableCores()` checks how many cores your machine has. Similar to `parLapply()` showed above, `future_lapply()` parallelizes the computation of `lapply()` by executing the function `func` simultaneously on different sub-lists of `mylist`.
 
 Back to top
 
