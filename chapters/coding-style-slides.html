@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:18:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:27:02 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1120,7 +1120,7 @@
 </ul>
 <p>For both kinds, leave <code>relationship</code> out and check for repeated keys with <code>dplyr::count()</code> before you join.</p>
 <p><code>lms::join_relationship_linter()</code> flags a join that does not set <code>relationship</code>. It is off by default while existing code is swept. Turn it on with <code>lms::default_linters(nested_calls = TRUE)</code>. It cannot tell a database or <code>{dtplyr}</code> table from a data frame, so mark those joins <code># nolint: join_relationship_linter.</code></p>
-<p>See also <a href="../chapters/coding-practices.html#sec-tidyverse">Tidyverse</a>.</p>
+<p>See also the <a href="../chapters/tidyverse.html#sec-tidyverse">Tidyverse</a> page.</p>
 </section>
 <section id="sec-here-package-style" class="slide level2" data-number="17">
 <h2><span class="header-section-number">17</span> The here Package</h2>
@@ -1141,7 +1141,7 @@
 <span id="cb34-5"><a aria-label="5"></a>rds_path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"inst"</span>, <span class="st">"extdata"</span>, <span class="st">"mapping.rds"</span>)</span>
 <span id="cb34-6"><a aria-label="6"></a>rds_path <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"inst"</span>, <span class="st">"extdata"</span>, <span class="st">"mapping.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The wrapped form is functionally equivalent but harder to read and obscures the intent. <code>here()</code> was designed to replace <code>file.path()</code> for project-relative paths, so let it do its job.</p>
-<p><em>See also <a href="../chapters/coding-practices.html#sec-here-package-practices">The here package</a> for detailed explanation of the here package.</em></p>
+<p><em>See also <a href="../chapters/data-files.html#sec-here-package-practices">The here package</a> for detailed explanation of the here package.</em></p>
 </section>
 <section id="sec-object-naming" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Object Naming</h2>

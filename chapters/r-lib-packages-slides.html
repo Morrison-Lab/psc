@@ -247,7 +247,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:18:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:27:02 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -334,7 +334,7 @@
 <section id="utilities" class="slide level2" data-number="6">
 <h2><span class="header-section-number">6</span> Utilities</h2>
 <h3 id="sec-here-pkg"><a href="https://here.r-lib.org/"><code>{here}</code></a></h3>
-<p><a href="https://here.r-lib.org/"><code>{here}</code></a> builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend <code>{here}</code> for file paths (see the <a href="../chapters/coding-practices.html#sec-here-package-practices">here package</a> section).</p>
+<p><a href="https://here.r-lib.org/"><code>{here}</code></a> builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend <code>{here}</code> for file paths (see the <a href="../chapters/data-files.html#sec-here-package-practices">here package</a> section).</p>
 <h3 id="sec-memoise"><a href="https://memoise.r-lib.org/"><code>{memoise}</code></a></h3>
 <p><a href="https://memoise.r-lib.org/"><code>{memoise}</code></a> adds memoisation (function-call caching) to R functions. Wrapping an expensive, pure function with <code>memoise::memoise()</code> causes it to cache computed return values in memory or on disk, so repeated calls with identical arguments return instantly from cache instead of recomputing. It supports multiple storage backends via the <code>cache</code> argument (such as <code>cachem::cache_mem()</code> for in-memory caching and <code>cachem::cache_disk()</code> for persistent disk caching across sessions), and provides <code>memoise::forget()</code> to clear caches, <code>memoise::is.memoised()</code> to test whether a function is memoised, and <code>memoise::has_cache()</code> to check whether specific arguments have cached results. Use <code>{memoise}</code> only for deterministic functions without side effects (such as pure mathematical evaluations, stable API queries, or idempotent data processing pipelines). Never memoise stochastic simulation routines or functions that generate pseudorandom numbers; memoisation suppresses stochastic variation across repeated calls, silently collapsing random variability by returning stale cached draws.</p>
 <h3 id="sec-scales"><a href="https://scales.r-lib.org/"><code>{scales}</code></a></h3>

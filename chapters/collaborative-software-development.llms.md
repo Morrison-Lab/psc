@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:18:18 (PST)
+Last modified: 2026-12-31 14:27:02 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -263,7 +263,60 @@ Tower and Graphite each sell a tool that manages stacks, so read their claims ab
 
 ## 2 Code Review
 
-### 2.1 Reviewing pull requests
+### 2.1 Check the code and give feedback
+
+Peer code review is a collaborative practice that improves scientific rigor, fosters shared understanding, and catches bugs before analysis results are shared or published.
+
+#### Reasons to review code
+
+Code review serves several vital purposes:
+
+- **Error prevention**: Catching data processing and analytical bugs early, before findings enter manuscripts or reports.
+- **Reproducibility**: Verifying that scripts execute cleanly from scratch without undocumented manual interventions or environment-specific dependencies.
+- **Knowledge transfer**: Sharing analytical methods, R idioms, and package features across the team.
+- **Maintainability**: Ensuring that analysis pipelines can be understood, modified, and extended by other team members in the future.
+
+Put briefly, a review should verify, clarify, and simplify the code, and everyone involved should learn from it. Verification is the immediate goal, and the others support it. Clear, simple code is easier to verify now, and easier to change and check again later. Authors learn from the suggestions and questions they get. Reviewers learn new techniques from the code they read, and find out what makes code clear to someone who did not write it.
+
+#### Check reproducibility, correctness, style, and documentation
+
+When reviewing a colleague’s code, evaluate these key dimensions:
+
+1.  **Reproducibility**:
+    - Does the script run cleanly from start to finish in a fresh R session?
+    - Are package dependencies managed reproducibly via [`{renv}`](https://rstudio.github.io/renv/) (see [Reproducible Environments](../chapters/reproducible-environments.llms.md#sec-reproducible-environments))?
+    - Are file paths relative and constructed with [`{here}`](https://here.r-lib.org/) (see the [here package](../chapters/data-files.llms.md#sec-here-package-practices) section), avoiding machine-specific absolute paths?
+2.  **Code correctness and data integrity**:
+    - Are data transformations and filtering steps logical and documented?
+    - Are missing values (`NA`), edge cases, and empty groupings handled appropriately?
+    - Are key variables assigned descriptive labels and measurement units where applicable (see the [Variable labels](../chapters/documenting-code.llms.md#sec-variable-labels) section)?
+3.  **Style and structure**:
+    - Does the code follow the project’s R code style (see [R Code Style](../chapters/coding-style.llms.md#sec-r-code-style))?
+    - Are long chunks broken into focused functions (see the [Function decomposition](../chapters/software-design.llms.md#sec-function-decomposition) section)?
+    - Are variable and function names self-describing (see [Object Naming](../chapters/coding-style.llms.md#sec-object-naming))?
+4.  **Documentation**:
+    - Do comments explain non-obvious design choices or statistical assumptions (see the [Documenting Code](../chapters/documenting-code.llms.md#sec-documenting-code) page)?
+    - Are architectural or analytical decisions documented with an ADR where appropriate (see the [Design Documentation with ADRs](../chapters/documenting-code.llms.md#sec-adrs) section)?
+
+#### Give constructive feedback
+
+Effective code review builds a supportive, high-trust research culture:
+
+- **Be kind and respectful**: Critique the code, not the author. Assume positive intent and acknowledge elegant solutions or clear documentation.
+- **Be specific and actionable**: Explain why a change is recommended and provide concrete code suggestions or examples where possible.
+- **Distinguish blocking vs. non-blocking comments**: Clearly separate essential correctness or reproducibility issues (blocking) from optional stylistic preferences or ideas for future exploration (non-blocking nits).
+- **Ask clarifying questions**: When logic is unclear, ask the author to explain their intent before proposing a rewrite.
+
+#### Decide when to approve
+
+Approve a pull request when:
+
+- All automated CI checks and workflows pass cleanly.
+- The code runs end-to-end and produces expected outputs.
+- All blocking review findings have been resolved or explicitly deferred to a tracked follow-up issue.
+- The author has completed the pre-review quality checks in the [Quality Assurance Checklist](../chapters/r-packages.llms.md#sec-r-qa-checklist) section.
+
+### 2.2 Reviewing pull requests
 
 When submitting code to colleagues or reviewing theirs, use practices that keep feedback constructive and specific. The [Tidyverse code review principles](https://code-review.tidyverse.org/) ([Tidyverse Team 2023](#ref-tidyverse2023codereview)) are a strong baseline for R projects. As noted in the Tidyverse guide’s [acknowledgments](https://code-review.tidyverse.org/#acknowledgements), the guide is a modified fork of [Google’s Code Review Developer Guide](https://google.github.io/eng-practices/review/).
 
@@ -370,7 +423,7 @@ Best practices:
 - Review incrementally if the PR is large and the agent is updating it in stages.
 - Trust the tool, but always verify the result with human review.
 
-### 2.2 Responding to review comments
+### 2.3 Responding to review comments
 
 Once you receive a review from a human reviewer, you are obligated to respond promptly: typically within a week, unless there are extenuating circumstances. Address each of the reviewer’s comments individually. You aren’t obligated to agree with every comment; you are entitled to ask clarifying questions, raise objections, or ask to defer it to a later pull request.
 
@@ -394,7 +447,7 @@ Before requesting a new review round, resolve every comment thread whose underly
 
 If you need the reviewer to weigh in or clarify a specific point, leave that thread open and state explicitly in your reply that you are awaiting their guidance.
 
-### 2.3 Avoid closing and restarting pull requests
+### 2.4 Avoid closing and restarting pull requests
 
 Avoid closing a pull request and “starting over” on the same issue. Doing so disrupts the conversation between authors and reviewers, creates confusion, and leads to repeated work. Instead, keep iterating on the open pull request, where the review history stays attached to the code it discusses.
 

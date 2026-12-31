@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:18:18 (PST)
+Last modified: 2026-12-31 14:27:02 (PST)
 
 The [r-lib](https://github.com/r-lib) GitHub organization, maintained primarily by the Posit team, hosts a collection of foundational R packages for package development, infrastructure, and general programming. These packages underpin much of the modern R ecosystem.
 
@@ -146,7 +146,7 @@ The [r-lib](https://github.com/r-lib) GitHub organization, maintained primarily 
 
 ### 6.1 [`{here}`](https://here.r-lib.org/)
 
-[`{here}`](https://here.r-lib.org/) builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend `{here}` for file paths (see the [here package](../chapters/coding-practices.llms.md#sec-here-package-practices) section).
+[`{here}`](https://here.r-lib.org/) builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend `{here}` for file paths (see the [here package](../chapters/data-files.llms.md#sec-here-package-practices) section).
 
 ### 6.2 [`{memoise}`](https://memoise.r-lib.org/)
 

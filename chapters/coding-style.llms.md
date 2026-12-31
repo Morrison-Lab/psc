@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:18:18 (PST)
+Last modified: 2026-12-31 14:27:02 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -977,7 +977,7 @@ For both kinds, leave `relationship` out and check for repeated keys with `dplyr
 
 `lms::join_relationship_linter()` flags a join that does not set `relationship`. It is off by default while existing code is swept. Turn it on with `lms::default_linters(nested_calls = TRUE)`. It cannot tell a database or `{dtplyr}` table from a data frame, so mark those joins `# nolint: join_relationship_linter.`
 
-See also [Tidyverse](../chapters/coding-practices.llms.md#sec-tidyverse).
+See also the [Tidyverse](../chapters/tidyverse.llms.md#sec-tidyverse) page.
 
 ## 17 The here Package
 
@@ -1010,7 +1010,7 @@ rds_path <- fs::path(here::here(), "inst", "extdata", "mapping.rds")
 
 The wrapped form is functionally equivalent but harder to read and obscures the intent. `here()` was designed to replace `file.path()` for project-relative paths, so let it do its job.
 
-*See also [The here package](../chapters/coding-practices.llms.md#sec-here-package-practices) for detailed explanation of the here package.*
+*See also [The here package](../chapters/data-files.llms.md#sec-here-package-practices) for detailed explanation of the here package.*
 
 ## 18 Object Naming
 
