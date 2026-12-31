@@ -75,7 +75,7 @@ while still cleanly failing when data unexpectedly changes.
 by providing a complete and consistent set of tools for working with functions and vectors.
 Once you master the basic concepts,
 purrr allows you to replace many for loops with code that is easier to write and more expressive.
-See the [Iterative Operations](iteration.qmd#sec-iteration) section for more details on using purrr.
+See the [Iterative Operations](iteration.qmd#sec-iteration) section for more details on using purrr. <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it -->
 
 ### [tibble](https://tibble.tidyverse.org/) {#sec-tibble}
 

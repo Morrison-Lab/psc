@@ -22,7 +22,7 @@ These parts of coding practice have pages of their own:
   and a quality checklist.
   The [r-lib Packages](r-lib-packages.qmd) page lists packages that help with package development.
 - The [Repeated Computations](iteration.qmd) page explains `lapply()`, `{purrr}`,
-  parallel processing, and [simulation studies](iteration.qmd#sec-simulation-studies).
+  parallel processing, and [simulation studies](iteration.qmd#sec-simulation-studies). <!-- check-forward-crossrefs: allow: the list only says which page has each topic -->
 - The [Benchmarking](benchmarking.qmd) page explains how to measure speed and memory use.
 - The [Reading and Saving Data](data-files.qmd) page explains file formats, file paths,
   Box, and Dropbox.
