@@ -76,6 +76,10 @@ format:
 
 {{< include coding-practices/_modular-design.qmd >}}
 
+### The SOLID principles {#sec-solid}
+
+{{< include coding-practices/_solid-principles.qmd >}}
+
 ## Function decomposition {#sec-function-decomposition}
 
 {{< include coding-practices/_function-decomposition.qmd >}}
