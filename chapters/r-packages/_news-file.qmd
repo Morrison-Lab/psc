@@ -1,0 +1,35 @@
+Document all user-facing changes in `NEWS.md`.
+
+If every pull request adds a line at the top of `NEWS.md`,
+the pull requests can conflict with each other there too.
+A busy repository can avoid the conflicts with news fragments:
+each pull request adds one small file of its own,
+such as `news.d/faster-validation.changed.md`,
+and a maintainer collects the files into `NEWS.md` at release time.
+The [`assemble-news`](https://morrison-lab.github.io/gha/reference/assemble-news.html) action does the collecting.
+If the repository has a `news.d/` or `changelog.d/` folder,
+add a fragment there and do not edit `NEWS.md`.
+Otherwise, edit `NEWS.md` directly.
+
+**Formatting conventions:**
+
+- Use `(#123)` notation to link to related issues and pull requests
+  (GitHub uses a shared number space for both)
+- Use `@username` to credit **external** contributors only
+  (not internal team members)
+
+```markdown
+# myproject 0.2.0
+
+## New features
+
+- Added function for data validation (#45).
+- Improved error messages (#52, @external-contributor).
+
+## Bug fixes
+
+- Fixed issue with missing values (#38).
+- Corrected calculation error in summary stats (#41).
+```
+
+See [R Packages - NEWS.md](https://r-pkgs.org/other-markdown.html#sec-news) for full conventions.

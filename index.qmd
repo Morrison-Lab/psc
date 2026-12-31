@@ -32,6 +32,10 @@ and most of the principles carry over to other languages.
   [coding style](chapters/coding-style.qmd),
   [Python code style](chapters/python-style.qmd),
   [coding practices](chapters/coding-practices.qmd),
+  [software design](chapters/software-design.qmd),
+  [documenting code](chapters/documenting-code.qmd),
+  [R package development](chapters/r-packages.qmd),
+  [r-lib packages](chapters/r-lib-packages.qmd),
   [testing](chapters/testing.qmd),
   [data masking](chapters/data-masking.qmd),
   [working with big data](chapters/big-data.qmd),
@@ -83,6 +87,7 @@ What each topic offers in each language
 Some pages are not in the table:
 
 - The page on [data masking](chapters/data-masking.qmd) is about a feature of R.
+- The page on [r-lib packages](chapters/r-lib-packages.qmd) lists R packages.
 - The pages about Git, collaboration, preventing mistakes, Unix, keyboard shortcuts,
   and Quarto give mostly the same advice for every language.
 - The [resources](chapters/resources.qmd) page lists books, courses, and other material,

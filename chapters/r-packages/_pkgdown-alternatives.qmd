@@ -2,7 +2,7 @@ While [`{pkgdown}`](https://pkgdown.r-lib.org/) is the standard tool for creatin
 several alternatives exist that may better suit specific needs,
 particularly for generating multiple output formats beyond HTML.
 
-#### altdoc
+### altdoc
 
 [`{altdoc}`](https://altdoc.etiennebacher.com/) is a flexible alternative that supports multiple documentation frameworks,
 including Quarto,
@@ -74,7 +74,7 @@ The workflow edits `altdoc/quarto_website.yml`,
 so that file needs a `repo-url`,
 and a GitHub icon and a "Versions" menu in its navbar.
 
-#### pkgsite
+### pkgsite
 
 [`{pkgsite}`](https://github.com/pachadotdev/pkgsite) provides a minimal,
 lightweight alternative to pkgdown,
@@ -113,7 +113,7 @@ pkgsite::build_site(
 - You don't need the extensive features of pkgdown
 - You want faster build times for simple packages
 
-#### Quarto for Package Documentation
+### Quarto for Package Documentation
 
 While not a dedicated package documentation tool,
 Quarto can be used to create sophisticated documentation websites for R packages,
@@ -131,7 +131,7 @@ particularly when combined with custom scripts or tools like [`{ecodown}`](https
 - You need advanced publishing features beyond what pkgdown offers
 - You're comfortable writing custom scripts for function reference extraction
 
-#### Comparison Summary
+### Comparison Summary
 
 | Tool     | Complexity | Website Output | Multi-format Support | Customization | Best For |
 |----------|-----------|----------------|----------------------|---------------|----------|

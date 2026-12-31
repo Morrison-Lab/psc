@@ -1,0 +1,15 @@
+---
+title: "r-lib Packages"
+format:
+  html: default
+  revealjs:
+    output-file: r-lib-packages-slides.html
+  pdf:
+    output-file: r-lib-packages-handout.pdf
+  docx:
+    output-file: r-lib-packages.docx
+---
+
+[]{#sec-r-lib-packages}
+
+{{< include r-lib-packages/_r-lib-packages.qmd >}}

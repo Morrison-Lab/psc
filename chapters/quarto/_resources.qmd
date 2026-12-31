@@ -28,5 +28,6 @@ and upcoming features:
 For additional context about using Quarto:
 
 - [R Coding Practices](coding-practices.qmd#sec-r-coding-practices) - R coding practices that apply to code in Quarto documents
+- [Quarto chunk decomposition](software-design.qmd#sec-decompose-qmd-chunks) - How to move long code chunks into functions
 - [R Code Style](coding-style.qmd#sec-r-code-style) - Code style guidelines including formatting for Quarto documents
 - [Git and GitHub](github.qmd#sec-github) - Version control for Quarto projects

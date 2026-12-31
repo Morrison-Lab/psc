@@ -23,7 +23,7 @@ format:
 
 ## Fill out file headers {#sec-fill-out-file-headers}
 
-Every file in a project should have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. See template [here.](coding-practices.qmd#sec-documenting-code)
+Every file in a project should have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. See template [here.](documenting-code.qmd#sec-documenting-code)
 
 ## Clean up comments {#sec-clean-up-comments}
 

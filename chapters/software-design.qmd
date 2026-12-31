@@ -1,0 +1,43 @@
+---
+title: "Software Design"
+format:
+  html: default
+  revealjs:
+    output-file: software-design-slides.html
+  pdf:
+    output-file: software-design-handout.pdf
+  docx:
+    output-file: software-design.docx
+---
+
+# Modular design {#sec-modular-design}
+
+{{< include software-design/_modular-design.qmd >}}
+
+## The SOLID principles {#sec-solid}
+
+{{< include software-design/_solid-principles.qmd >}}
+
+# Function decomposition {#sec-function-decomposition}
+
+{{< include software-design/_function-decomposition.qmd >}}
+
+# One function per file {#sec-one-function-per-file}
+
+{{< include software-design/_one-function-per-file.qmd >}}
+
+# Function length limits {#sec-function-length-limits}
+
+{{< include software-design/_function-length-limits.qmd >}}
+
+# Keep It Short and Simple (KISS) {#sec-kiss}
+
+{{< include software-design/_kiss-principle.qmd >}}
+
+# Defense in Depth {#sec-defense-in-depth}
+
+{{< include software-design/_defense-in-depth.qmd >}}
+
+# Decomposing Code Chunks in Quarto Documents {#sec-decompose-qmd-chunks}
+
+{{< include software-design/_decompose-qmd-chunks.qmd >}}

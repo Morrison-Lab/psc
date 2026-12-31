@@ -1,0 +1,19 @@
+---
+title: "Documenting Code"
+format:
+  html: default
+  revealjs:
+    output-file: documenting-code-slides.html
+  pdf:
+    output-file: documenting-code-handout.pdf
+  docx:
+    output-file: documenting-code.docx
+---
+
+[]{#sec-documenting-code}
+
+{{< include documenting-code/_documenting-code.qmd >}}
+
+# Design Documentation with ADRs {#sec-adrs}
+
+{{< include documenting-code/_architecture-decision-records.qmd >}}

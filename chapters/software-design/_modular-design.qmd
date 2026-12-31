@@ -30,7 +30,7 @@ Two properties describe how well a program is divided [@stevens1974structured]:
   is less coupled than one that `source()`s that file
   and then uses the intermediate objects it created.
 
-### Decide what each module hides
+## Decide what each module hides
 
 @parnas1972criteria described two ways to split the same program into modules.
 One split followed the steps of the program in order.
@@ -66,7 +66,7 @@ clean_data <- clean_survey_data(raw_data)
 model <- fit_coverage_model(clean_data)
 ```
 
-### When to make something a module
+## Decide when to make something a module {#when-to-make-something-a-module}
 
 A useful test is whether you can state the code's job in one sentence
 and name its inputs and outputs.
@@ -74,4 +74,4 @@ If you can, it is a candidate for its own function.
 Move a set of functions into a package
 only once several projects use them,
 since a package adds documentation, tests and releases to maintain
-(see [Complete Package Development Workflow](#sec-r-workflow)).
+(see [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow)).

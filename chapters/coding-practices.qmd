@@ -12,6 +12,16 @@ format:
 
 []{#sec-r-coding-practices}
 
+These parts of coding practice have pages of their own:
+
+- The [Software Design](software-design.qmd) page explains how to divide code into functions and files,
+  apply the SOLID principles, keep it simple, and protect it with several layers of checks.
+- The [Documenting Code](documenting-code.qmd) page explains how to write function documentation,
+  script headers, comments, variable labels, and records of design decisions.
+- The [R Package Development](r-packages.qmd) page describes the tools, the workflow, version numbers,
+  and a quality checklist.
+  The [r-lib Packages](r-lib-packages.qmd) page lists packages that help with package development.
+
 ## Protocols for Code and Data {#sec-lab-protocols-for-code-and-data}
 
 {{< include coding-practices/_lab-protocols-for-code-and-data.qmd >}}
@@ -19,14 +29,6 @@ format:
 ## The Tool-Building Mindset {#sec-tool-building}
 
 {{< include coding-practices/_tool-building-mindset.qmd >}}
-
-## Essential R Package Development Tools {#sec-r-package-tools}
-
-{{< include coding-practices/_essential-r-package-development-tools.qmd >}}
-
-## Complete Package Development Workflow {#sec-r-workflow}
-
-{{< include coding-practices/_complete-package-development-workflow.qmd >}}
 
 ## Organizing scripts {#sec-organizing-scripts}
 
@@ -48,21 +50,9 @@ format:
 
 {{< include coding-practices/_version-control-and-collaboration.qmd >}}
 
-## Quality Assurance Checklist {#sec-r-qa-checklist}
-
-{{< include coding-practices/_quality-assurance-checklist.qmd >}}
-
 ## Automated Code Styling {#sec-auto-styling}
 
 {{< include coding-practices/_automated-code-styling.qmd >}}
-
-## Documenting your code {#sec-documenting-code}
-
-{{< include coding-practices/_documenting-code.qmd >}}
-
-## Design Documentation with ADRs {#sec-adrs}
-
-{{< include coding-practices/_architecture-decision-records.qmd >}}
 
 ## Object naming {#sec-coding-practices-object-naming}
 
@@ -72,38 +62,6 @@ format:
 
 {{< include coding-practices/_function-calls.qmd >}}
 
-## Modular design {#sec-modular-design}
-
-{{< include coding-practices/_modular-design.qmd >}}
-
-### The SOLID principles {#sec-solid}
-
-{{< include coding-practices/_solid-principles.qmd >}}
-
-## Function decomposition {#sec-function-decomposition}
-
-{{< include coding-practices/_function-decomposition.qmd >}}
-
-## One function per file {#sec-one-function-per-file}
-
-{{< include coding-practices/_one-function-per-file.qmd >}}
-
-## Function length limits {#sec-function-length-limits}
-
-{{< include coding-practices/_function-length-limits.qmd >}}
-
-## Keep It Short and Simple (KISS) {#sec-kiss}
-
-{{< include coding-practices/_kiss-principle.qmd >}}
-
-## Defense in Depth {#sec-defense-in-depth}
-
-{{< include coding-practices/_defense-in-depth.qmd >}}
-
-## Decomposing Code Chunks in Quarto Documents {#sec-decompose-qmd-chunks}
-
-{{< include coding-practices/_decompose-qmd-chunks.qmd >}}
-
 ## The here package {#sec-here-package-practices}
 
 {{< include coding-practices/_here-package.qmd >}}
@@ -111,10 +69,6 @@ format:
 ## Integrating Box and Dropbox {#sec-integrating-box-and-dropbox}
 
 {{< include coding-practices/_integrating-box-dropbox.qmd >}}
-
-## r-lib Packages {#sec-r-lib-packages}
-
-{{< include coding-practices/_r-lib-packages.qmd >}}
 
 ## Tidyverse {#sec-tidyverse}
 

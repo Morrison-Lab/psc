@@ -1,0 +1,15 @@
+If your project uses `README.Rmd` (a README with executable R code),
+**always edit `README.Rmd`, never `README.md` directly.**
+`README.md` is auto-generated from `README.Rmd`.
+
+To regenerate `README.md` after editing `README.Rmd`,
+use `devtools::build_readme()` (preferred for R packages):
+
+```r
+devtools::build_readme()
+```
+
+Alternatively, you can use
+[`{rmarkdown}`](https://rmarkdown.rstudio.com/)'s
+`rmarkdown::render("README.Rmd")`
+if [`{devtools}`](https://devtools.r-lib.org/) is not available.

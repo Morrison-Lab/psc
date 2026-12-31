@@ -31,7 +31,7 @@ Why it helps:
 - Code written to be testable tends toward
   small, single-purpose functions with explicit inputs and outputs ---
   the same design that the
-  [function-decomposition guidance](coding-practices.qmd#sec-function-decomposition) pushes toward.
+  [function-decomposition guidance](software-design.qmd#sec-function-decomposition) pushes toward.
 
 You do not have to practice strict TDD to benefit from it.
 The testing guidance (@sec-r-testing) already applies its core move ---
