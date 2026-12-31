@@ -4,10 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:29:10 (PST)
+Last modified: 2026-12-31 15:48:36 (PST)
 
 These parts of coding practice have pages of their own:
 
+- The [R Code Style](../chapters/coding-style.llms.md) page explains how to [name objects](../chapters/coding-style.llms.md#sec-object-naming), [write function calls](../chapters/coding-style.llms.md#sec-name-arguments), and [style code automatically](../chapters/coding-style.llms.md#sec-style-auto-style).
 - The [Software Design](../chapters/software-design.llms.md) page explains how to divide code into functions and files, apply the SOLID principles, keep it simple, and protect it with several layers of checks.
 - The [Documenting Code](../chapters/documenting-code.llms.md) page explains how to write function documentation, script headers, comments, variable labels, and records of design decisions.
 - The [R Package Development](../chapters/r-packages.llms.md) page describes the tools, the workflow, version numbers, and a quality checklist. The [r-lib Packages](../chapters/r-lib-packages.llms.md) page lists packages that help with package development.
@@ -56,107 +57,7 @@ Just as your data “flows” through your project, data should flow naturally t
 
 Each of these sections should be “chunked together” using comments. See [this file](https://github.com/kmishra9/Flu-Absenteeism/blob/master/Master's%20Thesis%20-%20Spatial%20Epidemiology%20of%20Influenza/2a%20-%20Statistical-Inputs.R) for a good example of how to cleanly organize a file in a way that follows this “flow” and functionally separate pieces of code that are doing different things.
 
-## 4 Automated Code Styling
-
-### 4.1 RStudio Built-in Formatting
-
-Use RStudio’s built-in autoformatter (keyboard shortcut: `CMD-Shift-A` or `Ctrl-Shift-A`) to quickly format highlighted code.
-
-### 4.2 styler Package
-
-For automated styling of entire projects:
-
-``` r
-# Install styler
-install.packages("styler")
-
-# Style all files in R/ directory
-styler::style_dir("R/")
-
-# Style entire package
-styler::style_pkg()
-
-# Note: styler modifies files in-place
-# Always use with version control so you can review changes
-```
-
-### 4.3 lintr Package
-
-For checking code style without modifying files:
-
-``` r
-# Install lintr (and pkgload, used below)
-install.packages(c("lintr", "pkgload"))
-
-# For package code, load the package first so object_usage_linter()
-# checks your current source (see the style guide for details)
-pkgload::load_all()
-
-# Lint the entire package
-lintr::lint_package()
-
-# Lint a specific file
-lintr::lint("R/my_function.R")
-```
-
-The linter checks for:
-
-- Unused variables
-- Improper whitespace
-- Line length issues
-- Style guide violations
-
-You can customize linting rules by creating a `.lintr` file in your project root.
-
-### 4.4 jarl (Fast Rust-Powered Linter)
-
-[`{jarl}`](https://jarl.etiennebacher.com/) is a high-performance R linter written in Rust by Etienne Bacher. It checks many common style and syntax rules significantly faster than `{lintr}`, making it well-suited for fast pre-commit hooks and large codebases.
-
-See also [Automated Tools](../chapters/coding-style.llms.md#sec-style-auto-style).
-
-## 5 Object naming
-
-Generally we recommend using nouns for objects and verbs for functions. This is because functions are performing actions, while objects are not.
-
-Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable `vaxcov_1718`, try naming it `vaccination_coverage_2017_18`. Similarly, `flu_res` could be named `absentee_flu_residuals`, making your code more readable and explicit.
-
-- For more help, check out [Be Expressive: How to Give Your Variables Better Names](https://spin.atomicobject.com/2017/11/01/good-variable-names/)
-
-We recommend you use **snake_case**.
-
-- Base R allows `.` in variable names and functions (such as `read.csv()`), but this goes against best practices for variable naming in many other coding languages. For consistency’s sake, `snake_case` has been adopted across languages, and modern packages and functions typically use it (i.e. `readr::read_csv()`). As a very general rule of thumb, if a package you’re using doesn’t use `snake_case`, there may be an updated version or more modern package that *does*, bringing with it the variety of performance improvements and bug fixes inherent in more mature and modern software.
-
-> **NOTE:**
->
-> You may also see `camelCase` throughout the R code you come across. This is *okay* but not ideal – try to stay consistent across all your code with `snake_case`.
-
-> **NOTE:**
->
-> Again, it’s also worth noting there’s nothing inherently wrong with using `.` in variable names, just that it goes against style best practices that are cropping up in data science, so it’s worth getting rid of these bad habits now.
-
-See also [Object Naming](../chapters/coding-style.llms.md#sec-object-naming).
-
-## 6 Function calls
-
-Name the arguments in a function call, and put each argument on its own line when the call has two or more named arguments. The [Name Function Arguments](../chapters/coding-style.llms.md#sec-name-arguments) section gives the full rule and its exceptions.
-
-Here’s an example of what not to do when calling the function `calc_fluseas_mean()`:
-
-``` r
-mean_Y <- calc_fluseas_mean(flu_data, "maari_yn", FALSE)
-```
-
-And here it is again using the best practices we’ve outlined:
-
-``` r
-mean_Y <- calc_fluseas_mean(
-  data = flu_data,
-  yname = "maari_yn",
-  silent = FALSE
-)
-```
-
-## 7 Getting Help with Code
+## 4 Getting Help with Code
 
 When you encounter a coding problem, creating a **reprex** (minimal **repr**oducible **ex**ample) is one of the most effective ways to get help—and often helps you solve the problem yourself.
 
@@ -187,9 +88,9 @@ R skips your personal `.Rprofile` in a project that has its own, as projects tha
 - [`{reprex}`](https://reprex.tidyverse.org/) package: Automates creation of reproducible examples
 - [R for Data Science: Making a reprex](https://r4ds.hadley.nz/workflow-help.html#making-a-reprex) ([Wickham et al. 2023](#ref-wickham2023r4ds)): Step-by-step guide to creating effective reproducible examples
 
-## 8 Additional Resources
+## 5 Additional Resources
 
-### 8.1 Learning R
+### 5.1 Learning R
 
 - R for Data Science ([Wickham et al. 2023](#ref-wickham2023r4ds)) - learn data science with the tidyverse
 - [R for Epidemiology](https://www.r4epi.com/) - an introduction to R, with epidemiology examples
@@ -223,11 +124,11 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 - [SAS Programming for R Users](https://github.com/sascommunities/sas-prog-for-r-users) - a free course for the opposite direction, for R users who need to work in SAS
 - [Translating Stata to R](https://stata2r.github.io/) - Stata commands beside their R equivalents, with `{data.table}` for managing data and [`{fixest}`](https://lrberge.github.io/fixest/) for regression
 
-### 8.2 Learning Python
+### 5.2 Learning Python
 
 - [Python Tutor](https://pythontutor.com/) - steps through a short program one line at a time and draws each variable and object in memory; it visualizes Python, Java, C, C++ and JavaScript (not R) and limits program length, so use it on small examples
 
-### 8.3 General R Programming
+### 5.3 General R Programming
 
 - Advanced R ([Wickham 2019](#ref-wickham2019advr)) - deep dive into R programming and internals, including [functions](https://adv-r.hadley.nz/functions.html), [object-oriented systems](https://adv-r.hadley.nz/oo.html#oop-systems), and [debugging](https://adv-r.hadley.nz/debugging.html)
 - [Deep R Programming](https://deepr.gagolewski.com/) (Marek Gagolewski) - a free textbook on base R, from vectors and functions to environments and compiled code
@@ -238,14 +139,14 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 - [Differences between the base R and `{magrittr}` pipes](https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/) - how `|>` and `%>%` behave differently
 - [Spatial Data Science: With Applications in R](https://r-spatial.org/book) - spatial data analysis in R
 
-### 8.4 Summary tables
+### 5.4 Summary tables
 
 - [`{gtsummary}`](https://www.danieldsjoberg.com/gtsummary/) - flexible demographics and summary tables; start here
 - [`{table1}`](https://cran.r-project.org/package=table1) - HTML “Table 1” demographics tables
 - [`{arsenal}`](https://cran.r-project.org/package=arsenal) - summary tables, from the Mayo Clinic
 - `{procs}` (under “Coming to R from SAS or Stata” above) - SAS-style frequency and means tables
 
-### 8.5 R Package Development
+### 5.5 R Package Development
 
 - R Packages ([Wickham and Bryan 2023](#ref-wickham2023rpkgs)) - comprehensive guide to R package development
 - Tidyverse design guide ([Wickham 2023](#ref-wickham2023tidydesign)) - principles for designing R packages and APIs that are intuitive, composable, and consistent with tidyverse philosophy
@@ -258,12 +159,12 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 - [CRAN incoming dashboard](https://r-hub.github.io/cransays/index.html) - an hourly view of which stage of CRAN’s review queue each submitted package is in
 - [Contributing to R](https://contributor.r-project.org/) - getting involved with base R itself
 
-### 8.6 Shiny Development
+### 5.6 Shiny Development
 
 - Mastering Shiny ([Wickham 2021](#ref-wickham2021shiny)) - comprehensive guide to building web applications with Shiny
 - Engineering Production-Grade Shiny Apps ([Fay et al. 2021](#ref-fay2021engineering)) - best practices for production Shiny applications
 
-### 8.7 Git and Version Control
+### 5.7 Git and Version Control
 
 - Happy Git and GitHub for the useR ([Bryan 2023](#ref-bryan2023happygit)) - essential guide to using Git and GitHub with R
 - [Pull request helpers in `{usethis}`](https://usethis.r-lib.org/articles/pr-functions.html) - the `pr_*()` workflow from R
