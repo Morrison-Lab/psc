@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:52:45 (PST)
+Last modified: 2026-12-31 02:01:57 (PST)
 
 # 1 Benefits of a pipeline tool
 
@@ -191,7 +191,7 @@ visits = pd.read_csv(snakemake.input[0])
 visits.dropna().to_csv(snakemake.output[0], index=False)
 ```
 
-Here is the script for `fit_model` in each language. For Julia, change the last line of the rule to `"scripts/fit_model.jl"`, and install the packages with `Pkg.add(["CSV", "DataFrames", "GLM"])`:
+Here is the script for `fit_model` in each language. For Julia, change the last line of the rule to `"scripts/fit_model.jl"`, and install the packages by running `using Pkg`, then `Pkg.add(["CSV", "DataFrames", "GLM"])`:
 
 ## Python
 
@@ -242,7 +242,7 @@ To send steps to a computing cluster, install an [executor plugin](https://snake
 
 ## 6.3 Save one slow result in Julia
 
-When a Julia project has one slow step and no chain of steps, [DrWatson](https://juliadynamics.github.io/DrWatson.jl/stable/save/) is simpler. Its `produce_or_load()` function runs your function the first time and saves the result. Later calls with the same settings load the saved file. To try this example, first run `Pkg.add(["DrWatson", "JLD2"])`:
+When a Julia project has one slow step and no chain of steps, [DrWatson](https://juliadynamics.github.io/DrWatson.jl/stable/save/) is simpler. Its `produce_or_load()` function runs your function the first time and saves the result. Later calls with the same settings load the saved file. To try this example, first run `using Pkg`, then `Pkg.add(["DrWatson", "JLD2"])`:
 
 ``` julia
 using DrWatson, JLD2

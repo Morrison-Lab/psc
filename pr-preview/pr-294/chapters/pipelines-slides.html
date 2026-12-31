@@ -314,7 +314,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 01:52:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 02:01:57 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-pipelines"></span></p>
 </section><section><section id="sec-pipeline-benefits" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Benefits of a pipeline tool</h1>
@@ -511,7 +511,7 @@ Figure&nbsp;1: What <code>tar_make()</code> does after you edit <code>fit_model(
 <span id="cb6-3"><a aria-label="3"></a></span>
 <span id="cb6-4"><a aria-label="4"></a>visits <span class="op">=</span> pd.read_csv(snakemake.<span class="bu">input</span>[<span class="dv">0</span>])</span>
 <span id="cb6-5"><a aria-label="5"></a>visits.dropna().to_csv(snakemake.output[<span class="dv">0</span>], index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here is the script for <code>fit_model</code> in each language. For Julia, change the last line of the rule to <code>"scripts/fit_model.jl"</code>, and install the packages with <code>Pkg.add(["CSV", "DataFrames", "GLM"])</code>:</p>
+<p>Here is the script for <code>fit_model</code> in each language. For Julia, change the last line of the rule to <code>"scripts/fit_model.jl"</code>, and install the packages by running <code>using Pkg</code>, then <code>Pkg.add(["CSV", "DataFrames", "GLM"])</code>:</p>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
@@ -590,7 +590,7 @@ Table&nbsp;2: Everyday Snakemake commands
 <p>To send steps to a computing cluster, install an <a href="https://snakemake.github.io/snakemake-plugin-catalog/">executor plugin</a>, such as the one for <a href="https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html">Slurm</a>.</p>
 </section><section id="sec-drwatson" class="slide level2" data-number="6.3"><h2>
 <span class="header-section-number">6.3</span> Save one slow result in Julia</h2>
-<p>When a Julia project has one slow step and no chain of steps, <a href="https://juliadynamics.github.io/DrWatson.jl/stable/save/">DrWatson</a> is simpler. Its <code>produce_or_load()</code> function runs your function the first time and saves the result. Later calls with the same settings load the saved file. To try this example, first run <code>Pkg.add(["DrWatson", "JLD2"])</code>:</p>
+<p>When a Julia project has one slow step and no chain of steps, <a href="https://juliadynamics.github.io/DrWatson.jl/stable/save/">DrWatson</a> is simpler. Its <code>produce_or_load()</code> function runs your function the first time and saves the result. Later calls with the same settings load the saved file. To try this example, first run <code>using Pkg</code>, then <code>Pkg.add(["DrWatson", "JLD2"])</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">DrWatson</span>, <span class="bu">JLD2</span></span>
 <span id="cb9-2"><a aria-label="2"></a></span>
 <span id="cb9-3"><a aria-label="3"></a><span class="kw">function</span> <span class="fu">simulate</span>(settings)</span>
