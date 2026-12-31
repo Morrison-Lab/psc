@@ -1,6 +1,7 @@
 # Lab Python lint and format configuration (Morrison-Lab/psc#90).
 # Canonical copy: Morrison-Lab/psc python/ruff.toml.
-# Repositories copy this file to their root as ruff.toml.
+# Morrison-Lab/gha's checks carry a copy, so change that one too.
+# A repository adds its own ruff.toml only when it needs other settings.
 # Rationale for each setting: chapters/python-style.qmd and docs/adr-python-style.md.
 
 line-length = 80
@@ -24,7 +25,7 @@ convention = "google"
 
 [lint.per-file-ignores]
 # Tests do not need docstrings.
-"tests/**" = ["D"]
+"**/tests/**" = ["D"]
 "test_*.py" = ["D"]
 
 [format]
