@@ -33,7 +33,7 @@ and responding to review feedback.
 
 ## Code Review {#sec-code-review}
 
-### Reviewing Code {#sec-reviewing-code}
+### Check the code and give feedback {#sec-reviewing-code}
 
 {{< include collaborative-software-development/_reviewing-code.qmd >}}
 
