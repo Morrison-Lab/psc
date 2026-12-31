@@ -11,6 +11,8 @@ Testing,R,examples,chapters/testing.qmd
 Testing,Python,examples,chapters/testing.qmd
 Testing,Julia,examples,chapters/testing.qmd
 Big data,R,examples,chapters/big-data.qmd
+Big data,Python,examples,chapters/big-data.qmd
+Big data,Julia,examples,chapters/big-data.qmd
 Analysis pipelines,R,examples,chapters/pipelines.qmd
 Analysis pipelines,Python,examples,chapters/pipelines.qmd
 Analysis pipelines,Julia,examples,chapters/pipelines.qmd
