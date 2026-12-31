@@ -85,6 +85,14 @@ Update the row when a linter in `lms/` starts to check the rule.
 The `lms` tests fail
 when the file and the linters disagree about what is on by default.
 
+### Adding examples in another language
+
+Update the coverage table when a page gets its first example in a language.
+Add or change the page's row in `chapters/data/coverage.csv`,
+which the Languages section of the home page prints.
+The comment at the top of `chapters/data/coverage.lua` says what each status means.
+The home page fails to render when a status and the page's code blocks disagree.
+
 ### Adding URLs
 
 When adding external links to your content, please ensure:

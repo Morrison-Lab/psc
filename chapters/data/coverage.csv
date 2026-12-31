@@ -1,0 +1,13 @@
+topic,language,status,page
+Coding style,R,examples,chapters/coding-style.qmd
+Coding style,Python,guidance,chapters/python-style.qmd
+Coding practices,R,examples,chapters/coding-practices.qmd
+Testing,R,examples,chapters/testing.qmd
+Testing,Python,examples,chapters/testing.qmd
+Testing,Julia,examples,chapters/testing.qmd
+Big data,R,examples,chapters/big-data.qmd
+Analysis pipelines,R,examples,chapters/pipelines.qmd
+Code repositories,R,examples,chapters/code-repositories.qmd
+Reproducible environments,R,guidance,chapters/reproducible-environments.qmd
+Code publication,R,examples,chapters/code-publication.qmd
+Continuous integration,R,examples,chapters/continuous-integration.qmd
