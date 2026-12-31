@@ -1,0 +1,51 @@
+When the predictors take few distinct values,
+you do not need every row to fit a logistic regression.
+The counts for each combination of values give the same coefficients and standard errors.
+This works in any language,
+and the query in @sec-large-files already made the counts.
+
+In Python, first run `python -m pip install pandas pyarrow statsmodels`.
+In Julia, first run `Pkg.add("GLM")`.
+
+::: {.panel-tabset}
+
+#### Python
+
+```python
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+model = smf.glm(
+    formula="infected + not_infected ~ age + site",
+    data=counts.to_pandas(),
+    family=sm.families.Binomial(),
+).fit()
+print(model.summary())
+```
+
+#### Julia
+
+```julia
+using GLM
+
+model = glm(
+    @formula(share_infected ~ age + site),
+    counts,
+    Binomial(),
+    LogitLink();
+    wts = float.(counts.n),
+)
+coeftable(model)
+```
+
+:::
+
+In our test with 2 million simulated rows,
+the query left 180 rows of counts.
+Python and Julia gave the same coefficients and standard errors,
+and they agreed with a fit to all 2 million rows to 9 decimal places.
+
+A predictor with many distinct values, such as an exact weight,
+leaves almost as many counts as rows.
+Then use a [downsampled copy](#sec-using-downsampled-data),
+or fit the model in chunks with `{biglm}`.

@@ -26,6 +26,10 @@ A `lazy_dt()` pipeline is lazy: nothing runs until you collect the result with `
 
 If you want to test whether using a certain coding approach increases speed, consider the `tictoc` package. Run `tic()` before a code chunk and `toc()` after to measure the amount of system time it takes to run the chunk. For example, you might use this to decide if you *really* need to switch a code chunk from `dplyr` to `data.table`. 
 
+## Large files in Python and Julia {#sec-large-files}
+
+{{< include big-data/_large-files.qmd >}}
+
 ## Using downsampled data {#sec-using-downsampled-data}
 When a dataset is very large,
 save a "downsampled" copy of it to develop your code with.
@@ -39,6 +43,10 @@ and label output accordingly.
 ## Regression on data that does not fit in memory {#sec-regression-in-chunks}
 
 {{< include big-data/_regression-in-chunks.qmd >}}
+
+### Fit a logistic regression to counts {#sec-regression-from-counts}
+
+{{< include big-data/_regression-from-counts.qmd >}}
 
 ## Optimal RStudio set up {#sec-optimal-rstudio-set-up}
 
