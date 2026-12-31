@@ -100,7 +100,7 @@ calculate_rate <- function(count, person_years, call = rlang::caller_env()) {
 When a function validates multiple inputs with the same pattern,
 extract the repeated checks into a helper function
 rather than repeating the `if`/`cli_abort` block for each input.
-See [Decomposing validation blocks](software-design.qmd#sec-decompose-validation) for a worked example. <!-- check-forward-crossrefs: allow: the linked section only adds a worked example -->
+See the [Decomposing validation blocks](software-design.qmd#sec-decompose-validation) section for a worked example. <!-- check-forward-crossrefs: allow: the linked section only adds a worked example -->
 
 ### Note on `{assertthat}`
 
