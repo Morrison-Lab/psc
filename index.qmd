@@ -34,20 +34,22 @@ and most of the principles carry over to other languages.
   [coding practices](chapters/coding-practices.qmd),
   [software design](chapters/software-design.qmd),
   [documenting code](chapters/documenting-code.qmd),
-  [R package development](chapters/r-packages.qmd),
-  [r-lib packages](chapters/r-lib-packages.qmd),
-  [repeated computations](chapters/iteration.qmd),
-  [benchmarking](chapters/benchmarking.qmd),
+  and [testing](chapters/testing.qmd).
+
+- **Data and analysis**:
   [data files](chapters/data-files.qmd),
   [the tidyverse](chapters/tidyverse.qmd),
-  [testing](chapters/testing.qmd),
   [data masking](chapters/data-masking.qmd),
+  [repeated computations](chapters/iteration.qmd),
+  [benchmarking](chapters/benchmarking.qmd),
   [working with big data](chapters/big-data.qmd),
   and [analysis pipelines](chapters/pipelines.qmd).
 
 - **Projects**:
   [code repositories](chapters/code-repositories.qmd),
   [reproducible environments](chapters/reproducible-environments.qmd),
+  [R package development](chapters/r-packages.qmd),
+  [r-lib packages](chapters/r-lib-packages.qmd),
   and [code publication](chapters/code-publication.qmd).
 
 - **Collaboration**:

@@ -74,4 +74,4 @@ If you can, it is a candidate for its own function.
 Move a set of functions into a package
 only once several projects use them,
 since a package adds documentation, tests and releases to maintain
-(see [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow)).
+(see [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow)). <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it -->

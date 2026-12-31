@@ -5,7 +5,7 @@
 #### Learning base R first
 
 Norm Matloff argues for starting with base R
-(see the [A Skeptical View](tidyverse.qmd#sec-tidyverse-skeptic) section).
+(see the [A Skeptical View](tidyverse.qmd#sec-tidyverse-skeptic) section). <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it -->
 The following resources take that approach:
 
 {{< resources base-r >}}
