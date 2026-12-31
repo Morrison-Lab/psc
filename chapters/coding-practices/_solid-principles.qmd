@@ -22,6 +22,8 @@ and each principle has a version for them:
 
 For example, this function finds the residual standard deviation of a model for ozone,
 in R's built-in `airquality` data.
+The Python version needs two packages:
+run `python -m pip install numpy statsmodels`.
 Every new model means editing the function:
 
 ::: {.panel-tabset}
@@ -64,7 +66,8 @@ def residual_sd(data, shape):
 
 The next version takes the fitting function as an argument.
 A new model is a new function,
-and `residual_sd()` stays as it is:
+and `residual_sd()` stays as it is.
+The Python version uses the packages and the data that the first version loaded:
 
 ::: {.panel-tabset}
 
