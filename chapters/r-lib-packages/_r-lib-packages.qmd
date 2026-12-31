@@ -129,7 +129,7 @@ and integrates with RStudio, VS Code, and CI pipelines.
 [`{styler}`](https://styler.r-lib.org/) formats R code according to the tidyverse style guide.
 It provides an RStudio add-in and functions for styling individual files,
 packages, or projects.
-See the [Automated Code Styling](coding-practices.qmd#sec-auto-styling) section for more details.
+See the [Automated Tools for Style and Project Workflow](coding-style.qmd#sec-style-auto-style) section for more details.
 
 # Core Language and Infrastructure
 

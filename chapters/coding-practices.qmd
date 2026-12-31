@@ -14,6 +14,10 @@ format:
 
 These parts of coding practice have pages of their own:
 
+- The [R Code Style](coding-style.qmd) page explains how to
+  [name objects](coding-style.qmd#sec-object-naming),
+  [write function calls](coding-style.qmd#sec-name-arguments),
+  and [style code automatically](coding-style.qmd#sec-style-auto-style).
 - The [Software Design](software-design.qmd) page explains how to divide code into functions and files,
   apply the SOLID principles, keep it simple, and protect it with several layers of checks.
 - The [Documenting Code](documenting-code.qmd) page explains how to write function documentation,
@@ -44,18 +48,6 @@ explains code review.
 ## Organizing scripts {#sec-organizing-scripts}
 
 {{< include coding-practices/_organizing-scripts.qmd >}}
-
-## Automated Code Styling {#sec-auto-styling}
-
-{{< include coding-practices/_automated-code-styling.qmd >}}
-
-## Object naming {#sec-coding-practices-object-naming}
-
-{{< include coding-practices/_object-naming.qmd >}}
-
-## Function calls {#sec-function-calls}
-
-{{< include coding-practices/_function-calls.qmd >}}
 
 ## Getting Help with Code {#sec-getting-help-with-code}
 
