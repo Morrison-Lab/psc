@@ -1,6 +1,6 @@
 **ALWAYS establish tests BEFORE modifying functions.** This ensures changes preserve existing behavior and new behavior is correctly validated.
 
-### Add New Tests for New Features {#sec-dont-repurpose-tests}
+## Add New Tests for New Features {#sec-dont-repurpose-tests}
 
 When a PR adds a feature, give it a new test rather than
 editing an existing test's inputs or expectations to also cover it.
@@ -36,7 +36,7 @@ so a reviewer can evaluate
 and "which old tests are now redundant"
 as two independent questions.
 
-### When to Use Snapshot Tests
+## Use Snapshot Tests for Complex Output {#when-to-use-snapshot-tests}
 
 Use snapshot tests (`expect_snapshot()`, `expect_snapshot_value()`) when:
 
@@ -68,7 +68,7 @@ test_that("prep_study_data output is stable", {
 })
 ```
 
-### When to Use Explicit Value Tests
+## Use Explicit Value Tests for Simple Output {#when-to-use-explicit-value-tests}
 
 Use explicit tests (`expect_equal()`, `expect_identical()`) when:
 
@@ -83,7 +83,7 @@ test_that("calculate_mean returns correct value", {
 })
 ```
 
-### Choosing Between Snapshot and Explicit Tests {#sec-snapshot-vs-explicit}
+## Choosing Between Snapshot and Explicit Tests {#sec-snapshot-vs-explicit}
 
 The two styles answer different questions.
 A snapshot test asks
@@ -137,7 +137,7 @@ in more depth.
 Indrajeet Patil's slides, [Introduction to Snapshot Testing in R](https://www.indrapatil.com/intro-to-snapshot-testing/),
 show examples for text output, plots, and Shiny apps.
 
-### Testing Plots {#sec-testing-plots}
+## Testing Plots {#sec-testing-plots}
 
 To test a function that draws a plot, use `expect_doppelganger()` from
 [`{vdiffr}`](https://vdiffr.r-lib.org/).
@@ -172,7 +172,7 @@ not that the numbers are right.
 Test the function that prepares the plot's data separately.
 See the [`expect_doppelganger()` reference](https://vdiffr.r-lib.org/reference/expect_doppelganger.html) for the other options.
 
-### Testing Best Practices {#sec-testing-best-practices}
+## Testing Best Practices {#sec-testing-best-practices}
 
 - **Seed randomness**: Use `withr::local_seed()` for reproducible tests (see @sec-local-seed)
 - **Use small test cases**: Keep tests fast
@@ -208,7 +208,7 @@ test_that("prep_study_data handles edge cases", {
 })
 ```
 
-### Setting a Seed Inside a Function {#sec-local-seed}
+## Setting a Seed Inside a Function {#sec-local-seed}
 
 `set.seed()` changes the random numbers for the rest of the session,
 so calling it inside a function or a test affects code that runs afterwards.

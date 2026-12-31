@@ -127,7 +127,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
 
 - **Write each step as a function.**
   Short commands that call named functions keep `_targets.R` readable,
-  and you can [test the functions](coding-practices.qmd#sec-r-testing) on their own.
+  and you can [test the functions](testing.qmd#sec-r-testing) on their own.
 - **Declare every input file with `format = "file"`.**
   Without it, `{targets}` tracks the text of the path and not the contents of the file,
   so new data would not trigger a new run.

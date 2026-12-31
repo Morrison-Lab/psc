@@ -1,0 +1,115 @@
+The advice in @sec-r-testing applies in any language,
+but its examples use R.
+Python and Julia have their own forms of three of those practices.
+The examples use the `rescale()` function from @sec-first-test.
+The Python examples also need two more packages:
+run `python -m pip install numpy syrupy`.
+In Julia, add Random and ReferenceTests to the test dependencies.
+
+## Test that bad input stops with an error {#sec-testing-errors-python-julia}
+
+Check the type of the error, not only its message.
+Both languages have built-in types for bad input:
+
+::: {.panel-tabset}
+
+#### Python
+
+```python
+def test_rescale_rejects_constant_input():
+    with pytest.raises(ValueError, match="two different values"):
+        rescale([3, 3, 3])
+```
+
+`match` also checks the message, and you can leave it out.
+
+#### Julia
+
+```julia
+@testset "rescale rejects constant input" begin
+    @test_throws ArgumentError rescale([3, 3, 3])
+end
+```
+
+:::
+
+## Test code that uses random numbers {#sec-testing-random-python-julia}
+
+Give the function a random number generator as an argument.
+A test can then pass in a generator with a known seed,
+and no other code is affected:
+
+::: {.panel-tabset}
+
+#### Python
+
+```python
+import numpy as np
+
+
+def draw_sample(n, rng):
+    return rng.normal(size=n)
+
+
+def test_draw_sample_repeats_with_the_same_seed():
+    first_rng = np.random.default_rng(1)
+    second_rng = np.random.default_rng(1)
+    first = draw_sample(5, first_rng)
+    second = draw_sample(5, second_rng)
+    np.testing.assert_array_equal(first, second)
+```
+
+#### Julia
+
+```julia
+using Random
+
+draw_sample(n, rng) = randn(rng, n)
+
+@testset "draw_sample repeats with the same seed" begin
+    first_rng = Xoshiro(1)
+    second_rng = Xoshiro(1)
+    first_draw = draw_sample(5, first_rng)
+    second_draw = draw_sample(5, second_rng)
+    @test first_draw == second_draw
+end
+```
+
+:::
+
+The same seed can give different numbers in a later version of NumPy or Julia,
+so do not write the drawn numbers themselves into a test.
+For Julia, [StableRNGs](https://github.com/JuliaRandom/StableRNGs.jl) has a generator
+whose numbers stay the same.
+
+## Compare output with a saved copy {#sec-testing-snapshots-python-julia}
+
+Both languages have a package for snapshot tests,
+and [the trade-offs](#sec-snapshot-vs-explicit) are much the same as in R:
+
+- In Python, [syrupy](https://github.com/syrupy-project/syrupy) adds a `snapshot` value
+  that a pytest test can compare with.
+  A new snapshot test fails until you run `python -m pytest --snapshot-update`,
+  which saves the output.
+  Run the same command to accept a change:
+
+  ```python
+  def test_rescale_output_is_stable(snapshot):
+      assert rescale([2, 4, 6]) == snapshot
+  ```
+
+- In Julia, [ReferenceTests](https://github.com/JuliaTesting/ReferenceTests.jl)
+  compares a value with a saved file.
+  The first run creates the file.
+  To accept a change,
+  set the environment variable `JULIA_REFERENCETESTS_UPDATE` to `true` and run the tests again:
+
+  ```julia
+  using ReferenceTests
+
+  result = rescale([2, 4, 6])
+  @test_reference "references/rescale.txt" result
+  ```
+
+Commit the saved files, so that later runs, and other people's runs,
+have a copy to compare with.

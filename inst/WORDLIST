@@ -84,6 +84,7 @@ Mishra
 MySQL
 NF
 NonCommercial
+NumPy
 Nyatigo
 OpenAI
 OpenDevin
@@ -106,6 +107,7 @@ Pyink
 REDCap
 REPL
 Rails
+ReferenceTests
 RevealJS
 Rtools
 Ruff
@@ -115,6 +117,7 @@ SERG
 SHA
 slidebreak
 SQL
+StableRNGs
 STARD
 STROBE
 submodule
@@ -199,6 +202,7 @@ pycodestyle
 pydocstyle
 pyflakes
 pylint
+pytest
 pyupgrade
 qwt
 ranger

@@ -32,14 +32,6 @@ format:
 
 {{< include coding-practices/_organizing-scripts.qmd >}}
 
-## Testing Requirements {#sec-r-testing}
-
-{{< include coding-practices/_testing-requirements.qmd >}}
-
-## Test-Driven Development {#sec-tdd}
-
-{{< include coding-practices/_test-driven-development.qmd >}}
-
 ## Benchmarking {#sec-benchmarking}
 
 {{< include coding-practices/_benchmarking.qmd >}}

@@ -1,0 +1,35 @@
+---
+title: "Testing"
+format:
+  html: default
+  revealjs:
+    output-file: testing-slides.html
+  pdf:
+    output-file: testing-handout.pdf
+  docx:
+    output-file: testing.docx
+---
+
+[]{#sec-testing}
+
+# Your First Test {#sec-first-test}
+
+{{< include testing/_first-test.qmd >}}
+
+# Testing Requirements {#sec-r-testing}
+
+The examples in this section are in R.
+@sec-testing-python-julia has Python and Julia versions
+of the error, random number, and snapshot examples.
+A *snapshot test* saves the output of one run
+and compares later runs with that saved copy.
+
+{{< include testing/_testing-requirements.qmd >}}
+
+# Errors, Random Numbers, and Snapshots in Python and Julia {#sec-testing-python-julia}
+
+{{< include testing/_python-and-julia.qmd >}}
+
+# Test-Driven Development {#sec-tdd}
+
+{{< include testing/_test-driven-development.qmd >}}
