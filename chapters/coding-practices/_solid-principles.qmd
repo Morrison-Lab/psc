@@ -43,11 +43,10 @@ residual_sd <- function(data, shape) {
 
 ```python
 import numpy as np
-import pandas as pd
+import statsmodels.api as sm
 
-# A copy of R's airquality data
-data_site = "https://vincentarelbundock.github.io/Rdatasets/csv/"
-airquality = pd.read_csv(data_site + "datasets/airquality.csv")
+# Downloads a copy of R's airquality data
+airquality = sm.datasets.get_rdataset("airquality").data
 
 
 def residual_sd(data, shape):
