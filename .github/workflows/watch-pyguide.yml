@@ -1,0 +1,37 @@
+# Opens an issue when Google changes its Python style guide, which the lab's
+# Python style page amends and pins at one commit of the lab's fork (psc#90).
+# The weekly run compares the pinned copy with Google's current one, and
+# refreshes the open issue when there is one.
+#
+# repo-only: psc holds the lab's only pinned copy of Google's guide.
+name: Watch Google's Python guide
+
+on:
+  schedule:
+    - cron: '30 9 * * 1'  # Weekly on Monday at 09:30 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch-pyguide
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write  # open or refresh the issue
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare the pinned guide with Google's
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bash .github/scripts/watch-pyguide.sh

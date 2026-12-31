@@ -24,6 +24,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - PR CI watchdog
       - Quarto Publish
       - Sync site scaffolding
+      - Watch Google's Python guide
     types: [completed]
     branches: [main]
 
