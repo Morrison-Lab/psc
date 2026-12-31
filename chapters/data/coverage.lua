@@ -1,12 +1,14 @@
 -- repo-only: the languages and topics below are this site's.
 -- {{< coverage >}} prints chapters/data/coverage.csv, which says what each
 -- topic offers in each language, as a table with one row per topic.
+-- Each cell links to one page, and its status describes that page.
 -- The file has one row per topic and language; a pair with no row prints
 -- "Not yet". The status is one of these:
 --   examples: the page has a code block in that language
 --   guidance: the page covers the language, with no code block in it
--- The render stops when a status and the page's code blocks disagree, so the
--- table cannot go out of date when someone adds the first example.
+-- The render stops when a status and its page's code blocks disagree, and when
+-- a page in the file has a code block in a language that its topic has no row
+-- for. So a cell cannot still say "Not yet" after someone adds an example.
 
 local data_path = "chapters/data/coverage.csv"
 local languages = { "R", "Python", "Julia" }
@@ -74,6 +76,20 @@ local function check_status(entry)
   )
 end
 
+-- `rows` holds the topic's row for each language that has one.
+local function check_missing_rows(entry, rows)
+  local text = read_page(entry.page)
+  for _, language in ipairs(languages) do
+    assert(
+      rows[language] or not has_example(text, language),
+      string.format(
+        "%s has a %s code block, but %s has no %s row for '%s'",
+        entry.page, language, data_path, language, entry.topic
+      )
+    )
+  end
+end
+
 local function cell(entry)
   if not entry then
     return { pandoc.Plain("Not yet") }
@@ -91,6 +107,11 @@ return {
         entries[entry.topic] = {}
       end
       entries[entry.topic][entry.language] = entry
+    end
+    for _, rows in pairs(entries) do
+      for _, entry in pairs(rows) do
+        check_missing_rows(entry, rows)
+      end
     end
 
     local headers = { { pandoc.Plain("Topic") } }
