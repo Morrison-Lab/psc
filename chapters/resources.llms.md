@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:30:15 (PST)
+Last modified: 2026-12-30 21:35:51 (PST)
 
 This page collects learning resources for scientific computing. Several chapters keep their own resource lists, so this page points to those lists rather than repeating them:
 
@@ -79,6 +79,6 @@ The [UC Davis DataLab](https://github.com/ucdavisdatalab) provides workshops and
 
 > **NOTE:**
 >
-> Adapted from the [Resources chapter](https://ucd-serg.github.io/lab-manual/resources.html) of the UCD-SERG lab manual, whose R resource lists began in the [Benjamin-Chung Lab Manual](https://jadebc.github.io/lab-manual/) by Jade Benjamin-Chung and Kunal Mishra.
+> Some links on this page are adapted from the [Resources chapter](https://jadebc.github.io/lab-manual/resources.html) of the Benjamin-Chung Lab Manual by Jade Benjamin-Chung and Kunal Mishra: the cheat sheets except the one for tidyr, the Advanced R style guide, and the introduction to GitHub.
 
 Back to top
