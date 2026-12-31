@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:51:35 (PST)
+Last modified: 2026-12-31 11:23:59 (PST)
 
 # Welcome
 
@@ -36,7 +36,7 @@ These pages grew out of a lab manual that used R, so most examples still use R. 
 | Coding practices | [Examples](chapters/coding-practices.llms.md) | Not yet | Not yet |
 | Testing | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) |
 | Big data | [Examples](chapters/big-data.llms.md) | Not yet | Not yet |
-| Analysis pipelines | [Examples](chapters/pipelines.llms.md) | Not yet | Not yet |
+| Analysis pipelines | [Examples](chapters/pipelines.llms.md) | [Examples](chapters/pipelines.llms.md) | [Examples](chapters/pipelines.llms.md) |
 | Code repositories | [Examples](chapters/code-repositories.llms.md) | Not yet | Not yet |
 | Reproducible environments | [Guidance](chapters/reproducible-environments.llms.md) | Not yet | Not yet |
 | Code publication | [Examples](chapters/code-publication.llms.md) | Not yet | Not yet |
