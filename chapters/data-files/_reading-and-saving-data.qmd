@@ -1,6 +1,6 @@
 []{#sec-readingsaving-data}
 
-### RDS Files (Preferred)
+# RDS Files (Preferred)
 
 Use RDS format for R objects:
 
@@ -27,7 +27,7 @@ If you have many related R objects that you would otherwise save together with `
 put them in a named list and save that list as one RDS file.
 :::
 
-### Data Files Inside a Package {#sec-rda-in-packages}
+# Data Files Inside a Package {#sec-rda-in-packages}
 
 An R package keeps the datasets that it offers to users in its `data/` folder.
 Those files are `.rda` files,
@@ -51,7 +51,7 @@ Keep it outside the repository,
 and read it with `readr::read_rds()`,
 so that the script shows the step.
 
-### CSV Files
+# CSV Files
 
 For tabular data that may be shared with non-R users:
 

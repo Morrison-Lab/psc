@@ -120,4 +120,4 @@ Turn it on with `lms::default_linters(nested_calls = TRUE)`.
 It cannot tell a database or `{dtplyr}` table from a data frame,
 so mark those joins `# nolint: join_relationship_linter.`
 
-See also [Tidyverse](coding-practices.qmd#sec-tidyverse).
+See also the [Tidyverse](tidyverse.qmd#sec-tidyverse) page.

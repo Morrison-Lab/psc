@@ -21,6 +21,17 @@ These parts of coding practice have pages of their own:
 - The [R Package Development](r-packages.qmd) page describes the tools, the workflow, version numbers,
   and a quality checklist.
   The [r-lib Packages](r-lib-packages.qmd) page lists packages that help with package development.
+- The [Repeated Computations](iteration.qmd) page explains `lapply()`, `{purrr}`,
+  parallel processing, and [simulation studies](iteration.qmd#sec-simulation-studies).
+- The [Benchmarking](benchmarking.qmd) page explains how to measure speed and memory use.
+- The [Reading and Saving Data](data-files.qmd) page explains file formats, file paths,
+  Box, and Dropbox.
+- The [Tidyverse](tidyverse.qmd) page describes the core packages
+  and how to translate base R code.
+
+The [Git and GitHub](github.qmd) page explains Git branches, tags, and submodules.
+The [Collaborative Software Development](collaborative-software-development.qmd) page
+explains code review.
 
 ## Protocols for Code and Data {#sec-lab-protocols-for-code-and-data}
 
@@ -34,22 +45,6 @@ These parts of coding practice have pages of their own:
 
 {{< include coding-practices/_organizing-scripts.qmd >}}
 
-## Benchmarking {#sec-benchmarking}
-
-{{< include coding-practices/_benchmarking.qmd >}}
-
-## Iterative Operations {#sec-iteration}
-
-{{< include coding-practices/_iterative-operations.qmd >}}
-
-## Reading and Saving Data {#sec-data-io}
-
-{{< include coding-practices/_reading-and-saving-data.qmd >}}
-
-## Version Control and Collaboration {#sec-r-version-control}
-
-{{< include coding-practices/_version-control-and-collaboration.qmd >}}
-
 ## Automated Code Styling {#sec-auto-styling}
 
 {{< include coding-practices/_automated-code-styling.qmd >}}
@@ -61,30 +56,6 @@ These parts of coding practice have pages of their own:
 ## Function calls {#sec-function-calls}
 
 {{< include coding-practices/_function-calls.qmd >}}
-
-## The here package {#sec-here-package-practices}
-
-{{< include coding-practices/_here-package.qmd >}}
-
-## Integrating Box and Dropbox {#sec-integrating-box-and-dropbox}
-
-{{< include coding-practices/_integrating-box-dropbox.qmd >}}
-
-## Tidyverse {#sec-tidyverse}
-
-{{< include coding-practices/_tidyverse.qmd >}}
-
-## Coding with R and Python {#sec-coding-with-r-and-python}
-
-{{< include coding-practices/_coding-r-python.qmd >}}
-
-## Repeating analyses with different variations {#sec-repeating-analyses-with-different-variations}
-
-{{< include coding-practices/_repeating-analyses.qmd >}}
-
-## Reviewing Code {#sec-reviewing-code}
-
-{{< include coding-practices/_reviewing-code.qmd >}}
 
 ## Getting Help with Code {#sec-getting-help-with-code}
 

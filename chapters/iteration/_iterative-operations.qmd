@@ -21,7 +21,7 @@ which passes each result to the next step.
 
 When applying analyses with different variations (outcomes, exposures, subgroups), use functional programming approaches:
 
-### `lapply()` and `sapply()`
+## `lapply()` and `sapply()`
 
 ```r
 # Apply function to each element
@@ -33,7 +33,7 @@ results <- lapply(outcomes, function(y) {
 summary_stats <- sapply(data_list, mean)
 ```
 
-### `purrr::map()` Family
+## `purrr::map()` Family
 
 The `purrr` package provides type-stable alternatives:
 
@@ -48,7 +48,7 @@ means <- map_dbl(data_list, mean)        # Returns numeric vector
 models <- map(splits, ~ lm(y ~ x, data = .x))  # Returns list of models
 ```
 
-### `base::Vectorize()` vs `purrr::map_*()`
+## `base::Vectorize()` vs `purrr::map_*()`
 
 `base::Vectorize()` and [`{purrr}`](https://purrr.tidyverse.org/) solve
 different problems.
@@ -71,7 +71,7 @@ If the function uses random numbers,
 also pass [`.options = furrr::furrr_options(seed = TRUE)`](https://furrr.futureverse.org/reference/furrr_options.html),
 which gives each replication its own reproducible stream of random numbers.
 
-### `purrr::pmap()` for Multiple Arguments
+## `purrr::pmap()` for Multiple Arguments
 
 When iterating over multiple parameter lists:
 
@@ -92,7 +92,7 @@ results <- pmap(params, function(outcome, exposure, covariate_set) {
 })
 ```
 
-### Parallel Processing
+## Parallel Processing
 
 For computationally intensive work, use `future` and `furrr`:
 
@@ -107,6 +107,6 @@ plan(multisession, workers = availableCores() - 1)
 results <- future_map(large_list, time_consuming_function, .progress = TRUE)
 ```
 
-### Simulation Studies {#sec-simulation-studies}
+## Simulation Studies {#sec-simulation-studies}
 
-{{< include coding-practices/_simulation-studies.qmd >}}
+{{< include iteration/_simulation-studies.qmd >}}
