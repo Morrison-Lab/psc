@@ -119,7 +119,7 @@ and the arguments contain no parentheses and are not blank.
 
 You will also see `camelCase` and names with a `.` in R code.
 Both work,
-but keep to `snake_case` in your own code, so that its names are consistent.
+but keep to `snake_case` in your own code, so that the names are consistent.
 
 ---
 
