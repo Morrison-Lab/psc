@@ -13,7 +13,3 @@ format:
 # Iterative Operations {#sec-iteration}
 
 {{< include iteration/_iterative-operations.qmd >}}
-
-# Repeating analyses with different variations {#sec-repeating-analyses-with-different-variations}
-
-{{< include iteration/_repeating-analyses.qmd >}}
