@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:01:57 (PST)
+Last modified: 2026-12-31 02:22:27 (PST)
 
 # 1 Benefits of a pipeline tool
 
@@ -181,7 +181,7 @@ A Snakemake project has a file named `Snakefile` in its top folder. The scripts 
 
 You do not state the order. Snakemake finds it from the file names: `fit_model` reads `results/visits-clean.csv`, so `clean_visits`, which writes that file, runs first.
 
-Inside a script, the `snakemake` object holds the [rule](#def-snakemake-rule)’s file names. The script for `clean_visits` drops the rows with missing values:
+Inside a script, the `snakemake` object holds the [rule](#def-snakemake-rule)’s file names. Snakemake defines that object for you, so the script loads no package for it, in Python or in Julia. The script for `clean_visits` drops the rows with missing values:
 
 ``` python
 # scripts/clean_visits.py
@@ -215,6 +215,8 @@ visits = CSV.read(snakemake.input[1], DataFrame)
 model = lm(@formula(weight ~ age), visits)
 CSV.write(snakemake.output[1], DataFrame(coeftable(model)))
 ```
+
+In both files, the first column names the coefficient of each row. The Python file adds only the estimate. The Julia file also has the standard error, the test, and the confidence limits.
 
 Then use these commands in a terminal:
 
