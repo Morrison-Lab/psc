@@ -89,6 +89,10 @@ If you're starting to work on an ongoing project that already has `renv` set up,
 
 {{< include reproducible-environments/_rig-r-installation-manager.qmd >}}
 
+## Python Environments with conda {#sec-python-environments-with-conda}
+
+{{< include reproducible-environments/_conda-environments.qmd >}}
+
 ## Clearing Docker Cache {#sec-clearing-docker-cache}
 
 {{< include reproducible-environments/_docker-cache.qmd >}}
