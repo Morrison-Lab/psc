@@ -46,9 +46,8 @@ import numpy as np
 import pandas as pd
 
 # A copy of R's airquality data
-airquality = pd.read_csv(
-    "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv"
-)
+data_site = "https://vincentarelbundock.github.io/Rdatasets/csv/"
+airquality = pd.read_csv(data_site + "datasets/airquality.csv")
 
 
 def residual_sd(data, shape):
