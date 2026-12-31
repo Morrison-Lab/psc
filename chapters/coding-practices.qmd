@@ -15,7 +15,7 @@ format:
 These parts of coding practice have pages of their own:
 
 - The [Software Design](software-design.qmd) page explains how to divide code into functions and files,
-  keep it simple, and protect it with several layers of checks.
+  apply the SOLID principles, keep it simple, and protect it with several layers of checks.
 - The [Documenting Code](documenting-code.qmd) page explains how to write function documentation,
   script headers, comments, variable labels, and records of design decisions.
 - The [R Package Development](r-packages.qmd) page describes the tools, the workflow, version numbers,
