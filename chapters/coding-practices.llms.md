@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:23:58 (PST)
+Last modified: 2026-12-31 11:53:14 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -1815,6 +1815,99 @@ model <- fit_coverage_model(clean_data)
 
 A useful test is whether you can state the code’s job in one sentence and name its inputs and outputs. If you can, it is a candidate for its own function. Move a set of functions into a package only once several projects use them, since a package adds documentation, tests and releases to maintain (see [Complete Package Development Workflow](#sec-r-workflow)).
 
+### 16.3 The SOLID principles
+
+Robert C. Martin described five principles for dividing a program into classes, and Michael Feathers named them with the acronym SOLID ([Wikipedia contributors 2026](#ref-wikipedia_solid)). Data analyses use more functions and files than classes, and each principle has a version for them:
+
+- *Single responsibility:* a class has only one reason to change. Give each function one reason to change too. A function that both fits a model and formats a table has two.
+- *Open–closed:* you can extend code without modifying it. Pass the step that varies as an argument, as in the example that follows.
+- *Liskov substitution:* code that works with a class also works with its subclasses. When several functions fill the same role, give them the same arguments and the same kind of return value. Then any of them can replace another.
+- *Interface segregation:* no code depends on methods that it does not use. If a function uses one setting, pass that setting rather than the project’s whole list of settings.
+- *Dependency inversion:* code depends on abstractions rather than on specific details. Make an analysis function take a data frame rather than the path to a CSV file. The function then works wherever the data come from.
+
+For example, this function finds the residual standard deviation of a model for ozone, in R’s built-in `airquality` data. The Python version needs two packages: run `python -m pip install numpy statsmodels`. Every new model means editing the function:
+
+## R
+
+``` r
+residual_sd <- function(data, shape) {
+  if (shape == "line") {
+    model <- stats::lm(Ozone ~ Temp, data = data)
+  } else if (shape == "curve") {
+    model <- stats::lm(Ozone ~ Temp + I(Temp^2), data = data)
+  }
+  stats::sigma(model)
+}
+```
+
+## Python
+
+``` python
+import numpy as np
+import statsmodels.api as sm
+
+# Downloads a copy of R's airquality data
+airquality = sm.datasets.get_rdataset("airquality", "datasets").data
+
+
+def residual_sd(data, shape):
+    complete = data.dropna(subset=["Ozone", "Temp"])
+    if shape == "line":
+        coefficients = np.polyfit(complete["Temp"], complete["Ozone"], deg=1)
+    elif shape == "curve":
+        coefficients = np.polyfit(complete["Temp"], complete["Ozone"], deg=2)
+    residuals = complete["Ozone"] - np.polyval(coefficients, complete["Temp"])
+    degrees_of_freedom = len(complete) - len(coefficients)
+    return np.sqrt(np.sum(residuals**2) / degrees_of_freedom)
+```
+
+The next version takes the fitting function as an argument. A new model is a new function, and `residual_sd()` stays as it is. The Python version uses the packages and the data that the first version loaded:
+
+## R
+
+``` r
+residual_sd <- function(data, fit_model) {
+  model <- fit_model(data)
+  stats::sigma(model)
+}
+
+fit_line <- function(data) {
+  stats::lm(Ozone ~ Temp, data = data)
+}
+
+fit_curve <- function(data) {
+  stats::lm(Ozone ~ Temp + I(Temp^2), data = data)
+}
+
+residual_sd(airquality, fit_line) # 23.7 ppb
+residual_sd(airquality, fit_curve) # 22.5 ppb
+```
+
+## Python
+
+``` python
+def residual_sd(data, fit_model):
+    complete = data.dropna(subset=["Ozone", "Temp"])
+    coefficients = fit_model(complete)
+    residuals = complete["Ozone"] - np.polyval(coefficients, complete["Temp"])
+    degrees_of_freedom = len(complete) - len(coefficients)
+    return np.sqrt(np.sum(residuals**2) / degrees_of_freedom)
+
+
+def fit_line(data):
+    return np.polyfit(data["Temp"], data["Ozone"], deg=1)
+
+
+def fit_curve(data):
+    return np.polyfit(data["Temp"], data["Ozone"], deg=2)
+
+
+residual_sd(airquality, fit_line)  # 23.7 ppb
+residual_sd(airquality, fit_curve)  # 22.5 ppb
+```
+
+Each extra function is one more name for a reader to follow. If a script fits one model and nobody plans to add another, fit that model directly.
+
 ## 17 Function decomposition
 
 Function decomposition improves code readability and maintainability by breaking complex logic into focused, reusable units. When a function becomes too long or handles too many concerns, split it into smaller helper functions with clear responsibilities.
@@ -2758,6 +2851,8 @@ Wickham, Hadley, and Jennifer Bryan. 2023. *R Packages*. 2nd ed. O’Reilly Medi
 Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. *R for Data Science*. 2nd ed. O’Reilly Media. <https://r4ds.hadley.nz/>.
 
 Wickham, Hadley, Peter Danenberg, Gábor Csárdi, and Manuel Eugster. 2024. *Roxygen2: In-Line Documentation for r*. <https://roxygen2.r-lib.org/>.
+
+Wikipedia contributors. 2026. *SOLID — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/SOLID>.
 
 Wilson, Greg, D. A. Aruliah, C. Titus Brown, et al. 2014. “Best Practices for Scientific Computing.” *PLoS Biology* 12 (1): e1001745. <https://doi.org/10.1371/journal.pbio.1001745>.
 

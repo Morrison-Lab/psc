@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:23:59 (PST)
+Last modified: 2026-12-31 11:53:14 (PST)
 
 # Welcome
 
@@ -33,7 +33,7 @@ These pages grew out of a lab manual that used R, so most examples still use R. 
 | Topic | R | Python | Julia |
 |:---|:---|:---|:---|
 | Coding style | [Examples](chapters/coding-style.llms.md) | [Guidance](chapters/python-style.llms.md), [Examples](chapters/coding-style.llms.md) | Not yet |
-| Coding practices | [Examples](chapters/coding-practices.llms.md) | Not yet | Not yet |
+| Coding practices | [Examples](chapters/coding-practices.llms.md) | [Examples](chapters/coding-practices.llms.md) | Not yet |
 | Testing | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) |
 | Big data | [Examples](chapters/big-data.llms.md) | Not yet | Not yet |
 | Analysis pipelines | [Examples](chapters/pipelines.llms.md) | [Examples](chapters/pipelines.llms.md) | [Examples](chapters/pipelines.llms.md) |
