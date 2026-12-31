@@ -1,11 +1,12 @@
 When the predictors take few distinct values,
 you do not need every row to fit a logistic regression.
 The counts for each combination of values give the same coefficients and standard errors.
-This works in any language,
+This method works in any language,
 and the query in @sec-large-files already made the counts.
 
 In Python, first run `python -m pip install pandas pyarrow statsmodels`.
-In Julia, first run `Pkg.add("GLM")`.
+In Julia, first run `using Pkg`,
+then `Pkg.add("GLM")`.
 
 ::: {.panel-tabset}
 
@@ -37,6 +38,9 @@ model = glm(
 )
 coeftable(model)
 ```
+
+GLM.jl takes the share of visits that were infected,
+with the number of visits as the weight.
 
 :::
 

@@ -11,7 +11,8 @@ and it can work through a file that is larger than memory:
 Both examples read `visits.csv`, which has one row per visit,
 and count the infected visits at each age and site.
 In Python, first run `python -m pip install polars`.
-In Julia, first run `Pkg.add(["DataFrames", "DuckDB"])`.
+In Julia, first run `using Pkg`,
+then `Pkg.add(["DataFrames", "DuckDB"])`.
 
 ::: {.panel-tabset}
 
