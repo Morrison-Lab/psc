@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 18:57:44 (PST)
+Last modified: 2026-12-30 19:54:23 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -2672,7 +2672,7 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 
 - [The sassy system](https://r-sassy.org/) - packages that bring familiar SAS concepts to R; its [`{procs}`](https://cran.r-project.org/package=procs) package provides versions of `proc freq`, `proc means`, `proc ttest`, `proc reg`, and other common procedures
 - [R for SAS and SPSS Users](https://link.springer.com/book/10.1007/978-1-4614-0685-3) (Muenchen) - common SAS and SPSS tasks, done in R
-- [SAS and R](https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495) (Kleinman and Horton) - side-by-side SAS and R code for data management and analysis
+- [SAS and R](https://doi.org/10.1201/b17117) (Kleinman and Horton) - side-by-side SAS and R code for data management and analysis
 - [How to learn R as a SAS user](https://posit.co/blog/how-to-learn-r-as-a-sas-user/) - which R packages match familiar SAS tasks, and where to start
 - [Foundation of the R Workflow / SAS to R](https://github.com/philbowsher/Foundation-of-the-R-Workflow-SAS-to-R) - slides from a 2020 workshop for SAS users
 - [SAS Programming for R Users](https://github.com/sascommunities/sas-prog-for-r-users) - a free course for the opposite direction, for R users who need to work in SAS
