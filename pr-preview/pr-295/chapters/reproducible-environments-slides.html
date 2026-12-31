@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:46:32 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:01:40 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -459,7 +459,7 @@
 <span id="cb8-3"><a aria-label="3"></a></span>
 <span id="cb8-4"><a aria-label="4"></a><span class="co"># Return to the state after revision 8</span></span>
 <span id="cb8-5"><a aria-label="5"></a><span class="ex">conda</span> install <span class="at">--name</span> base <span class="at">--revision</span> 8</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If <code>conda</code> no longer starts, install it again. First save the <code>environment.yml</code> file of each project, because project <a href="#/def-conda-environment">environments</a> are kept inside the conda directory by default.</p>
+<p>If <code>conda</code> no longer starts, install it again in a new directory. Then create each project’s <a href="#/def-conda-environment">environment</a> again from its <code>environment.yml</code> file. A broken conda cannot export that file, so export and commit it each time you add a package to a project. Keep the old conda directory until the projects run again, because it holds their old environments by default.</p>
 <p>For more detail, see conda’s guide to <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">managing environments</a>. The section “Recovering from plugin errors” of its <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/troubleshooting.html">troubleshooting guide</a> covers errors such as the one shown earlier.</p>
 </section>
 <section id="sec-clearing-docker-cache" class="slide level2 scrollable" data-number="5">

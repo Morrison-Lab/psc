@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:46:32 (PST)
+Last modified: 2026-12-31 10:01:40 (PST)
 
 ## 1 Package Version Control with renv
 
@@ -208,7 +208,7 @@ conda list --name base --revisions
 conda install --name base --revision 8
 ```
 
-If `conda` no longer starts, install it again. First save the `environment.yml` file of each project, because project [environments](#def-conda-environment) are kept inside the conda directory by default.
+If `conda` no longer starts, install it again in a new directory. Then create each project’s [environment](#def-conda-environment) again from its `environment.yml` file. A broken conda cannot export that file, so export and commit it each time you add a package to a project. Keep the old conda directory until the projects run again, because it holds their old environments by default.
 
 For more detail, see conda’s guide to [managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). The section “Recovering from plugin errors” of its [troubleshooting guide](https://docs.conda.io/projects/conda/en/latest/user-guide/troubleshooting.html) covers errors such as the one shown earlier.
 
