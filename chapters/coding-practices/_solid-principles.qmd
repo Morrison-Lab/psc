@@ -42,13 +42,23 @@ residual_sd <- function(data, shape) {
 #### Python
 
 ```python
-def residual_sd(x, y, shape):
+import numpy as np
+import pandas as pd
+
+# A copy of R's airquality data
+airquality = pd.read_csv(
+    "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv"
+)
+
+
+def residual_sd(data, shape):
+    complete = data.dropna(subset=["Ozone", "Temp"])
     if shape == "line":
-        coefficients = np.polyfit(x, y, deg=1)
+        coefficients = np.polyfit(complete["Temp"], complete["Ozone"], deg=1)
     elif shape == "curve":
-        coefficients = np.polyfit(x, y, deg=2)
-    residuals = y - np.polyval(coefficients, x)
-    degrees_of_freedom = len(y) - len(coefficients)
+        coefficients = np.polyfit(complete["Temp"], complete["Ozone"], deg=2)
+    residuals = complete["Ozone"] - np.polyval(coefficients, complete["Temp"])
+    degrees_of_freedom = len(complete) - len(coefficients)
     return np.sqrt(np.sum(residuals**2) / degrees_of_freedom)
 ```
 
@@ -83,24 +93,24 @@ residual_sd(airquality, fit_curve) # 22.5 ppb
 #### Python
 
 ```python
-def residual_sd(x, y, fit_model):
-    coefficients = fit_model(x, y)
-    residuals = y - np.polyval(coefficients, x)
-    degrees_of_freedom = len(y) - len(coefficients)
+def residual_sd(data, fit_model):
+    complete = data.dropna(subset=["Ozone", "Temp"])
+    coefficients = fit_model(complete)
+    residuals = complete["Ozone"] - np.polyval(coefficients, complete["Temp"])
+    degrees_of_freedom = len(complete) - len(coefficients)
     return np.sqrt(np.sum(residuals**2) / degrees_of_freedom)
 
 
-def fit_line(x, y):
-    return np.polyfit(x, y, deg=1)
+def fit_line(data):
+    return np.polyfit(data["Temp"], data["Ozone"], deg=1)
 
 
-def fit_curve(x, y):
-    return np.polyfit(x, y, deg=2)
+def fit_curve(data):
+    return np.polyfit(data["Temp"], data["Ozone"], deg=2)
 
 
-# temperature and ozone hold the 116 days with an ozone reading
-residual_sd(temperature, ozone, fit_line)  # 23.7 ppb
-residual_sd(temperature, ozone, fit_curve)  # 22.5 ppb
+residual_sd(airquality, fit_line)  # 23.7 ppb
+residual_sd(airquality, fit_curve)  # 22.5 ppb
 ```
 
 :::
