@@ -39,17 +39,21 @@ model = glm(
 coeftable(model)
 ```
 
-GLM.jl takes the share of visits that were infected,
+statsmodels takes the two counts,
+but GLM.jl takes the share of visits that were infected,
 with the number of visits as the weight.
+The two queries make different columns for that reason.
 
 :::
 
-In our test with 2 million simulated rows,
-the query left 180 rows of counts.
-Python and Julia gave the same coefficients and standard errors,
-and they agreed with a fit to all 2 million rows to 9 decimal places.
+For the made-up file in @sec-large-files,
+the query turns 2 million rows into 180 rows of counts.
+Python and Julia give the same coefficients and standard errors.
+To compare them with a fit to every row,
+read the whole file and use the formula `infected ~ age + site`.
+The two fits agree to 9 decimal places.
 
-A predictor with many distinct values, such as an exact weight,
-leaves almost as many counts as rows.
+A predictor with many distinct values leaves almost as many counts as rows.
+An exact weight is one example.
 Then use a [downsampled copy](#sec-using-downsampled-data),
 or fit the model in chunks with `{biglm}`.
