@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:48:19 (PST)
+Last modified: 2026-12-31 11:59:14 (PST)
 
 # Welcome
 
@@ -34,7 +34,7 @@ These pages grew out of a lab manual that used R, so most examples still use R. 
 |:---|:---|:---|:---|
 | Coding style | [Examples](chapters/coding-style.llms.md) | [Guidance](chapters/python-style.llms.md), [Examples](chapters/coding-style.llms.md) | Not yet |
 | Coding practices | [Examples](chapters/coding-practices.llms.md) | Not yet | Not yet |
-| Software design | [Examples](chapters/software-design.llms.md) | Not yet | Not yet |
+| Software design | [Examples](chapters/software-design.llms.md) | [Examples](chapters/software-design.llms.md) | Not yet |
 | Documenting code | [Examples](chapters/documenting-code.llms.md) | Not yet | Not yet |
 | Package development | [Examples](chapters/r-packages.llms.md) | Not yet | Not yet |
 | Testing | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) |

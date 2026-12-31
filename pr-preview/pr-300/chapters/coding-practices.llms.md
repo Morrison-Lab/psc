@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:48:19 (PST)
+Last modified: 2026-12-31 11:59:14 (PST)
 
-Three parts of coding practice have pages of their own:
+These parts of coding practice have pages of their own:
 
-- The [Software Design](../chapters/software-design.llms.md) page explains how to divide code into functions and files, keep it simple, and protect it with several layers of checks.
+- The [Software Design](../chapters/software-design.llms.md) page explains how to divide code into functions and files, apply the SOLID principles, keep it simple, and protect it with several layers of checks.
 - The [Documenting Code](../chapters/documenting-code.llms.md) page explains how to write function documentation, script headers, comments, variable labels, and records of design decisions.
 - The [R Package Development](../chapters/r-packages.llms.md) page describes the tools, the workflow, version numbers, and a quality checklist. The [r-lib Packages](../chapters/r-lib-packages.llms.md) page lists packages that help with package development.
 
