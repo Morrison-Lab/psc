@@ -23,10 +23,9 @@ pointing to specific snapshots in this history graph:
 
 For deeper background on Git's object model and branching mechanisms,
 consult the official
-[Git Branching in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+[Git Branching in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) <!-- prose-allow: in a Nutshell -->
 and [Git Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging)
 guides in *Pro Git* by Scott Chacon and Ben Straub.
-<!-- prose-allow: in a Nutshell -->
 
 ### Practical branch and tag commands
 
