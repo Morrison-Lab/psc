@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:32:30 (PST)
+Last modified: 2026-12-31 09:46:32 (PST)
 
 ## 1 Package Version Control with renv
 
@@ -141,9 +141,24 @@ For full installation instructions and documentation, see the [rig GitHub reposi
 
 ## 4 Python Environments with conda
 
-[Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html) installs Python packages, and packages for other languages, into *environments*. An environment is a directory that holds a set of packages and the packages that they depend on. Changing the packages in one environment does not change those in another.
+[Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html) installs packages for Python and other languages. It installs each one into an [environment](#def-conda-environment):
 
-**Give each project its own environment, and don’t install project packages in `base`.** Conda creates the `base` environment when you install it, and conda itself runs from there. The programs that conda uses to choose and unpack packages are packages in `base` too. Installing a project’s packages in `base` can change the versions of those programs, and then `conda` itself can stop working. For example, this error means that conda cannot load the plugin that chooses package versions, because a library that the plugin needs is missing from `base`:
+> **NOTE:**
+>
+> **Definition 1 (Conda environment)** A **conda environment** is a directory that holds a set of packages and the packages that they depend on. Changing the packages in one environment does not change those in another.
+
+> **NOTE:**
+>
+> **Example 1 (An environment for one study)**  
+>
+> These commands create an [environment](#def-conda-environment) named `flu-study`, and then start using it:
+>
+> ``` bash
+> conda create --name flu-study python=3.13 pandas matplotlib
+> conda activate flu-study
+> ```
+
+**Give each project its own environment. Don’t install project packages in `base`.** Conda creates the `base` environment when you install it, and conda itself runs from there. The programs that conda uses to choose and unpack packages are packages in `base` too. Installing a project’s packages in `base` can change the versions of those programs, and then `conda` itself can stop working. For example, this error means that conda cannot load the plugin that chooses package versions, because a library that the plugin needs is missing from `base`:
 
 ``` text
 Error while loading conda entry point: conda-libmamba-solver
@@ -152,16 +167,12 @@ Error while loading conda entry point: conda-libmamba-solver
 
 A broken project environment is easier to replace: delete it and create it again. Conda keeps working in the meantime.
 
-### 4.1 Create an environment for a project
+### 4.1 Keep a project’s environment with its code
+
+These commands continue [Example 1](#exm-conda-environment):
 
 ``` bash
-# Create an environment with the packages the project needs
-conda create --name flu-study python=3.13 pandas matplotlib
-
-# Use it
-conda activate flu-study
-
-# Add a package to it later
+# Add a package to the project's environment
 conda install --name flu-study scikit-learn
 
 # Record the packages you asked for, and commit the file with the code
@@ -169,7 +180,7 @@ conda export --name flu-study --from-history \
   --format=environment-yaml --file=environment.yml
 ```
 
-Naming the environment in `conda install --name flu-study` keeps a package out of `base`, even if you forgot to activate the environment.
+Naming the [environment](#def-conda-environment) in `conda install --name flu-study` keeps a package out of `base`, even if you forgot to activate the environment.
 
 With `--from-history`, the file lists only the packages that you asked for, and leaves out dependencies that exist on one operating system alone. Leave that option out to record every installed package with its version. A collaborator creates the same environment from the file:
 
@@ -185,7 +196,7 @@ In `base`, update only conda itself. It has its own command:
 conda self update
 ```
 
-In an older version of conda that has no `conda self`, run `conda activate base` and then `conda update conda`.
+If your conda has no `conda self`, run `conda update --name base conda` instead. To make conda refuse other changes to `base`, follow the guide to [protecting `base`](https://conda.github.io/conda-self/guides/protecting-base/), which needs conda 26.11 or later.
 
 If a change to `base` broke something and `conda` still runs, go back to an earlier state of `base`:
 
@@ -197,9 +208,9 @@ conda list --name base --revisions
 conda install --name base --revision 8
 ```
 
-If `conda` no longer starts, install it again. First save the `environment.yml` file of each project, because project environments are kept inside the conda directory by default.
+If `conda` no longer starts, install it again. First save the `environment.yml` file of each project, because project [environments](#def-conda-environment) are kept inside the conda directory by default.
 
-For more detail, see conda’s guides to [managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) and [recovering from plugin errors](https://docs.conda.io/projects/conda/en/latest/user-guide/troubleshooting.html).
+For more detail, see conda’s guide to [managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html). The section “Recovering from plugin errors” of its [troubleshooting guide](https://docs.conda.io/projects/conda/en/latest/user-guide/troubleshooting.html) covers errors such as the one shown earlier.
 
 ## 5 Clearing Docker Cache
 
