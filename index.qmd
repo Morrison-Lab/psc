@@ -38,7 +38,7 @@ and most of the principles carry over to other languages.
   [r-lib packages](chapters/r-lib-packages.qmd),
   [repeated computations](chapters/iteration.qmd),
   [benchmarking](chapters/benchmarking.qmd),
-  [reading and saving data](chapters/data-files.qmd),
+  [data files](chapters/data-files.qmd),
   [the tidyverse](chapters/tidyverse.qmd),
   [testing](chapters/testing.qmd),
   [data masking](chapters/data-masking.qmd),

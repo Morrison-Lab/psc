@@ -22,15 +22,15 @@ These parts of coding practice have pages of their own:
   and a quality checklist.
   The [r-lib Packages](r-lib-packages.qmd) page lists packages that help with package development.
 - The [Repeated Computations](iteration.qmd) page explains `lapply()`, `{purrr}`,
-  parallel processing, and simulation studies.
+  parallel processing, and [simulation studies](iteration.qmd#sec-simulation-studies).
 - The [Benchmarking](benchmarking.qmd) page explains how to measure speed and memory use.
 - The [Reading and Saving Data](data-files.qmd) page explains file formats, file paths,
   Box, and Dropbox.
 - The [Tidyverse](tidyverse.qmd) page describes the core packages
   and how to translate base R code.
 
-The [Git and GitHub](github.qmd#sec-git-branches-and-tags) page explains Git branches, tags and submodules.
-The [Collaborative Software Development](collaborative-software-development.qmd#sec-code-review) page
+The [Git and GitHub](github.qmd) page explains Git branches, tags, and submodules.
+The [Collaborative Software Development](collaborative-software-development.qmd) page
 explains code review.
 
 ## Protocols for Code and Data {#sec-lab-protocols-for-code-and-data}

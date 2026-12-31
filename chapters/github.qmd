@@ -62,6 +62,9 @@ Branches allow you to keep track of multiple versions of your work simultaneousl
 
 A detailed tutorial on Git Branching can be found [here](https://sp19.datastructur.es/materials/guides/using-git#e-git-branching-advanced-git-optional). You can also find instructions on how to handle merge conflicts when joining branches together.
 
+<!-- This page had 16 level-2 sections before two more moved here (psc#299).
+     check-heading-siblings: allow -->
+
 []{#sec-r-version-control}
 
 ## Git Branches and Tags {#sec-git-branches-and-tags}
