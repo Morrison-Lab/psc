@@ -65,6 +65,8 @@ Convert existing Matplotlib figures in their own PRs, not in unrelated ones.
 
 # Keeping up with Google's guide {#sec-python-upstream}
 
-Google changes its guide from time to time, and the pinned commit does not move by itself.
+Google changes its guide from time to time,
+and the pinned commit does not move by itself.
 A weekly check compares the two and opens an issue with the differences.
-A person then decides whether to move the pin, and whether an amendment must change.
+A person then decides whether to move the pin,
+and whether an amendment must change.

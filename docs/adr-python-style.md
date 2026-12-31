@@ -32,9 +32,11 @@ Upstream can reword or renumber the sections that the lab's amendments cite.
 - CI fails on findings in the lines a pull request adds.
   The shared checks in `Morrison-Lab/gha` carry a copy of `python/ruff.toml`,
   so a repository needs a `ruff.toml` only when it differs.
-- Ruff has no rule for nested calls, so `check-nested-python-calls` in `Morrison-Lab/gha` enforces that amendment in the Python chunks of `.qmd` files.
+- Ruff has no rule for nested calls,
+  so `check-nested-python-calls` in `Morrison-Lab/gha` enforces that amendment in the Python chunks of `.qmd` files.
   Nothing enforces it in `.py` files yet.
-- `check-python-qmd-chunks` lints the Python chunks in `.qmd` files, and `check-python-files` lints `.py` files.
+- `check-python-qmd-chunks` lints the Python chunks in `.qmd` files,
+  and `check-python-files` lints `.py` files.
   Every repository that calls `Morrison-Lab/gha`'s content checks runs both.
 - Pinning the fork means someone must sync it from upstream on purpose.
   A weekly watcher opens an issue when upstream changes.
