@@ -304,6 +304,30 @@
   </script>
 </head>
 <body class="quarto-light">
+<!-- gha-preview-page-banner:start -->
+<style class="preview-changes-style">
+.preview-page-changes-banner { background: #f8f9fa !important; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
+mark[class^="preview-"] { padding: 1px 2px; border-radius: 2px; }
+mark.preview-text-changed { background-color: #fff3cd !important; }
+mark.preview-text-added { background-color: #d1e7dd !important; }
+mark.preview-element-added { background-color: #cff4fc !important; }
+.preview-page-changes-banner, .preview-page-changes-banner p, .preview-page-changes-banner strong,
+mark[class^="preview-"], mark[class^="preview-"] * { color: #212529 !important; }
+mark[class^="preview-"] a, mark[class^="preview-"] a *, a mark[class^="preview-"] { color: #0a4275 !important; }
+mark[class^="preview-"] code { background-color: transparent !important; }
+</style>
+<div class="preview-page-changes-banner">
+    <p style="margin: 0;">
+        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~99% of content changed).
+        <br>
+        <strong>🎨 Highlighting Legend:</strong> 
+        <mark class="preview-text-changed">Modified text (yellow)</mark> shows changed words/phrases, 
+        <mark class="preview-text-added">added text (green)</mark> shows new content, and 
+        <mark class="preview-element-added">new sections (blue)</mark> highlight entirely new paragraphs.
+    </p>
+</div>
+<!-- gha-preview-page-banner:end -->
+
   <div class="reveal">
     <div class="slides">
 
@@ -313,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:27:22 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 11:35:59 (PST)</p>
 </section>
 <section id="sec-the-data-table-package" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> The data.table package</h2>
@@ -328,35 +352,61 @@
 <li><a href="https://docs.pola.rs/">Polars</a> is a data frame package for Python. <code>scan_csv()</code> and <code>scan_parquet()</code> describe a query without running it, and <code>collect()</code> runs it.</li>
 <li><a href="https://duckdb.org/docs/stable/">DuckDB</a> runs SQL on CSV and Parquet files, with no database to set up. It has packages for Julia, Python, and R.</li>
 </ul>
-<p>Both examples read <code>visits.csv</code>, which has one row per visit, and count the infected visits at each age and site. In Python, first run <code>python -m pip install polars</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add(["DataFrames", "DuckDB"])</code>.</p>
+<p>Both examples read <code>visits.csv</code>, which has one row per visit. They count the infected visits at each age and site. In Python, first run <code>python -m pip install polars</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add(["DataFrames", "DuckDB"])</code>.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Make the example file</strong></p>
+</div>
+<div class="callout-content">
+<p><mark class="preview-element-added">A short Python script writes <code>visits.csv</code>, with 2 million made-up visits. Before you run it, install its packages with <code>python -m pip install numpy polars</code>:</mark></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb1-3"><a aria-label="3"></a></span>
+<span id="cb1-4"><a aria-label="4"></a>n_visits <span class="op">=</span> <span class="dv">2_000_000</span></span>
+<span id="cb1-5"><a aria-label="5"></a>rng <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-6"><a aria-label="6"></a>age <span class="op">=</span> rng.integers(<span class="dv">20</span>, <span class="dv">80</span>, n_visits)</span>
+<span id="cb1-7"><a aria-label="7"></a>site <span class="op">=</span> rng.choice([<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>], n_visits)</span>
+<span id="cb1-8"><a aria-label="8"></a>log_odds <span class="op">=</span> <span class="op">-</span><span class="dv">3</span> <span class="op">+</span> <span class="fl">0.03</span> <span class="op">*</span> age <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> (site <span class="op">==</span> <span class="st">"B"</span>) <span class="op">-</span> <span class="fl">0.2</span> <span class="op">*</span> (site <span class="op">==</span> <span class="st">"C"</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a>risk <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>log_odds))</span>
+<span id="cb1-10"><a aria-label="10"></a>infected <span class="op">=</span> (rng.random(n_visits) <span class="op">&lt;</span> risk).astype(<span class="bu">int</span>)</span>
+<span id="cb1-11"><a aria-label="11"></a></span>
+<span id="cb1-12"><a aria-label="12"></a>visits <span class="op">=</span> pl.DataFrame({<span class="st">"age"</span>: age, <span class="st">"site"</span>: site, <span class="st">"infected"</span>: infected})</span>
+<span id="cb1-13"><a aria-label="13"></a>visits.write_csv(<span class="st">"visits.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Python</a></li><li><a href="#tabset-1-2">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb1-2"><a aria-label="2"></a></span>
-<span id="cb1-3"><a aria-label="3"></a>counts <span class="op">=</span> (</span>
-<span id="cb1-4"><a aria-label="4"></a>    pl.scan_csv(<span class="st">"visits.csv"</span>)</span>
-<span id="cb1-5"><a aria-label="5"></a>    .group_by(<span class="st">"age"</span>, <span class="st">"site"</span>)</span>
-<span id="cb1-6"><a aria-label="6"></a>    .agg(</span>
-<span id="cb1-7"><a aria-label="7"></a>        pl.col(<span class="st">"infected"</span>).<span class="bu">sum</span>().alias(<span class="st">"infected"</span>),</span>
-<span id="cb1-8"><a aria-label="8"></a>        (<span class="dv">1</span> <span class="op">-</span> pl.col(<span class="st">"infected"</span>)).<span class="bu">sum</span>().alias(<span class="st">"not_infected"</span>),</span>
-<span id="cb1-9"><a aria-label="9"></a>    )</span>
-<span id="cb1-10"><a aria-label="10"></a>    .collect(engine<span class="op">=</span><span class="st">"streaming"</span>)</span>
-<span id="cb1-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>counts <span class="op">=</span> (</span>
+<span id="cb2-4"><a aria-label="4"></a>    pl.scan_csv(<span class="st">"visits.csv"</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>    .group_by(<span class="st">"age"</span>, <span class="st">"site"</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>    .agg(</span>
+<span id="cb2-7"><a aria-label="7"></a>        pl.col(<span class="st">"infected"</span>).<span class="bu">sum</span>().alias(<span class="st">"infected"</span>),</span>
+<span id="cb2-8"><a aria-label="8"></a>        (<span class="dv">1</span> <span class="op">-</span> pl.col(<span class="st">"infected"</span>)).<span class="bu">sum</span>().alias(<span class="st">"not_infected"</span>),</span>
+<span id="cb2-9"><a aria-label="9"></a>    )</span>
+<span id="cb2-10"><a aria-label="10"></a>    .collect(engine<span class="op">=</span><span class="st">"streaming"</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>engine="streaming"</code> makes Polars work through the file in batches.</p>
 </div>
 <div id="tabset-1-2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">DataFrames</span>, <span class="bu">DuckDB</span></span>
-<span id="cb2-2"><a aria-label="2"></a></span>
-<span id="cb2-3"><a aria-label="3"></a>connection <span class="op">=</span> DBInterface.<span class="fu">connect</span>(DuckDB.DB, <span class="st">":memory:"</span>)</span>
-<span id="cb2-4"><a aria-label="4"></a>query <span class="op">=</span> <span class="st">"""</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="st">    SELECT age, site, avg(infected) AS share_infected, count(*) AS n</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="st">    FROM 'visits.csv'</span></span>
-<span id="cb2-7"><a aria-label="7"></a><span class="st">    GROUP BY age, site</span></span>
-<span id="cb2-8"><a aria-label="8"></a><span class="st">"""</span></span>
-<span id="cb2-9"><a aria-label="9"></a>counts <span class="op">=</span> <span class="fu">DataFrame</span>(DBInterface.<span class="fu">execute</span>(connection, query))</span>
-<span id="cb2-10"><a aria-label="10"></a>DBInterface.<span class="fu">close!</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">DataFrames</span>, <span class="bu">DuckDB</span></span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a>connection <span class="op">=</span> DBInterface.<span class="fu">connect</span>(DuckDB.DB, <span class="st">":memory:"</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>query <span class="op">=</span> <span class="st">"""</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="st">    SELECT age, site, avg(infected) AS share_infected, count(*) AS n</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="st">    FROM 'visits.csv'</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="st">    GROUP BY age, site</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="st">"""</span></span>
+<span id="cb3-9"><a aria-label="9"></a>counts <span class="op">=</span> <span class="fu">DataFrame</span>(DBInterface.<span class="fu">execute</span>(connection, query))</span>
+<span id="cb3-10"><a aria-label="10"></a>DBInterface.<span class="fu">close!</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>":memory:"</code> means that DuckDB creates no database file.</p>
 </div>
 </div>
@@ -375,29 +425,29 @@
 <p>Before you switch, check whether you need every row or every column at once. Dropping the columns that the model does not use, or developing on <a href="#/sec-using-downsampled-data">downsampled data</a>, is often enough.</p>
 <h3 id="sec-biglm-database">Fit a model from a database</h3>
 <p><code>bigglm()</code> can read its chunks from a database table, so the data never has to fit in memory. It asks the database only for the columns in the formula. This example needs the <code>{biglm}</code>, <code>{DBI}</code>, and <code>{RSQLite}</code> packages, and a database file <code>visits.sqlite</code> that has a table named <code>visits</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">library</span>(biglm)</span>
-<span id="cb3-2"><a aria-label="2"></a></span>
-<span id="cb3-3"><a aria-label="3"></a>connection <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="at">drv =</span> RSQLite<span class="sc">::</span><span class="fu">SQLite</span>(),</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="at">dbname =</span> <span class="st">"visits.sqlite"</span></span>
-<span id="cb3-6"><a aria-label="6"></a>)</span>
-<span id="cb3-7"><a aria-label="7"></a></span>
-<span id="cb3-8"><a aria-label="8"></a>model <span class="ot">&lt;-</span> <span class="fu">bigglm</span>(</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="at">formula =</span> infected <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)),</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="at">data =</span> connection,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(),</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">tablename =</span> <span class="st">"visits"</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="at">chunksize =</span> <span class="dv">50000</span></span>
-<span id="cb3-14"><a aria-label="14"></a>)</span>
-<span id="cb3-15"><a aria-label="15"></a></span>
-<span id="cb3-16"><a aria-label="16"></a><span class="fu">summary</span>(model)</span>
-<span id="cb3-17"><a aria-label="17"></a></span>
-<span id="cb3-18"><a aria-label="18"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(biglm)</span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a>connection <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">drv =</span> RSQLite<span class="sc">::</span><span class="fu">SQLite</span>(),</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">dbname =</span> <span class="st">"visits.sqlite"</span></span>
+<span id="cb4-6"><a aria-label="6"></a>)</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>model <span class="ot">&lt;-</span> <span class="fu">bigglm</span>(</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="at">formula =</span> infected <span class="sc">~</span> age <span class="sc">+</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)),</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">data =</span> connection,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(),</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">tablename =</span> <span class="st">"visits"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">chunksize =</span> <span class="dv">50000</span></span>
+<span id="cb4-14"><a aria-label="14"></a>)</span>
+<span id="cb4-15"><a aria-label="15"></a></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="fu">summary</span>(model)</span>
+<span id="cb4-17"><a aria-label="17"></a></span>
+<span id="cb4-18"><a aria-label="18"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>List the levels of <code>site</code> inside the formula, as here. <code>bigglm()</code> treats every name in the formula as a column to read, so a variable such as <code>site_levels</code> stops it with a “no such column” error.</p>
 <p><code>bigglm()</code> also accepts a data frame, or a function that returns the next chunk each time it is called. Its <a href="https://cran.r-project.org/web/packages/biglm/biglm.pdf">reference manual</a> has an example of such a function, which reads a text file in pieces.</p>
 <p>For a linear model, you can add the chunks yourself with <code>biglm()</code> and <code>update()</code>. Here <code>first_chunk</code> and <code>second_chunk</code> are data frames with the same columns:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>model <span class="ot">&lt;-</span> <span class="fu">biglm</span>(<span class="at">formula =</span> weight <span class="sc">~</span> age, <span class="at">data =</span> first_chunk)</span>
-<span id="cb4-2"><a aria-label="2"></a>model <span class="ot">&lt;-</span> <span class="fu">update</span>(model, <span class="at">moredata =</span> second_chunk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>model <span class="ot">&lt;-</span> <span class="fu">biglm</span>(<span class="at">formula =</span> weight <span class="sc">~</span> age, <span class="at">data =</span> first_chunk)</span>
+<span id="cb5-2"><a aria-label="2"></a>model <span class="ot">&lt;-</span> <span class="fu">update</span>(model, <span class="at">moredata =</span> second_chunk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="sec-biglm-checks">Checks before you trust the result</h3>
 <ul>
 <li><strong>Give every factor its full set of levels.</strong> The levels must be the same in every chunk, and <code>{biglm}</code> checks only that each chunk gives the same number of coefficients. In our test, a text column held sites A and B in the first chunk and sites B and C in the second. The model came back with no error or warning, but it had only one site coefficient instead of two, and its value was wrong. To get the right model, list the levels in the formula, as in the <a href="#/sec-biglm-database">database example</a>.</li>
@@ -413,33 +463,33 @@
 <ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">Python</a></li><li><a href="#tabset-2-2">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb5-3"><a aria-label="3"></a></span>
-<span id="cb5-4"><a aria-label="4"></a>model <span class="op">=</span> smf.glm(</span>
-<span id="cb5-5"><a aria-label="5"></a>    formula<span class="op">=</span><span class="st">"infected + not_infected ~ age + site"</span>,</span>
-<span id="cb5-6"><a aria-label="6"></a>    data<span class="op">=</span>counts.to_pandas(),</span>
-<span id="cb5-7"><a aria-label="7"></a>    family<span class="op">=</span>sm.families.Binomial(),</span>
-<span id="cb5-8"><a aria-label="8"></a>).fit()</span>
-<span id="cb5-9"><a aria-label="9"></a><span class="bu">print</span>(model.summary())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>model <span class="op">=</span> smf.glm(</span>
+<span id="cb6-5"><a aria-label="5"></a>    formula<span class="op">=</span><span class="st">"infected + not_infected ~ age + site"</span>,</span>
+<span id="cb6-6"><a aria-label="6"></a>    data<span class="op">=</span>counts.to_pandas(),</span>
+<span id="cb6-7"><a aria-label="7"></a>    family<span class="op">=</span>sm.families.Binomial(),</span>
+<span id="cb6-8"><a aria-label="8"></a>).fit()</span>
+<span id="cb6-9"><a aria-label="9"></a><span class="bu">print</span>(model.summary())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-2-2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">GLM</span></span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>model <span class="op">=</span> <span class="fu">glm</span>(</span>
-<span id="cb6-4"><a aria-label="4"></a>    <span class="pp">@formula</span>(share_infected <span class="op">~</span> age <span class="op">+</span> site),</span>
-<span id="cb6-5"><a aria-label="5"></a>    counts,</span>
-<span id="cb6-6"><a aria-label="6"></a>    <span class="fu">Binomial</span>(),</span>
-<span id="cb6-7"><a aria-label="7"></a>    <span class="fu">LogitLink</span>();</span>
-<span id="cb6-8"><a aria-label="8"></a>    wts <span class="op">=</span> <span class="fu">float</span>.(counts.n),</span>
-<span id="cb6-9"><a aria-label="9"></a>)</span>
-<span id="cb6-10"><a aria-label="10"></a><span class="fu">coeftable</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>GLM.jl takes the share of visits that were infected, with the number of visits as the weight.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">GLM</span></span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a>model <span class="op">=</span> <span class="fu">glm</span>(</span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="pp">@formula</span>(share_infected <span class="op">~</span> age <span class="op">+</span> site),</span>
+<span id="cb7-5"><a aria-label="5"></a>    counts,</span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="fu">Binomial</span>(),</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="fu">LogitLink</span>();</span>
+<span id="cb7-8"><a aria-label="8"></a>    wts <span class="op">=</span> <span class="fu">float</span>.(counts.n),</span>
+<span id="cb7-9"><a aria-label="9"></a>)</span>
+<span id="cb7-10"><a aria-label="10"></a><span class="fu">coeftable</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>statsmodels takes the two counts, but GLM.jl takes the share of visits that were infected, with the number of visits as the weight. The two queries make different columns for that reason.</p>
 </div>
 </div>
 </div>
-<p>In our test with 2 million simulated rows, the query left 180 rows of counts. Python and Julia gave the same coefficients and standard errors, and they agreed with a fit to all 2 million rows to 9 decimal places.</p>
-<p>A predictor with many distinct values, such as an exact weight, leaves almost as many counts as rows. Then use a <a href="#/sec-using-downsampled-data">downsampled copy</a>, or fit the model in chunks with <code>{biglm}</code>.</p>
+<p>For the made-up file in <a href="#/sec-large-files" class="quarto-xref">Section&nbsp;2</a>, the query turns 2 million rows into 180 rows of counts. Python and Julia give the same coefficients and standard errors. To compare them with a fit to every row, read the whole file and use the formula <code>infected ~ age + site</code>. The two fits agree to 9 decimal places.</p>
+<p>A predictor with many distinct values leaves almost as many counts as rows. An exact weight is one example. Then use a <a href="#/sec-using-downsampled-data">downsampled copy</a>, or fit the model in chunks with <code>{biglm}</code>.</p>
 </section>
 <section id="sec-optimal-rstudio-set-up" class="slide level2" data-number="5">
 <h2><span class="header-section-number">5</span> Optimal RStudio set up</h2>

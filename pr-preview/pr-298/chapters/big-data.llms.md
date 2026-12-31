@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:27:22 (PST)
+Last modified: 2026-12-31 11:35:59 (PST)
 
 ## 1 The data.table package
 
@@ -21,7 +21,27 @@ Reading a whole file into a pandas or DataFrames.jl table needs memory for every
 - [Polars](https://docs.pola.rs/) is a data frame package for Python. `scan_csv()` and `scan_parquet()` describe a query without running it, and `collect()` runs it.
 - [DuckDB](https://duckdb.org/docs/stable/) runs SQL on CSV and Parquet files, with no database to set up. It has packages for Julia, Python, and R.
 
-Both examples read `visits.csv`, which has one row per visit, and count the infected visits at each age and site. In Python, first run `python -m pip install polars`. In Julia, first run `using Pkg`, then `Pkg.add(["DataFrames", "DuckDB"])`.
+Both examples read `visits.csv`, which has one row per visit. They count the infected visits at each age and site. In Python, first run `python -m pip install polars`. In Julia, first run `using Pkg`, then `Pkg.add(["DataFrames", "DuckDB"])`.
+
+> **NOTE:**
+>
+> A short Python script writes `visits.csv`, with 2 million made-up visits. Before you run it, install its packages with `python -m pip install numpy polars`:
+>
+> ``` python
+> import numpy as np
+> import polars as pl
+>
+> n_visits = 2_000_000
+> rng = np.random.default_rng(seed=1)
+> age = rng.integers(20, 80, n_visits)
+> site = rng.choice(["A", "B", "C"], n_visits)
+> log_odds = -3 + 0.03 * age + 0.4 * (site == "B") - 0.2 * (site == "C")
+> risk = 1 / (1 + np.exp(-log_odds))
+> infected = (rng.random(n_visits) < risk).astype(int)
+>
+> visits = pl.DataFrame({"age": age, "site": site, "infected": infected})
+> visits.write_csv("visits.csv")
+> ```
 
 ## Python
 
@@ -154,11 +174,11 @@ model = glm(
 coeftable(model)
 ```
 
-GLM.jl takes the share of visits that were infected, with the number of visits as the weight.
+statsmodels takes the two counts, but GLM.jl takes the share of visits that were infected, with the number of visits as the weight. The two queries make different columns for that reason.
 
-In our test with 2 million simulated rows, the query left 180 rows of counts. Python and Julia gave the same coefficients and standard errors, and they agreed with a fit to all 2 million rows to 9 decimal places.
+For the made-up file in [Section 2](#sec-large-files), the query turns 2 million rows into 180 rows of counts. Python and Julia give the same coefficients and standard errors. To compare them with a fit to every row, read the whole file and use the formula `infected ~ age + site`. The two fits agree to 9 decimal places.
 
-A predictor with many distinct values, such as an exact weight, leaves almost as many counts as rows. Then use a [downsampled copy](#sec-using-downsampled-data), or fit the model in chunks with `{biglm}`.
+A predictor with many distinct values leaves almost as many counts as rows. An exact weight is one example. Then use a [downsampled copy](#sec-using-downsampled-data), or fit the model in chunks with `{biglm}`.
 
 ## 5 Optimal RStudio set up
 
