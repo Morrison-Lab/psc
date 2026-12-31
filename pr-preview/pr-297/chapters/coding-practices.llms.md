@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:29:35 (PST)
+Last modified: 2026-12-31 11:40:47 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -1847,7 +1847,7 @@ import numpy as np
 import statsmodels.api as sm
 
 # Downloads a copy of R's airquality data
-airquality = sm.datasets.get_rdataset("airquality").data
+airquality = sm.datasets.get_rdataset("airquality", "datasets").data
 
 
 def residual_sd(data, shape):
