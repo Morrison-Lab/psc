@@ -1,6 +1,8 @@
 The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds the linters
-that check the rules on this page and on several others,
-such as [Software Design](software-design.qmd) and [R Package Development](r-packages.qmd).
+that check the [rules in this guide](#tbl-rules-default).
+Those rules appear on this page and on others,
+such as the [Software Design](software-design.qmd) page
+and the [R Package Development](r-packages.qmd) page.
 A repository uses them by calling `lms::default_linters()` in its `.lintr.R`.
 That set joins the package's own linters with others from [`{lintr}`](https://lintr.r-lib.org/).
 The tables list the main rules, not every rule.

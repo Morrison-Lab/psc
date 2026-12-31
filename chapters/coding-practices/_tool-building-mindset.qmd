@@ -24,10 +24,10 @@ The mindset in practice:
   a tool that removes part of an annoying task
   is already good enough to start with.
 - **Start small and grow the tool as it earns it.**
-  A copy-pasted snippet becomes a function;
-  a function used across analyses becomes a package
-  (see the [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow) section);
-  a workflow copied between repositories becomes a shared,
+  A copy-pasted snippet becomes a function.
+  A function used across analyses becomes a package
+  (see the [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow) section).
+  A workflow copied between repositories becomes a shared,
   reusable one.
 - **Build for your own repeated use first.**
   A tool that saves you an hour a week justifies itself quickly,
