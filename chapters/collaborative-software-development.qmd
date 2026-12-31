@@ -44,3 +44,7 @@ and responding to review feedback.
 ### Avoid closing and restarting pull requests {#sec-avoid-closing-restarting-prs}
 
 {{< include collaborative-software-development/_avoid-closing-and-restarting.qmd >}}
+
+## Laboratory Notebooks in GitHub Issues {#sec-github-lab-notebook}
+
+{{< include collaborative-software-development/_laboratory-notebook.qmd >}}
