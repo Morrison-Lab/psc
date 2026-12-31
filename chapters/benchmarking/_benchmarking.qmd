@@ -8,7 +8,9 @@ Benchmarking helps identify bottlenecks,
 compare alternative implementations,
 and ensure your code meets performance requirements.
 
-# Decide when to benchmark {#when-to-benchmark}
+# Decide when to benchmark {#sec-when-to-benchmark}
+
+[]{#when-to-benchmark}
 
 Benchmark when:
 
