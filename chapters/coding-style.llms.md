@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:27:02 (PST)
+Last modified: 2026-12-31 14:48:11 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -203,7 +203,7 @@ calculate_rate <- function(count, person_years, call = rlang::caller_env()) {
 
 ### 4.4 Decomposing validation into helpers
 
-When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See [Decomposing validation blocks](../chapters/software-design.llms.md#sec-decompose-validation) for a worked example.
+When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See the [Decomposing validation blocks](../chapters/software-design.llms.md#sec-decompose-validation) section for a worked example.
 
 ### 4.5 Note on `{assertthat}`
 
@@ -1010,7 +1010,7 @@ rds_path <- fs::path(here::here(), "inst", "extdata", "mapping.rds")
 
 The wrapped form is functionally equivalent but harder to read and obscures the intent. `here()` was designed to replace `file.path()` for project-relative paths, so let it do its job.
 
-*See also [The here package](../chapters/data-files.llms.md#sec-here-package-practices) for detailed explanation of the here package.*
+*The [here package](../chapters/data-files.llms.md#sec-here-package-practices) section gives more detail.*
 
 ## 18 Object Naming
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:27:02 (PST)
+Last modified: 2026-12-31 14:48:11 (PST)
 
 # Welcome
 
@@ -14,9 +14,11 @@ The guidance applies to any research project, whether it is a lab analysis, a co
 
 ## What’s here
 
-- **Writing code**: [coding style](chapters/coding-style.llms.md), [Python code style](chapters/python-style.llms.md), [coding practices](chapters/coding-practices.llms.md), [software design](chapters/software-design.llms.md), [documenting code](chapters/documenting-code.llms.md), [R package development](chapters/r-packages.llms.md), [r-lib packages](chapters/r-lib-packages.llms.md), [repeated computations](chapters/iteration.llms.md), [benchmarking](chapters/benchmarking.llms.md), [data files](chapters/data-files.llms.md), [the tidyverse](chapters/tidyverse.llms.md), [testing](chapters/testing.llms.md), [data masking](chapters/data-masking.llms.md), [working with big data](chapters/big-data.llms.md), and [analysis pipelines](chapters/pipelines.llms.md).
+- **Writing code**: [coding style](chapters/coding-style.llms.md), [Python code style](chapters/python-style.llms.md), [coding practices](chapters/coding-practices.llms.md), [software design](chapters/software-design.llms.md), [documenting code](chapters/documenting-code.llms.md), and [testing](chapters/testing.llms.md).
 
-- **Projects**: [code repositories](chapters/code-repositories.llms.md), [reproducible environments](chapters/reproducible-environments.llms.md), and [code publication](chapters/code-publication.llms.md).
+- **Data and analysis**: [data files](chapters/data-files.llms.md), [the tidyverse](chapters/tidyverse.llms.md), [data masking](chapters/data-masking.llms.md), [repeated computations](chapters/iteration.llms.md), [benchmarking](chapters/benchmarking.llms.md), [working with big data](chapters/big-data.llms.md), and [analysis pipelines](chapters/pipelines.llms.md).
+
+- **Projects**: [code repositories](chapters/code-repositories.llms.md), [reproducible environments](chapters/reproducible-environments.llms.md), [R package development](chapters/r-packages.llms.md), [r-lib packages](chapters/r-lib-packages.llms.md), and [code publication](chapters/code-publication.llms.md).
 
 - **Collaboration**: [Git and GitHub](chapters/github.llms.md), [collaborative software development](chapters/collaborative-software-development.llms.md), [continuous integration](chapters/continuous-integration.llms.md), and [preventing repeated mistakes](chapters/repeated-mistakes.llms.md).
 

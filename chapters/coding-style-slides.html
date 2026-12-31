@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:27:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:48:11 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -411,7 +411,7 @@
 <span id="cb1-17"><a aria-label="17"></a>  <span class="co"># Implementation</span></span>
 <span id="cb1-18"><a aria-label="18"></a>  <span class="fu">return</span>(result)</span>
 <span id="cb1-19"><a aria-label="19"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><em>See also <a href="../chapters/documenting-code.html#sec-documenting-code">Documenting Code</a> for general code documentation practices.</em></p>
+<p><em>See also <a href="../chapters/documenting-code.html#sec-documenting-code">Documenting Code</a> for general code documentation practices.</em> <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it --></p>
 <h3 id="explicit-return-statements">Explicit Return Statements</h3>
 <p>Following the <a href="https://google.github.io/styleguide/Rguide.html#use-explicit-returns">Google R Style Guide’s recommendation</a>, always use explicit <code>return()</code> statements in functions, even when R’s implicit return would work. This makes the function’s intent clear and improves readability.</p>
 <p><strong>Example:</strong></p>
@@ -499,7 +499,7 @@
 <li><strong>Cons</strong>: Requires writing manual validation branches rather than one-line assertion calls.</li>
 </ul>
 <h3 id="decomposing-validation-into-helpers">Decomposing validation into helpers</h3>
-<p>When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the <code>if</code>/<code>cli_abort</code> block for each input. See <a href="../chapters/software-design.html#sec-decompose-validation">Decomposing validation blocks</a> for a worked example.</p>
+<p>When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the <code>if</code>/<code>cli_abort</code> block for each input. See the <a href="../chapters/software-design.html#sec-decompose-validation">Decomposing validation blocks</a> section for a worked example. <!-- check-forward-crossrefs: allow: the linked section only adds a worked example --></p>
 <h3 id="note-on-assertthat">Note on <code>{assertthat}</code></h3>
 <p>The <a href="https://cran.r-project.org/package=assertthat"><code>{assertthat}</code></a> package, created by Hadley Wickham, popularized user-friendly assertions in R. While still widely used across existing codebases, it has not seen active development since 2019. For new code, prefer <a href="https://mllg.github.io/checkmate/"><code>{checkmate}</code></a> for comprehensive argument checking or <a href="https://cli.r-lib.org/"><code>{cli}</code></a> paired with <code>cli::cli_abort()</code> for custom error messages.</p>
 </section>
@@ -1120,7 +1120,7 @@
 </ul>
 <p>For both kinds, leave <code>relationship</code> out and check for repeated keys with <code>dplyr::count()</code> before you join.</p>
 <p><code>lms::join_relationship_linter()</code> flags a join that does not set <code>relationship</code>. It is off by default while existing code is swept. Turn it on with <code>lms::default_linters(nested_calls = TRUE)</code>. It cannot tell a database or <code>{dtplyr}</code> table from a data frame, so mark those joins <code># nolint: join_relationship_linter.</code></p>
-<p>See also the <a href="../chapters/tidyverse.html#sec-tidyverse">Tidyverse</a> page.</p>
+<p>See also the <a href="../chapters/tidyverse.html#sec-tidyverse">Tidyverse</a> page. <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it --></p>
 </section>
 <section id="sec-here-package-style" class="slide level2" data-number="17">
 <h2><span class="header-section-number">17</span> The here Package</h2>
@@ -1141,7 +1141,7 @@
 <span id="cb34-5"><a aria-label="5"></a>rds_path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"inst"</span>, <span class="st">"extdata"</span>, <span class="st">"mapping.rds"</span>)</span>
 <span id="cb34-6"><a aria-label="6"></a>rds_path <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(here<span class="sc">::</span><span class="fu">here</span>(), <span class="st">"inst"</span>, <span class="st">"extdata"</span>, <span class="st">"mapping.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The wrapped form is functionally equivalent but harder to read and obscures the intent. <code>here()</code> was designed to replace <code>file.path()</code> for project-relative paths, so let it do its job.</p>
-<p><em>See also <a href="../chapters/data-files.html#sec-here-package-practices">The here package</a> for detailed explanation of the here package.</em></p>
+<p><em>The <a href="../chapters/data-files.html#sec-here-package-practices">here package</a> section gives more detail.</em> <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it --></p>
 </section>
 <section id="sec-object-naming" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Object Naming</h2>
