@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:17:45 (PST)
+Last modified: 2026-12-31 11:29:35 (PST)
 
 ## 1 Protocols for Code and Data
 
@@ -1825,7 +1825,7 @@ Robert C. Martin described five principles for dividing a program into classes, 
 - *Interface segregation:* no code depends on methods that it does not use. If a function uses one setting, pass that setting rather than the project’s whole list of settings.
 - *Dependency inversion:* code depends on abstractions rather than on specific details. Make an analysis function take a data frame rather than the path to a CSV file. The function then works wherever the data come from.
 
-For example, this function finds the residual standard deviation of a model for ozone, in R’s built-in `airquality` data. Every new model means editing the function:
+For example, this function finds the residual standard deviation of a model for ozone, in R’s built-in `airquality` data. The Python version needs two packages: run `python -m pip install numpy statsmodels`. Every new model means editing the function:
 
 ## R
 
@@ -1861,7 +1861,7 @@ def residual_sd(data, shape):
     return np.sqrt(np.sum(residuals**2) / degrees_of_freedom)
 ```
 
-The next version takes the fitting function as an argument. A new model is a new function, and `residual_sd()` stays as it is:
+The next version takes the fitting function as an argument. A new model is a new function, and `residual_sd()` stays as it is. The Python version uses the packages and the data that the first version loaded:
 
 ## R
 

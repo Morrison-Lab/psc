@@ -7,16 +7,18 @@
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Principles of Scientific Computing – Analysis Pipelines</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Principles of Scientific Computing – Analysis Pipelines</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -101,12 +103,12 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -194,7 +196,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -206,8 +208,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -236,7 +237,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -301,33 +302,25 @@
       init();
     }
   })();
-  </script>
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Analysis Pipelines</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Analysis Pipelines</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:17:45 (PST)</p>
-</section>
-<section class="slide level2">
+  <p class="date">Last modified: 2026-12-31 11:29:35 (PST)</p>
+</section><section class="slide level2"><p><span id="sec-pipelines"></span></p>
+</section><section><section id="sec-pipeline-benefits" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Benefits of a pipeline tool</h1>
 
-<p><span id="sec-pipelines"></span></p>
-</section>
-<section>
-<section id="sec-pipeline-benefits" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> Benefits of a pipeline tool</h1>
-
-</section>
-<section class="slide level2">
-
-<p>An analysis usually has several steps: read the data, clean it, fit models, and make tables and figures. You can run the steps from numbered scripts or a <a href="../chapters/code-repositories.html">Bash script</a>, but then you have to remember which steps to run again after each change. If you skip one, your results no longer match your code. If you run everything to be safe, you wait for steps that did not change.</p>
-<p>A pipeline tool records which steps depend on which, and it runs only the steps that are out of date. In R, we recommend <a href="https://docs.ropensci.org/targets/"><code>{targets}</code></a>.</p>
+</section><section class="slide level2"><p>An analysis usually has several steps: read the data, clean it, fit models, and make tables and figures. You can run the steps from numbered scripts or a <a href="../chapters/code-repositories.html">Bash script</a>, but then you have to remember which steps to run again after each change. If you skip one, your results no longer match your code. If you run everything to be safe, you wait for steps that did not change.</p>
+<p>A pipeline tool records which steps depend on which, and it runs only the steps that are out of date. In R, we recommend <a href="https://docs.ropensci.org/targets/"><code>{targets}</code></a>, which the next sections cover. In Python or Julia, or in a project that mixes languages, we recommend Snakemake (<a href="#/sec-snakemake" class="quarto-xref">Section&nbsp;6</a>).</p>
 <p>A pipeline is worth setting up when:</p>
 <ul>
 <li>some steps take minutes or hours,</li>
@@ -335,15 +328,10 @@
 <li>or other people need to reproduce the whole analysis.</li>
 </ul>
 <p>For a short analysis that runs in seconds, one Quarto document is simpler.</p>
-</section></section>
-<section>
-<section id="sec-targets-example" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> A small example</h1>
+</section></section><section><section id="sec-targets-example" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> A small example in R</h1>
 
-</section>
-<section class="slide level2">
-
-<p>Install the packages with <code>install.packages(c("targets", "visNetwork"))</code>. A <code>{targets}</code> project has a file named <code>_targets.R</code> in its top folder. The functions that do the work go in the <code>R/</code> folder:</p>
+</section><section class="slide level2"><p>Install the packages with <code>install.packages(c("targets", "visNetwork"))</code>. A <a href="https://docs.ropensci.org/targets/">targets</a> project has a file named <code>_targets.R</code> in its top folder. The functions that do the work go in the <code>R/</code> folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># R/functions.R</span></span>
 <span id="cb1-2"><a aria-label="2"></a>read_visits <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
 <span id="cb1-3"><a aria-label="3"></a>  readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="at">file =</span> path)</span>
@@ -353,7 +341,7 @@
 <span id="cb1-7"><a aria-label="7"></a>  <span class="fu">lm</span>(<span class="at">formula =</span> weight <span class="sc">~</span> age, <span class="at">data =</span> visits)</span>
 <span id="cb1-8"><a aria-label="8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="def-target" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Target)</strong></span> A <strong>target</strong> is one step of a <code>{targets}</code> pipeline. It has a name and a command, which is the R code that computes its value. <!-- def-prose-ok: a target is a unit of software, with no mathematical form --> <!-- wiktionary-link: allow: this sense belongs to the targets package, and the dictionary does not list it --></p>
+<p><span class="theorem-title"><strong>Definition 1 (Target)</strong></span> A <strong>target</strong> is one step of a <a href="https://docs.ropensci.org/targets/">targets</a> pipeline. It has a name and a command, which is the R code that computes its value. <!-- def-prose-ok: a target is a unit of software, with no mathematical form --> <!-- wiktionary-link: allow: this sense belongs to the targets package, and the dictionary does not list it --></p>
 </div>
 <div id="exm-targets-file" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A pipeline with four targets)</strong></span> &nbsp;</p>
@@ -384,21 +372,17 @@
 <span id="cb2-23"><a aria-label="23"></a>  )</span>
 <span id="cb2-24"><a aria-label="24"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>You do not state the order. <code>{targets}</code> finds it from the names in each command: <code>model</code> uses <code>visits</code>, so <code>visits</code> runs first.</p>
+<p>You do not state the order. <a href="https://docs.ropensci.org/targets/">targets</a> finds it from the names in each command: <code>model</code> uses <code>visits</code>, so <code>visits</code> runs first.</p>
 <p>Then use these functions from the console:</p>
 <div id="tbl-targets-functions" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-targets-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Everyday <code>{targets}</code> functions
-</figcaption>
-<div aria-describedby="tbl-targets-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-targets-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Everyday <a href="https://docs.ropensci.org/targets/">targets</a> functions
+</figcaption><div aria-describedby="tbl-targets-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th>Function</th>
 <th>What it does</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td><code>tar_visnetwork()</code></td>
@@ -414,39 +398,50 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
 </tr>
 <tr class="even">
 <td><code>tar_read(model)</code></td>
-<td>Returns the saved value of <code>model</code></td>
+<td>Returns the saved value of <code>model</code>
+</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>The first <code>tar_make()</code> runs all four targets. A second one skips all four. If you then edit <code>fit_model()</code>, <code>tar_make()</code> runs <code>model</code> again, and runs <code>coefficients</code> again only if the value of <code>model</code> changed.</p>
+<p>The first <code>tar_make()</code> runs all four targets. A second one skips all four. If you then edit <code>fit_model()</code>, <code>tar_make()</code> runs <code>model</code> again, and runs <code>coefficients</code> again only if the value of <code>model</code> changed (<a href="#/fig-pipeline-rerun" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<div id="fig-pipeline-rerun" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pipeline-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: What <code>tar_make()</code> does after you edit <code>fit_model()</code>
+</figcaption><div aria-describedby="fig-pipeline-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="pipelines_files/figure-html/unnamed-chunk-1-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: What tar_make() does after you edit fit_model()"><img data-src="pipelines_files/figure-html/unnamed-chunk-1-1.svg" alt="Four boxes joined by arrows, in the order visits_file, visits, model, and coefficients. The first two are marked skipped. An arrow labelled 'you edit fit_model()' points to model, which is marked runs again. The last box, coefficients, is marked runs again only if model changed."></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 <p>The <a href="https://books.ropensci.org/targets/"><code>{targets}</code> user manual</a> has a longer <a href="https://books.ropensci.org/targets/walkthrough.html">walkthrough</a>.</p>
-</section></section>
-<section>
-<section id="sec-targets-habits" class="title-slide slide level1 center" data-number="3">
-<h1><span class="header-section-number">3</span> Good habits</h1>
+</section></section><section><section id="sec-targets-habits" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Good habits with <code>{targets}</code>
+</h1>
 
-</section>
-<section class="slide level2">
+</section><section class="slide level2"><ul>
+<li>
+<strong>Write each step as a function.</strong> Short commands that call named functions keep <code>_targets.R</code> readable, and you can <a href="../chapters/testing.html#sec-r-testing">test the functions</a> on their own.</li>
+<li>
+<strong>Declare every input file with <code>format = "file"</code>.</strong> Without it, <a href="https://docs.ropensci.org/targets/">targets</a> tracks the text of the path and not the contents of the file, so new data would not trigger a new run.</li>
+<li>
+<strong>Return a value instead of changing something.</strong> <a href="https://docs.ropensci.org/targets/">targets</a> saves the value that the <a href="#/def-target">target</a>’s command returns. If the command writes a file, return the file’s path and use <code>format = "file"</code>.</li>
+<li>
+<strong>Record your package versions separately.</strong> By default, <a href="https://docs.ropensci.org/targets/">targets</a> does not rerun a step because a package was updated. Use a tool such as <a href="https://rstudio.github.io/renv/">renv</a> (see the chapter on <a href="../chapters/reproducible-environments.html">reproducible environments</a>). After a major update, run <code>tar_invalidate(everything())</code> and then <code>tar_make()</code> to rerun every step.</li>
+<li>
+<strong>Do not commit the <code>_targets/</code> folder.</strong> It holds the saved results, which can be large and can contain private data. <a href="https://docs.ropensci.org/targets/">targets</a> puts a <code>.gitignore</code> file there that ignores everything except one metadata file, <code>_targets/meta/meta</code>, which you can commit or leave out.</li>
+</ul></section></section><section><section id="sec-targets-parallel" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Run <code>{targets}</code> steps in parallel</h1>
 
-<ul>
-<li><strong>Write each step as a function.</strong> Short commands that call named functions keep <code>_targets.R</code> readable, and you can <a href="../chapters/testing.html#sec-r-testing">test the functions</a> on their own.</li>
-<li><strong>Declare every input file with <code>format = "file"</code>.</strong> Without it, <code>{targets}</code> tracks the text of the path and not the contents of the file, so new data would not trigger a new run.</li>
-<li><strong>Return a value instead of changing something.</strong> <code>{targets}</code> saves the value that the <a href="#/def-target">target</a>’s command returns. If the command writes a file, return the file’s path and use <code>format = "file"</code>.</li>
-<li><strong>Record your package versions separately.</strong> By default, <code>{targets}</code> does not rerun a step because a package was updated. Use a tool such as <code>{renv}</code> (see the chapter on <a href="../chapters/reproducible-environments.html">reproducible environments</a>). After a major update, run <code>tar_invalidate(everything())</code> and then <code>tar_make()</code> to rerun every step.</li>
-<li><strong>Do not commit the <code>_targets/</code> folder.</strong> It holds the saved results, which can be large and can contain private data. <code>{targets}</code> puts a <code>.gitignore</code> file there that ignores everything except one metadata file, <code>_targets/meta/meta</code>, which you can commit or leave out.</li>
-</ul>
-</section></section>
-<section>
-<section id="sec-targets-parallel" class="title-slide slide level1 center" data-number="4">
-<h1><span class="header-section-number">4</span> Run steps in parallel</h1>
-
-</section>
-<section class="slide level2">
-
-<p><a href="#/def-target">Target</a>s that do not depend on each other can run at the same time. Add a controller from <a href="https://wlandau.github.io/crew/"><code>{crew}</code></a> to <code>_targets.R</code>:</p>
+</section><section class="slide level2"><p><a href="#/def-target">Target</a>s that do not depend on each other can run at the same time. Add a controller from <a href="https://wlandau.github.io/crew/"><code>{crew}</code></a> to <code>_targets.R</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">tar_option_set</span>(</span>
 <span id="cb3-2"><a aria-label="2"></a>  <span class="at">controller =</span> crew<span class="sc">::</span><span class="fu">crew_controller_local</span>(<span class="at">workers =</span> <span class="dv">2</span>)</span>
 <span id="cb3-3"><a aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -458,21 +453,155 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
 <li>SGE</li>
 <li>Slurm</li>
 </ul>
-<p><code>{crew.cluster}</code> cannot always stop leftover jobs, so check the queue yourself after a run ends or fails.</p>
-</section></section>
-<section>
-<section id="sec-targetopia" class="title-slide slide level1 center" data-number="5">
-<h1><span class="header-section-number">5</span> Related packages</h1>
+<p><a href="https://wlandau.github.io/crew.cluster/">crew.cluster</a> cannot always stop leftover jobs, so check the queue yourself after a run ends or fails.</p>
+</section></section><section><section id="sec-targetopia" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Related R packages</h1>
 
-</section>
-<section class="slide level2">
-
-<p>Other packages build on <code>{targets}</code>. Its author lists them on the <a href="https://wlandau.github.io/targetopia/packages.html">R Targetopia</a> site. Three to start with:</p>
+</section><section class="slide level2"><p>Other packages build on <a href="https://docs.ropensci.org/targets/">targets</a>. Its author lists them on the <a href="https://wlandau.github.io/targetopia/packages.html">R Targetopia</a> site. Three to start with:</p>
 <ul>
-<li><a href="https://docs.ropensci.org/tarchetypes/"><code>{tarchetypes}</code></a> — shortcuts for common patterns, such as rendering a Quarto report as a <a href="#/def-target">target</a> or repeating a simulation</li>
-<li><a href="https://docs.ropensci.org/stantargets/"><code>{stantargets}</code></a> — pipelines for Bayesian analyses with Stan</li>
-<li><a href="https://docs.ropensci.org/geotargets/"><code>{geotargets}</code></a> — support for geospatial data</li>
+<li>
+<a href="https://docs.ropensci.org/tarchetypes/"><code>{tarchetypes}</code></a> — shortcuts for common patterns, such as rendering a Quarto report as a <a href="#/def-target">target</a> or repeating a simulation</li>
+<li>
+<a href="https://docs.ropensci.org/stantargets/"><code>{stantargets}</code></a> — pipelines for Bayesian analyses with Stan</li>
+<li>
+<a href="https://docs.ropensci.org/geotargets/"><code>{geotargets}</code></a> — support for geospatial data</li>
+</ul></section></section><section><section id="sec-snakemake" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Pipelines in Python and Julia</h1>
+
+</section><section class="slide level2"><p><a href="https://snakemake.readthedocs.io/en/stable/">Snakemake</a> runs scripts in Python, Julia, or R, so it also suits a project that mixes languages. Each step reads files and writes files.</p>
+</section><section id="sec-snakemake-example" class="slide level2" data-number="6.1"><h2>
+<span class="header-section-number">6.1</span> A small example</h2>
+<p>Install Snakemake in the same Python environment as the packages that your scripts use:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="ex">python</span> <span class="at">-m</span> pip install snakemake pandas statsmodels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A Snakemake project has a file named <code>Snakefile</code> in its top folder. The scripts that do the work go in a <code>scripts/</code> folder.</p>
+<div id="def-snakemake-rule" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Rule)</strong></span> A <strong>rule</strong> is one step of a Snakemake pipeline. It names the step’s input files, its output files, and the script or command that makes the outputs from the inputs. <!-- def-prose-ok: a rule is a unit of software, with no mathematical form --> <!-- wiktionary-link: allow: this sense belongs to Snakemake, and the dictionary does not list it --></p>
+</div>
+<div id="exm-snakefile" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A pipeline with two steps)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a program file, with no data, model output, or results to plot -->
+<p>The <code>Snakefile</code> lists the <a href="#/def-snakemake-rule">rule</a>s. The first one, <code>all</code>, names the files that the whole pipeline should make:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Snakefile</span></span>
+<span id="cb5-2"><a aria-label="2"></a>rule <span class="bu">all</span>:</span>
+<span id="cb5-3"><a aria-label="3"></a>    <span class="bu">input</span>:</span>
+<span id="cb5-4"><a aria-label="4"></a>        <span class="co">"results/coefficients.csv"</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a></span>
+<span id="cb5-7"><a aria-label="7"></a>rule clean_visits:</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="bu">input</span>:</span>
+<span id="cb5-9"><a aria-label="9"></a>        <span class="co">"data/visits.csv"</span>,</span>
+<span id="cb5-10"><a aria-label="10"></a>    output:</span>
+<span id="cb5-11"><a aria-label="11"></a>        <span class="co">"results/visits-clean.csv"</span>,</span>
+<span id="cb5-12"><a aria-label="12"></a>    script:</span>
+<span id="cb5-13"><a aria-label="13"></a>        <span class="co">"scripts/clean_visits.py"</span></span>
+<span id="cb5-14"><a aria-label="14"></a></span>
+<span id="cb5-15"><a aria-label="15"></a></span>
+<span id="cb5-16"><a aria-label="16"></a>rule fit_model:</span>
+<span id="cb5-17"><a aria-label="17"></a>    <span class="bu">input</span>:</span>
+<span id="cb5-18"><a aria-label="18"></a>        <span class="co">"results/visits-clean.csv"</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>    output:</span>
+<span id="cb5-20"><a aria-label="20"></a>        <span class="co">"results/coefficients.csv"</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>    script:</span>
+<span id="cb5-22"><a aria-label="22"></a>        <span class="co">"scripts/fit_model.py"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You do not state the order. Snakemake finds it from the file names: <code>fit_model</code> reads <code>results/visits-clean.csv</code>, so <code>clean_visits</code>, which writes that file, runs first.</p>
+<p>Inside a script, the <code>snakemake</code> object holds the <a href="#/def-snakemake-rule">rule</a>’s file names. Snakemake defines that object for you, so the script loads no package for it, in Python or in Julia. The script for <code>clean_visits</code> drops the rows with missing values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="co"># scripts/clean_visits.py</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>visits <span class="op">=</span> pd.read_csv(snakemake.<span class="bu">input</span>[<span class="dv">0</span>])</span>
+<span id="cb6-5"><a aria-label="5"></a>visits.dropna().to_csv(snakemake.output[<span class="dv">0</span>], index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here is the script for <code>fit_model</code> in each language. For Julia, change the last line of the rule to <code>"scripts/fit_model.jl"</code>, and install the packages by running <code>using Pkg</code>, then <code>Pkg.add(["CSV", "DataFrames", "GLM"])</code>:</p>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">Julia</a></li>
 </ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="co"># scripts/fit_model.py</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb7-4"><a aria-label="4"></a></span>
+<span id="cb7-5"><a aria-label="5"></a>visits <span class="op">=</span> pd.read_csv(snakemake.<span class="bu">input</span>[<span class="dv">0</span>])</span>
+<span id="cb7-6"><a aria-label="6"></a>model <span class="op">=</span> smf.ols(formula<span class="op">=</span><span class="st">"weight ~ age"</span>, data<span class="op">=</span>visits).fit()</span>
+<span id="cb7-7"><a aria-label="7"></a>model.params.to_csv(snakemake.output[<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a aria-label="1"></a><span class="co"># scripts/fit_model.jl</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">GLM</span></span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>visits <span class="op">=</span> CSV.<span class="fu">read</span>(snakemake.input[<span class="fl">1</span>], DataFrame)</span>
+<span id="cb8-5"><a aria-label="5"></a>model <span class="op">=</span> <span class="fu">lm</span>(<span class="pp">@formula</span>(weight <span class="op">~</span> age), visits)</span>
+<span id="cb8-6"><a aria-label="6"></a>CSV.<span class="fu">write</span>(snakemake.output[<span class="fl">1</span>], <span class="fu">DataFrame</span>(<span class="fu">coeftable</span>(model)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>In both files, the first column names the coefficient of each row. The Python file adds only the estimate. The Julia file also has the standard error, the test, and the confidence limits.</p>
+<p>Then use these commands in a terminal:</p>
+<div id="tbl-snakemake-commands" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-snakemake-commands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Everyday Snakemake commands
+</figcaption><div aria-describedby="tbl-snakemake-commands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>snakemake -n</code></td>
+<td>Lists the steps that need to run, and the reason for each</td>
+</tr>
+<tr class="even">
+<td><code>snakemake --cores 1</code></td>
+<td>Runs the out-of-date steps, one at a time</td>
+</tr>
+<tr class="odd">
+<td><code>snakemake --cores 2</code></td>
+<td>Runs up to two steps at the same time</td>
+</tr>
+<tr class="even">
+<td><code>snakemake --cores 1 --forceall</code></td>
+<td>Runs every step again</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>If you edit <code>scripts/fit_model.py</code>, the next run repeats <code>fit_model</code> and skips <code>clean_visits</code>. If you edit <code>scripts/clean_visits.py</code>, the next run repeats both, even when the new <code>results/visits-clean.csv</code> is the same as the old one. <a href="https://docs.ropensci.org/targets/">targets</a> would skip the second step in that case.</p>
+<p>The <a href="https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html">Snakemake tutorial</a> works through a longer example.</p>
+</section><section id="sec-snakemake-habits" class="slide level2" data-number="6.2"><h2>
+<span class="header-section-number">6.2</span> Good habits</h2>
+<ul>
+<li>
+<strong>List your own modules as inputs.</strong> Snakemake notices a change to a <a href="#/def-snakemake-rule">rule</a>’s script, but not a change to a file that the script imports. If <code>fit_model.py</code> imports <code>helpers.py</code>, add <code>"scripts/helpers.py"</code> to the rule’s input files, after the data file.</li>
+<li>
+<strong>Do a dry run first.</strong> <code>snakemake -n</code> shows what would run, before you spend hours on it.</li>
+<li>
+<strong>Record your package versions separately.</strong> A package update does not make Snakemake repeat a step, unless the rule names its own software environment. After a major update, run every step again with <code>--forceall</code>.</li>
+<li>
+<strong>Do not commit the <code>.snakemake/</code> folder.</strong> Snakemake keeps its own records there. Add the folder to <code>.gitignore</code>, along with any results that are large or private.</li>
+</ul>
+<p>To send steps to a computing cluster, install an <a href="https://snakemake.github.io/snakemake-plugin-catalog/">executor plugin</a>, such as the one for <a href="https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html">Slurm</a>.</p>
+</section><section id="sec-drwatson" class="slide level2" data-number="6.3"><h2>
+<span class="header-section-number">6.3</span> Save one slow result in Julia</h2>
+<p>When a Julia project has one slow step and no chain of steps, <a href="https://juliadynamics.github.io/DrWatson.jl/stable/save/">DrWatson</a> is simpler. Its <code>produce_or_load()</code> function runs your function the first time and saves the result. Later calls with the same settings load the saved file. To try this example, first run <code>using Pkg</code>, then <code>Pkg.add(["DrWatson", "JLD2"])</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a aria-label="1"></a><span class="im">using</span> <span class="bu">DrWatson</span>, <span class="bu">JLD2</span></span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="kw">function</span> <span class="fu">simulate</span>(settings)</span>
+<span id="cb9-4"><a aria-label="4"></a>    draws <span class="op">=</span> <span class="fu">randn</span>(settings[<span class="st">"n"</span>])</span>
+<span id="cb9-5"><a aria-label="5"></a>    <span class="cf">return</span> <span class="fu">Dict</span>(<span class="st">"average"</span> <span class="op">=&gt;</span> <span class="fu">sum</span>(draws) <span class="op">/</span> settings[<span class="st">"n"</span>])</span>
+<span id="cb9-6"><a aria-label="6"></a><span class="kw">end</span></span>
+<span id="cb9-7"><a aria-label="7"></a></span>
+<span id="cb9-8"><a aria-label="8"></a>settings <span class="op">=</span> <span class="fu">Dict</span>(<span class="st">"n"</span> <span class="op">=&gt;</span> <span class="fl">1_000_000</span>)</span>
+<span id="cb9-9"><a aria-label="9"></a>result, file <span class="op">=</span> <span class="fu">produce_or_load</span>(simulate, settings, <span class="st">"results"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The name of the saved file comes from the settings, not from the code. If you change <code><a href="https://rdrr.io/r/stats/simulate.html">simulate()</a></code>, delete the saved file or add <code>force = true</code> to the call.</p>
 
 
 <script>
@@ -589,33 +718,15 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -806,8 +917,7 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1037,7 +1147,38 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

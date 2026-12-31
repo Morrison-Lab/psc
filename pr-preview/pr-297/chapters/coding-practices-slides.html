@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:17:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 11:29:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1945,7 +1945,7 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 <li><em>Interface segregation:</em> no code depends on methods that it does not use. If a function uses one setting, pass that setting rather than the project’s whole list of settings.</li>
 <li><em>Dependency inversion:</em> code depends on abstractions rather than on specific details. Make an analysis function take a data frame rather than the path to a CSV file. The function then works wherever the data come from.</li>
 </ul>
-<p>For example, this function finds the residual standard deviation of a model for ozone, in R’s built-in <code>airquality</code> data. Every new model means editing the function:</p>
+<p>For example, this function finds the residual standard deviation of a model for ozone, in R’s built-in <code>airquality</code> data. The Python version needs two packages: run <code>python -m pip install numpy statsmodels</code>. Every new model means editing the function:</p>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">R</a></li><li><a href="#tabset-1-2">Python</a></li></ul>
 <div class="tab-content">
@@ -1979,7 +1979,7 @@ Table&nbsp;2: Comparison of <code>@noRd</code> and <code>@keywords internal</cod
 </div>
 </div>
 </div>
-<p>The next version takes the fitting function as an argument. A new model is a new function, and <code>residual_sd()</code> stays as it is:</p>
+<p>The next version takes the fitting function as an argument. A new model is a new function, and <code>residual_sd()</code> stays as it is. The Python version uses the packages and the data that the first version loaded:</p>
 <div class="panel-tabset">
 <ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">R</a></li><li><a href="#tabset-2-2">Python</a></li></ul>
 <div class="tab-content">
