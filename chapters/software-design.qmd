@@ -14,6 +14,10 @@ format:
 
 {{< include software-design/_modular-design.qmd >}}
 
+## The SOLID principles {#sec-solid}
+
+{{< include software-design/_solid-principles.qmd >}}
+
 # Function decomposition {#sec-function-decomposition}
 
 {{< include software-design/_function-decomposition.qmd >}}
