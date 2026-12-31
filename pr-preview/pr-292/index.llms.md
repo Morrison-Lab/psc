@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:14:45 (PST)
+Last modified: 2026-12-31 00:25:24 (PST)
 
 # Welcome
 
@@ -28,11 +28,11 @@ Each page is also available as RevealJS slides (`-slides.html`), a PDF handout (
 
 ## Languages
 
-These pages grew out of a lab manual that used R, so most examples still use R. New pages show R, Python, and Julia side by side. An older page gains Python and Julia examples when we next revise it. [Table 1](#tbl-languages) shows what each topic offers now: “Examples” means that the page has code in that language, and “Guidance” means that it covers the language without a code example.
+These pages grew out of a lab manual that used R, so most examples still use R. New pages show R, Python, and Julia side by side. An older page gains Python and Julia examples when we next revise it. [Table 1](#tbl-languages) shows what each topic offers now: “Examples” means that the linked page has code in that language, and “Guidance” means that the linked page covers the language without a code example.
 
 | Topic | R | Python | Julia |
 |:---|:---|:---|:---|
-| Coding style | [Examples](chapters/coding-style.llms.md) | [Guidance](chapters/python-style.llms.md) | Not yet |
+| Coding style | [Examples](chapters/coding-style.llms.md) | [Guidance](chapters/python-style.llms.md), [Examples](chapters/coding-style.llms.md) | Not yet |
 | Coding practices | [Examples](chapters/coding-practices.llms.md) | Not yet | Not yet |
 | Testing | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) | [Examples](chapters/testing.llms.md) |
 | Big data | [Examples](chapters/big-data.llms.md) | Not yet | Not yet |
@@ -44,10 +44,11 @@ These pages grew out of a lab manual that used R, so most examples still use R. 
 
 Table 1: What each topic offers in each language
 
-Two kinds of page are not in the table:
+Some pages are not in the table:
 
 - The page on [data masking](chapters/data-masking.llms.md) is about a feature of R.
 - The pages about Git, collaboration, preventing mistakes, Unix, keyboard shortcuts, and Quarto give mostly the same advice for every language.
+- The [resources](chapters/resources.llms.md) page lists books, courses, and other material, not guidance of its own.
 
 ## Related guides
 
