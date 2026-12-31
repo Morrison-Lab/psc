@@ -1,0 +1,38 @@
+---
+title: "R Package Development"
+format:
+  html: default
+  revealjs:
+    output-file: r-packages-slides.html
+  pdf:
+    output-file: r-packages-handout.pdf
+  docx:
+    output-file: r-packages.docx
+---
+
+# Essential R Package Development Tools {#sec-r-package-tools}
+
+{{< include r-packages/_essential-r-package-development-tools.qmd >}}
+
+<!-- The workflow's eight headings are its numbered steps. -->
+<!-- check-heading-siblings: allow -->
+
+# Complete Package Development Workflow {#sec-r-workflow}
+
+{{< include r-packages/_complete-package-development-workflow.qmd >}}
+
+# Version Numbers
+
+{{< include r-packages/_version-numbers.qmd >}}
+
+# NEWS File {#sec-news-file}
+
+{{< include r-packages/_news-file.qmd >}}
+
+# README.Rmd and README.md
+
+{{< include r-packages/_readme.qmd >}}
+
+# Quality Assurance Checklist {#sec-r-qa-checklist}
+
+{{< include r-packages/_quality-assurance-checklist.qmd >}}

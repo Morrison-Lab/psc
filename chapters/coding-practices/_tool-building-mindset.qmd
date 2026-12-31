@@ -26,7 +26,7 @@ The mindset in practice:
 - **Start small and grow the tool as it earns it.**
   A copy-pasted snippet becomes a function;
   a function used across analyses becomes a package
-  (see @sec-r-workflow);
+  (see the [Complete Package Development Workflow](r-packages.qmd#sec-r-workflow) section);
   a workflow copied between repositories becomes a shared,
   reusable one.
 - **Build for your own repeated use first.**

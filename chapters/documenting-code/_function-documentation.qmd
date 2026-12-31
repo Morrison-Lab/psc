@@ -39,7 +39,7 @@ Also notice that all optional arguments (i.e. ones with pre-specified defaults) 
 
 For more information on roxygen2 syntax and features, see <https://roxygen2.r-lib.org/>.
 
-### Using `...` (dots) and `@inheritDotParams`
+## Using `...` (dots) and `@inheritDotParams`
 
 The `...` argument (pronounced "dots" or "ellipsis") is a special R construct that allows functions to accept additional arguments that are passed to other functions.
 This is particularly useful when creating wrapper functions that call other functions internally.
@@ -162,7 +162,7 @@ it may be clearer to list them explicitly rather than using `...`
 For more details on `@inheritDotParams`,
 see the [roxygen2 documentation on inheriting parameters](https://roxygen2.r-lib.org/articles/rd.html#inheriting-documentation).
 
-### Documenting internal helpers: `@keywords internal` over `@noRd`
+## Documenting internal helpers: `@keywords internal` over `@noRd`
 
 Document every function you write,
 including internal helpers that only your other package functions call.

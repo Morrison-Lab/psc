@@ -39,14 +39,14 @@ When reviewing a colleague's code, evaluate these key dimensions:
 2. **Code correctness and data integrity**:
    - Are data transformations and filtering steps logical and documented?
    - Are missing values (`NA`), edge cases, and empty groupings handled appropriately?
-   - Are key variables assigned descriptive labels and measurement units where applicable (see @sec-variable-labels)?
+   - Are key variables assigned descriptive labels and measurement units where applicable (see the [Variable labels](documenting-code.qmd#sec-variable-labels) section)?
 3. **Style and structure**:
    - Does the code follow the project's R code style (see [R Code Style](coding-style.qmd#sec-r-code-style))?
-   - Are long chunks broken into focused functions (see @sec-function-decomposition)?
+   - Are long chunks broken into focused functions (see the [Function decomposition](software-design.qmd#sec-function-decomposition) section)?
    - Are variable and function names self-describing (see [Object Naming](coding-style.qmd#sec-object-naming))?
 4. **Documentation**:
-   - Do comments explain non-obvious design choices or statistical assumptions (see @sec-documenting-code)?
-   - Are architectural or analytical decisions documented with an ADR where appropriate (see @sec-adrs)?
+   - Do comments explain non-obvious design choices or statistical assumptions (see the [Documenting Code](documenting-code.qmd#sec-documenting-code) page)?
+   - Are architectural or analytical decisions documented with an ADR where appropriate (see the [Design Documentation with ADRs](documenting-code.qmd#sec-adrs) section)?
 
 ### How to Give Constructive Feedback {#sec-constructive-feedback}
 
@@ -69,4 +69,4 @@ Approve a pull request when:
 - All automated CI checks and workflows pass cleanly.
 - The code runs end-to-end and produces expected outputs.
 - All blocking review findings have been resolved or explicitly deferred to a tracked follow-up issue.
-- The author has completed the pre-review quality checks in @sec-r-qa-checklist.
+- The author has completed the pre-review quality checks in the [Quality Assurance Checklist](r-packages.qmd#sec-r-qa-checklist) section.

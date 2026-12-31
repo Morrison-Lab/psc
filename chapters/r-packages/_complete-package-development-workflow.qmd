@@ -1,6 +1,6 @@
 Here's a typical workflow for developing an R package:
 
-### 1. Initial Setup
+## 1. Initial Setup
 
 **Starting from a template (recommended):**
 
@@ -48,7 +48,7 @@ usethis::use_mit_license()
 usethis::use_readme_rmd()
 ```
 
-### 2. Add Dependencies
+## 2. Add Dependencies
 
 ```r
 # Add packages your project depends on
@@ -60,7 +60,7 @@ usethis::use_package("readr")
 usethis::use_package("testthat", type = "Suggests")
 ```
 
-### 3. Write Functions
+## 3. Write Functions
 
 Create functions in `R/` directory with roxygen2 documentation:
 
@@ -84,14 +84,14 @@ prep_study_data <- function(raw_data, validate = TRUE) {
 }
 ```
 
-### 4. Document
+## 4. Document
 
 ```r
 # Generate documentation from roxygen2 comments
 devtools::document()
 ```
 
-### 5. Test
+## 5. Test
 
 Create tests in `tests/testthat/`:
 
@@ -110,7 +110,7 @@ Run tests:
 devtools::test()
 ```
 
-### 6. Check
+## 6. Check
 
 ```r
 # Comprehensive package check
@@ -119,13 +119,13 @@ devtools::check()
 
 Fix any warnings or errors before proceeding.
 
-### 7. Build Documentation Site
+## 7. Build Documentation Site
 
 ```r
 pkgdown::build_site()
 ```
 
-### 8. Share and Publish
+## 8. Share and Publish
 
 ```r
 # Push to GitHub

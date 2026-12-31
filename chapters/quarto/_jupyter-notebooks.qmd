@@ -17,7 +17,7 @@ Notebooks cause problems in longer projects:
   so a pull request mixes the changes to the code with the changes to the output.
 
 In either format, code inside the document is hard to test or reuse.
-Put longer code in [functions](coding-practices.qmd#sec-function-decomposition) in separate files.
+Put longer code in [functions](software-design.qmd#sec-function-decomposition) in separate files.
 
 Yihui Xie's essay [The First Notebook War](https://yihui.org/en/2018/09/notebook-war/) discusses more arguments for and against notebooks.
 

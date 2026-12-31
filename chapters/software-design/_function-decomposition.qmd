@@ -9,7 +9,7 @@ Key goals of decomposition include:
 - Making code easier to read, review, and test
 - Pushing low-level complexity "downward" into helper functions so the main workflow stays clear
 
-## When to decompose a function
+## Decide when to decompose a function {#when-to-decompose-a-function}
 
 Consider decomposition when one or more of these are true:
 
@@ -28,7 +28,7 @@ Consider decomposition when one or more of these are true:
 - You want to test one part of a workflow independently of the rest
 - The current function is hard to scan because implementation details hide the main idea
 
-## How to decompose in practice {#sec-decompose-in-practice}
+## Decompose a function step by step {#sec-decompose-in-practice}
 
 A practical sequence is:
 
@@ -40,7 +40,7 @@ A practical sequence is:
 
 ## Top-down and bottom-up design
 
-The sequence in [How to decompose in practice](#sec-decompose-in-practice)
+The [step-by-step sequence](#sec-decompose-in-practice)
 starts from the top:
 name the top-level steps first, then write a function for each.
 This is top-down design, also called stepwise refinement,

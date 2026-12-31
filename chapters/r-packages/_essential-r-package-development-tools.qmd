@@ -1,6 +1,6 @@
 The following tools are essential for R package development:
 
-### usethis: Package Setup and Management
+## usethis: Package Setup and Management
 
 `usethis` automates common package development tasks:
 
@@ -26,7 +26,7 @@ usethis::use_pipe()                 # No longer recommended: magrittr pipe
 usethis::use_version()              # Increment package version
 ```
 
-### devtools: Development Workflow
+## devtools: Development Workflow
 
 `devtools` provides the core development workflow:
 
@@ -65,7 +65,7 @@ Always run `devtools::check()` locally before pushing to GitHub
 to catch errors, warnings, and NOTEs early while conserving CI resources.
 :::
 
-#### Check your setup at the start of a work session
+### Check your setup at the start of a work session
 
 Problems that look like bugs in your code can come from an outdated tool.
 Two functions report on your setup:
@@ -82,7 +82,7 @@ In a project that uses [`{renv}`](https://rstudio.github.io/renv/), don't update
 because of this report alone,
 since the project records the versions it needs.
 
-#### Install a development version
+### Install a development version
 
 A bug in a CRAN package may already be fixed in its development version.
 To install that version, use `install_dev()` from [`{remotes}`](https://remotes.r-lib.org/),
@@ -99,7 +99,7 @@ In a project that uses `{renv}`,
 the next `renv::snapshot()` records whichever version is installed,
 so tell your collaborators if you leave a development version there.
 
-### pkgdown: Package Websites
+## pkgdown: Package Websites
 
 `pkgdown` builds beautiful documentation websites from your package:
 
@@ -152,6 +152,6 @@ articles:
     - 03-sensitivity-analysis
 ```
 
-### Alternatives to pkgdown
+## Alternatives to pkgdown
 
-{{< include /chapters/coding-practices/_pkgdown-alternatives.qmd >}}
+{{< include /chapters/r-packages/_pkgdown-alternatives.qmd >}}

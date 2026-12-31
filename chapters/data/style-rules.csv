@@ -7,8 +7,8 @@ default,"Keep lines to 80 characters, comments included",Comments,#sec-comments,
 default,"Send messages, warnings and errors with `{cli}`",Messaging and User Communication,#sec-messaging-and-user-communication,`undesirable_function_linter`
 default,"Write `::` instead of `library()` in package code",Package Code Practices,#sec-package-code-practices,`undesirable_function_linter`
 default,"Replace `data.frame()`, `read.csv()`, `rbind()`, `gsub()` and similar functions with their tidyverse versions",Tidyverse Replacements,#sec-tidyverse-replacements,`undesirable_function_linter`
-default,"Keep a function under 150 lines",Function length limits,coding-practices.qmd#sec-function-length-limits,`function_length_linter`
-default,"Define named functions in `R/`, not in a script or a document",Complete Package Development Workflow,coding-practices.qmd#sec-r-workflow,`function_location_linter`
+default,"Keep a function under 150 lines",Function length limits,software-design.qmd#sec-function-length-limits,`function_length_linter`
+default,"Define named functions in `R/`, not in a script or a document",Complete Package Development Workflow,r-packages.qmd#sec-r-workflow,`function_location_linter`
 default,"Test for a condition by its class, not only by its message",Testing Best Practices,testing.qmd#sec-testing-best-practices,`condition_class_linter`
 opt-in,"Name a call's result, or pipe it, before passing it to another call",Avoiding Deep Nesting,#sec-avoid-nesting,`nested_call_linter`
 opt-in,"Name each `if()` and `while()` condition before testing it",Avoiding Deep Nesting,#sec-precompute-conditions,`bare_condition_linter`
@@ -18,7 +18,7 @@ opt-in,"Name every argument of `aes()`",Name Function Arguments,#sec-name-argume
 opt-in,"Put each argument on its own line when two or more are named",Name Function Arguments,#sec-name-arguments,`one_argument_per_line_linter`
 opt-in,"Subset a data frame with `filter()`, `select()` and `pull()`, not `[`",Tidyverse Replacements,#sec-tidyverse-replacements,`base_subset_linter`
 opt-in,"Set `relationship` in every join that adds columns",Tidyverse Replacements,#sec-join-relationship,`join_relationship_linter`
-opt-in,"Label variables in the data, not in plot or table code",Documenting your code,coding-practices.qmd#sec-documenting-code,`hardcoded_label_linter`
+opt-in,"Label variables in the data, not in plot or table code",Documenting your code,documenting-code.qmd#sec-documenting-code,`hardcoded_label_linter`
 none,"Choose names that say why a variable or function exists",Clean Code Principles,#sec-clean-code,
 none,"Write each piece of logic and each fact once",Clean Code Principles,#sec-clean-code,
 none,"End every function with an explicit `return()`",Function Structure and Documentation,#sec-function-docs,

@@ -9,7 +9,7 @@ an ADR explains a *decision* that shapes many files at once
 and would otherwise live only in someone's memory
 or a long-merged pull request thread.
 
-### When to write one {#sec-adr-when}
+## Decide when to write one {#sec-adr-when}
 
 Write an ADR for a non-obvious design choice that affects
 multiple files or systems:
@@ -19,7 +19,7 @@ or a naming convention that needs justification.
 Routine choices that any reader would make the same way
 do not need one.
 
-### Recommended format {#sec-adr-format}
+## Recommended format {#sec-adr-format}
 
 Use the four-part template from
 [Michael Nygard's "Documenting Architecture Decisions"](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions):
@@ -33,14 +33,14 @@ Use the four-part template from
 - **Consequences**: what becomes easier, what becomes harder,
   and what future work the decision commits you to.
 
-### Where to store them {#sec-adr-storage}
+## Store them with the code {#sec-adr-storage}
 
 Keep ADRs in the repository they describe,
 as `docs/adr-<topic>.md` files
 (or a `docs/decisions/` directory once there are more than a few),
 so they are versioned, reviewable, and greppable alongside the code.
 
-### How to reference them from code {#sec-adr-code-pointers}
+## Reference them from code {#sec-adr-code-pointers}
 
 Point to the ADR with a terse inline comment ---
 `# see docs/adr-<topic>.md, "<section>" section` ---
@@ -50,7 +50,7 @@ one hop away,
 and it means the rationale has one home to update
 when the decision changes.
 
-### Relationship to pull request descriptions {#sec-adr-vs-pr}
+## Relationship to pull request descriptions {#sec-adr-vs-pr}
 
 A PR description explains *why this change, now*,
 and effectively disappears from view once the PR merges;

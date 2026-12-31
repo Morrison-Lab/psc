@@ -5,7 +5,7 @@ and test helpers alike ---
 the only exception is a trivial two-line wrapper
 that is inseparable from its caller.
 
-### R packages
+## R packages
 
 Under `R/`, name the file after the function it contains:
 `simulate_data()` lives in `R/simulate_data.R`.
@@ -13,7 +13,7 @@ A private helper that is more than a two-liner
 still gets its own file, named after the helper,
 even if only one caller uses it.
 
-### Why
+## Reasons for the rule {#why}
 
 A file with one function is easier to find,
 easier to diff
@@ -26,7 +26,7 @@ because they were added in the same PR,
 or because an existing file happened to be open ---
 accumulates unrelated concerns over time.
 
-### Adding to an existing multi-function file
+## Adding to an existing multi-function file
 
 When adding a function to a file that already holds others
 (common in older code that predates this convention),
@@ -35,7 +35,7 @@ so at least new code follows the convention going forward.
 Splitting every pre-existing function out
 is a separate, larger refactor.
 
-### Relationship to function decomposition
+## Relationship to function decomposition
 
 When decomposing a large function
 (@sec-function-decomposition),
