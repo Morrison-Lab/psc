@@ -1,0 +1,15 @@
+---
+title: "Benchmarking"
+format:
+  html: default
+  revealjs:
+    output-file: benchmarking-slides.html
+  pdf:
+    output-file: benchmarking-handout.pdf
+  docx:
+    output-file: benchmarking.docx
+---
+
+[]{#sec-benchmarking}
+
+{{< include benchmarking/_benchmarking.qmd >}}

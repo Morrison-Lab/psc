@@ -1,10 +1,8 @@
 Peer code review is a collaborative practice that improves scientific rigor,
 fosters shared understanding,
 and catches bugs before analysis results are shared or published.
-The recommended pull request workflow, author and reviewer expectations, and response protocol
-are consolidated in [Collaborative Software Development](collaborative-software-development.qmd#sec-collab-dev).
 
-### Why We Review Code {#sec-why-review-code}
+#### Reasons to review code {#sec-why-review-code}
 
 Code review serves several vital purposes:
 
@@ -27,14 +25,14 @@ Authors learn from the suggestions and questions they get.
 Reviewers learn new techniques from the code they read,
 and find out what makes code clear to someone who did not write it.
 
-### What Reviewers Look For {#sec-what-to-look-for}
+#### What Reviewers Look For {#sec-what-to-look-for}
 
 When reviewing a colleague's code, evaluate these key dimensions:
 
 1. **Reproducibility**:
    - Does the script run cleanly from start to finish in a fresh R session?
    - Are package dependencies managed reproducibly via [`{renv}`](https://rstudio.github.io/renv/) (see [Reproducible Environments](reproducible-environments.qmd#sec-reproducible-environments))?
-   - Are file paths relative and constructed with [`{here}`](https://here.r-lib.org/) (see @sec-here-package-practices),
+   - Are file paths relative and constructed with [`{here}`](https://here.r-lib.org/) (see the [here package](data-files.qmd#sec-here-package-practices) section),
      avoiding machine-specific absolute paths?
 2. **Code correctness and data integrity**:
    - Are data transformations and filtering steps logical and documented?
@@ -48,7 +46,7 @@ When reviewing a colleague's code, evaluate these key dimensions:
    - Do comments explain non-obvious design choices or statistical assumptions (see the [Documenting Code](documenting-code.qmd#sec-documenting-code) page)?
    - Are architectural or analytical decisions documented with an ADR where appropriate (see the [Design Documentation with ADRs](documenting-code.qmd#sec-adrs) section)?
 
-### How to Give Constructive Feedback {#sec-constructive-feedback}
+#### Give constructive feedback {#sec-constructive-feedback}
 
 Effective code review builds a supportive, high-trust research culture:
 
@@ -62,7 +60,7 @@ Effective code review builds a supportive, high-trust research culture:
 - **Ask clarifying questions**: When logic is unclear,
   ask the author to explain their intent before proposing a rewrite.
 
-### When to Approve {#sec-when-to-approve}
+#### Decide when to approve {#sec-when-to-approve}
 
 Approve a pull request when:
 

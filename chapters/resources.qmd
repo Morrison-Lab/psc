@@ -18,7 +18,7 @@ so this page points to those lists rather than repeating them:
 
 - [R Coding Practices: Additional Resources](coding-practices.qmd#sec-r-resources) -
   books on R, R packages, Shiny, and Git for R users
-- [R Coding Practices: Tidyverse](coding-practices.qmd#sec-tidyverse) -
+- [Tidyverse](tidyverse.qmd#sec-tidyverse) -
   tidy evaluation, programming with `{dplyr}`, and a skeptical view
 - [Continuous Integration](continuous-integration.qmd#sec-r-ci) -
   CI services and tools for R packages

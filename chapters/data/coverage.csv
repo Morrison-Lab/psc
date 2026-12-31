@@ -7,6 +7,9 @@ Software design,R,examples,chapters/software-design.qmd
 Software design,Python,examples,chapters/software-design.qmd
 Documenting code,R,examples,chapters/documenting-code.qmd
 Package development,R,examples,chapters/r-packages.qmd
+Repeated computations,R,examples,chapters/iteration.qmd
+Benchmarking,R,examples,chapters/benchmarking.qmd
+Reading and saving data,R,examples,chapters/data-files.qmd
 Testing,R,examples,chapters/testing.qmd
 Testing,Python,examples,chapters/testing.qmd
 Testing,Julia,examples,chapters/testing.qmd

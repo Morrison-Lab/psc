@@ -204,7 +204,7 @@ It is used by `googledrive`, `googlesheets4`, and other Google-backed R packages
 
 [`{here}`](https://here.r-lib.org/) builds file paths relative to the project root,
 so scripts work regardless of the current working directory.
-We recommend `{here}` for file paths (see the [here package](coding-practices.qmd#sec-here-package-practices) section).
+We recommend `{here}` for file paths (see the [here package](data-files.qmd#sec-here-package-practices) section).
 
 ### [`{memoise}`](https://memoise.r-lib.org/) {#sec-memoise}
 

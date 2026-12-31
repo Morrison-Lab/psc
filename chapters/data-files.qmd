@@ -1,0 +1,27 @@
+---
+title: "Reading and Saving Data"
+format:
+  html: default
+  revealjs:
+    output-file: data-files-slides.html
+  pdf:
+    output-file: data-files-handout.pdf
+  docx:
+    output-file: data-files.docx
+---
+
+[]{#sec-data-io}
+
+{{< include data-files/_reading-and-saving-data.qmd >}}
+
+# The here package {#sec-here-package-practices}
+
+{{< include data-files/_here-package.qmd >}}
+
+# Integrating Box and Dropbox {#sec-integrating-box-and-dropbox}
+
+{{< include data-files/_integrating-box-dropbox.qmd >}}
+
+# Coding with R and Python {#sec-coding-with-r-and-python}
+
+{{< include data-files/_coding-r-python.qmd >}}

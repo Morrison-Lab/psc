@@ -3,7 +3,7 @@ In many cases, we will need to apply our modeling on different combinations of i
 
 Fortunately, R has some functions which implement looping in a compact form to help repeating your analyses with different variations (subgroups, outcomes, covariate sets, etc.) with better performances.
 
-### `lapply()` and `sapply()`
+## `lapply()` and `sapply()`
 
 `lapply()` is a function in the base R package that applies a function to each element of a list and returns a list. It's typically faster than `for`. Here is a simple generic example:
 
@@ -17,7 +17,7 @@ result <- lapply(
 There is another very similar function called `sapply()`. It also takes a list as its input, but if the output of the `func` is of the same length for each element in the input list, then `sapply()` will simplify the output to the simplest data structure possible, which will usually be a vector.
 
 
-### `mapply()` and `pmap()`
+## `mapply()` and `pmap()`
 
 Sometimes, we'd like to employ a wrapper function that takes arguments from multiple different lists/vectors. Then, we can consider using `mapply()` from the base R package or `pmap()` from the `purrr` package.
 
@@ -87,7 +87,7 @@ This example doesn't work in the way that 0 is paired to 6, 1 is paired to 7, an
 We can use `flatten()` or `unlist()` functions to decrease the depths of our results. If the results are data frames, then we will need to use `bind_rows()` to combine them.
 
 
-### Parallel processing with `parallel` and `future` packages
+## Parallel processing with `parallel` and `future` packages
 
 One big drawback of `lapply()` is its long computation time, especially when the list length is long. Fortunately, computers nowadays must have multiple cores which makes parallel processing possible to help make computation much faster.
 
@@ -95,7 +95,7 @@ Assume you have a list called `mylist` of length 1000, and `lapply(X = mylist, F
 
 In practice, using functions under the `parallel` and the `future` packages, we can split `mylist` into smaller chunks and apply the function to each element of the several chunks in parallel in different cores to significantly reduce the run time.
 
-#### `parLapply()`
+### `parLapply()`
 
 Below is a generic example of `parLapply()`:
 
@@ -123,7 +123,7 @@ You can use `parallel::detectCores()` to test how many cores your machine has an
 
 We will always start `parLapply()` with `makeCluster()`. **`stopCluster()` is not fully necessary but follows the best practices.** If not stopped, the processing will continue in the back end and consuming the computation capacity for other software in your machine. But keep in mind that stopping the cluster is similar quitting R, meaning that you will need to re-load the packages needed when you need to do parallel processing use `parLapply()` again. 
 
-#### `future_lapply()`
+### `future_lapply()`
 
 Below is a generic example of `future_lapply()`:
 

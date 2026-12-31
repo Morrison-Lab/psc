@@ -1,5 +1,5 @@
-Throughout this document there have been references to the Tidyverse,
-but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse
+Many pages of this guide refer to the Tidyverse.
+This page explicitly shows you how to transform your Base R tendencies to Tidyverse
 (or Data.Table, Tidyverse's performance-optimized competitor).
 Unless your dataset is very large,
 we recommend that you code in Tidyverse rather than Base R.
@@ -13,7 +13,7 @@ enabling you to use most of dplyr's tidy syntax with data.table's performance op
 The package author has published R for Data Science [@wickham2023r4ds],
 which leans heavily on many Tidyverse packages and may be worth checking out.
 
-## Core Tidyverse Packages
+# Core Tidyverse Packages
 
 The [tidyverse](https://www.tidyverse.org/) is a collection of R packages designed for data science
 that share an underlying design philosophy, grammar, and data structures.
@@ -21,7 +21,7 @@ As of tidyverse 1.3.0,
 the following nine packages are included in the core tidyverse and are loaded automatically
 when you run `library(tidyverse)`:
 
-### [ggplot2](https://ggplot2.tidyverse.org/) {#sec-ggplot2}
+## [ggplot2](https://ggplot2.tidyverse.org/) {#sec-ggplot2}
 
 [`{ggplot2}`](https://ggplot2.tidyverse.org/) is a system for declaratively creating graphics,
 based on The Grammar of Graphics.
@@ -29,20 +29,20 @@ You provide the data,
 tell ggplot2 how to map variables to aesthetics and what graphical primitives to use,
 and it takes care of the details.
 
-### [dplyr](https://dplyr.tidyverse.org/) {#sec-dplyr}
+## [dplyr](https://dplyr.tidyverse.org/) {#sec-dplyr}
 
 [`{dplyr}`](https://dplyr.tidyverse.org/) provides a grammar of data manipulation,
 providing a consistent set of verbs that solve the most common data manipulation challenges.
 Key functions include `filter()`, `select()`, `mutate()`, `summarize()`, and `arrange()`.
 
-### [tidyr](https://tidyr.tidyverse.org/) {#sec-tidyr}
+## [tidyr](https://tidyr.tidyverse.org/) {#sec-tidyr}
 
 [`{tidyr}`](https://tidyr.tidyverse.org/) provides a set of functions that help you get to tidy data.
 Tidy data is data with a consistent form:
 in brief, every variable goes in a column, and every column is a variable.
 Key functions include `pivot_longer()`, `pivot_wider()`, `separate()`, and `unite()`.
 
-#### When to use dplyr vs tidyr
+### Choose between dplyr and tidyr {#when-to-use-dplyr-vs-tidyr}
 
 While both [`{dplyr}`](https://dplyr.tidyverse.org/) and [`{tidyr}`](https://tidyr.tidyverse.org/)
 work with data frames,
@@ -61,23 +61,23 @@ These packages work together seamlessly in data analysis workflows.
 A typical pattern is to use tidyr to reshape your data into the right structure,
 then use dplyr to manipulate and analyze it.
 
-### [readr](https://readr.tidyverse.org/) {#sec-readr}
+## [readr](https://readr.tidyverse.org/) {#sec-readr}
 
 [`{readr}`](https://readr.tidyverse.org/) provides a fast and friendly way to read rectangular data
 (like csv, tsv, and fwf).
 It is designed to flexibly parse many types of data found in the wild,
 while still cleanly failing when data unexpectedly changes.
 
-### [purrr](https://purrr.tidyverse.org/) {#sec-purrr}
+## [purrr](https://purrr.tidyverse.org/) {#sec-purrr}
 
 [`{purrr}`](https://purrr.tidyverse.org/) enhances R's
 [functional programming](https://en.wikipedia.org/wiki/Functional_programming) (FP) toolkit
 by providing a complete and consistent set of tools for working with functions and vectors.
 Once you master the basic concepts,
 purrr allows you to replace many for loops with code that is easier to write and more expressive.
-See @sec-iteration for more details on using purrr.
+See [Iterative Operations](iteration.qmd#sec-iteration) for more details on using purrr.
 
-### [tibble](https://tibble.tidyverse.org/) {#sec-tibble}
+## [tibble](https://tibble.tidyverse.org/) {#sec-tibble}
 
 [`{tibble}`](https://tibble.tidyverse.org/) is a modern re-imagining of the data frame,
 keeping what time has proven to be effective,
@@ -86,7 +86,7 @@ Tibbles are data.frames that are lazy and surly:
 they do less and complain more forcing you to confront problems earlier,
 typically leading to cleaner, more expressive code.
 
-### [stringr](https://stringr.tidyverse.org/) {#sec-stringr}
+## [stringr](https://stringr.tidyverse.org/) {#sec-stringr}
 
 [`{stringr}`](https://stringr.tidyverse.org/) provides a cohesive set of functions
 designed to make working with strings as easy as possible.
@@ -94,14 +94,14 @@ It is built on top of stringi,
 which uses the ICU C library to provide fast,
 correct implementations of common string manipulations.
 
-### [forcats](https://forcats.tidyverse.org/) {#sec-forcats}
+## [forcats](https://forcats.tidyverse.org/) {#sec-forcats}
 
 [`{forcats}`](https://forcats.tidyverse.org/) provides a suite of useful tools
 that solve common problems with factors.
 R uses factors to handle categorical variables,
 variables that have a fixed and known set of possible values.
 
-### [lubridate](https://lubridate.tidyverse.org/) {#sec-lubridate}
+## [lubridate](https://lubridate.tidyverse.org/) {#sec-lubridate}
 
 [`{lubridate}`](https://lubridate.tidyverse.org/) provides a set of functions for working with date-times,
 extending and improving on R's existing support for them.
@@ -147,7 +147,7 @@ time_length(interval(birth_date, visit_date), "years") # 1
 time_length(visit_date - birth_date, "years") # 0.9993
 ```
 
-## Base R to Tidyverse Translation
+# Base R to Tidyverse Translation
 
 @tbl-base-to-tidyverse is not exhaustive,
 but is a compact overview to begin to translate Base R into something better:
@@ -188,7 +188,7 @@ Base R functions and their Tidyverse or other replacements
 For a more extensive set of syntactical translations to Tidyverse,
 you can check out [this document](https://tavareshugo.github.io/data_carpentry_extras/base-r_tidyverse_equivalents/base-r_tidyverse_equivalents.html).
 
-## Programming with Tidyverse
+# Programming with Tidyverse
 
 Working with Tidyverse within functions can be somewhat of a pain
 due to non-standard evaluation (NSE) semantics.
@@ -205,7 +205,7 @@ we'd recommend checking out the following resources:
 
 See also [Tidyverse Replacements](coding-style.qmd#sec-tidyverse-replacements)
 
-## A Skeptical View {#sec-tidyverse-skeptic}
+# A Skeptical View {#sec-tidyverse-skeptic}
 
 Not everyone agrees that the Tidyverse should come first.
 In [*Tidyverse Skeptic*](https://matloff.github.io/TidyverseSkeptic/Skeptic.html)
