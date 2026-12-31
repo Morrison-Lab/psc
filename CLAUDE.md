@@ -23,6 +23,9 @@ Write for a general audience: these pages serve SERG and non-SERG projects alike
 - `chapters/data/resources.yml` --- every learning resource that the pages list, one record each.
   A page prints one list with `{{< resources KEY >}}` (`chapters/data/resources.lua`).
   Add a resource there, not in a page
+- `chapters/data/coverage.csv` --- which languages each topic covers.
+  The home page prints it with `{{< coverage >}}` (`chapters/data/coverage.lua`),
+  and the render stops when a row disagrees with the page's code blocks
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes).
   The choice is saved under `lds-theme`, and `mln-theme` is read as a fallback for older visits.
   It is shared with the slides and with the other sites on this origin
