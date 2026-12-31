@@ -247,70 +247,169 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 15:17:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 15:29:10 (PST)</p>
 </section>
 <section class="slide level2">
 
 <p><span id="sec-r-lib-packages"></span></p>
 <p>The <a href="https://github.com/r-lib">r-lib</a> GitHub organization, maintained primarily by the Posit team, hosts a collection of foundational R packages for package development, infrastructure, and general programming. These packages underpin much of the modern R ecosystem.</p>
 </section>
-<section id="package-development" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Package Development</h2>
-<h3 id="sec-usethis"><a href="https://usethis.r-lib.org/"><code>{usethis}</code></a></h3>
-<p><a href="https://usethis.r-lib.org/"><code>{usethis}</code></a> automates repetitive tasks that arise during project setup and development, both for R packages and non-package projects. It provides functions for setting up testing, CI, licenses, Git, and GitHub integrations, making it the go-to companion for <code>devtools</code>.</p>
-<h3 id="sec-devtools"><a href="https://devtools.r-lib.org/"><code>{devtools}</code></a></h3>
-<p><a href="https://devtools.r-lib.org/"><code>{devtools}</code></a> provides a suite of tools for the R package development workflow. It wraps many lower-level tools such as <code>pkgbuild</code>, <code>pkgload</code>, and <code>rcmdcheck</code> behind a convenient interface. Key functions include <code>load_all()</code>, <code>document()</code>, <code>test()</code>, <code>check()</code>, and <code>install()</code>.</p>
-<h3 id="sec-roxygen2"><a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a></h3>
+<section>
+<section id="package-development" class="title-slide slide level1 center" data-number="1">
+<h1><span class="header-section-number">1</span> Package Development</h1>
+
+</section>
+<section id="sec-usethis" class="slide level2" data-number="1.1">
+<h2><span class="header-section-number">1.1</span> <a href="https://usethis.r-lib.org/"><code>{usethis}</code></a></h2>
+<p><a href="https://usethis.r-lib.org/"><code>{usethis}</code></a> automates setup tasks, such as adding tests, a license, or a GitHub connection, both for R packages and for other projects. See <a href="../chapters/r-packages.html#usethis-package-setup-and-management">how to set up a package</a>.</p>
+</section>
+<section id="sec-devtools" class="slide level2" data-number="1.2">
+<h2><span class="header-section-number">1.2</span> <a href="https://devtools.r-lib.org/"><code>{devtools}</code></a></h2>
+<p><a href="https://devtools.r-lib.org/"><code>{devtools}</code></a> loads, documents, tests, and checks a package while you write it. It wraps lower-level packages such as <code>pkgbuild</code>, <code>pkgload</code>, and <code>rcmdcheck</code>. See <a href="../chapters/r-packages.html#devtools-development-workflow">the development workflow</a>.</p>
+</section>
+<section id="sec-roxygen2" class="slide level2" data-number="1.3">
+<h2><span class="header-section-number">1.3</span> <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a></h2>
 <p><a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> lets you write documentation in-source, alongside the code it documents, using <code>#'</code> comment blocks. It generates <code>.Rd</code> files for the <code>man/</code> directory and updates <code>NAMESPACE</code>. It is the standard approach to R package documentation.</p>
-<h3 id="sec-pkgdown"><a href="https://pkgdown.r-lib.org/"><code>{pkgdown}</code></a></h3>
-<p><a href="https://pkgdown.r-lib.org/"><code>{pkgdown}</code></a> builds a documentation website for an R package from its source. It converts <code>README</code>, vignettes, and function documentation into a navigable website, and integrates with GitHub Actions for automatic deployment.</p>
-<h3 id="sec-pkgload"><a href="https://pkgload.r-lib.org/"><code>{pkgload}</code></a></h3>
-<p><a href="https://pkgload.r-lib.org/"><code>{pkgload}</code></a> simulates the process of installing and loading a package, enabling rapid interactive development. It is the backend for <code>devtools::load_all()</code>.</p>
-<h3 id="sec-pkgbuild"><a href="https://pkgbuild.r-lib.org/"><code>{pkgbuild}</code></a></h3>
-<p><a href="https://pkgbuild.r-lib.org/"><code>{pkgbuild}</code></a> provides tools for building R packages, finding compilers, and checking whether a build environment (such as Rtools on Windows) is available.</p>
-<h3 id="sec-rcmdcheck"><a href="https://rcmdcheck.r-lib.org/"><code>{rcmdcheck}</code></a></h3>
-<p><a href="https://rcmdcheck.r-lib.org/"><code>{rcmdcheck}</code></a> runs <code>R CMD check</code> from within R and captures the results in a structured format. It is used by CI systems and <code>devtools::check()</code>.</p>
-<h3 id="sec-remotes"><a href="https://remotes.r-lib.org/"><code>{remotes}</code></a></h3>
-<p><a href="https://remotes.r-lib.org/"><code>{remotes}</code></a> installs R packages from remote sources including GitHub, GitLab, Bitbucket, URLs, and local files. It is a lightweight alternative to <code>devtools::install_github()</code>.</p>
-<h3 id="sec-pak"><a href="https://pak.r-lib.org/"><code>{pak}</code></a></h3>
-<p><a href="https://pak.r-lib.org/"><code>{pak}</code></a> installs R packages from CRAN, GitHub, and other sources, with fast parallel downloads and automatic system-dependency handling. It is r-lib’s modern alternative to <code>install.packages()</code> and <code>remotes</code> for interactive use.</p>
-<h3 id="sec-revdepcheck"><a href="https://revdepcheck.r-lib.org/"><code>{revdepcheck}</code></a></h3>
-<p><a href="https://revdepcheck.r-lib.org/"><code>{revdepcheck}</code></a> automates reverse dependency checking — checking that changes to a package do not break packages that depend on it. It is used by package maintainers before CRAN releases.</p>
-<h3 id="sec-desc"><a href="https://desc.r-lib.org/"><code>{desc}</code></a></h3>
-<p><a href="https://desc.r-lib.org/"><code>{desc}</code></a> provides tools for reading, writing, and manipulating <code>DESCRIPTION</code> files. It is used internally by <code>usethis</code> and other developer-facing tools.</p>
-<h3 id="sec-pkgcache"><a href="https://r-lib.github.io/pkgcache/"><code>{pkgcache}</code></a></h3>
-<p><a href="https://r-lib.github.io/pkgcache/"><code>{pkgcache}</code></a> provides a local cache of CRAN-like metadata and package files, speeding up package installation. It is used internally by <code>pak</code>.</p>
-<h3 id="sec-lifecycle"><a href="https://lifecycle.r-lib.org/"><code>{lifecycle}</code></a></h3>
+</section>
+<section id="sec-pkgdown" class="slide level2" data-number="1.4">
+<h2><span class="header-section-number">1.4</span> <a href="https://pkgdown.r-lib.org/"><code>{pkgdown}</code></a></h2>
+<p><a href="https://pkgdown.r-lib.org/"><code>{pkgdown}</code></a> builds a website for a package from its README, vignettes, and function documentation. See <a href="../chapters/r-packages.html#pkgdown-package-websites">how to build and configure the site</a>.</p>
+</section>
+<section id="sec-lifecycle" class="slide level2" data-number="1.5">
+<h2><span class="header-section-number">1.5</span> <a href="https://lifecycle.r-lib.org/"><code>{lifecycle}</code></a></h2>
 <p><a href="https://lifecycle.r-lib.org/"><code>{lifecycle}</code></a> manages the life cycle of functions and arguments, providing the experimental/superseded/deprecated badges and deprecation warnings used across the tidyverse and r-lib ecosystems.</p>
 </section>
-<section id="testing-and-quality" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Testing and Quality</h2>
-<h3 id="sec-testthat"><a href="https://testthat.r-lib.org/"><code>{testthat}</code></a></h3>
+<section id="sec-desc" class="slide level2" data-number="1.6">
+<h2><span class="header-section-number">1.6</span> <a href="https://desc.r-lib.org/"><code>{desc}</code></a></h2>
+<p><a href="https://desc.r-lib.org/"><code>{desc}</code></a> provides tools for reading, writing, and manipulating <code>DESCRIPTION</code> files. It is used internally by <code>usethis</code> and other developer-facing tools.</p>
+</section>
+<section id="sec-r-lib-actions" class="slide level2" data-number="1.7">
+<h2><span class="header-section-number">1.7</span> <a href="https://github.com/r-lib/actions">actions</a></h2>
+<p><span id="github-actions"></span></p>
+<p>The <a href="https://github.com/r-lib/actions"><code>r-lib/actions</code></a> repository provides reusable GitHub Actions workflows for R package development. Commonly used actions include:</p>
+<ul>
+<li><code>r-lib/actions/setup-r</code> — installs R</li>
+<li><code>r-lib/actions/setup-renv</code> — restores an <code>renv</code> environment</li>
+<li><code>r-lib/actions/check-r-package</code> — runs <code>R CMD check</code></li>
+<li><code>r-lib/actions/setup-r-dependencies</code> — installs package dependencies</li>
+</ul>
+<p>These actions are widely used across R packages hosted on GitHub.</p>
+</section></section>
+<section>
+<section id="building-checking-and-installing" class="title-slide slide level1 center" data-number="2">
+<h1><span class="header-section-number">2</span> Building, Checking, and Installing</h1>
+
+</section>
+<section id="sec-pkgload" class="slide level2" data-number="2.1">
+<h2><span class="header-section-number">2.1</span> <a href="https://pkgload.r-lib.org/"><code>{pkgload}</code></a></h2>
+<p><a href="https://pkgload.r-lib.org/"><code>{pkgload}</code></a> simulates the process of installing and loading a package, enabling rapid interactive development. It is the backend for <code>devtools::load_all()</code>.</p>
+</section>
+<section id="sec-pkgbuild" class="slide level2" data-number="2.2">
+<h2><span class="header-section-number">2.2</span> <a href="https://pkgbuild.r-lib.org/"><code>{pkgbuild}</code></a></h2>
+<p><a href="https://pkgbuild.r-lib.org/"><code>{pkgbuild}</code></a> provides tools for building R packages, finding compilers, and checking whether a build environment (such as Rtools on Windows) is available.</p>
+</section>
+<section id="sec-rcmdcheck" class="slide level2" data-number="2.3">
+<h2><span class="header-section-number">2.3</span> <a href="https://rcmdcheck.r-lib.org/"><code>{rcmdcheck}</code></a></h2>
+<p><a href="https://rcmdcheck.r-lib.org/"><code>{rcmdcheck}</code></a> runs <code>R CMD check</code> from within R and captures the results in a structured format. It is used by CI systems and <code>devtools::check()</code>.</p>
+</section>
+<section id="sec-revdepcheck" class="slide level2" data-number="2.4">
+<h2><span class="header-section-number">2.4</span> <a href="https://revdepcheck.r-lib.org/"><code>{revdepcheck}</code></a></h2>
+<p><a href="https://revdepcheck.r-lib.org/"><code>{revdepcheck}</code></a> automates reverse dependency checking — checking that changes to a package do not break packages that depend on it. It is used by package maintainers before CRAN releases.</p>
+</section>
+<section id="sec-pak" class="slide level2" data-number="2.5">
+<h2><span class="header-section-number">2.5</span> <a href="https://pak.r-lib.org/"><code>{pak}</code></a></h2>
+<p><a href="https://pak.r-lib.org/"><code>{pak}</code></a> installs R packages from CRAN, GitHub, and other sources, with fast parallel downloads and automatic system-dependency handling. It is r-lib’s modern alternative to <code>install.packages()</code> and <code>remotes</code> for interactive use.</p>
+</section>
+<section id="sec-remotes" class="slide level2" data-number="2.6">
+<h2><span class="header-section-number">2.6</span> <a href="https://remotes.r-lib.org/"><code>{remotes}</code></a></h2>
+<p><a href="https://remotes.r-lib.org/"><code>{remotes}</code></a> installs R packages from remote sources including GitHub, GitLab, Bitbucket, URLs, and local files. It is a lightweight alternative to <code>devtools::install_github()</code>.</p>
+</section>
+<section id="sec-pkgcache" class="slide level2" data-number="2.7">
+<h2><span class="header-section-number">2.7</span> <a href="https://r-lib.github.io/pkgcache/"><code>{pkgcache}</code></a></h2>
+<p><a href="https://r-lib.github.io/pkgcache/"><code>{pkgcache}</code></a> provides a local cache of CRAN-like metadata and package files, speeding up package installation. It is used internally by <code>pak</code>.</p>
+</section></section>
+<section>
+<section id="testing-and-quality" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Testing and Quality</h1>
+
+</section>
+<section id="sec-testthat" class="slide level2" data-number="3.1">
+<h2><span class="header-section-number">3.1</span> <a href="https://testthat.r-lib.org/"><code>{testthat}</code></a></h2>
 <p><a href="https://testthat.r-lib.org/"><code>{testthat}</code></a> is the most widely used R testing framework. It provides a readable, expressive way to write unit tests for R packages, with functions like <code>expect_equal()</code>, <code>expect_error()</code>, and <code>expect_snapshot()</code>.</p>
-<h3 id="sec-covr"><a href="https://covr.r-lib.org/"><code>{covr}</code></a></h3>
+</section>
+<section id="sec-covr" class="slide level2" data-number="3.2">
+<h2><span class="header-section-number">3.2</span> <a href="https://covr.r-lib.org/"><code>{covr}</code></a></h2>
 <p><a href="https://covr.r-lib.org/"><code>{covr}</code></a> measures and reports test coverage for R packages. It can generate HTML reports, submit results to Codecov, and is commonly integrated into CI pipelines.</p>
-<h3 id="sec-waldo"><a href="https://waldo.r-lib.org/"><code>{waldo}</code></a></h3>
+</section>
+<section id="sec-waldo" class="slide level2" data-number="3.3">
+<h2><span class="header-section-number">3.3</span> <a href="https://waldo.r-lib.org/"><code>{waldo}</code></a></h2>
 <p><a href="https://waldo.r-lib.org/"><code>{waldo}</code></a> finds and describes differences between R objects. It provides clearer, more informative output than <code>identical()</code> or <code>all.equal()</code>, and is used internally by <code>testthat</code> to display test failures.</p>
-<h3 id="sec-lintr"><a href="https://lintr.r-lib.org/"><code>{lintr}</code></a></h3>
+</section>
+<section id="sec-lintr" class="slide level2" data-number="3.4">
+<h2><span class="header-section-number">3.4</span> <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a></h2>
 <p><a href="https://lintr.r-lib.org/"><code>{lintr}</code></a> performs static code analysis (linting) for R. It checks for style issues, potential errors, and common anti-patterns, and integrates with RStudio, VS Code, and CI pipelines.</p>
 </section>
-<section id="core-language-and-infrastructure" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Core Language and Infrastructure</h2>
-<h3 id="sec-rlang"><a href="https://rlang.r-lib.org/"><code>{rlang}</code></a></h3>
-<p><a href="https://rlang.r-lib.org/"><code>{rlang}</code></a> provides a low-level API for working with R’s core language features, including environments, quosures, symbols, and non-standard evaluation (tidy eval). It is a foundational dependency for tidyverse packages and tidy eval programming.</p>
-<h3 id="sec-vctrs"><a href="https://vctrs.r-lib.org/"><code>{vctrs}</code></a></h3>
-<p><a href="https://vctrs.r-lib.org/"><code>{vctrs}</code></a> defines a principled type system for R vectors, providing tools for coercion, casting, and size-stability. It underpins the consistent behavior of <code>dplyr</code> and <code>tidyr</code> across vector types.</p>
-<h3 id="sec-withr"><a href="https://withr.r-lib.org/"><code>{withr}</code></a></h3>
-<p><a href="https://withr.r-lib.org/"><code>{withr}</code></a> allows code to be run with temporarily modified global state — changing options, environment variables, working directories, or random seeds — and reliably restoring them afterward. Essential for writing side-effect-free tests.</p>
-<h3 id="sec-cli"><a href="https://cli.r-lib.org/"><code>{cli}</code></a></h3>
-<p><a href="https://cli.r-lib.org/"><code>{cli}</code></a> provides a rich toolkit for building command-line interfaces in R. It supports color, ANSI styling, progress bars, spinners, and formatted messages. It is the modern replacement for <code>crayon</code> and is used throughout the tidyverse.</p>
-<h3 id="sec-R6"><a href="https://r6.r-lib.org/"><code>{R6}</code></a></h3>
-<p><a href="https://r6.r-lib.org/"><code>{R6}</code></a> implements encapsulated, reference-based object-oriented programming in R. Unlike S3 or S4, R6 classes support mutable state and inheritance in a style familiar from Python or Java.</p>
-<h3 id="sec-cpp11"><a href="https://cpp11.r-lib.org/"><code>{cpp11}</code></a></h3>
-<p><a href="https://cpp11.r-lib.org/"><code>{cpp11}</code></a> provides a modern C++11 interface for interacting with R’s C API. It is a lightweight, header-only alternative to <code>Rcpp</code>, designed to simplify writing and debugging C++ extensions for R.</p>
+<section id="sec-styler" class="slide level2" data-number="3.5">
+<h2><span class="header-section-number">3.5</span> <a href="https://styler.r-lib.org/"><code>{styler}</code></a></h2>
+<p><a href="https://styler.r-lib.org/"><code>{styler}</code></a> formats R code according to the tidyverse style guide. It provides an RStudio add-in and functions for styling individual files, packages, or projects. See the <a href="../chapters/coding-practices.html#sec-auto-styling">Automated Code Styling</a> section for more details.</p>
+</section></section>
+<section>
+<section id="core-language-and-infrastructure" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Core Language and Infrastructure</h1>
+
 </section>
-<section id="system-and-process" class="slide level2" data-number="4">
-<h2><span class="header-section-number">4</span> System and Process</h2>
+<section id="sec-rlang" class="slide level2" data-number="4.1">
+<h2><span class="header-section-number">4.1</span> <a href="https://rlang.r-lib.org/"><code>{rlang}</code></a></h2>
+<p><a href="https://rlang.r-lib.org/"><code>{rlang}</code></a> provides a low-level API for working with R’s core language features, including environments, quosures, symbols, and non-standard evaluation (tidy eval). It is a foundational dependency for tidyverse packages and tidy eval programming.</p>
+</section>
+<section id="sec-vctrs" class="slide level2" data-number="4.2">
+<h2><span class="header-section-number">4.2</span> <a href="https://vctrs.r-lib.org/"><code>{vctrs}</code></a></h2>
+<p><a href="https://vctrs.r-lib.org/"><code>{vctrs}</code></a> defines a principled type system for R vectors, providing tools for coercion, casting, and size-stability. It underpins the consistent behavior of <code>dplyr</code> and <code>tidyr</code> across vector types.</p>
+</section>
+<section id="sec-withr" class="slide level2" data-number="4.3">
+<h2><span class="header-section-number">4.3</span> <a href="https://withr.r-lib.org/"><code>{withr}</code></a></h2>
+<p><a href="https://withr.r-lib.org/"><code>{withr}</code></a> allows code to be run with temporarily modified global state — changing options, environment variables, working directories, or random seeds — and reliably restoring them afterward. Essential for writing side-effect-free tests.</p>
+</section>
+<section id="sec-R6" class="slide level2" data-number="4.4">
+<h2><span class="header-section-number">4.4</span> <a href="https://r6.r-lib.org/"><code>{R6}</code></a></h2>
+<p><a href="https://r6.r-lib.org/"><code>{R6}</code></a> implements encapsulated, reference-based object-oriented programming in R. Unlike S3 or S4, R6 classes support mutable state and inheritance in a style familiar from Python or Java.</p>
+</section>
+<section id="sec-cpp11" class="slide level2" data-number="4.5">
+<h2><span class="header-section-number">4.5</span> <a href="https://cpp11.r-lib.org/"><code>{cpp11}</code></a></h2>
+<p><a href="https://cpp11.r-lib.org/"><code>{cpp11}</code></a> provides a modern C++11 interface for interacting with R’s C API. It is a lightweight, header-only alternative to <code>Rcpp</code>, designed to simplify writing and debugging C++ extensions for R.</p>
+</section></section>
+<section>
+<section id="messages-and-formatting" class="title-slide slide level1 center" data-number="5">
+<h1><span class="header-section-number">5</span> Messages and Formatting</h1>
+
+</section>
+<section id="sec-cli" class="slide level2" data-number="5.1">
+<h2><span class="header-section-number">5.1</span> <a href="https://cli.r-lib.org/"><code>{cli}</code></a></h2>
+<p><a href="https://cli.r-lib.org/"><code>{cli}</code></a> provides a rich toolkit for building command-line interfaces in R. It supports color, ANSI styling, progress bars, spinners, and formatted messages. It is the modern replacement for <code>crayon</code> and is used throughout the tidyverse.</p>
+</section>
+<section id="sec-crayon" class="slide level2" data-number="5.2">
+<h2><span class="header-section-number">5.2</span> <a href="https://r-lib.github.io/crayon/"><code>{crayon}</code></a></h2>
+<p><a href="https://r-lib.github.io/crayon/"><code>{crayon}</code></a> adds color and formatting to terminal output in R using ANSI codes. It has been largely superseded by <code>cli</code> but remains widely used in older code and packages.</p>
+</section>
+<section id="sec-prettyunits" class="slide level2" data-number="5.3">
+<h2><span class="header-section-number">5.3</span> <a href="https://r-lib.github.io/prettyunits/"><code>{prettyunits}</code></a></h2>
+<p><a href="https://r-lib.github.io/prettyunits/"><code>{prettyunits}</code></a> formats quantities such as file sizes, time durations, and byte counts in human-readable form. It is used internally by <code>devtools</code>, <code>remotes</code>, and progress-reporting packages.</p>
+</section>
+<section id="sec-scales" class="slide level2" data-number="5.4">
+<h2><span class="header-section-number">5.4</span> <a href="https://scales.r-lib.org/"><code>{scales}</code></a></h2>
+<p><a href="https://scales.r-lib.org/"><code>{scales}</code></a> converts data values into perceptual properties and formats labels for dates, currencies, and percentages; it powers the scale system of <a href="https://ggplot2.tidyverse.org/"><code>{ggplot2}</code></a>.</p>
+</section>
+<section id="sec-downlit" class="slide level2" data-number="5.5">
+<h2><span class="header-section-number">5.5</span> <a href="https://downlit.r-lib.org/"><code>{downlit}</code></a></h2>
+<p><a href="https://downlit.r-lib.org/"><code>{downlit}</code></a> provides syntax highlighting for R code and automatically links function names to their documentation. It is used by <code>pkgdown</code> and Quarto for rendering R code in documentation websites.</p>
+</section></section>
+<section>
+<section id="processes-and-web-services" class="title-slide slide level1 center" data-number="6">
+<h1><span class="header-section-number">6</span> Processes and Web Services</h1>
+
+</section>
+<section id="system-and-process" class="slide level2" data-number="6.1">
+<h2><span class="header-section-number">6.1</span> System and Process</h2>
 <h3 id="sec-fs"><a href="https://fs.r-lib.org/"><code>{fs}</code></a></h3>
 <p><a href="https://fs.r-lib.org/"><code>{fs}</code></a> provides a cross-platform, uniform interface to file system operations. It replaces inconsistent base R file functions with a tidy API using <code>path_*()</code>, <code>file_*()</code>, <code>dir_*()</code>, and <code>link_*()</code> functions that always return character vectors.</p>
 <h3 id="sec-processx"><a href="https://processx.r-lib.org/"><code>{processx}</code></a></h3>
@@ -320,8 +419,8 @@
 <h3 id="sec-ps"><a href="https://ps.r-lib.org/"><code>{ps}</code></a></h3>
 <p><a href="https://ps.r-lib.org/"><code>{ps}</code></a> provides a cross-platform API for listing, querying, and manipulating system processes from R. It is used internally by <code>processx</code> and <code>callr</code>.</p>
 </section>
-<section id="http-and-web" class="slide level2" data-number="5">
-<h2><span class="header-section-number">5</span> HTTP and Web</h2>
+<section id="http-and-web" class="slide level2" data-number="6.2">
+<h2><span class="header-section-number">6.2</span> HTTP and Web</h2>
 <h3 id="sec-httr2"><a href="https://httr2.r-lib.org/"><code>{httr2}</code></a></h3>
 <p><a href="https://httr2.r-lib.org/"><code>{httr2}</code></a> is a modern, pipe-friendly HTTP client for R. It replaces <code>httr</code> with a cleaner API, better support for OAuth, rate limiting, retries, and request/response bodies. Preferred for new code.</p>
 <h3 id="sec-httr"><a href="https://httr.r-lib.org/"><code>{httr}</code></a></h3>
@@ -330,28 +429,30 @@
 <p><a href="https://gh.r-lib.org/"><code>{gh}</code></a> provides a minimal client for the GitHub REST API. It handles authentication and pagination, and is used internally by <code>usethis</code> for GitHub operations.</p>
 <h3 id="sec-gargle"><a href="https://gargle.r-lib.org/"><code>{gargle}</code></a></h3>
 <p><a href="https://gargle.r-lib.org/"><code>{gargle}</code></a> provides authentication utilities for Google APIs, including OAuth 2.0, service accounts, and Application Default Credentials. It is used by <code>googledrive</code>, <code>googlesheets4</code>, and other Google-backed R packages.</p>
+</section></section>
+<section>
+<section id="utilities" class="title-slide slide level1 center" data-number="7">
+<h1><span class="header-section-number">7</span> Utilities</h1>
+
 </section>
-<section id="utilities" class="slide level2" data-number="6">
-<h2><span class="header-section-number">6</span> Utilities</h2>
-<h3 id="sec-here-pkg"><a href="https://here.r-lib.org/"><code>{here}</code></a></h3>
+<section id="sec-here-pkg" class="slide level2" data-number="7.1">
+<h2><span class="header-section-number">7.1</span> <a href="https://here.r-lib.org/"><code>{here}</code></a></h2>
 <p><a href="https://here.r-lib.org/"><code>{here}</code></a> builds file paths relative to the project root, so scripts work regardless of the current working directory. We recommend <code>{here}</code> for file paths (see the <a href="../chapters/data-files.html#sec-here-package-practices">here package</a> section).</p>
-<h3 id="sec-memoise"><a href="https://memoise.r-lib.org/"><code>{memoise}</code></a></h3>
+</section>
+<section id="sec-memoise" class="slide level2" data-number="7.2">
+<h2><span class="header-section-number">7.2</span> <a href="https://memoise.r-lib.org/"><code>{memoise}</code></a></h2>
 <p><a href="https://memoise.r-lib.org/"><code>{memoise}</code></a> adds memoisation (function-call caching) to R functions. Wrapping an expensive, pure function with <code>memoise::memoise()</code> causes it to cache computed return values in memory or on disk, so repeated calls with identical arguments return instantly from cache instead of recomputing. It supports multiple storage backends via the <code>cache</code> argument (such as <code>cachem::cache_mem()</code> for in-memory caching and <code>cachem::cache_disk()</code> for persistent disk caching across sessions), and provides <code>memoise::forget()</code> to clear caches, <code>memoise::is.memoised()</code> to test whether a function is memoised, and <code>memoise::has_cache()</code> to check whether specific arguments have cached results. Use <code>{memoise}</code> only for deterministic functions without side effects (such as pure mathematical evaluations, stable API queries, or idempotent data processing pipelines). Never memoise stochastic simulation routines or functions that generate pseudorandom numbers; memoisation suppresses stochastic variation across repeated calls, silently collapsing random variability by returning stale cached draws.</p>
-<h3 id="sec-scales"><a href="https://scales.r-lib.org/"><code>{scales}</code></a></h3>
-<p><a href="https://scales.r-lib.org/"><code>{scales}</code></a> converts data values into perceptual properties and formats labels for dates, currencies, and percentages; it powers the scale system of <a href="https://ggplot2.tidyverse.org/"><code>{ggplot2}</code></a>.</p>
-<h3 id="sec-sessioninfo"><a href="https://sessioninfo.r-lib.org/"><code>{sessioninfo}</code></a></h3>
+</section>
+<section id="sec-sessioninfo" class="slide level2" data-number="7.3">
+<h2><span class="header-section-number">7.3</span> <a href="https://sessioninfo.r-lib.org/"><code>{sessioninfo}</code></a></h2>
 <p><a href="https://sessioninfo.r-lib.org/"><code>{sessioninfo}</code></a> collects and prints detailed information about the current R session, including package versions and sources. It is a more informative replacement for base R’s <code>sessionInfo()</code>.</p>
-<h3 id="sec-downlit"><a href="https://downlit.r-lib.org/"><code>{downlit}</code></a></h3>
-<p><a href="https://downlit.r-lib.org/"><code>{downlit}</code></a> provides syntax highlighting for R code and automatically links function names to their documentation. It is used by <code>pkgdown</code> and Quarto for rendering R code in documentation websites.</p>
-<h3 id="sec-prettyunits"><a href="https://r-lib.github.io/prettyunits/"><code>{prettyunits}</code></a></h3>
-<p><a href="https://r-lib.github.io/prettyunits/"><code>{prettyunits}</code></a> formats quantities such as file sizes, time durations, and byte counts in human-readable form. It is used internally by <code>devtools</code>, <code>remotes</code>, and progress-reporting packages.</p>
-<h3 id="sec-lobstr"><a href="https://lobstr.r-lib.org/"><code>{lobstr}</code></a></h3>
+</section>
+<section id="sec-lobstr" class="slide level2" data-number="7.4">
+<h2><span class="header-section-number">7.4</span> <a href="https://lobstr.r-lib.org/"><code>{lobstr}</code></a></h2>
 <p><a href="https://lobstr.r-lib.org/"><code>{lobstr}</code></a> provides tools for visualizing R data structures, including shared-reference trees (<code>ref()</code>), abstract syntax trees (<code>ast()</code>), and object sizes (<code>obj_size()</code>). It is a useful learning and debugging tool.</p>
-<h3 id="sec-crayon"><a href="https://r-lib.github.io/crayon/"><code>{crayon}</code></a></h3>
-<p><a href="https://r-lib.github.io/crayon/"><code>{crayon}</code></a> adds color and formatting to terminal output in R using ANSI codes. It has been largely superseded by <code>cli</code> but remains widely used in older code and packages.</p>
-<h3 id="sec-styler"><a href="https://styler.r-lib.org/"><code>{styler}</code></a></h3>
-<p><a href="https://styler.r-lib.org/"><code>{styler}</code></a> formats R code according to the tidyverse style guide. It provides an RStudio add-in and functions for styling individual files, packages, or projects. See the <a href="../chapters/coding-practices.html#sec-auto-styling">Automated Code Styling</a> section for more details.</p>
-<h3 id="sec-rex"><a href="https://rex.r-lib.org/"><code>{rex}</code></a></h3>
+</section>
+<section id="sec-rex" class="slide level2" data-number="7.5">
+<h2><span class="header-section-number">7.5</span> <a href="https://rex.r-lib.org/"><code>{rex}</code></a></h2>
 <p><a href="https://rex.r-lib.org/"><code>{rex}</code></a> provides a human-readable interface for constructing regular expressions in R without having to write complex, unreadable regex strings manually. It allows regular expressions to be composed modularly using functions such as <code>rex()</code>, <code>character_class()</code>, <code>capture()</code>, and <code>some_of()</code>.</p>
 <p>When using <code>{rex}</code> inside another R package:</p>
 <ul>
@@ -359,18 +460,6 @@
 <li>Call <code>rex::register_shortcuts(pkgname)</code> in <code>.onLoad()</code> to prevent <code>R CMD check</code> NOTEs regarding undefined global variables when using <code>rex</code> shortcuts in package code.</li>
 <li>Call <code>rex::rex(...)</code> to compile expressions into regular expression strings for use with functions like <code>grepl()</code>, <code>gsub()</code>, or <a href="https://stringr.tidyverse.org/"><code>{stringr}</code></a> functions.</li>
 </ul>
-</section>
-<section id="github-actions" class="slide level2" data-number="7">
-<h2><span class="header-section-number">7</span> GitHub Actions</h2>
-<h3 id="sec-r-lib-actions"><a href="https://github.com/r-lib/actions">actions</a></h3>
-<p>The <a href="https://github.com/r-lib/actions"><code>r-lib/actions</code></a> repository provides reusable GitHub Actions workflows for R package development. Commonly used actions include:</p>
-<ul>
-<li><code>r-lib/actions/setup-r</code> — installs R</li>
-<li><code>r-lib/actions/setup-renv</code> — restores an <code>renv</code> environment</li>
-<li><code>r-lib/actions/check-r-package</code> — runs <code>R CMD check</code></li>
-<li><code>r-lib/actions/setup-r-dependencies</code> — installs package dependencies</li>
-</ul>
-<p>These actions are widely used across R packages hosted on GitHub.</p>
 
 
 <script>
@@ -489,7 +578,7 @@
 })();
 </script>
 
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
