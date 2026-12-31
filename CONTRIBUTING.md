@@ -92,7 +92,7 @@ Add or change the page's row in `chapters/data/coverage.csv`,
 which the Languages section of the home page prints.
 The comment at the top of `chapters/data/coverage.lua` says what each status means.
 The home page fails to render when a status and the page's code blocks disagree,
-and when a listed page has code in a language that its topic has no row for.
+and when a listed page has code in a language that it has no row for.
 
 ### Adding URLs
 

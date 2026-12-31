@@ -1,6 +1,7 @@
 topic,language,status,page
 Coding style,R,examples,chapters/coding-style.qmd
 Coding style,Python,guidance,chapters/python-style.qmd
+Coding style,Python,examples,chapters/coding-style.qmd
 Coding practices,R,examples,chapters/coding-practices.qmd
 Testing,R,examples,chapters/testing.qmd
 Testing,Python,examples,chapters/testing.qmd

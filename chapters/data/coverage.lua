@@ -1,14 +1,14 @@
 -- repo-only: the languages and topics below are this site's.
 -- {{< coverage >}} prints chapters/data/coverage.csv, which says what each
 -- topic offers in each language, as a table with one row per topic.
--- Each cell links to one page, and its status describes that page.
--- The file has one row per topic and language; a pair with no row prints
--- "Not yet". The status is one of these:
+-- The file has one row per page and language, and a topic can have several pages.
+-- A cell links to each page that covers the topic in that language, and prints
+-- "Not yet" when there is none. The status describes the page in its row:
 --   examples: the page has a code block in that language
 --   guidance: the page covers the language, with no code block in it
 -- The render stops when a status and its page's code blocks disagree, and when
--- a page in the file has a code block in a language that its topic has no row
--- for. So a cell cannot still say "Not yet" after someone adds an example.
+-- a page in the file has a code block in a language that it has no row for.
+-- So the table cannot miss the first example that someone adds to a listed page.
 
 local data_path = "chapters/data/coverage.csv"
 local languages = { "R", "Python", "Julia" }
@@ -76,41 +76,51 @@ local function check_status(entry)
   )
 end
 
--- `rows` holds the topic's row for each language that has one.
-local function check_missing_rows(entry, rows)
-  local text = read_page(entry.page)
-  for _, language in ipairs(languages) do
-    assert(
-      rows[language] or not has_example(text, language),
-      string.format(
-        "%s has a %s code block, but %s has no %s row for '%s'",
-        entry.page, language, data_path, language, entry.topic
+-- Stops when a listed page has a code block in a language with no row for it.
+local function check_missing_rows(entries)
+  local listed = {}
+  for _, entry in ipairs(entries) do
+    listed[entry.page .. " " .. entry.language] = true
+  end
+  for _, entry in ipairs(entries) do
+    local text = read_page(entry.page)
+    for _, language in ipairs(languages) do
+      assert(
+        listed[entry.page .. " " .. language] or not has_example(text, language),
+        string.format(
+          "%s has a %s code block, but %s has no %s row for that page",
+          entry.page, language, data_path, language
+        )
       )
-    )
+    end
   end
 end
 
-local function cell(entry)
-  if not entry then
+-- One cell: a link for each entry of that topic and language.
+local function cell(entries)
+  if #entries == 0 then
     return { pandoc.Plain("Not yet") }
   end
-  return { pandoc.Plain(pandoc.Link(labels[entry.status], entry.page)) }
+  local inlines = pandoc.List()
+  for i, entry in ipairs(entries) do
+    if i > 1 then
+      inlines:extend({ pandoc.Str(","), pandoc.Space() })
+    end
+    inlines:insert(pandoc.Link(labels[entry.status], entry.page))
+  end
+  return { pandoc.Plain(inlines) }
 end
 
 return {
   ["coverage"] = function()
-    local topics, entries = pandoc.List(), {}
-    for _, entry in ipairs(read_coverage()) do
-      check_status(entry)
-      if not entries[entry.topic] then
+    local entries = read_coverage()
+    entries:map(check_status)
+    check_missing_rows(entries)
+
+    local topics = pandoc.List()
+    for _, entry in ipairs(entries) do
+      if not topics:includes(entry.topic) then
         topics:insert(entry.topic)
-        entries[entry.topic] = {}
-      end
-      entries[entry.topic][entry.language] = entry
-    end
-    for _, rows in pairs(entries) do
-      for _, entry in pairs(rows) do
-        check_missing_rows(entry, rows)
       end
     end
 
@@ -121,7 +131,9 @@ return {
     local rows = topics:map(function(topic)
       local row = { { pandoc.Plain(topic) } }
       for _, language in ipairs(languages) do
-        table.insert(row, cell(entries[topic][language]))
+        table.insert(row, cell(entries:filter(function(entry)
+          return entry.topic == topic and entry.language == language
+        end)))
       end
       return row
     end)
