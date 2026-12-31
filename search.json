@@ -1875,7 +1875,7 @@
     "href": "chapters/python-style.html#linting-and-formatting-with-ruff",
     "title": "Python Code Style",
     "section": "2.1 Linting and formatting with Ruff",
-    "text": "2.1 Linting and formatting with Ruff\nRuff replaces the pylint configuration and the Pyink formatter that Google’s guide mentions. It lints and formats in one tool.\n\nLint settings live in the lab’s python/ruff.toml in the Morrison-Lab/psc repository. Copy it to the root of a repository as ruff.toml.\nLine length stays at 80 characters, as in Google’s guide.\nDocstrings follow Google’s format.\nRule families are pycodestyle, pyflakes, isort, pydocstyle, pyupgrade, bugbear, comprehensions and simplify.\n\nCI runs the checks and fails on any finding.",
+    "text": "2.1 Linting and formatting with Ruff\nRuff replaces the pylint configuration and the Pyink formatter that Google’s guide mentions. It lints and formats in one tool.\n\nLint settings live in the lab’s python/ruff.toml in the Morrison-Lab/psc repository. The checks use these settings by default. A repository that needs others adds a ruff.toml of its own at its root.\nLine length stays at 80 characters, as in Google’s guide.\nDocstrings follow Google’s format.\nRule families are pycodestyle, pyflakes, isort, pydocstyle, pyupgrade, bugbear, comprehensions and simplify.\n\nOn each pull request, CI lints the Python lines that it adds, and fails on any finding. It reads .py files and the Python chunks of .qmd pages, in every repository that runs the lab’s shared content checks.",
     "crumbs": [
       "Home",
       "Writing code",
@@ -1887,7 +1887,7 @@
     "href": "chapters/python-style.html#no-nested-function-calls",
     "title": "Python Code Style",
     "section": "2.2 No nested function calls",
-    "text": "2.2 No nested function calls\nThe lab’s no-nested-calls rule applies to Python. Give each intermediate result a name. Method chaining is fine. Ruff cannot check this rule, so it is not yet enforced.",
+    "text": "2.2 No nested function calls\nThe lab’s no-nested-calls rule applies to Python. Give each intermediate result a name. Method chaining is fine. Ruff cannot check this rule, so a separate check does, in the Python chunks of .qmd pages. Reviewers check it in .py files.",
     "crumbs": [
       "Home",
       "Writing code",
