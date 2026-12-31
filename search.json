@@ -1818,6 +1818,18 @@
     ]
   },
   {
+    "objectID": "chapters/collaborative-software-development.html#sec-github-lab-notebook",
+    "href": "chapters/collaborative-software-development.html#sec-github-lab-notebook",
+    "title": "Collaborative Software Development",
+    "section": "3 Laboratory Notebooks in GitHub Issues",
+    "text": "3 Laboratory Notebooks in GitHub Issues\nComputational research needs a laboratory notebook as much as bench research does (Schnell 2015).\n\n\n\n\n\n\n\nDefinition 1 (Laboratory notebook) A laboratory notebook is a dated record of research activities, results, and ideas, kept while the work happens (Schnell 2015, Rules 3–5; Wikipedia contributors 2026). \n\n\n\n\n\n\n\n\n\n\n\nExample 1 (An entry in a GitHub issue)  \n\nR’s built-in airquality data hold daily ozone and temperature readings in New York. An issue asks whether a straight line describes how ozone changes with temperature. This comment on the issue is one entry of a laboratory notebook:\n**Tried:** a straight line for ozone against temperature,\nin `analysis/ozone.R` at commit `&lt;commit id&gt;`.\nOzone is missing on 37 of the 153 days, so the fit uses 116 days.\n\n**Saw:** the residuals average +7 ppb on the coolest quarter of the days\nand +8 ppb on the hottest quarter, and are negative in between.\nTaking the log of ozone leaves the same pattern.\n\n**Next:** let the line bend, with a quadratic term for temperature.\n\n\n\n\nA repository that already holds the code can hold the notebook too, in its issues. For example, a chemistry group keeps its notebook on GitHub to share experiments with the community (Scroggie et al. 2023).\n\n3.1 Keeping the entries\n\nOpen one issue for each question. Make the question the title.\nAdd a comment each day that you work on the question. Say what you tried, what you saw, and what comes next. GitHub adds the date and your name.\nRecord what did not work. Otherwise someone will try it again.\nLink the exact code. A permanent link names a commit, so it still shows the code that produced the result after the file changes.\nCorrect an entry with a new comment. Mistakes are part of the record (Schnell 2015, Rule 5).\nClose the issue with the answer. Then put the answer in the repository, in the report or README.md, where readers of the project will look for it.\n\n\n\n3.2 Limits of a notebook on GitHub\n\nIssues are not part of the Git repository. A clone leaves them out, so export them when you archive the project.\nEveryone who can read the repository can read its issues and their edit history. Never put participants’ data in an issue. To remove sensitive text from a comment, delete it from the edit history as well.\nAn issue may not count as a legal record. Ask what your institution requires, for example if you might apply for a patent (Schnell 2015, Rules 1 and 8).",
+    "crumbs": [
+      "Home",
+      "Collaboration",
+      "Collaborative Software Development"
+    ]
+  },
+  {
     "objectID": "chapters/data-masking.html",
     "href": "chapters/data-masking.html",
     "title": "Data masking",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:16:27 (PST)
+Last modified: 2026-12-31 10:51:35 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
 
@@ -398,11 +398,58 @@ If you need the reviewer to weigh in or clarify a specific point, leave that thr
 
 Avoid closing a pull request and “starting over” on the same issue. Doing so disrupts the conversation between authors and reviewers, creates confusion, and leads to repeated work. Instead, keep iterating on the open pull request, where the review history stays attached to the code it discusses.
 
+## 3 Laboratory Notebooks in GitHub Issues
+
+Computational research needs a [laboratory notebook](#def-laboratory-notebook) as much as bench research does ([Schnell 2015](#ref-schnell2015ten)).
+
+> **NOTE:**
+>
+> **Definition 1 (Laboratory notebook)** A **laboratory notebook** is a dated record of research activities, results, and ideas, kept while the work happens ([Schnell 2015, Rules 3–5](#ref-schnell2015ten); [Wikipedia contributors 2026](#ref-wikipedia_laboratory_notebook)).
+
+> **NOTE:**
+>
+> **Example 1 (An entry in a GitHub issue)**  
+>
+> R’s built-in `airquality` data hold daily ozone and temperature readings in New York. An issue asks whether a straight line describes how ozone changes with temperature. This comment on the issue is one entry of a [laboratory notebook](#def-laboratory-notebook):
+>
+> ``` markdown
+> **Tried:** a straight line for ozone against temperature,
+> in `analysis/ozone.R` at commit `<commit id>`.
+> Ozone is missing on 37 of the 153 days, so the fit uses 116 days.
+>
+> **Saw:** the residuals average +7 ppb on the coolest quarter of the days
+> and +8 ppb on the hottest quarter, and are negative in between.
+> Taking the log of ozone leaves the same pattern.
+>
+> **Next:** let the line bend, with a quadratic term for temperature.
+> ```
+
+A repository that already holds the code can hold the notebook too, in its issues. For example, a chemistry group keeps its notebook on GitHub to share experiments with the community ([Scroggie et al. 2023](#ref-scroggie2023github)).
+
+### 3.1 Keeping the entries
+
+- **Open one issue for each question.** Make the question the title.
+- **Add a comment each day that you work on the question.** Say what you tried, what you saw, and what comes next. GitHub adds the date and your name.
+- **Record what did not work.** Otherwise someone will try it again.
+- **Link the exact code.** A [permanent link](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet) names a commit, so it still shows the code that produced the result after the file changes.
+- **Correct an entry with a new comment.** Mistakes are part of the record ([Schnell 2015, Rule 5](#ref-schnell2015ten)).
+- **Close the issue with the answer.** Then put the answer in the repository, in the report or `README.md`, where readers of the project will look for it.
+
+### 3.2 Limits of a notebook on GitHub
+
+- **Issues are not part of the Git repository.** A clone leaves them out, so [export them](../chapters/github.llms.md#sec-export-conversations) when you archive the project.
+- **Everyone who can read the repository can read its issues and their edit history.** Never put participants’ data in an issue. To remove sensitive text from a comment, delete it from the [edit history](https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment) as well.
+- **An issue may not count as a legal record.** Ask what your institution requires, for example if you might apply for a patent ([Schnell 2015, Rules 1 and 8](#ref-schnell2015ten)).
+
 Back to top
 
 ## References
 
 “About Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/get-started/about-stacked-prs>.
+
+Schnell, Santiago. 2015. “Ten Simple Rules for a Computational Biologist’s Laboratory Notebook.” *PLOS Computational Biology* 11 (9): e1004385. <https://doi.org/10.1371/journal.pcbi.1004385>.
+
+Scroggie, Kymberley R., Klementine J. Burrell-Sander, Peter J. Rutledge, and Alice Motion. 2023. “GitHub as an Open Electronic Laboratory Notebook for Real-Time Sharing of Knowledge and Collaboration.” *Digital Discovery* 2 (4): 1188–96. <https://doi.org/10.1039/D3DD00032J>.
 
 “Small CLs.” n.d. Google. <https://google.github.io/eng-practices/review/developer/small-cls.html>.
 
@@ -411,3 +458,5 @@ Tidyverse Team. 2023. *Tidyverse Code Review Principles*. <https://code-review.t
 “Troubleshooting Stacked Pull Requests.” n.d. GitHub. <https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests>.
 
 “Understanding the Stacked Pull Requests Workflow.” 2024. Tower, May 31. <https://www.git-tower.com/blog/stacked-prs>.
+
+Wikipedia contributors. 2026. *Lab Notebook — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Laboratory_notebook>.
