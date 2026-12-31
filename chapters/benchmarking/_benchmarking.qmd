@@ -7,8 +7,6 @@ Performance optimization starts with measurement.
 Benchmarking helps identify bottlenecks,
 compare alternative implementations,
 and ensure your code meets performance requirements.
-The sections explain when and how to benchmark R code,
-with a focus on integration with package development workflows.
 
 # Decide when to benchmark {#when-to-benchmark}
 
@@ -227,7 +225,7 @@ profvis({
 
 # Benchmarks in package development {#sec-benchmarking-packages}
 
-## Integration with Package Development Workflow
+## Benchmark during the development cycle {#integration-with-package-development-workflow}
 
 Integrate benchmarking into your development cycle:
 
