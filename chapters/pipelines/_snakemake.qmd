@@ -1,0 +1,175 @@
+[Snakemake](https://snakemake.readthedocs.io/en/stable/) runs scripts in Python, Julia, or R,
+so it also suits a project that mixes languages.
+Each step reads files and writes files.
+
+## A small example {#sec-snakemake-example}
+
+Install Snakemake in the same Python environment as the packages that your scripts use:
+
+```bash
+python -m pip install snakemake pandas statsmodels
+```
+
+A Snakemake project has a file named `Snakefile` in its top folder.
+The scripts that do the work go in a `scripts/` folder.
+
+::: {#def-snakemake-rule}
+
+# Rule
+
+A **rule** is one step of a Snakemake pipeline.
+It names the step's input files, its output files,
+and the script or command that makes the outputs from the inputs.
+<!-- def-prose-ok: a rule is a unit of software, with no mathematical form -->
+<!-- wiktionary-link: allow: this sense belongs to Snakemake, and the dictionary does not list it -->
+
+:::
+
+::: {#exm-snakefile}
+
+# A pipeline with two steps
+
+<!-- no-figure: the example is a program file, with no data, model output, or results to plot -->
+
+The `Snakefile` lists the [rule](#def-snakemake-rule)s.
+The first one, `all`, names the files that the whole pipeline should make:
+
+```python
+# Snakefile
+rule all:
+    input:
+        "results/coefficients.csv",
+
+
+rule clean_visits:
+    input:
+        "data/visits.csv",
+    output:
+        "results/visits-clean.csv",
+    script:
+        "scripts/clean_visits.py"
+
+
+rule fit_model:
+    input:
+        "results/visits-clean.csv",
+    output:
+        "results/coefficients.csv",
+    script:
+        "scripts/fit_model.py"
+```
+
+:::
+
+You do not state the order.
+Snakemake finds it from the file names:
+`fit_model` reads `results/visits-clean.csv`,
+so `clean_visits`, which writes that file, runs first.
+
+Inside a script, the `snakemake` object holds the [rule](#def-snakemake-rule)'s file names.
+The script for `clean_visits` drops the rows with missing values:
+
+```python
+# scripts/clean_visits.py
+import pandas as pd
+
+visits = pd.read_csv(snakemake.input[0])
+visits.dropna().to_csv(snakemake.output[0], index=False)
+```
+
+Here is the script for `fit_model` in each language.
+For Julia, change the last line of the rule to `"scripts/fit_model.jl"`,
+and install the packages with `Pkg.add(["CSV", "DataFrames", "GLM"])`:
+
+::: {.panel-tabset}
+
+### Python
+
+```python
+# scripts/fit_model.py
+import pandas as pd
+import statsmodels.formula.api as smf
+
+visits = pd.read_csv(snakemake.input[0])
+model = smf.ols(formula="weight ~ age", data=visits).fit()
+model.params.to_csv(snakemake.output[0])
+```
+
+### Julia
+
+```julia
+# scripts/fit_model.jl
+using CSV, DataFrames, GLM
+
+visits = CSV.read(snakemake.input[1], DataFrame)
+model = lm(@formula(weight ~ age), visits)
+CSV.write(snakemake.output[1], DataFrame(coeftable(model)))
+```
+
+:::
+
+Then use these commands in a terminal:
+
+| Command | What it does |
+|---|---|
+| `snakemake -n` | Lists the steps that need to run, and the reason for each |
+| `snakemake --cores 1` | Runs the out-of-date steps, one at a time |
+| `snakemake --cores 2` | Runs up to two steps at the same time |
+| `snakemake --cores 1 --forceall` | Runs every step again |
+
+: Everyday Snakemake commands {#tbl-snakemake-commands}
+
+If you edit `scripts/fit_model.py`,
+the next run repeats `fit_model` and skips `clean_visits`.
+If you edit `scripts/clean_visits.py`,
+the next run repeats both,
+even when the new `results/visits-clean.csv` is the same as the old one.
+`{targets}` would skip the second step in that case.
+
+The [Snakemake tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) works through a longer example.
+
+## Good habits {#sec-snakemake-habits}
+
+- **List your own modules as inputs.**
+  Snakemake notices a change to a [rule](#def-snakemake-rule)'s script,
+  but not a change to a file that the script imports.
+  If `fit_model.py` imports `helpers.py`,
+  add `"scripts/helpers.py"` to the rule's input files, after the data file.
+- **Do a dry run first.**
+  `snakemake -n` shows what would run,
+  before you spend hours on it.
+- **Record your package versions separately.**
+  A package update does not make Snakemake repeat a step,
+  unless the rule names its own software environment.
+  After a major update, run every step again with `--forceall`.
+- **Do not commit the `.snakemake/` folder.**
+  Snakemake keeps its own records there.
+  Add the folder to `.gitignore`,
+  along with any results that are large or private.
+
+To send steps to a computing cluster,
+install an [executor plugin](https://snakemake.github.io/snakemake-plugin-catalog/),
+such as the one for [Slurm](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html).
+
+## Save one slow result in Julia {#sec-drwatson}
+
+When a Julia project has one slow step and no chain of steps,
+[DrWatson](https://juliadynamics.github.io/DrWatson.jl/stable/save/) is simpler.
+Its `produce_or_load()` function runs your function the first time and saves the result.
+Later calls with the same settings load the saved file:
+
+```julia
+using DrWatson, JLD2
+
+function simulate(settings)
+    draws = randn(settings["n"])
+    return Dict("average" => sum(draws) / settings["n"])
+end
+
+settings = Dict("n" => 1_000_000)
+result, file = produce_or_load(simulate, settings, "results")
+```
+
+The name of the saved file comes from the settings, not from the code.
+If you change `simulate()`,
+delete the saved file or add `force = true` to the call.

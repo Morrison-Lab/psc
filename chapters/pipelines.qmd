@@ -23,7 +23,10 @@ If you run everything to be safe, you wait for steps that did not change.
 
 A pipeline tool records which steps depend on which,
 and it runs only the steps that are out of date.
-In R, we recommend [`{targets}`](https://docs.ropensci.org/targets/).
+In R, we recommend [`{targets}`](https://docs.ropensci.org/targets/),
+which the next sections cover.
+In Python or Julia, or in a project that mixes languages,
+we recommend Snakemake (@sec-snakemake).
 
 A pipeline is worth setting up when:
 
@@ -34,7 +37,7 @@ A pipeline is worth setting up when:
 For a short analysis that runs in seconds,
 one Quarto document is simpler.
 
-# A small example {#sec-targets-example}
+# A small example in R {#sec-targets-example}
 
 Install the packages with `install.packages(c("targets", "visNetwork"))`.
 A `{targets}` project has a file named `_targets.R` in its top folder.
@@ -123,7 +126,7 @@ and runs `coefficients` again only if the value of `model` changed.
 
 The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer [walkthrough](https://books.ropensci.org/targets/walkthrough.html).
 
-# Good habits {#sec-targets-habits}
+# Good habits with `{targets}` {#sec-targets-habits}
 
 - **Write each step as a function.**
   Short commands that call named functions keep `_targets.R` readable,
@@ -146,7 +149,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   `_targets/meta/meta`,
   which you can commit or leave out.
 
-# Run steps in parallel {#sec-targets-parallel}
+# Run `{targets}` steps in parallel {#sec-targets-parallel}
 
 [Target](#def-target)s that do not depend on each other can run at the same time.
 Add a controller from [`{crew}`](https://wlandau.github.io/crew/) to `_targets.R`:
@@ -172,7 +175,7 @@ It has one for each of these job schedulers:
 `{crew.cluster}` cannot always stop leftover jobs,
 so check the queue yourself after a run ends or fails.
 
-# Related packages {#sec-targetopia}
+# Related R packages {#sec-targetopia}
 
 Other packages build on `{targets}`.
 Its author lists them on the [R Targetopia](https://wlandau.github.io/targetopia/packages.html) site.
@@ -185,3 +188,7 @@ Three to start with:
   pipelines for Bayesian analyses with Stan
 - [`{geotargets}`](https://docs.ropensci.org/geotargets/) ---
   support for geospatial data
+
+# Pipelines in Python and Julia {#sec-snakemake}
+
+{{< include pipelines/_snakemake.qmd >}}
