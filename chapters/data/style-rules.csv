@@ -18,7 +18,7 @@ opt-in,"Name every argument of `aes()`",Name Function Arguments,#sec-name-argume
 opt-in,"Put each argument on its own line when two or more are named",Name Function Arguments,#sec-name-arguments,`one_argument_per_line_linter`
 opt-in,"Subset a data frame with `filter()`, `select()` and `pull()`, not `[`",Tidyverse Replacements,#sec-tidyverse-replacements,`base_subset_linter`
 opt-in,"Set `relationship` in every join that adds columns",Tidyverse Replacements,#sec-join-relationship,`join_relationship_linter`
-opt-in,"Label variables in the data, not in plot or table code",Documenting your code,documenting-code.qmd#sec-documenting-code,`hardcoded_label_linter`
+opt-in,"Label variables in the data, not in plot or table code",Documenting Code,documenting-code.qmd#sec-documenting-code,`hardcoded_label_linter`
 none,"Choose names that say why a variable or function exists",Clean Code Principles,#sec-clean-code,
 none,"Write each piece of logic and each fact once",Clean Code Principles,#sec-clean-code,
 none,"End every function with an explicit `return()`",Function Structure and Documentation,#sec-function-docs,
