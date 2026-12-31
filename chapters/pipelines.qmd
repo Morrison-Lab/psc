@@ -1,7 +1,8 @@
 ---
 title: "Analysis Pipelines"
 format:
-  html: default
+  html:
+    fig-format: svg
   revealjs:
     output-file: pipelines-slides.html
   pdf:
@@ -23,7 +24,10 @@ If you run everything to be safe, you wait for steps that did not change.
 
 A pipeline tool records which steps depend on which,
 and it runs only the steps that are out of date.
-In R, we recommend [`{targets}`](https://docs.ropensci.org/targets/).
+In R, we recommend [`{targets}`](https://docs.ropensci.org/targets/),
+which the next sections cover.
+In Python or Julia, or in a project that mixes languages,
+we recommend Snakemake (@sec-snakemake).
 
 A pipeline is worth setting up when:
 
@@ -34,7 +38,7 @@ A pipeline is worth setting up when:
 For a short analysis that runs in seconds,
 one Quarto document is simpler.
 
-# A small example {#sec-targets-example}
+# A small example in R {#sec-targets-example}
 
 Install the packages with `install.packages(c("targets", "visNetwork"))`.
 A `{targets}` project has a file named `_targets.R` in its top folder.
@@ -119,11 +123,67 @@ The first `tar_make()` runs all four targets.
 A second one skips all four.
 If you then edit `fit_model()`,
 `tar_make()` runs `model` again,
-and runs `coefficients` again only if the value of `model` changed.
+and runs `coefficients` again only if the value of `model` changed (@fig-pipeline-rerun).
+
+::: {#fig-pipeline-rerun}
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 1.7
+#| fig-alt: >-
+#|   Four boxes joined by arrows, in the order visits_file, visits, model,
+#|   and coefficients. The first two are marked skipped. An arrow labelled
+#|   'you edit fit_model()' points to model, which is marked runs again.
+#|   The last box, coefficients, is marked runs again only if model changed.
+steps <- data.frame(
+  name = c("visits_file", "visits", "model", "coefficients"),
+  result = c(
+    "skipped",
+    "skipped",
+    "runs again",
+    "runs again only\nif model changed"
+  ),
+  fill = c("#eceff1", "#eceff1", "#fde3c8", "#fde3c8"),
+  border = c("#78909c", "#78909c", "#b45309", "#b45309"),
+  line_type = c("solid", "solid", "solid", "dashed"),
+  center = 1:4
+)
+half_width <- 0.38
+
+par(mar = rep(0, times = 4), bg = "white")
+plot.new()
+plot.window(xlim = c(0.6, 4.4), ylim = c(0, 1.6))
+rect(
+  xleft = steps$center - half_width,
+  ybottom = 0.1,
+  xright = steps$center + half_width,
+  ytop = 1,
+  col = steps$fill,
+  border = steps$border,
+  lty = steps$line_type,
+  lwd = 2
+)
+text(x = steps$center, y = 0.78, labels = steps$name, family = "mono", font = 2)
+text(x = steps$center, y = 0.38, labels = steps$result, cex = 0.9)
+arrows(
+  x0 = 1:3 + half_width + 0.02,
+  y0 = 0.55,
+  x1 = 2:4 - half_width - 0.02,
+  length = 0.08,
+  lwd = 2
+)
+text(x = 3, y = 1.48, labels = "you edit fit_model()", font = 2)
+arrows(x0 = 3, y0 = 1.34, y1 = 1.05, length = 0.08, lwd = 2, col = "#b45309")
+```
+
+What `tar_make()` does after you edit `fit_model()`
+
+:::
 
 The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer [walkthrough](https://books.ropensci.org/targets/walkthrough.html).
 
-# Good habits {#sec-targets-habits}
+# Good habits with `{targets}` {#sec-targets-habits}
 
 - **Write each step as a function.**
   Short commands that call named functions keep `_targets.R` readable,
@@ -146,7 +206,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
   `_targets/meta/meta`,
   which you can commit or leave out.
 
-# Run steps in parallel {#sec-targets-parallel}
+# Run `{targets}` steps in parallel {#sec-targets-parallel}
 
 [Target](#def-target)s that do not depend on each other can run at the same time.
 Add a controller from [`{crew}`](https://wlandau.github.io/crew/) to `_targets.R`:
@@ -172,7 +232,7 @@ It has one for each of these job schedulers:
 `{crew.cluster}` cannot always stop leftover jobs,
 so check the queue yourself after a run ends or fails.
 
-# Related packages {#sec-targetopia}
+# Related R packages {#sec-targetopia}
 
 Other packages build on `{targets}`.
 Its author lists them on the [R Targetopia](https://wlandau.github.io/targetopia/packages.html) site.
@@ -185,3 +245,7 @@ Three to start with:
   pipelines for Bayesian analyses with Stan
 - [`{geotargets}`](https://docs.ropensci.org/geotargets/) ---
   support for geospatial data
+
+# Pipelines in Python and Julia {#sec-snakemake}
+
+{{< include pipelines/_snakemake.qmd >}}
