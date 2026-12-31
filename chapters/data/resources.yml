@@ -295,7 +295,7 @@ sas-stata:
       about: |
         common SAS and SPSS tasks, done in R
     - name: 'SAS and R'
-      url: https://www.routledge.com/SAS-and-R-Data-Management-Statistical-Analysis-and-Graphics-Second-Edition/Kleinman-Horton/p/book/9781466584495
+      url: https://doi.org/10.1201/b17117
       note: 'Kleinman and Horton'
       about: |
         side-by-side SAS and R code for data management and analysis
