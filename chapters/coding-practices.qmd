@@ -12,7 +12,7 @@ format:
 
 []{#sec-r-coding-practices}
 
-Three parts of coding practice have pages of their own:
+These parts of coding practice have pages of their own:
 
 - The [Software Design](software-design.qmd) page explains how to divide code into functions and files,
   keep it simple, and protect it with several layers of checks.
