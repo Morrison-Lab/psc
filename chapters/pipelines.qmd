@@ -1,7 +1,8 @@
 ---
 title: "Analysis Pipelines"
 format:
-  html: default
+  html:
+    fig-format: svg
   revealjs:
     output-file: pipelines-slides.html
   pdf:
@@ -128,13 +129,21 @@ and runs `coefficients` again only if the value of `model` changed (@fig-pipelin
 
 ```{r}
 #| echo: false
-#| dev: !expr 'if (knitr::is_html_output()) "svg" else if (knitr::is_latex_output()) "pdf" else "png"'
 #| fig-width: 8
 #| fig-height: 1.7
-#| fig-alt: "Four boxes joined by arrows, in the order visits_file, visits, model, and coefficients. The first two are marked skipped. An arrow labelled 'you edit fit_model()' points to model, which is marked runs again. The last box, coefficients, is marked runs again only if model changed."
+#| fig-alt: >-
+#|   Four boxes joined by arrows, in the order visits_file, visits, model,
+#|   and coefficients. The first two are marked skipped. An arrow labelled
+#|   'you edit fit_model()' points to model, which is marked runs again.
+#|   The last box, coefficients, is marked runs again only if model changed.
 steps <- data.frame(
   name = c("visits_file", "visits", "model", "coefficients"),
-  result = c("skipped", "skipped", "runs again", "runs again only\nif model changed"),
+  result = c(
+    "skipped",
+    "skipped",
+    "runs again",
+    "runs again only\nif model changed"
+  ),
   fill = c("#eceff1", "#eceff1", "#fde3c8", "#fde3c8"),
   border = c("#78909c", "#78909c", "#b45309", "#b45309"),
   line_type = c("solid", "solid", "solid", "dashed"),

@@ -156,7 +156,8 @@ such as the one for [Slurm](https://snakemake.github.io/snakemake-plugin-catalog
 When a Julia project has one slow step and no chain of steps,
 [DrWatson](https://juliadynamics.github.io/DrWatson.jl/stable/save/) is simpler.
 Its `produce_or_load()` function runs your function the first time and saves the result.
-Later calls with the same settings load the saved file:
+Later calls with the same settings load the saved file.
+First run `Pkg.add(["DrWatson", "JLD2"])`; JLD2 writes the saved files:
 
 ```julia
 using DrWatson, JLD2
