@@ -77,7 +77,7 @@ jobs:
       # Checkout code - Copilot will do this automatically if we don't,
       # but we need it for any repository-specific setup
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           submodules: true
 
@@ -135,7 +135,7 @@ jobs:
       # Set up Quarto - required for rendering the website
       - name: Set up Quarto
         if: steps.check_label.outputs.skip != 'true'
-        uses: quarto-dev/quarto-actions/setup@v2
+        uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b  # v2.2.0
         with:
           tinytex: true
 
