@@ -30,7 +30,8 @@ but `lapply()` also says that each element gives one result.
 ## `lapply()` and `sapply()`
 
 `lapply()` is in base R.
-It calls a function on each element of a list or vector, and always returns a list:
+It calls a function on each element of a list or vector,
+and always returns a list:
 
 ```r
 results <- lapply(outcomes, function(y) {
@@ -38,7 +39,9 @@ results <- lapply(outcomes, function(y) {
 })
 ```
 
-`sapply()` does the same, then simplifies the list to a vector or matrix when it can.
+`sapply()` does the same,
+then simplifies the list to a vector or matrix
+when it can.
 The type of its result therefore depends on the data,
 so use `sapply()` only at the console.
 In a script or package,
@@ -104,18 +107,22 @@ params <- tidyr::expand_grid(
 The base R function `mapply()` also takes several arguments,
 but it differs from `pmap()` in two ways:
 
-- `mapply()` simplifies its result when it can, as `sapply()` does.
+- `mapply()` simplifies its result when it can,
+  as `sapply()` does.
   Set `SIMPLIFY = FALSE` to always get a list.
 - `mapply()` recycles a shorter input to the length of the longest one,
   so it can hide a mistake in the inputs.
-  `pmap()` recycles only an input of length 1, and stops with an error for any other mismatch.
+  `pmap()` recycles only an input of length 1,
+  and stops with an error for any other mismatch.
 
 ## Combine the results
 
 When each result is a data frame,
 stack the results into one data frame with
 [`purrr::list_rbind()`](https://purrr.tidyverse.org/reference/list_c.html).
-Its `names_to` argument records which result each row came from:
+Its `names_to` argument adds a column that records which result each row came from.
+The column holds the names of the list,
+or the position of each result when the list has no names:
 
 ```r
 all_results <- purrr::list_rbind(results, names_to = "analysis")
@@ -130,13 +137,15 @@ Replications can also run at the same time, on several cores of the computer.
 With four cores, the best possible run time is a quarter of the original.
 The real time is longer,
 because R must start the worker processes and copy the data to them.
-Measure both versions before you keep the parallel one,
+Measure both versions
+before you keep the parallel one,
 since a short job can take longer in parallel.
 
 ### `furrr::future_map()` {#future_lapply}
 
 [`{furrr}`](https://furrr.futureverse.org/) has a parallel version of each `purrr::map_*()` function.
-First choose how many workers to use, then replace `map()` with `future_map()`:
+First choose how many workers to use,
+then replace `map()` with `future_map()`:
 
 ```r
 library(future)
@@ -157,7 +166,8 @@ which gives each replication its own reproducible stream of random numbers.
 
 If your code uses `lapply()`,
 [`future.apply::future_lapply()`](https://future.apply.futureverse.org/reference/future_lapply.html)
-is the matching parallel version, and it uses the same `plan()`.
+is the matching parallel version,
+and it uses the same `plan()`.
 
 ### `parLapply()`
 
