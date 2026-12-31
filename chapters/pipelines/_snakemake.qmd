@@ -67,6 +67,8 @@ Snakemake finds it from the file names:
 so `clean_visits`, which writes that file, runs first.
 
 Inside a script, the `snakemake` object holds the [rule](#def-snakemake-rule)'s file names.
+Snakemake defines that object for you,
+so the script loads no package for it, in Python or in Julia.
 The script for `clean_visits` drops the rows with missing values:
 
 ```python
@@ -108,6 +110,10 @@ CSV.write(snakemake.output[1], DataFrame(coeftable(model)))
 ```
 
 :::
+
+In both files, the first column names the coefficient of each row.
+The Python file adds only the estimate.
+The Julia file also has the standard error, the test, and the confidence limits.
 
 Then use these commands in a terminal:
 
