@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -364,7 +364,7 @@
 <li><strong>You can run the cells in any order.</strong> A result on the page can depend on a cell that you later changed or deleted, so another person may not be able to get it again.</li>
 <li><strong>The file is hard to compare in Git.</strong> An <code>.ipynb</code> file stores the code and the results together in <a href="https://nbformat.readthedocs.io/en/latest/format_description.html">JSON</a>, so a pull request mixes the changes to the code with the changes to the output.</li>
 </ul>
-<p>In either format, code inside the document is hard to test or reuse. Put longer code in <a href="../chapters/coding-practices.html#sec-function-decomposition">functions</a> in separate files.</p>
+<p>In either format, code inside the document is hard to test or reuse. Put longer code in <a href="../chapters/software-design.html#sec-function-decomposition">functions</a> in separate files.</p>
 <p>Yihui Xie’s essay <a href="https://yihui.org/en/2018/09/notebook-war/">The First Notebook War</a> discusses more arguments for and against notebooks.</p>
 <p>For work that you will share or keep, we recommend a <code>.qmd</code> file. A pull request shows its changes line by line, without the output, and by default Quarto runs all of its code in order each time you render it. With a <code>.qmd</code> file, you must render the file to see the results.</p>
 <p>If your project does use Jupyter notebooks:</p>
@@ -1088,6 +1088,7 @@ Table&nbsp;2: Pandoc citation syntax
 <p>For additional context about using Quarto:</p>
 <ul>
 <li><a href="../chapters/coding-practices.html#sec-r-coding-practices">R Coding Practices</a> - R coding practices that apply to code in Quarto documents</li>
+<li><a href="../chapters/software-design.html#sec-decompose-qmd-chunks">Quarto chunk decomposition</a> - How to move long code chunks into functions</li>
 <li><a href="../chapters/coding-style.html#sec-r-code-style">R Code Style</a> - Code style guidelines including formatting for Quarto documents</li>
 <li><a href="../chapters/github.html#sec-github">Git and GitHub</a> - Version control for Quarto projects</li>
 </ul>

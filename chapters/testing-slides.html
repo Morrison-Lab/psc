@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -772,7 +772,7 @@ Table&nbsp;2: Trade-offs between snapshot and explicit tests
 <ul>
 <li>The test pins down what the function <em>should</em> do before you are invested in what it happens to do, turning requirements into executable checks.</li>
 <li>Every unit of behavior ends up covered by construction, so later changes get regression protection for free.</li>
-<li>Code written to be testable tends toward small, single-purpose functions with explicit inputs and outputs — the same design that the <a href="../chapters/coding-practices.html#sec-function-decomposition">function-decomposition guidance</a> pushes toward.</li>
+<li>Code written to be testable tends toward small, single-purpose functions with explicit inputs and outputs — the same design that the <a href="../chapters/software-design.html#sec-function-decomposition">function-decomposition guidance</a> pushes toward.</li>
 </ul>
 <p>You do not have to practice strict TDD to benefit from it. The testing guidance (<a href="#/sec-r-testing" class="quarto-xref">Section&nbsp;2</a>) already applies its core move — establish tests <em>before</em> modifying existing functions — and writing the test first is just that same discipline applied to new code as well. In R packages, the mechanics are light: <code>usethis::use_test()</code> creates the matching <a href="https://testthat.r-lib.org/"><code>{testthat}</code></a> test file, and <code>devtools::test()</code> runs the suite (see <a href="https://r-pkgs.org/testing-basics.html">R Packages, ch.&nbsp;“Testing basics”</a>).</p>
 

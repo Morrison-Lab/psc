@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 # 1 Your First Test
 
@@ -422,7 +422,7 @@ Why it helps:
 
 - The test pins down what the function *should* do before you are invested in what it happens to do, turning requirements into executable checks.
 - Every unit of behavior ends up covered by construction, so later changes get regression protection for free.
-- Code written to be testable tends toward small, single-purpose functions with explicit inputs and outputs — the same design that the [function-decomposition guidance](../chapters/coding-practices.llms.md#sec-function-decomposition) pushes toward.
+- Code written to be testable tends toward small, single-purpose functions with explicit inputs and outputs — the same design that the [function-decomposition guidance](../chapters/software-design.llms.md#sec-function-decomposition) pushes toward.
 
 You do not have to practice strict TDD to benefit from it. The testing guidance ([Section 2](#sec-r-testing)) already applies its core move — establish tests *before* modifying existing functions — and writing the test first is just that same discipline applied to new code as well. In R packages, the mechanics are light: `usethis::use_test()` creates the matching [`{testthat}`](https://testthat.r-lib.org/) test file, and `devtools::test()` runs the suite (see [R Packages, ch. “Testing basics”](https://r-pkgs.org/testing-basics.html)).
 

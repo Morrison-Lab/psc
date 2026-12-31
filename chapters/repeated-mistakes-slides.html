@@ -266,7 +266,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -279,7 +279,7 @@
 </section>
 <section class="slide level2">
 
-<p>When you fix a mistake, you usually fix one copy of it, in the place where someone noticed it. The same mistake can come back in another file, in another form, or after a check has quietly stopped working. <a href="../chapters/coding-practices.html#sec-defense-in-depth">Several independent layers of defense</a> help, but the number of layers is only one property of a defense. After you fix a mistake, ask:</p>
+<p>When you fix a mistake, you usually fix one copy of it, in the place where someone noticed it. The same mistake can come back in another file, in another form, or after a check has quietly stopped working. <a href="../chapters/software-design.html#sec-defense-in-depth">Several independent layers of defense</a> help, but the number of layers is only one property of a defense. After you fix a mistake, ask:</p>
 <ul>
 <li><strong>Depth</strong>: if one defense fails, what catches the mistake next?</li>
 <li><strong>Breadth</strong>: where else could the same mistake happen? Look in the other files, repositories, and projects that share the pattern.</li>
@@ -313,7 +313,7 @@
 </section>
 <section class="slide level2">
 
-<p><a href="../chapters/coding-practices.html#sec-defense-in-depth">Test each defense when you add it</a>, and then keep testing it. <span class="citation" data-cites="basiri2016chaos">Basiri et al. (<a href="#/references" role="doc-biblioref" onclick="">2016</a>)</span> describe chaos engineering, which tests a running system by making parts of it fail on purpose. They recommend automating those experiments, because confidence in an old result fades as the system changes. The same applies to a check: keep an example of each mistake it was written to catch, and run the check on those examples on a schedule.</p>
+<p><a href="../chapters/software-design.html#sec-defense-in-depth">Test each defense when you add it</a>, and then keep testing it. <span class="citation" data-cites="basiri2016chaos">Basiri et al. (<a href="#/references" role="doc-biblioref" onclick="">2016</a>)</span> describe chaos engineering, which tests a running system by making parts of it fail on purpose. They recommend automating those experiments, because confidence in an old result fades as the system changes. The same applies to a check: keep an example of each mistake it was written to catch, and run the check on those examples on a schedule.</p>
 </section></section>
 <section>
 <section id="sec-plan-response" class="title-slide slide level1 center" data-number="4">

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 ## 1 Understanding GitHub Actions
 
@@ -224,7 +224,7 @@ Give every job an explicit timeout (`timeout-minutes:` in GitHub Actions, `timeo
 
 ### 6.6 Pipeline Decomposition
 
-The function-decomposition principles from [R Coding Practices](../chapters/coding-practices.llms.md#sec-r-coding-practices) apply to pipelines: split a pipeline into jobs along the lines of **independent failure and re-run** — if one part can fail while another succeeds, and re-running only the failed part would save meaningful time, they belong in separate jobs. Separate jobs also parallelize across runners and show up as separate checks on a pull request, which makes failures legible at a glance.
+The [function-decomposition principles](../chapters/software-design.llms.md#sec-function-decomposition) apply to pipelines: split a pipeline into jobs along the lines of **independent failure and re-run** — if one part can fail while another succeeds, and re-running only the failed part would save meaningful time, they belong in separate jobs. Separate jobs also parallelize across runners and show up as separate checks on a pull request, which makes failures legible at a glance.
 
 Keep a pipeline monolithic when its steps share expensive setup (one job that restores an `renv` library and then lints, tests, and builds beats three jobs that each restore it) or when the steps are meaningless in isolation.
 

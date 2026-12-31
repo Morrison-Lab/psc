@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 ## 1 Checklist overview
 
@@ -19,7 +19,7 @@ Last modified: 2026-12-31 11:53:14 (PST)
 
 ## 2 Fill out file headers
 
-Every file in a project should have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. See template [here.](../chapters/coding-practices.llms.md#sec-documenting-code)
+Every file in a project should have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. See template [here.](../chapters/documenting-code.llms.md#sec-documenting-code)
 
 ## 3 Clean up comments
 

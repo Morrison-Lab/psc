@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -499,7 +499,7 @@ act:   add the label, start working         # both runs now think they own it</c
 <p>Pipelines call networks constantly (package installs, API queries, link checks), so transient failures are routine, not exceptional. Retry transient operations with <strong>exponential backoff</strong> (wait 2s, 4s, 8s, … between attempts) and a <strong>bounded number of attempts</strong>, and do not retry <em>permanent</em> failures — a <code>404 Not Found</code> will not succeed on attempt three, and retrying it just slows the pipeline and hides the real error. This repository’s own DOI checker is an example: <code>.github/scripts/check-bibliography-dois.R</code> uses <a href="https://httr.r-lib.org/"><code>{httr}</code></a>’s <code>RETRY()</code> with three attempts, exponential pauses, and <code>terminate_on = c(404, 410)</code> so that genuinely-missing DOIs fail immediately while rate limits and timeouts are retried.</p>
 <p>Give every job an explicit timeout (<code>timeout-minutes:</code> in GitHub Actions, <code>timeout:</code> in GitLab CI) sized to a small multiple of its normal runtime. The platform defaults are generous (GitHub Actions allows a job six hours), so a hung job otherwise burns runner minutes for hours before anyone notices.</p>
 <h3 id="sec-ci-decomposition">Pipeline Decomposition</h3>
-<p>The function-decomposition principles from <a href="../chapters/coding-practices.html#sec-r-coding-practices">R Coding Practices</a> apply to pipelines: split a pipeline into jobs along the lines of <strong>independent failure and re-run</strong> — if one part can fail while another succeeds, and re-running only the failed part would save meaningful time, they belong in separate jobs. Separate jobs also parallelize across runners and show up as separate checks on a pull request, which makes failures legible at a glance.</p>
+<p>The <a href="../chapters/software-design.html#sec-function-decomposition">function-decomposition principles</a> apply to pipelines: split a pipeline into jobs along the lines of <strong>independent failure and re-run</strong> — if one part can fail while another succeeds, and re-running only the failed part would save meaningful time, they belong in separate jobs. Separate jobs also parallelize across runners and show up as separate checks on a pull request, which makes failures legible at a glance.</p>
 <p>Keep a pipeline monolithic when its steps share expensive setup (one job that restores an <code>renv</code> library and then lints, tests, and builds beats three jobs that each restore it) or when the steps are meaningless in isolation.</p>
 <p>Pass data between jobs through the platform’s declared channels — job <code>outputs</code> and <code>needs:</code> in GitHub Actions, artifacts in both systems — not through side effects like pushing intermediate state to the repository.</p>
 <h3 id="sec-ci-secrets">Secret Management</h3>

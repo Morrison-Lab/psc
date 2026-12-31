@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -94,7 +94,7 @@ my_function <- function(param1, param2) {
 }
 ```
 
-*See also [Documenting your code](../chapters/coding-practices.llms.md#sec-documenting-code) for general code documentation practices.*
+*See also [Documenting Code](../chapters/documenting-code.llms.md#sec-documenting-code) for general code documentation practices.*
 
 ### 3.1 Explicit Return Statements
 
@@ -203,7 +203,7 @@ calculate_rate <- function(count, person_years, call = rlang::caller_env()) {
 
 ### 4.4 Decomposing validation into helpers
 
-When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See [Decomposing validation blocks](../chapters/coding-practices.llms.md#sec-decompose-validation) for a worked example.
+When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See [Decomposing validation blocks](../chapters/software-design.llms.md#sec-decompose-validation) for a worked example.
 
 ### 4.5 Note on `{assertthat}`
 
@@ -1331,7 +1331,7 @@ jarl check . --fix
 
 ### 19.4 Rules that a linter checks
 
-The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds the linters that check the rules on this page and in [Coding Practices](../chapters/coding-practices.llms.md). A repository uses them by calling `lms::default_linters()` in its `.lintr.R`. That set joins the package’s own linters with others from [`{lintr}`](https://lintr.r-lib.org/). The tables list the main rules, not every rule.
+The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds the linters that check the [rules in this guide](#tbl-rules-default). Those rules appear on this page and on others, such as the [Software Design](../chapters/software-design.llms.md) page and the [R Package Development](../chapters/r-packages.llms.md) page. A repository uses them by calling `lms::default_linters()` in its `.lintr.R`. That set joins the package’s own linters with others from [`{lintr}`](https://lintr.r-lib.org/). The tables list the main rules, not every rule.
 
 [Table 1](#tbl-rules-default) lists the rules that `lms::default_linters()` checks.
 
@@ -1345,8 +1345,8 @@ The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds t
 | Send messages, warnings and errors with `{cli}` | [Messaging and User Communication](#sec-messaging-and-user-communication) | `undesirable_function_linter` |
 | Write `::` instead of `library()` in package code | [Package Code Practices](#sec-package-code-practices) | `undesirable_function_linter` |
 | Replace `data.frame()`, `read.csv()`, `rbind()`, `gsub()` and similar functions with their tidyverse versions | [Tidyverse Replacements](#sec-tidyverse-replacements) | `undesirable_function_linter` |
-| Keep a function under 150 lines | [Function length limits](../chapters/coding-practices.llms.md#sec-function-length-limits) | `function_length_linter` |
-| Define named functions in `R/`, not in a script or a document | [Complete Package Development Workflow](../chapters/coding-practices.llms.md#sec-r-workflow) | `function_location_linter` |
+| Keep a function under 150 lines | [Function length limits](../chapters/software-design.llms.md#sec-function-length-limits) | `function_length_linter` |
+| Define named functions in `R/`, not in a script or a document | [Complete Package Development Workflow](../chapters/r-packages.llms.md#sec-r-workflow) | `function_location_linter` |
 | Test for a condition by its class, not only by its message | [Testing Best Practices](../chapters/testing.llms.md#sec-testing-best-practices) | `condition_class_linter` |
 
 Table 1: Rules that a linter checks by default
@@ -1363,7 +1363,7 @@ Table 1: Rules that a linter checks by default
 | Put each argument on its own line when two or more are named | [Name Function Arguments](#sec-name-arguments) | `one_argument_per_line_linter` |
 | Subset a data frame with `filter()`, `select()` and `pull()`, not `[` | [Tidyverse Replacements](#sec-tidyverse-replacements) | `base_subset_linter` |
 | Set `relationship` in every join that adds columns | [Tidyverse Replacements](#sec-join-relationship) | `join_relationship_linter` |
-| Label variables in the data, not in plot or table code | [Documenting your code](../chapters/coding-practices.llms.md#sec-documenting-code) | `hardcoded_label_linter` |
+| Label variables in the data, not in plot or table code | [Documenting Code](../chapters/documenting-code.llms.md#sec-documenting-code) | `hardcoded_label_linter` |
 
 Table 2: Rules that a linter checks when you turn it on
 

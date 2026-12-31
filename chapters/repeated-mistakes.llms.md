@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 # 1 Questions to ask after a mistake
 
-When you fix a mistake, you usually fix one copy of it, in the place where someone noticed it. The same mistake can come back in another file, in another form, or after a check has quietly stopped working. [Several independent layers of defense](../chapters/coding-practices.llms.md#sec-defense-in-depth) help, but the number of layers is only one property of a defense. After you fix a mistake, ask:
+When you fix a mistake, you usually fix one copy of it, in the place where someone noticed it. The same mistake can come back in another file, in another form, or after a check has quietly stopped working. [Several independent layers of defense](../chapters/software-design.llms.md#sec-defense-in-depth) help, but the number of layers is only one property of a defense. After you fix a mistake, ask:
 
 - **Depth**: if one defense fails, what catches the mistake next?
 - **Breadth**: where else could the same mistake happen? Look in the other files, repositories, and projects that share the pattern.
@@ -33,7 +33,7 @@ A written rule still matters, because it explains what the check enforces and co
 
 # 3 Keep testing the defenses
 
-[Test each defense when you add it](../chapters/coding-practices.llms.md#sec-defense-in-depth), and then keep testing it. Basiri et al. ([2016](#ref-basiri2016chaos)) describe chaos engineering, which tests a running system by making parts of it fail on purpose. They recommend automating those experiments, because confidence in an old result fades as the system changes. The same applies to a check: keep an example of each mistake it was written to catch, and run the check on those examples on a schedule.
+[Test each defense when you add it](../chapters/software-design.llms.md#sec-defense-in-depth), and then keep testing it. Basiri et al. ([2016](#ref-basiri2016chaos)) describe chaos engineering, which tests a running system by making parts of it fail on purpose. They recommend automating those experiments, because confidence in an old result fades as the system changes. The same applies to a check: keep an example of each mistake it was written to catch, and run the check on those examples on a schedule.
 
 # 4 Plan the response
 

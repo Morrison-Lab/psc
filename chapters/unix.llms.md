@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 We typically use Unix commands in Terminal (for Mac users) or Git Bash (for Windows users) to
 
@@ -371,7 +371,7 @@ Decompose scripts into functions the same way as R code: small, single-purpose, 
 
 ### 7.3 Comments
 
-The same principle as in the R guidance applies: explain *why*, not *what*. Keep inline comments brief, and point to an Architecture Decision Record for rationale too long for a comment (see [Design Documentation with ADRs](../chapters/coding-practices.llms.md#sec-adrs)).
+The same principle as in the R guidance applies: explain *why*, not *what*. Keep inline comments brief, and point to an Architecture Decision Record for rationale too long for a comment (see [Design Documentation with ADRs](../chapters/documenting-code.llms.md#sec-adrs)).
 
 ### 7.4 Logging
 

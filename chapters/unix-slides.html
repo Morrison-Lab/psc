@@ -316,7 +316,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2 scrollable">
 
@@ -863,7 +863,7 @@ Table&nbsp;6: Commands for running Bash scripts
 <h3 id="functions-and-naming">Functions and naming</h3>
 <p>Decompose scripts into functions the same way as R code: small, single-purpose, and named in <code>snake_case</code>. Declare function-local variables with <code>local</code> so they don’t leak into the global namespace, and return status with <code>return</code> codes (write data results to stdout).</p>
 <h3 id="comments">Comments</h3>
-<p>The same principle as in the R guidance applies: explain <em>why</em>, not <em>what</em>. Keep inline comments brief, and point to an Architecture Decision Record for rationale too long for a comment (see <a href="../chapters/coding-practices.html#sec-adrs">Design Documentation with ADRs</a>).</p>
+<p>The same principle as in the R guidance applies: explain <em>why</em>, not <em>what</em>. Keep inline comments brief, and point to an Architecture Decision Record for rationale too long for a comment (see <a href="../chapters/documenting-code.html#sec-adrs">Design Documentation with ADRs</a>).</p>
 <h3 id="logging">Logging</h3>
 <p>Prefer a small log helper over scattered <code>echo</code> calls, so messages get a consistent format and severity level, and send diagnostics to stderr so stdout stays parseable:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a aria-label="1"></a><span class="fu">log()</span> <span class="kw">{</span></span>

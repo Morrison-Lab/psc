@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:53:14 (PST)
+Last modified: 2026-12-31 13:40:44 (PST)
 
 ## 1 Introduction
 
@@ -47,7 +47,7 @@ Notebooks cause problems in longer projects:
 - **You can run the cells in any order.** A result on the page can depend on a cell that you later changed or deleted, so another person may not be able to get it again.
 - **The file is hard to compare in Git.** An `.ipynb` file stores the code and the results together in [JSON](https://nbformat.readthedocs.io/en/latest/format_description.html), so a pull request mixes the changes to the code with the changes to the output.
 
-In either format, code inside the document is hard to test or reuse. Put longer code in [functions](../chapters/coding-practices.llms.md#sec-function-decomposition) in separate files.
+In either format, code inside the document is hard to test or reuse. Put longer code in [functions](../chapters/software-design.llms.md#sec-function-decomposition) in separate files.
 
 Yihui Xie’s essay [The First Notebook War](https://yihui.org/en/2018/09/notebook-war/) discusses more arguments for and against notebooks.
 
@@ -980,6 +980,7 @@ The Quarto development team uses GitHub “epics” to track collections of rela
 For additional context about using Quarto:
 
 - [R Coding Practices](../chapters/coding-practices.llms.md#sec-r-coding-practices) - R coding practices that apply to code in Quarto documents
+- [Quarto chunk decomposition](../chapters/software-design.llms.md#sec-decompose-qmd-chunks) - How to move long code chunks into functions
 - [R Code Style](../chapters/coding-style.llms.md#sec-r-code-style) - Code style guidelines including formatting for Quarto documents
 - [Git and GitHub](../chapters/github.llms.md#sec-github) - Version control for Quarto projects
 

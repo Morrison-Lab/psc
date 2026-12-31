@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:53:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -411,7 +411,7 @@
 <span id="cb1-17"><a aria-label="17"></a>  <span class="co"># Implementation</span></span>
 <span id="cb1-18"><a aria-label="18"></a>  <span class="fu">return</span>(result)</span>
 <span id="cb1-19"><a aria-label="19"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><em>See also <a href="../chapters/coding-practices.html#sec-documenting-code">Documenting your code</a> for general code documentation practices.</em></p>
+<p><em>See also <a href="../chapters/documenting-code.html#sec-documenting-code">Documenting Code</a> for general code documentation practices.</em></p>
 <h3 id="explicit-return-statements">Explicit Return Statements</h3>
 <p>Following the <a href="https://google.github.io/styleguide/Rguide.html#use-explicit-returns">Google R Style Guide’s recommendation</a>, always use explicit <code>return()</code> statements in functions, even when R’s implicit return would work. This makes the function’s intent clear and improves readability.</p>
 <p><strong>Example:</strong></p>
@@ -499,7 +499,7 @@
 <li><strong>Cons</strong>: Requires writing manual validation branches rather than one-line assertion calls.</li>
 </ul>
 <h3 id="decomposing-validation-into-helpers">Decomposing validation into helpers</h3>
-<p>When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the <code>if</code>/<code>cli_abort</code> block for each input. See <a href="../chapters/coding-practices.html#sec-decompose-validation">Decomposing validation blocks</a> for a worked example.</p>
+<p>When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the <code>if</code>/<code>cli_abort</code> block for each input. See <a href="../chapters/software-design.html#sec-decompose-validation">Decomposing validation blocks</a> for a worked example.</p>
 <h3 id="note-on-assertthat">Note on <code>{assertthat}</code></h3>
 <p>The <a href="https://cran.r-project.org/package=assertthat"><code>{assertthat}</code></a> package, created by Hadley Wickham, popularized user-friendly assertions in R. While still widely used across existing codebases, it has not seen active development since 2019. For new code, prefer <a href="https://mllg.github.io/checkmate/"><code>{checkmate}</code></a> for comprehensive argument checking or <a href="https://cli.r-lib.org/"><code>{cli}</code></a> paired with <code>cli::cli_abort()</code> for custom error messages.</p>
 </section>
@@ -1511,7 +1511,7 @@
 <section class="slide level2">
 
 <h3 id="sec-rules-and-linters">Rules that a linter checks</h3>
-<p>The <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>{lms}</code></a> package holds the linters that check the rules on this page and in <a href="../chapters/coding-practices.html">Coding Practices</a>. A repository uses them by calling <code>lms::default_linters()</code> in its <code>.lintr.R</code>. That set joins the package’s own linters with others from <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a>. The tables list the main rules, not every rule.</p>
+<p>The <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>{lms}</code></a> package holds the linters that check the <a href="#/tbl-rules-default">rules in this guide</a>. Those rules appear on this page and on others, such as the <a href="../chapters/software-design.html">Software Design</a> page and the <a href="../chapters/r-packages.html">R Package Development</a> page. A repository uses them by calling <code>lms::default_linters()</code> in its <code>.lintr.R</code>. That set joins the package’s own linters with others from <a href="https://lintr.r-lib.org/"><code>{lintr}</code></a>. The tables list the main rules, not every rule.</p>
 <p><a href="#/tbl-rules-default" class="quarto-xref">Table&nbsp;1</a> lists the rules that <code>lms::default_linters()</code> checks.</p>
 <div id="tbl-rules-default" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
@@ -1570,12 +1570,12 @@ Table&nbsp;1: Rules that a linter checks by default
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><p>Keep a function under 150 lines</p></td>
-<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-function-length-limits">Function length limits</a></td>
+<td style="text-align: left;"><a href="../chapters/software-design.html#sec-function-length-limits">Function length limits</a></td>
 <td style="text-align: left;"><p><code>function_length_linter</code></p></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><p>Define named functions in <code>R/</code>, not in a script or a document</p></td>
-<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-r-workflow">Complete Package Development Workflow</a></td>
+<td style="text-align: left;"><a href="../chapters/r-packages.html#sec-r-workflow">Complete Package Development Workflow</a></td>
 <td style="text-align: left;"><p><code>function_location_linter</code></p></td>
 </tr>
 <tr class="odd">
@@ -1649,7 +1649,7 @@ Table&nbsp;2: Rules that a linter checks when you turn it on
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><p>Label variables in the data, not in plot or table code</p></td>
-<td style="text-align: left;"><a href="../chapters/coding-practices.html#sec-documenting-code">Documenting your code</a></td>
+<td style="text-align: left;"><a href="../chapters/documenting-code.html#sec-documenting-code">Documenting Code</a></td>
 <td style="text-align: left;"><p><code>hardcoded_label_linter</code></p></td>
 </tr>
 </tbody>
