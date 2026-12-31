@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:32:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:20:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -432,7 +432,7 @@ Table&nbsp;1: Everyday <code>{targets}</code> functions
 <section class="slide level2">
 
 <ul>
-<li><strong>Write each step as a function.</strong> Short commands that call named functions keep <code>_targets.R</code> readable, and you can <a href="../chapters/coding-practices.html#sec-r-testing">test the functions</a> on their own.</li>
+<li><strong>Write each step as a function.</strong> Short commands that call named functions keep <code>_targets.R</code> readable, and you can <a href="../chapters/testing.html#sec-r-testing">test the functions</a> on their own.</li>
 <li><strong>Declare every input file with <code>format = "file"</code>.</strong> Without it, <code>{targets}</code> tracks the text of the path and not the contents of the file, so new data would not trigger a new run.</li>
 <li><strong>Return a value instead of changing something.</strong> <code>{targets}</code> saves the value that the <a href="#/def-target">target</a>’s command returns. If the command writes a file, return the file’s path and use <code>format = "file"</code>.</li>
 <li><strong>Record your package versions separately.</strong> By default, <code>{targets}</code> does not rerun a step because a package was updated. Use a tool such as <code>{renv}</code> (see the chapter on <a href="../chapters/reproducible-environments.html">reproducible environments</a>). After a major update, run <code>tar_invalidate(everything())</code> and then <code>tar_make()</code> to rerun every step.</li>

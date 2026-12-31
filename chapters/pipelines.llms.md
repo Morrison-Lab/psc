@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:32:34 (PST)
+Last modified: 2026-12-30 16:20:35 (PST)
 
 # 1 Benefits of a pipeline tool
 
@@ -91,7 +91,7 @@ The [`{targets}` user manual](https://books.ropensci.org/targets/) has a longer 
 
 # 3 Good habits
 
-- **Write each step as a function.** Short commands that call named functions keep `_targets.R` readable, and you can [test the functions](../chapters/coding-practices.llms.md#sec-r-testing) on their own.
+- **Write each step as a function.** Short commands that call named functions keep `_targets.R` readable, and you can [test the functions](../chapters/testing.llms.md#sec-r-testing) on their own.
 - **Declare every input file with `format = "file"`.** Without it, `{targets}` tracks the text of the path and not the contents of the file, so new data would not trigger a new run.
 - **Return a value instead of changing something.** `{targets}` saves the value that the [target](#def-target)’s command returns. If the command writes a file, return the file’s path and use `format = "file"`.
 - **Record your package versions separately.** By default, `{targets}` does not rerun a step because a package was updated. Use a tool such as `{renv}` (see the chapter on [reproducible environments](../chapters/reproducible-environments.llms.md)). After a major update, run `tar_invalidate(everything())` and then `tar_make()` to rerun every step.

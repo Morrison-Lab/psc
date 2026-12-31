@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:32:34 (PST)
+Last modified: 2026-12-30 16:20:35 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -1347,7 +1347,7 @@ The [`{lms}`](https://github.com/Morrison-Lab/psc/tree/main/lms) package holds t
 | Replace `data.frame()`, `read.csv()`, `rbind()`, `gsub()` and similar functions with their tidyverse versions | [Tidyverse Replacements](#sec-tidyverse-replacements) | `undesirable_function_linter` |
 | Keep a function under 150 lines | [Function length limits](../chapters/coding-practices.llms.md#sec-function-length-limits) | `function_length_linter` |
 | Define named functions in `R/`, not in a script or a document | [Complete Package Development Workflow](../chapters/coding-practices.llms.md#sec-r-workflow) | `function_location_linter` |
-| Test for a condition by its class, not only by its message | [Testing Requirements](../chapters/coding-practices.llms.md#sec-r-testing) | `condition_class_linter` |
+| Test for a condition by its class, not only by its message | [Testing Best Practices](../chapters/testing.llms.md#sec-testing-best-practices) | `condition_class_linter` |
 
 Table 1: Rules that a linter checks by default
 
