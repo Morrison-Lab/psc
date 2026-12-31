@@ -3,7 +3,7 @@
 # lab's Python style page pins (psc#90), and refresh that issue when Google
 # changes the guide again.
 #
-# The pinned commit is read from the page, so it is written in one place.
+# The pinned commit is read from the page. docs/adr-python-style.md records it too.
 # Needs gh with `issues: write`, and REPO as owner/name.
 # DRY_RUN=true prints the issue instead of filing it.
 set -euo pipefail
@@ -36,9 +36,17 @@ fi
 diff --unified --label pinned --label google "$work/pinned.md" "$work/google.md" \
   > "$work/changes.diff" || [ $? -eq 1 ]
 
-# GitHub allows 65,536 characters in an issue. The fence is ~~~~ because the
+# GitHub allows 65,536 characters in an issue, so a long diff is cut at the last
+# whole line within the limit. The fence is ~~~~ because the
 # guide holds ``` fences of its own.
 limit=50000
+if [ "$(wc -c < "$work/changes.diff")" -gt "$limit" ]; then
+  head --bytes="$limit" "$work/changes.diff" | sed '$d' > "$work/shown.diff"
+  note="The diff is cut at $limit bytes."
+else
+  cp "$work/changes.diff" "$work/shown.diff"
+  note=""
+fi
 {
   echo "$marker"
   echo "Google's [\`pyguide.md\`](https://github.com/google/styleguide/blob/gh-pages/pyguide.md)"
@@ -53,13 +61,10 @@ limit=50000
   echo "The weekly check opens this issue again until the pinned commit moves."
   echo
   echo "~~~~diff"
-  head --bytes="$limit" "$work/changes.diff"
-  echo
+  cat "$work/shown.diff"
   echo "~~~~"
-  if [ "$(wc -c < "$work/changes.diff")" -gt "$limit" ]; then
-    echo
-    echo "The diff is cut at $limit bytes."
-  fi
+  echo
+  echo "$note"
 } > "$work/body.md"
 
 if [ "${DRY_RUN:-false}" = "true" ]; then
@@ -68,7 +73,7 @@ if [ "${DRY_RUN:-false}" = "true" ]; then
 fi
 
 number=$(gh api --paginate "repos/$REPO/issues?state=open&per_page=100" \
-  --jq ".[] | select((.body // \"\") | startswith(\"$marker\")) | .number" | head -n 1)
+  --jq ".[] | select((.body // \"\") | startswith(\"$marker\")) | .number" | awk 'NR == 1')
 if [ -n "$number" ]; then
   gh api --method PATCH "repos/$REPO/issues/$number" --field body=@"$work/body.md" --silent
   echo "Refreshed issue #$number."
