@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:01:46 (PST)
+Last modified: 2027-01-01 00:21:40 (PST)
 
 These parts of coding practice have pages of their own:
 
@@ -133,6 +133,7 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 - Advanced R ([Wickham 2019](#ref-wickham2019advr)) - deep dive into R programming and internals, including [functions](https://adv-r.hadley.nz/functions.html), [object-oriented systems](https://adv-r.hadley.nz/oo.html#oop-systems), and [debugging](https://adv-r.hadley.nz/debugging.html)
 - [Deep R Programming](https://deepr.gagolewski.com/) (Marek Gagolewski) - a free textbook on base R, from vectors and functions to environments and compiled code
 - [Mastering Software Development in R](https://bookdown.org/rdpeng/RProgDA/) (Roger Peng, Sean Kross, and Brooke Anderson) - how to write functions, build packages, and make new kinds of graphics
+- [Writing Your Own Functions](https://github.com/d-rug/2025_writing_functions) (Davis R Users’ Group) - a 2025 tutorial on planning, writing, testing, and documenting an R function, with a link to the slides
 - [Software Engineering and R Programming: A Call for Research](https://journal.r-project.org/articles/RJ-2021-108/) (Melina Vidoni) - reviews studies of how people write, test, and review R code
 - [S, R, and Data Science](https://journal.r-project.org/articles/RJ-2020-028/) (John Chambers) - how R grew out of S at Bell Labs, and why its design suits interactive data analysis
 - [Debugging R code](https://www.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html) (Simon Wood) - debugging R and compiled code called from R
