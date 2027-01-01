@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:11:53 (PST)
+Last modified: 2026-12-31 19:06:12 (PST)
 
 ## 1 Basics
 
@@ -15,7 +15,7 @@ Last modified: 2026-12-31 14:11:53 (PST)
 - For hands-on Git practice, see the [UC Davis DataLab Git Sandbox](https://github.com/ucdavisdatalab/sandbox_git) - a collaborative repository for learning Git workflows.
 - To see what branching and merging commands do, try [Learn Git Branching](https://learngitbranching.js.org/), a set of interactive exercises that draw the commit history as you type.
 - Git opens a text editor when it needs a message from you. To choose which one, use the [table of editor commands](https://swcarpentry.github.io/git-novice/02-setup.html) in Software Carpentry’s Git lesson.
-- To use one repository inside another, see the [Git Submodules](../chapters/coding-practices.llms.md#sec-git-submodules) section.
+- To use one repository inside another, see the [Git Submodules](#sec-git-submodules) section.
 
 ## 2 GitHub Education and Copilot Access
 
@@ -100,7 +100,41 @@ Branches allow you to keep track of multiple versions of your work simultaneousl
 
 A detailed tutorial on Git Branching can be found [here](https://sp19.datastructur.es/materials/guides/using-git#e-git-branching-advanced-git-optional). You can also find instructions on how to handle merge conflicts when joining branches together.
 
-## 6 Personal Dev Branches
+## 6 Git Branches and Tags
+
+To understand how Git tracks history, think of commits as Polaroid snapshots of your repository connected to their parent snapshots by strings. Branches and tags are both labels (like sticky notes) pointing to specific snapshots in this history graph:
+
+- **Branches are movable labels**: A branch label points to the latest commit in a line of development. When you make a new commit while working on a branch, Git automatically advances the branch label forward to point to the new commit. Think of a branch as a sticky note that moves automatically as history grows.
+- **Tags are permanent labels**: A tag marks a specific point in time (such as a published release like `v1.0.0` or a manuscript submission). Tags do not move when new commits are added; they remain anchored to their specific commit. Git provides two types of tags: *lightweight tags* (simple references directly pointing to a commit) and *annotated tags* (full Git objects storing a tagger identity, timestamp, and release message; recommended for official versions and public releases).
+
+For deeper background on Git’s object model and branching mechanisms, consult the official [Git Branching in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) and [Git Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging) guides in *Pro Git* by Scott Chacon and Ben Straub.
+
+### 6.1 Practical branch and tag commands
+
+``` bash
+# Create and switch to a new feature branch
+git switch -c feat/new-analysis
+
+# Publish the feature branch to GitHub and set upstream tracking
+git push -u origin feat/new-analysis
+
+# View all local and remote-tracking branches
+git branch -a
+
+# Create a lightweight tag at the current commit
+git tag v0.1.0
+
+# Create an annotated tag with a release message (recommended for releases)
+git tag -a v1.0.0 -m "Release version 1.0.0"
+
+# Push a specific tag to GitHub
+git push origin v1.0.0
+
+# Push reachable annotated tags alongside branch commits (safer than pushing all tags)
+git push --follow-tags
+```
+
+## 7 Personal Dev Branches
 
 Feature branches work best when each one stays small and scoped, but day-to-day exploratory work does not arrive in tidy, scoped units. Personal dev branches let you have both.
 
@@ -141,7 +175,7 @@ Two habits make the cherry-picking step painless:
 - **Commit in small, single-topic units on your dev branch.** A commit that mixes two unrelated changes cannot be cherry-picked into two different PRs.
 - **Sync the dev branch with `main` periodically** (`git merge origin/main`), so your experiments build on current code and your cherry-picks transplant cleanly.
 
-## 7 Example Workflow
+## 8 Example Workflow
 
 A standard workflow when starting on a new project and contributing code looks like this:
 
@@ -162,11 +196,11 @@ A standard workflow when starting on a new project and contributing code looks l
 
 Table 1: Standard Git workflow for new projects
 
-## 8 Pull Request Roles and Protocol
+## 9 Pull Request Roles and Protocol
 
 Recommended pull request roles, author and reviewer expectations, [stacked pull requests](../chapters/collaborative-software-development.llms.md#sec-stacked-pull-requests), and review-response protocol are consolidated in [Collaborative Software Development](../chapters/collaborative-software-development.llms.md#sec-collab-dev). This GitHub chapter focuses on Git mechanics and GitHub-specific platform features.
 
-## 9 Commonly Used Git Commands
+## 10 Commonly Used Git Commands
 
 | Command | Description |
 |----|----|
@@ -191,7 +225,7 @@ Recommended pull request roles, author and reviewer expectations, [stacked pull 
 
 Table 2: Commonly used Git commands
 
-## 10 How often should I commit?
+## 11 How often should I commit?
 
 It is good practice to commit every 15 minutes, or every time you make a significant change. It is better to commit more rather than less.
 
@@ -199,11 +233,11 @@ It is good practice to commit every 15 minutes, or every time you make a signifi
 - **Make each commit one change that you can describe in one line.** If the message needs the word “and”, consider making two commits.
 - **Push your branch at least once a day.** A commit that you have not pushed exists only on your computer. If you are building up one commit with the [Repeated Amend workflow](#sec-repeated-amend-workflow), push when that commit is finished.
 
-## 11 Repeated Amend Workflow
+## 12 Repeated Amend Workflow
 
 When working on a complex task, you may want to make frequent incremental commits to protect your progress, but avoid cluttering your Git history with many tiny “work in progress” commits. The **Repeated Amend** pattern lets you build up a polished commit gradually.
 
-### 11.1 Basic Workflow
+### 12.1 Basic Workflow
 
 Start with a clean working tree in a functional state. Then:
 
@@ -218,7 +252,7 @@ Start with a clean working tree in a functional state. Then:
 
 In RStudio, you can use the “Amend previous commit” checkbox when committing.
 
-### 11.2 Key Points
+### 12.2 Key Points
 
 - Each amend replaces the previous commit rather than creating a new one
 - This keeps your history clean while letting you work incrementally
@@ -228,13 +262,41 @@ In RStudio, you can use the “Amend previous commit” checkbox when committing
 
 For more details and troubleshooting scenarios, see the [Repeated Amend chapter](https://happygitwithr.com/repeated-amend.html) of Happy Git and GitHub for the useR ([Bryan 2023](#ref-bryan2023happygit), ch. “Repeated amend”).
 
-## 12 What should be pushed to Github?
+## 13 What should be pushed to Github?
 
 Never push .Rout files! If someone else runs an R script and creates an .Rout file at the same time and both of you try to push to github, it is incredibly difficult to reconcile these two logs. If you run logs, keep them on your own system or (preferably) set up a shared directory where all logs are name and date timestamped.
 
 There is a standardized `.gitignore` for `R` which you [can download](https://github.com/github/gitignore/blob/main/R.gitignore) and add to your project. This ensures you’re not committing log files or things that would otherwise best be left ignored to GitHub. This is a [great discussion of project-oriented workflows](https://tidyverse.org/blog/2017/12/workflow-vs-script/), extolling the virtues of self-contained, portable projects, for your reference.
 
-## 13 GitLab
+## 14 Git Submodules
+
+A submodule is a Git repository inside another Git repository. Use one when several projects need the same files and you want each project to choose when it takes a new version. For example, this site keeps its shared math macros in a submodule called [`macros`](https://github.com/Morrison-Lab/macros).
+
+The outer repository does not store the submodule’s files. It stores only the submodule’s address and the ID of one commit. This design explains most of the surprises below.
+
+### 14.1 Everyday Commands
+
+| Task | Command |
+|----|----|
+| Clone a repository and its submodules | `git clone --recurse-submodules <url>` |
+| Fill in empty submodule folders, or match the recorded commits after a pull | `git submodule update --init --recursive` |
+| Move a submodule to the newest commit on its remote branch | `git submodule update --remote <path>` |
+| Add a submodule | `git submodule add <url> <path>` |
+
+Table 3: Git submodule commands
+
+### 14.2 Common Surprises
+
+- **The folder is empty.** A plain `git clone` creates the submodule’s folder but does not fill it. Run `git submodule update --init --recursive`.
+- **`git submodule update` does not bring in new work.** It checks out the commit that the outer repository records, even if the submodule has newer ones. To move to the newest commit, add `--remote`, and then commit the changed submodule folder in the outer repository.
+- **A pull leaves the submodule looking modified.** `git pull` can change the recorded commit without changing the submodule’s files. Run `git submodule update --init --recursive` before you commit anything, or you could set the submodule back to its old version by accident.
+- **Your changes belong to the other repository.** When you edit a file inside the submodule, commit and push it from inside that folder.
+- **Commits inside a submodule can get left behind.** `git submodule update` leaves the submodule on no branch. If you commit there and then update again, Git moves to the recorded commit and no branch holds your work. Create or switch to a branch inside the submodule before you commit. If you have already lost track of a commit, `git reflog` inside the submodule lists it.
+- **Other people cannot get the commit.** If you push the outer repository before you push the submodule, the outer one points to a commit that nobody else can download. Push the submodule first. `git push --recurse-submodules=check` refuses to push if you forgot.
+
+For the full reference, see the [`git submodule` manual page](https://git-scm.com/docs/git-submodule).
+
+## 15 GitLab
 
 This guide focuses on GitHub, but you may encounter [GitLab](https://about.gitlab.com/) — most often when collaborating with a group that self-hosts its own GitLab instance.
 
@@ -250,11 +312,11 @@ Two R packages help when working with GitLab from R (the second works across bot
 - [`{gitlabr}`](https://thinkr-open.github.io/gitlabr/) provides R access to the GitLab API, with convenience wrappers for common tasks (repository file access, issue assignment and status, commenting).
 - [`{pr.helpers}`](https://github.com/d-morrison/pr.helpers), an experimental package from the Morrison Lab, provides helpers for common pull/merge request workflows from a local Git repository — creating and switching branches, fetching requests by number, generating request URLs, and syncing with the default branch — and works across both GitHub and GitLab remotes.
 
-## 14 Customizing How Files Appear on GitHub
+## 16 Customizing How Files Appear on GitHub
 
 GitHub uses a tool called [Linguist](https://github.com/github-linguist/linguist/) to detect languages in your repository and generate language statistics. You can customize how certain files are treated by GitHub using a `.gitattributes` file in the root of your repository. This is particularly useful for marking generated files, documentation, or vendored code that shouldn’t count toward your repository’s language statistics.
 
-### 14.1 The `linguist-generated` Attribute
+### 16.1 The `linguist-generated` Attribute
 
 One of the most useful attributes is `linguist-generated`, which marks files as generated code. Files marked this way are:
 
@@ -270,7 +332,7 @@ Common use cases for `linguist-generated` include:
 
 For more details, see the [Generated code documentation](https://github.com/github-linguist/linguist/blob/main/docs/overrides.md#generated-code).
 
-### 14.2 Using `.gitattributes`
+### 16.2 Using `.gitattributes`
 
 Create a `.gitattributes` file in the root of your repository and add patterns for files you want to mark as generated:
 
@@ -294,7 +356,7 @@ bootstrap.min.css -linguist-generated
 
 The `.gitattributes` file uses the same pattern matching rules as `.gitignore`. For more details, see the [pattern format documentation](https://www.git-scm.com/docs/gitignore#_pattern_format) and the [Using gitattributes guide](https://github.com/github-linguist/linguist/blob/main/docs/overrides.md#using-gitattributes).
 
-### 14.3 Other Useful Linguist Attributes
+### 16.3 Other Useful Linguist Attributes
 
 Beyond `linguist-generated`, you can use several other attributes:
 
@@ -322,7 +384,7 @@ docs/* linguist-documentation
 
 For complete documentation, see [Customizing how changed files appear on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/customizing-how-changed-files-appear-on-github) and the [Linguist overrides documentation](https://github.com/github-linguist/linguist/blob/main/docs/overrides.md).
 
-## 15 Exporting Issue and Pull Request Conversations
+## 17 Exporting Issue and Pull Request Conversations
 
 Issue threads and pull request reviews hold a lot of the reasoning behind a project: why an approach was rejected, what a reviewer worried about, which alternative was tried first. That record lives on GitHub’s servers, not in your Git history, so `git clone` does not capture any of it.
 
@@ -333,7 +395,7 @@ Reasons to pull it out:
 - **Supplementary material** documenting how an analysis evolved, for a manuscript or a reproducibility appendix.
 - **Feeding context to an AI coding assistant** that cannot browse the web but can read files in the working directory.
 
-### 15.1 A pull request holds three separate conversations
+### 17.1 A pull request holds three separate conversations
 
 This is the detail that most home-grown export scripts miss. What the GitHub web interface presents as one continuous thread is actually three different resources in the API:
 
@@ -349,7 +411,7 @@ A fourth resource, the timeline (`/issues/{n}/timeline`), carries the non-prose 
 
 Note also that GitHub models pull requests as a kind of issue. The `/issues` endpoint returns both, with pull requests distinguished by a `pull_request` key, so filter deliberately rather than assuming you got only issues.
 
-### 15.2 Exporting with `gh`
+### 17.2 Exporting with `gh`
 
 The GitHub CLI ([Section 4](#sec-cli-tools)) is the shortest route for a handful of repositories. Its `--json` flag will assemble the separate streams for you.
 
@@ -377,7 +439,7 @@ done
 
 Note that `--limit` defaults to 30. Set it above your repository’s issue count, or you will get a partial export with no warning.
 
-### 15.3 Exporting with the REST API
+### 17.3 Exporting with the REST API
 
 When you need a field `gh`’s `--json` flag does not expose, call the API directly. `gh api` handles authentication and pagination for you:
 
@@ -404,11 +466,11 @@ comments <- gh::gh(
 
 `.limit = Inf` is that package’s equivalent of `--paginate`.
 
-### 15.4 Exporting with GraphQL
+### 17.4 Exporting with GraphQL
 
 REST costs three or four requests per pull request. Across several hundred pull requests that is thousands of requests against a limit of 5000 per hour. GitHub’s GraphQL API can return the comments, reviews, and review threads for a pull request in a single request, which is worth the extra complexity once a repository is large enough that the REST approach runs into the rate limit. Use `gh api graphql` to issue the query.
 
-### 15.5 Whole-repository archives
+### 17.5 Whole-repository archives
 
 GitHub’s migration API builds a downloadable archive of your data as JSON. It is the most complete of the routes here.
 
@@ -420,7 +482,7 @@ Start a migration with `POST /user/migrations` for repositories you own, or `POS
 
 This route is the right one for archiving a repository before it is deleted or transferred. The per-repository scripts above are better for ongoing exports or for a subset of the discussion.
 
-### 15.6 Practical cautions
+### 17.6 Practical cautions
 
 - **Whether you get attachment files depends on the route.** Through `gh` or the REST API you get comment text, in which a pasted image or file is a link to GitHub’s asset servers — the URL, not the file. Download those separately if they matter, and note that assets on a private repository require authentication to fetch. The migration archive is the exception: it carries an `attachments` directory of the files themselves, unless you ask for it to be left out ([“REST API Endpoints for User Migrations,” n.d.](#ref-githubusermigrations)).
 - **The authenticated rate limit is 5000 requests per hour.** A few hundred pull requests exported through REST will get close. Check your remaining budget with `gh api /rate_limit`.
@@ -429,13 +491,13 @@ This route is the right one for archiving a repository before it is deleted or t
 
 Whatever route you take, commit the export to a repository or deposit it somewhere durable. An archive that lives only on the laptop of whoever ran the script has not solved the problem it was made to solve.
 
-## 16 Removing Sensitive Data from a Repository
+## 18 Removing Sensitive Data from a Repository
 
 Accidentally committing credentials, API tokens, private keys, or sensitive patient data to a Git repository is a security incident that requires prompt remediation.
 
 Simply deleting the file in a subsequent commit does not remove it from Git history, as the data remains accessible in earlier commit snapshots.
 
-### 16.1 Immediate steps
+### 18.1 Immediate steps
 
 1.  **Rotate exposed secrets:** Immediately revoke and rotate any leaked passwords, API keys, or tokens. Assume that any credential pushed to a remote repository has been compromised.
 2.  **Purge the file from history:** Use tools like [`git-filter-repo`](https://github.com/newren/git-filter-repo) (officially recommended by Git and GitHub) or [BFG Repo-Cleaner](https://rtyley.github.io/bfg-repo-cleaner/) to scrub the sensitive file from all commits, branches, and tags in your local repository.

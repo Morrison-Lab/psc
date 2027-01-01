@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:11:53 (PST)
+Last modified: 2026-12-31 19:06:12 (PST)
 
 # 1 Modular design
 
@@ -45,7 +45,7 @@ model <- fit_coverage_model(clean_data)
 
 ## 1.2 Decide when to make something a module
 
-A useful test is whether you can state the code’s job in one sentence and name its inputs and outputs. If you can, it is a candidate for its own function. Move a set of functions into a package only once several projects use them, since a package adds documentation, tests and releases to maintain (see [Complete Package Development Workflow](../chapters/r-packages.llms.md#sec-r-workflow)).
+A useful test is whether you can state the code’s job in one sentence and name its inputs and outputs. If you can, it is a candidate for its own function. Move a set of functions into a package only once several projects use them, since a package adds documentation, tests and releases to maintain (see the [Complete Package Development Workflow](../chapters/r-packages.llms.md#sec-r-workflow) section).
 
 ## 1.3 The SOLID principles
 

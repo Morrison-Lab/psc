@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:11:53 (PST)
+Last modified: 2026-12-31 19:06:12 (PST)
 
 # 1 Essential R Package Development Tools
 
@@ -91,7 +91,7 @@ A development version can change or break at any time. Once the CRAN version has
 
 ## 1.3 pkgdown: Package Websites
 
-`pkgdown` builds beautiful documentation websites from your package:
+`pkgdown` builds a documentation website from your package:
 
 ``` r
 # Install pkgdown
