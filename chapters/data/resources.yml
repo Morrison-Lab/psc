@@ -204,6 +204,12 @@ learning-r:
       cite: wickham2023r4ds
       about: |
         learn data science with the tidyverse
+    - name: 'Modern Data Science with R'
+      cite: baumer2021mdsr
+      about: |
+        a data science course in R,
+        from graphics and data wrangling to modeling, SQL, and reproducible workflows.
+        The authors also have a [draft of the third edition](https://mdsr-book.github.io/mdsr3e/) online
     - name: 'R for Epidemiology'
       url: https://www.r4epi.com/
       about: |
