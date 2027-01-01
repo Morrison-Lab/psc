@@ -4,9 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-31 19:05:38 (PST)
+Last modified: 2026-12-31 19:25:16 (PST)
 
 This chapter covers the social side of writing code together: opening pull requests, reviewing each other’s work, and responding to review feedback.
+
+When an AI coding agent writes or reviews some of the code, see also [“Pull-Request Workflow with Agents”](https://morrison-lab.github.io/wai/chapters/pr-workflow-with-agents.html) in *Working with AI*.
 
 ## 1 Pull Requests
 
@@ -79,6 +81,8 @@ Better titles that summarize the actual change:
 - For complex PRs, a suggested reading order for the reviewer
 
 The **Files changed** tab on GitHub also lets you add inline comments that explain non-obvious changes. Those notes live in the PR metadata, not in the source files, so they are a good place to explain *this change* without cluttering the code with temporary rationale.
+
+For help with the wording of titles, descriptions, and review comments, see [“Writing for code review and software”](https://morrison-lab.github.io/psw/chapters/software-text.html) in *Principles of Scientific Writing*.
 
 #### Explain technical reasoning up front
 
