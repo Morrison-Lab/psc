@@ -30,6 +30,10 @@ filters:
   - code-language-labels
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
+  # Last, once every slide break is resolved: drops the breaks that would make
+  # a blank slide.
+  - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+    at: post-quarto
 
 format:
   pdf:

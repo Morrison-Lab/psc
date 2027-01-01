@@ -3,6 +3,7 @@ Morrison-Lab/ai-config,references/cloud-setup/cloud-setup.sh,LMS_REF
 Morrison-Lab/lds,.github/workflows/lint-changed-lines.yaml,lms-ref
 Morrison-Lab/mds,.github/workflows/lint-changed-lines.yaml,lms-ref
 Morrison-Lab/pds,.github/workflows/lint-changed-lines.yaml,lms-ref
+Morrison-Lab/psc,.github/workflows/lint-changed-lines.yml,lms-ref
 Morrison-Lab/psw,.github/workflows/lint-changed-lines.yaml,lms-ref
 Morrison-Lab/rme,.github/workflows/lint-nested-calls.yml,install_github
 Morrison-Lab/sds,.github/workflows/lint-changed-lines.yaml,lms-ref

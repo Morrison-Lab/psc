@@ -118,8 +118,8 @@ website:
   # whose target appears anywhere in the sidebar, so a Home entry here would
   # highlight "Home" on every page. So the chain starts at the first chapter,
   # and the home page has no "next" link. To put Home in the chain,
-  # add it as the first entry and turn on page-navigation.html (see
-  # `include-after-body` under `format.html`), which fixes the highlighting.
+  # add it as the first entry: page-navigation.html (see `include-after-body`
+  # under `format.html`) fixes the highlighting.
   sidebar:
     style: docked
     search: false # the navbar already has search
@@ -262,12 +262,13 @@ format:
       dark: darkly
     # Replaces Quarto's two-way toggle with a Light / Off-white / Parchment / Dark dropdown.
     include-in-header: theme-picker.html
-    # Opt-in: floating previous/next arrows in the page margins, and navbar
-    # highlighting that works when Home is in the sidebar. To turn it on,
-    # add `- page-navigation.html` to this list; a second include-after-body
-    # key would silently replace anchor-landing.html.
+    # page-navigation.html highlights the navbar item that holds the page.
+    # Quarto alone highlights "Resources" on every page, because that is the
+    # first top-level link whose target is in the sidebar.
+    # It also adds previous/next arrows in the page margins.
     include-after-body:
       - anchor-landing.html
+      - page-navigation.html
     css: styles.css
     toc: true
     anchor-sections: true

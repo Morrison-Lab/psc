@@ -1,0 +1,32 @@
+# Thin caller of Morrison-Lab/gha's reusable changed-lines linter.
+#
+# It lints the R code on the lines that a pull request adds or edits, in .R,
+# .Rmd and .qmd files, with the lab's lms linters, including the rules against
+# nested calls. Untouched lines of a file are left alone. Blocking.
+#
+# Why it exists: this book states those rules, and lds, mds, pds, psw and sds
+# run this check, but psc's own new code did not have to pass it (#120).
+# lint-changed-files.yaml stays: it applies .lintr.R to whole changed files.
+# lms/ is excluded in .lintr.R, and lint-project.yaml lints it as a package.
+
+name: Lint changed lines
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    permissions:
+      contents: read
+      pull-requests: read  # lists the lines that the pull request changes
+    uses: Morrison-Lab/gha/.github/workflows/lint-changed-lines.yml@v3
+    with:
+      file-pattern: '[.]([Rr]|[Rr]md|[Qq]md)$'
+      # lms-v0.5.0
+      lms-ref: c28f96f46f4ee368ca20dd4c219ec3f24e76303e
