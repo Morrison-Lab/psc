@@ -36,6 +36,15 @@ quarto preview   # live preview
 quarto render    # full build into _site/
 ```
 
+## Why the repository is also an R package
+
+The repository has a [`DESCRIPTION`](DESCRIPTION) file because two of its automated checks work on R packages.
+The spelling check stops without that file,
+and it reads the words to accept from [`inst/WORDLIST`](inst/WORDLIST), where R packages keep them.
+The check that lints changed lines installs the package before it reads the code.
+The package exports no functions, so readers of the site do not need to install it.
+The shared lint rules are a separate R package, in the [`lms/`](lms/README.md) folder.
+
 ## Acknowledgments
 
 These chapters began in the [UCD-SERG lab manual](https://ucd-serg.github.io/lab-manual/),
