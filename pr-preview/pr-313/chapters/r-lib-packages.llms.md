@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:39:39 (PST)
+Last modified: 2026-12-31 15:52:17 (PST)
 
 The [r-lib](https://github.com/r-lib) GitHub organization, maintained primarily by the Posit team, hosts a collection of foundational R packages for package development, infrastructure, and general programming. These packages underpin much of the modern R ecosystem.
 
@@ -95,7 +95,7 @@ These actions are widely used across R packages hosted on GitHub.
 
 ## 3.5 [`{styler}`](https://styler.r-lib.org/)
 
-[`{styler}`](https://styler.r-lib.org/) formats R code according to the tidyverse style guide. It provides an RStudio add-in and functions for styling individual files, packages, or projects. See the [Automated Code Styling](../chapters/coding-practices.llms.md#sec-auto-styling) section for more details.
+[`{styler}`](https://styler.r-lib.org/) formats R code according to the tidyverse style guide. It provides an RStudio add-in and functions for styling individual files, packages, or projects. See the [Automated Tools for Style and Project Workflow](../chapters/coding-style.llms.md#sec-style-auto-style) section for more details.
 
 # 4 Core Language and Infrastructure
 

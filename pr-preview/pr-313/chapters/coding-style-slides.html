@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 15:39:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 15:52:17 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -741,6 +741,7 @@
 </section>
 <section id="sec-name-arguments" class="slide level2" data-number="10">
 <h2><span class="header-section-number">10</span> Name Function Arguments</h2>
+<p><span id="sec-function-calls"></span></p>
 <p>Name the arguments in every function call, so a reader sees what each value is for without looking up the function’s argument order.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># Good: each value says what it is for</span></span>
 <span id="cb14-2"><a aria-label="2"></a>df <span class="sc">|&gt;</span></span>
@@ -1145,6 +1146,7 @@
 </section>
 <section id="sec-object-naming" class="slide level2" data-number="18">
 <h2><span class="header-section-number">18</span> Object Naming</h2>
+<p><span id="sec-coding-practices-object-naming"></span></p>
 <p>Use descriptive names that are both expressive and explicit. Being verbose is useful and easy in the age of autocompletion:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="co"># Good</span></span>
 <span id="cb35-2"><a aria-label="2"></a>vaccination_coverage_2017_18</span>
@@ -1156,13 +1158,12 @@
 </section>
 <section class="slide level2">
 
-<p>Prefer nouns for objects and verbs for functions:</p>
+<p>Prefer nouns for objects and verbs for functions, because functions perform actions and objects do not:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="co"># Good</span></span>
 <span id="cb36-2"><a aria-label="2"></a>clean_data <span class="ot">&lt;-</span> <span class="fu">prep_study_data</span>(raw_data)  <span class="co"># verb for function, noun for object</span></span>
 <span id="cb36-3"><a aria-label="3"></a></span>
 <span id="cb36-4"><a aria-label="4"></a><span class="co"># Less clear</span></span>
 <span id="cb36-5"><a aria-label="5"></a>data <span class="ot">&lt;-</span> <span class="fu">process</span>(input)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Generally we recommend using nouns for objects and verbs for functions. This is because functions are performing actions, while objects are not.</p>
 </section>
 <section class="slide level2">
 
@@ -1210,41 +1211,11 @@
 </section>
 <section class="slide level2">
 
-<p>Use <code>snake_case</code> for all variable and function names. Avoid using <code>.</code> in names (as in base R’s <code>read.csv()</code>), as this goes against best practices in modern R and other languages. Modern packages like <code>readr::read_csv()</code> follow this convention.</p>
+<p>Use <code>snake_case</code> for all variable and function names. Avoid using <code>.</code> in names (as in base R’s <code>read.csv()</code>). Many other languages do not allow it, and R uses it to join a generic function to a class, as in <code>print.data.frame()</code>. Modern packages use <code>snake_case</code>, as in <code>readr::read_csv()</code>.</p>
 <p><strong>Uppercase acronyms are allowed</strong> in <code>snake_case</code> names (e.g., <code>prep_IDs_data</code>, <code>calculate_BMI_score</code>). This is enforced via a custom <code>object_name_linter</code> regex pattern in the example <code>.lintr.R</code> configuration.</p>
 <p>Digits are allowed anywhere except at the start of a name (e.g., <code>T2D_status</code>, <code>vaccination_coverage_2017_18</code>, or a study code as in <code>ab507bs_visits</code>).</p>
 <p><strong>Backticked notation names are allowed</strong> for an object that holds a named quantity from the math, such as <code>`Pr(y)`</code> or <code>`Pr(x1 | y)`</code>. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The <code>lms</code> linters accept a name of the form <code>`Name(arguments)`</code>, where the name starts with a letter and the arguments contain no parentheses and are not blank.</p>
-<p>Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable <code>vaxcov_1718</code>, try naming it <code>vaccination_coverage_2017_18</code>. Similarly, <code>flu_res</code> could be named <code>absentee_flu_residuals</code>, making your code more readable and explicit.</p>
-<p>Base R allows <code>.</code> in variable names and functions (such as <code>read.csv()</code>), but this goes against best practices for variable naming in many other coding languages. For consistency’s sake, <code>snake_case</code> has been adopted across languages, and modern packages and functions typically use it (i.e.&nbsp;<code>readr::read_csv()</code>). As a very general rule of thumb, if a package you’re using doesn’t use <code>snake_case</code>, there may be an updated version or more modern package that <em>does</em>, bringing with it the variety of performance improvements and bug fixes inherent in more mature and modern software.</p>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>You may also see <code>camelCase</code> throughout the R code you come across. This is <em>okay</em> but not ideal – try to stay consistent across all your code with <code>snake_case</code>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>Again, it’s also worth noting there’s nothing inherently wrong with using <code>.</code> in variable names, just that it goes against style best practices that are cropping up in data science, so it’s worth getting rid of these bad habits now.</p>
-</div>
-</div>
-</div>
+<p>You will also see <code>camelCase</code> and names with a <code>.</code> in R code. Both work, but keep to <code>snake_case</code> in your own code, so that the names are consistent.</p>
 </section>
 <section class="slide level2">
 
@@ -1267,6 +1238,7 @@
 </section>
 <section id="sec-style-auto-style" class="slide level2 scrollable" data-number="19">
 <h2><span class="header-section-number">19</span> Automated Tools for Style and Project Workflow</h2>
+<p><span id="sec-auto-styling"></span></p>
 <h3 id="styling">Styling</h3>
 <h4 id="rstudio-shortcuts">RStudio shortcuts</h4>
 <ol type="1">
