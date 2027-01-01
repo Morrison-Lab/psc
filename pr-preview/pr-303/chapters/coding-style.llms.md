@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:43:28 (PST)
+Last modified: 2026-12-31 18:58:13 (PST)
 
 Follow these code style guidelines for all R code:
 
@@ -203,7 +203,7 @@ calculate_rate <- function(count, person_years, call = rlang::caller_env()) {
 
 ### 4.4 Decomposing validation into helpers
 
-When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See [Decomposing validation blocks](../chapters/software-design.llms.md#sec-decompose-validation) for a worked example.
+When a function validates multiple inputs with the same pattern, extract the repeated checks into a helper function rather than repeating the `if`/`cli_abort` block for each input. See the [Decomposing validation blocks](../chapters/software-design.llms.md#sec-decompose-validation) section for a worked example.
 
 ### 4.5 Note on `{assertthat}`
 
@@ -977,7 +977,7 @@ For both kinds, leave `relationship` out and check for repeated keys with `dplyr
 
 `lms::join_relationship_linter()` flags a join that does not set `relationship`. It is off by default while existing code is swept. Turn it on with `lms::default_linters(nested_calls = TRUE)`. It cannot tell a database or `{dtplyr}` table from a data frame, so mark those joins `# nolint: join_relationship_linter.`
 
-See also [Tidyverse](../chapters/coding-practices.llms.md#sec-tidyverse).
+See also the [Tidyverse](../chapters/tidyverse.llms.md#sec-tidyverse) page.
 
 ## 17 The here Package
 
@@ -1010,7 +1010,7 @@ rds_path <- fs::path(here::here(), "inst", "extdata", "mapping.rds")
 
 The wrapped form is functionally equivalent but harder to read and obscures the intent. `here()` was designed to replace `file.path()` for project-relative paths, so let it do its job.
 
-*See also [The here package](../chapters/coding-practices.llms.md#sec-here-package-practices) for detailed explanation of the here package.*
+*The [here package](../chapters/data-files.llms.md#sec-here-package-practices) section gives more detail.*
 
 ## 18 Object Naming
 
@@ -1028,7 +1028,7 @@ flu_res
 
 ------------------------------------------------------------------------
 
-Prefer nouns for objects and verbs for functions:
+Prefer nouns for objects and verbs for functions, because functions perform actions and objects do not:
 
 ``` r
 # Good
@@ -1037,8 +1037,6 @@ clean_data <- prep_study_data(raw_data)  # verb for function, noun for object
 # Less clear
 data <- process(input)
 ```
-
-Generally we recommend using nouns for objects and verbs for functions. This is because functions are performing actions, while objects are not.
 
 ------------------------------------------------------------------------
 
@@ -1100,7 +1098,7 @@ y_gop <- 3
 
 ------------------------------------------------------------------------
 
-Use `snake_case` for all variable and function names. Avoid using `.` in names (as in base R’s `read.csv()`), as this goes against best practices in modern R and other languages. Modern packages like `readr::read_csv()` follow this convention.
+Use `snake_case` for all variable and function names. Avoid using `.` in names (as in base R’s `read.csv()`). Many other languages do not allow it, and R uses it to join a generic function to a class, as in `print.data.frame()`. Modern packages use `snake_case`, as in `readr::read_csv()`.
 
 **Uppercase acronyms are allowed** in `snake_case` names (e.g., `prep_IDs_data`, `calculate_BMI_score`). This is enforced via a custom `object_name_linter` regex pattern in the example `.lintr.R` configuration.
 
@@ -1108,19 +1106,7 @@ Digits are allowed anywhere except at the start of a name (e.g., `T2D_status`, `
 
 **Backticked notation names are allowed** for an object that holds a named quantity from the math, such as `` `Pr(y)` `` or `` `Pr(x1 | y)` ``. Use the name as it appears in the formula, in backticks. Then the code reads like the derivation. The `lms` linters accept a name of the form `` `Name(arguments)` ``, where the name starts with a letter and the arguments contain no parentheses and are not blank.
 
-Try to make your variable names both more expressive and more explicit. Being a bit more verbose is useful and easy in the age of autocompletion! For example, instead of naming a variable `vaxcov_1718`, try naming it `vaccination_coverage_2017_18`. Similarly, `flu_res` could be named `absentee_flu_residuals`, making your code more readable and explicit.
-
-Base R allows `.` in variable names and functions (such as `read.csv()`), but this goes against best practices for variable naming in many other coding languages. For consistency’s sake, `snake_case` has been adopted across languages, and modern packages and functions typically use it (i.e. `readr::read_csv()`). As a very general rule of thumb, if a package you’re using doesn’t use `snake_case`, there may be an updated version or more modern package that *does*, bringing with it the variety of performance improvements and bug fixes inherent in more mature and modern software.
-
-------------------------------------------------------------------------
-
-> **NOTE:**
->
-> You may also see `camelCase` throughout the R code you come across. This is *okay* but not ideal – try to stay consistent across all your code with `snake_case`.
-
-> **NOTE:**
->
-> Again, it’s also worth noting there’s nothing inherently wrong with using `.` in variable names, just that it goes against style best practices that are cropping up in data science, so it’s worth getting rid of these bad habits now.
+You will also see `camelCase` and names with a `.` in R code. Both work, but keep to `snake_case` in your own code, so that the names are consistent.
 
 ------------------------------------------------------------------------
 

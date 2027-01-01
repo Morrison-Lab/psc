@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/pipelines.html" rel="next">
-<link href="../chapters/data-masking.html" rel="prev">
+<link href="../chapters/benchmarking.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0fad409a57cce355a586f1ccd5894282.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-84498bde377347c0785e6684323bfd77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-0fad409a57cce355a586f1ccd5894282.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -178,16 +178,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 })();
 </script>
 <style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -198,6 +188,36 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -207,16 +227,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -238,36 +248,6 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -277,6 +257,26 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -492,12 +492,43 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
  <span class="dropdown-text">R Coding Practices</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/software-design.html">
+ <span class="dropdown-text">Software Design</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/documenting-code.html">
+ <span class="dropdown-text">Documenting Code</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/testing.html">
  <span class="dropdown-text">Testing</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-and-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data and analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-and-analysis">    
+        <li>
+    <a class="dropdown-item" href="../chapters/data-files.html">
+ <span class="dropdown-text">Reading and Saving Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/tidyverse.html">
+ <span class="dropdown-text">Tidyverse</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/data-masking.html">
  <span class="dropdown-text">Data masking</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/iteration.html">
+ <span class="dropdown-text">Repeated Computations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/benchmarking.html">
+ <span class="dropdown-text">Benchmarking</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/big-data.html">
@@ -521,6 +552,14 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
         <li>
     <a class="dropdown-item" href="../chapters/reproducible-environments.html">
  <span class="dropdown-text">Reproducible Environments</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/r-packages.html">
+ <span class="dropdown-text">R Package Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/r-lib-packages.html">
+ <span class="dropdown-text">r-lib Packages</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/code-publication.html">
@@ -599,7 +638,7 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/coding-style.html">Writing code</a></li><li class="breadcrumb-item"><a href="../chapters/big-data.html">Big data</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/data-files.html">Data and analysis</a></li><li class="breadcrumb-item"><a href="../chapters/big-data.html">Big data</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -637,14 +676,58 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/software-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/documenting-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documenting Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/testing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Data and analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading and Saving Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tidyverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tidyverse</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/data-masking.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Data masking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repeated Computations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/benchmarking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benchmarking</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -663,10 +746,10 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/code-repositories.html" class="sidebar-item-text sidebar-link">
@@ -681,6 +764,18 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/r-packages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R Package Development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/r-lib-packages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">r-lib Packages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/code-publication.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Code Publication</span></a>
   </div>
@@ -689,10 +784,10 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Collaboration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Collaboration</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/github.html" class="sidebar-item-text sidebar-link">
@@ -721,10 +816,10 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/unix.html" class="sidebar-item-text sidebar-link">
@@ -778,7 +873,7 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="big-data.html">Big data</a>, <a href="code-publication.html">Code Publication</a>, <a href="code-repositories.html">Code repositories</a>, <a href="coding-practices.html">R Coding Practices</a>, <a href="coding-style.html">R Code Style</a>, <a href="collaborative-software-development.html">Collaborative Software Development</a>, <a href="continuous-integration.html">Continuous Integration</a>, <a href="data-masking.html">Data masking</a>, <a href="documenting-code.html">Documenting Code</a>, <a href="github.html">Git and GitHub</a>, <a href="keyboard-shortcuts.html">Keyboard Shortcuts</a>, <a href="pipelines.html">Analysis Pipelines</a>, <a href="python-style.html">Python Code Style</a>, <a href="quarto.html">Quarto</a>, <a href="r-lib-packages.html">r-lib Packages</a>, <a href="r-packages.html">R Package Development</a>, <a href="repeated-mistakes.html">Preventing Repeated Mistakes</a>, <a href="reproducible-environments.html">Reproducible Environments</a>, <a href="resources.html">Resources</a>, <a href="software-design.html">Software Design</a>, <a href="testing.html">Testing</a>, <a href="unix.html">Unix</a>, <a href="../index.html">Principles of Scientific Computing</a>
+        <strong>📋 Changes in this PR:</strong> <a href="benchmarking.html">Benchmarking</a>, <a href="big-data.html">Big data</a>, <a href="code-publication.html">Code Publication</a>, <a href="code-repositories.html">Code repositories</a>, <a href="coding-practices.html">R Coding Practices</a>, <a href="coding-style.html">R Code Style</a>, <a href="collaborative-software-development.html">Collaborative Software Development</a>, <a href="continuous-integration.html">Continuous Integration</a>, <a href="data-files.html">Reading and Saving Data</a>, <a href="data-masking.html">Data masking</a>, <a href="documenting-code.html">Documenting Code</a>, <a href="github.html">Git and GitHub</a>, <a href="iteration.html">Repeated Computations</a>, <a href="keyboard-shortcuts.html">Keyboard Shortcuts</a>, <a href="pipelines.html">Analysis Pipelines</a>, <a href="python-style.html">Python Code Style</a>, <a href="quarto.html">Quarto</a>, <a href="r-lib-packages.html">r-lib Packages</a>, <a href="r-packages.html">R Package Development</a>, <a href="repeated-mistakes.html">Preventing Repeated Mistakes</a>, <a href="reproducible-environments.html">Reproducible Environments</a>, <a href="resources.html">Resources</a>, <a href="software-design.html">Software Design</a>, <a href="testing.html">Testing</a>, <a href="tidyverse.html">Tidyverse</a>, <a href="unix.html">Unix</a>, <a href="../index.html">Principles of Scientific Computing</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -791,33 +886,9 @@ div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.cal
     </p>
 </div>
 
-<!-- gha-preview-page-banner:start -->
-<style class="preview-changes-style">
-.preview-page-changes-banner { background: #f8f9fa !important; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
-mark[class^="preview-"] { padding: 1px 2px; border-radius: 2px; }
-mark.preview-text-changed { background-color: #fff3cd !important; }
-mark.preview-text-added { background-color: #d1e7dd !important; }
-mark.preview-element-added { background-color: #cff4fc !important; }
-.preview-page-changes-banner, .preview-page-changes-banner p, .preview-page-changes-banner strong,
-mark[class^="preview-"], mark[class^="preview-"] * { color: #212529 !important; }
-mark[class^="preview-"] a, mark[class^="preview-"] a *, a mark[class^="preview-"] { color: #0a4275 !important; }
-mark[class^="preview-"] code { background-color: transparent !important; }
-</style>
-<div class="preview-page-changes-banner">
-    <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~34% of content changed).
-        <br>
-        <strong>🎨 Highlighting Legend:</strong> 
-        <mark class="preview-text-changed">Modified text (yellow)</mark> shows changed words/phrases, 
-        <mark class="preview-text-added">added text (green)</mark> shows new content, and 
-        <mark class="preview-element-added">new sections (blue)</mark> highlight entirely new paragraphs.
-    </p>
-</div>
-<!-- gha-preview-page-banner:end -->
 
 
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/coding-style.html">Writing code</a></li><li class="breadcrumb-item"><a href="../chapters/big-data.html">Big data</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/data-files.html">Data and analysis</a></li><li class="breadcrumb-item"><a href="../chapters/big-data.html">Big data</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Big data</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
@@ -830,7 +901,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31 13:43:28 (PST)</p>
+      <p class="date">Last modified: 2026-12-31 18:58:13 (PST)</p>
     </div>
   </div>
   
@@ -849,13 +920,13 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <p>If you want to test whether using a certain coding approach increases speed, consider the <code>tictoc</code> package. Run <code>tic()</code> before a code chunk and <code>toc()</code> after to measure the amount of system time it takes to run the chunk. For example, you might use this to decide if you <em>really</em> need to switch a code chunk from <code>dplyr</code> to <code>data.table</code>.</p>
 </section>
 <section id="sec-large-files" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-large-files"><mark class="preview-element-added"><span class="header-section-number">2</span> Large files in Python and Julia</mark></h2>
-<p><mark class="preview-element-added">Reading a whole file into a pandas or DataFrames.jl table needs memory for every row and column. A query engine reads only the columns that a query uses, and it can work through a file that is larger than memory:</mark></p>
+<h2 data-number="2" class="anchored" data-anchor-id="sec-large-files"><span class="header-section-number">2</span> Large files in Python and Julia</h2>
+<p>Reading a whole file into a pandas or DataFrames.jl table needs memory for every row and column. A query engine reads only the columns that a query uses, and it can work through a file that is larger than memory:</p>
 <ul>
-<li><mark class="preview-element-added"><a href="https://docs.pola.rs/">Polars</a> is a data frame package for Python. <code>scan_csv()</code> and <code>scan_parquet()</code> describe a query without running it, and <code>collect()</code> runs it.</mark></li>
-<li><mark class="preview-element-added"><a href="https://duckdb.org/docs/stable/">DuckDB</a> runs SQL on CSV and Parquet files, with no database to set up. It has packages for Julia, Python, and R.</mark></li>
+<li><a href="https://docs.pola.rs/">Polars</a> is a data frame package for Python. <code>scan_csv()</code> and <code>scan_parquet()</code> describe a query without running it, and <code>collect()</code> runs it.</li>
+<li><a href="https://duckdb.org/docs/stable/">DuckDB</a> runs SQL on CSV and Parquet files, with no database to set up. It has packages for Julia, Python, and R.</li>
 </ul>
-<p><mark class="preview-element-added">Both examples read <code>visits.csv</code>, which has one row per visit. They count the infected visits at each age and site. In Python, first run <code>python -m pip install polars</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add(["DataFrames", "DuckDB"])</code>.</mark></p>
+<p>Both examples read <code>visits.csv</code>, which has one row per visit. They count the infected visits at each age and site. In Python, first run <code>python -m pip install polars</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add(["DataFrames", "DuckDB"])</code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -868,7 +939,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><mark class="preview-element-added">A short Python script writes <code>visits.csv</code>, with 2 million made-up visits. Before you run it, install its packages with <code>python -m pip install numpy polars</code>:</mark></p>
+<p>A short Python script writes <code>visits.csv</code>, with 2 million made-up visits. Before you run it, install its packages with <code>python -m pip install numpy polars</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -886,7 +957,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><mark class="preview-element-added"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></mark></li><li class="nav-item" role="presentation"><mark class="preview-element-added"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></mark></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -900,7 +971,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    .collect(engine<span class="op">=</span><span class="st">"streaming"</span>)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><mark class="preview-element-added"><code>engine="streaming"</code> makes Polars work through the file in batches.</mark></p>
+<p><code>engine="streaming"</code> makes Polars work through the file in batches.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DataFrames</span>, <span class="bu">DuckDB</span></span>
@@ -913,24 +984,24 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> <span class="fu">DataFrame</span>(DBInterface.<span class="fu">execute</span>(connection, query))</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>DBInterface.<span class="fu">close!</span>(connection)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><mark class="preview-element-added"><code>":memory:"</code> means that DuckDB creates no database file.</mark></p>
+<p><code>":memory:"</code> means that DuckDB creates no database file.</p>
 </div>
 </div>
 </div>
-<p><mark class="preview-element-added">If you will read a large CSV file more than once, save it as a <a href="https://parquet.apache.org/">Parquet</a> file. Parquet stores each column separately, so a query can skip the columns that it does not need.</mark></p>
-<p><mark class="preview-element-added">To time a step in Python, call <code>time.perf_counter()</code> before and after it. In Julia, put <code>@time</code> in front of the call. Run the call twice and use the second time, because the first one includes compiling the code.</mark></p>
+<p>If you will read a large CSV file more than once, save it as a <a href="https://parquet.apache.org/">Parquet</a> file. Parquet stores each column separately, so a query can skip the columns that it does not need.</p>
+<p>To time a step in Python, call <code>time.perf_counter()</code> before and after it. In Julia, put <code>@time</code> in front of the call. Run the call twice and use the second time, because the first one includes compiling the code.</p>
 </section>
 <section id="sec-using-downsampled-data" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="sec-using-downsampled-data"><span class="header-section-number"><mark class="preview-text-changed">3</mark></span> Using downsampled data</h2>
+<h2 data-number="3" class="anchored" data-anchor-id="sec-using-downsampled-data"><span class="header-section-number">3</span> Using downsampled data</h2>
 <p>When a dataset is very large, save a “downsampled” copy of it to develop your code with. For example, draw 1% of its rows at random, stratified by any important variables, such as year or household id. You can then write and test your code efficiently, without loading a dataset so large that RStudio freezes. Check which dataset you are working with, and label output accordingly.</p>
 </section>
 <section id="sec-regression-in-chunks" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-regression-in-chunks"><span class="header-section-number"><mark class="preview-text-changed">4</mark></span> Regression on data that does not fit in memory</h2>
+<h2 data-number="4" class="anchored" data-anchor-id="sec-regression-in-chunks"><span class="header-section-number">4</span> Regression on data that does not fit in memory</h2>
 <p><code>lm()</code> and <code>glm()</code> need the whole dataset in memory, and the model they return keeps a copy of much of it. In our test with 100,000 simulated rows and two predictors, the <code>glm()</code> result took about 54 MB.</p>
 <p><a href="https://cran.r-project.org/package=biglm"><code>{biglm}</code></a> fits the same models one chunk of rows at a time. The memory it needs depends on the chunk size and the number of coefficients, not on the number of rows. In the same test, the result from <code>{biglm}</code> 0.9-3 took about 0.2 MB, and the coefficients agreed with those from <code>glm()</code> to 10 decimal places.</p>
 <p>Before you switch, check whether you need every row or every column at once. Dropping the columns that the model does not use, or developing on <a href="#sec-using-downsampled-data">downsampled data</a>, is often enough.</p>
 <section id="sec-biglm-database" class="level3" data-number="4.1">
-<h3 data-number="4.1" class="anchored" data-anchor-id="sec-biglm-database"><span class="header-section-number"><mark class="preview-text-changed">4.1</mark></span> Fit a model from a database</h3>
+<h3 data-number="4.1" class="anchored" data-anchor-id="sec-biglm-database"><span class="header-section-number">4.1</span> Fit a model from a database</h3>
 <p><code>bigglm()</code> can read its chunks from a database table, so the data never has to fit in memory. It asks the database only for the columns in the formula. This example needs the <code>{biglm}</code>, <code>{DBI}</code>, and <code>{RSQLite}</code> packages, and a database file <code>visits.sqlite</code> that has a table named <code>visits</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(biglm)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -957,7 +1028,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">update</span>(model, <span class="at">moredata =</span> second_chunk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sec-biglm-checks" class="level3" data-number="4.2">
-<h3 data-number="4.2" class="anchored" data-anchor-id="sec-biglm-checks"><span class="header-section-number"><mark class="preview-text-changed">4.2</mark></span> Checks before you trust the result</h3>
+<h3 data-number="4.2" class="anchored" data-anchor-id="sec-biglm-checks"><span class="header-section-number">4.2</span> Checks before you trust the result</h3>
 <ul>
 <li><strong>Give every factor its full set of levels.</strong> The levels must be the same in every chunk, and <code>{biglm}</code> checks only that each chunk gives the same number of coefficients. In our test, a text column held sites A and B in the first chunk and sites B and C in the second. The model came back with no error or warning, but it had only one site coefficient instead of two, and its value was wrong. To get the right model, list the levels in the formula, as in the <a href="#sec-biglm-database">database example</a>.</li>
 <li><strong>Leave out terms that depend on the data.</strong> A term such as <code>scale(age)</code> is computed separately in each chunk, so it means something different each time. Compute the mean and standard deviation first, and write them into the formula as constants.</li>
@@ -967,11 +1038,11 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <p>To check your setup, fit the model to a sample that does fit in memory with both <code>glm()</code> and <code>bigglm()</code>, and compare the coefficients.</p>
 </section>
 <section id="sec-regression-from-counts" class="level3" data-number="4.3">
-<h3 data-number="4.3" class="anchored" data-anchor-id="sec-regression-from-counts"><mark class="preview-element-added"><span class="header-section-number">4.3</span> Fit a logistic regression to counts</mark></h3>
-<p><mark class="preview-element-added">When the predictors take few distinct values, you do not need every row to fit a logistic regression. The counts for each combination of values give the same coefficients and standard errors. This method works in any language, and the query in <a href="#sec-large-files" class="quarto-xref">Section&nbsp;2</a> already made the counts.</mark></p>
-<p><mark class="preview-element-added">In Python, first run <code>python -m pip install pandas pyarrow statsmodels</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add("GLM")</code>.</mark></p>
+<h3 data-number="4.3" class="anchored" data-anchor-id="sec-regression-from-counts"><span class="header-section-number">4.3</span> Fit a logistic regression to counts</h3>
+<p>When the predictors take few distinct values, you do not need every row to fit a logistic regression. The counts for each combination of values give the same coefficients and standard errors. This method works in any language, and the query in <a href="#sec-large-files" class="quarto-xref">Section&nbsp;2</a> already made the counts.</p>
+<p>In Python, first run <code>python -m pip install pandas pyarrow statsmodels</code>. In Julia, first run <code>using Pkg</code>, then <code>Pkg.add("GLM")</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><mark class="preview-element-added"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Python</a></mark></li><li class="nav-item" role="presentation"><mark class="preview-element-added"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Julia</a></mark></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
@@ -995,16 +1066,16 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    wts <span class="op">=</span> <span class="fu">float</span>.(counts.n),</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">coeftable</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><mark class="preview-element-added">statsmodels takes the two counts, but GLM.jl takes the share of visits that were infected, with the number of visits as the weight. The two queries make different columns for that reason.</mark></p>
+<p>statsmodels takes the two counts, but GLM.jl takes the share of visits that were infected, with the number of visits as the weight. The two queries make different columns for that reason.</p>
 </div>
 </div>
 </div>
-<p><mark class="preview-element-added">For the made-up file in <a href="#sec-large-files" class="quarto-xref">Section&nbsp;2</a>, the query turns 2 million rows into 180 rows of counts. Python and Julia give the same coefficients and standard errors. To compare them with a fit to every row, read the whole file and use the formula <code>infected ~ age + site</code>. The two fits agree to 9 decimal places.</mark></p>
-<p><mark class="preview-element-added">A predictor with many distinct values leaves almost as many counts as rows. An exact weight is one example. Then use a <a href="#sec-using-downsampled-data">downsampled copy</a>, or fit the model in chunks with <code>{biglm}</code>.</mark></p>
+<p>For the made-up file in <a href="#sec-large-files" class="quarto-xref">Section&nbsp;2</a>, the query turns 2 million rows into 180 rows of counts. Python and Julia give the same coefficients and standard errors. To compare them with a fit to every row, read the whole file and use the formula <code>infected ~ age + site</code>. The two fits agree to 9 decimal places.</p>
+<p>A predictor with many distinct values leaves almost as many counts as rows. An exact weight is one example. Then use a <a href="#sec-using-downsampled-data">downsampled copy</a>, or fit the model in chunks with <code>{biglm}</code>.</p>
 </section>
 </section>
 <section id="sec-optimal-rstudio-set-up" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="sec-optimal-rstudio-set-up"><span class="header-section-number"><mark class="preview-text-changed">5</mark></span> Optimal RStudio set up</h2>
+<h2 data-number="5" class="anchored" data-anchor-id="sec-optimal-rstudio-set-up"><span class="header-section-number">5</span> Optimal RStudio set up</h2>
 <p>Using the following settings will help ensure a smooth experience when working with big data. In RStudio, go to the “Tools” menu, then select “Global Options”. Under “General”:</p>
 <p><strong>Workspace</strong></p>
 <ul>
@@ -2252,8 +2323,8 @@ window.addEventListener("hashchange", function () {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/data-masking.html" class="pagination-link" aria-label="Data masking">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Data masking</span>
+      <a href="../chapters/benchmarking.html" class="pagination-link" aria-label="Benchmarking">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Benchmarking</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

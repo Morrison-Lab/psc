@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 13:43:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 18:58:13 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -348,7 +348,7 @@
 <li>For hands-on Git practice, see the <a href="https://github.com/ucdavisdatalab/sandbox_git">UC Davis DataLab Git Sandbox</a> - a collaborative repository for learning Git workflows.</li>
 <li>To see what branching and merging commands do, try <a href="https://learngitbranching.js.org/">Learn Git Branching</a>, a set of interactive exercises that draw the commit history as you type.</li>
 <li>Git opens a text editor when it needs a message from you. To choose which one, use the <a href="https://swcarpentry.github.io/git-novice/02-setup.html">table of editor commands</a> in Software Carpentry’s Git lesson.</li>
-<li>To use one repository inside another, see the <a href="../chapters/coding-practices.html#sec-git-submodules">Git Submodules</a> section.</li>
+<li>To use one repository inside another, see the <a href="#/sec-git-submodules">Git Submodules</a> section.</li>
 </ul>
 </section>
 <section id="sec-github-education" class="slide level2" data-number="2">
@@ -414,9 +414,42 @@
 <li>You are working with others and don’t want to mix up your current work with theirs, even if you want to bring your work together later in the future.</li>
 </ul>
 <p>A detailed tutorial on Git Branching can be found <a href="https://sp19.datastructur.es/materials/guides/using-git#e-git-branching-advanced-git-optional">here</a>. You can also find instructions on how to handle merge conflicts when joining branches together.</p>
+<!-- This page had 16 level-2 sections before two more moved here (psc#299).
+     check-heading-siblings: allow -->
+<p><span id="sec-r-version-control"></span></p>
 </section>
-<section id="sec-dev-branches" class="slide level2 scrollable" data-number="6">
-<h2><span class="header-section-number">6</span> Personal Dev Branches</h2>
+<section id="sec-git-branches-and-tags" class="slide level2" data-number="6">
+<h2><span class="header-section-number">6</span> Git Branches and Tags</h2>
+<p>To understand how Git tracks history, think of commits as Polaroid snapshots of your repository connected to their parent snapshots by strings. Branches and tags are both labels (like sticky notes) pointing to specific snapshots in this history graph:</p>
+<ul>
+<li><strong>Branches are movable labels</strong>: A branch label points to the latest commit in a line of development. When you make a new commit while working on a branch, Git automatically advances the branch label forward to point to the new commit. Think of a branch as a sticky note that moves automatically as history grows.</li>
+<li><strong>Tags are permanent labels</strong>: A tag marks a specific point in time (such as a published release like <code>v1.0.0</code> or a manuscript submission). Tags do not move when new commits are added; they remain anchored to their specific commit. Git provides two types of tags: <em>lightweight tags</em> (simple references directly pointing to a commit) and <em>annotated tags</em> (full Git objects storing a tagger identity, timestamp, and release message; recommended for official versions and public releases).</li>
+</ul>
+<p>For deeper background on Git’s object model and branching mechanisms, consult the official <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell">Git Branching in a Nutshell</a> <!-- prose-allow: in a Nutshell --> and <a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging">Git Tagging</a> guides in <em>Pro Git</em> by Scott Chacon and Ben Straub.</p>
+<h3 id="practical-branch-and-tag-commands">Practical branch and tag commands</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Create and switch to a new feature branch</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">git</span> switch <span class="at">-c</span> feat/new-analysis</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co"># Publish the feature branch to GitHub and set upstream tracking</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat/new-analysis</span>
+<span id="cb3-6"><a aria-label="6"></a></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co"># View all local and remote-tracking branches</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="fu">git</span> branch <span class="at">-a</span></span>
+<span id="cb3-9"><a aria-label="9"></a></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="co"># Create a lightweight tag at the current commit</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="fu">git</span> tag v0.1.0</span>
+<span id="cb3-12"><a aria-label="12"></a></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co"># Create an annotated tag with a release message (recommended for releases)</span></span>
+<span id="cb3-14"><a aria-label="14"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.0.0 <span class="at">-m</span> <span class="st">"Release version 1.0.0"</span></span>
+<span id="cb3-15"><a aria-label="15"></a></span>
+<span id="cb3-16"><a aria-label="16"></a><span class="co"># Push a specific tag to GitHub</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="fu">git</span> push origin v1.0.0</span>
+<span id="cb3-18"><a aria-label="18"></a></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co"># Push reachable annotated tags alongside branch commits (safer than pushing all tags)</span></span>
+<span id="cb3-20"><a aria-label="20"></a><span class="fu">git</span> push <span class="at">--follow-tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-dev-branches" class="slide level2 scrollable" data-number="7">
+<h2><span class="header-section-number">7</span> Personal Dev Branches</h2>
 <p>Feature branches work best when each one stays small and scoped, but day-to-day exploratory work does not arrive in tidy, scoped units. Personal dev branches let you have both.</p>
 <p>Each developer can keep a long-lived personal branch — named after them, for example <code>dev-ezra</code> — that they push to freely: experiments, half-finished ideas, notes-to-self, and fixes for whatever they bump into along the way. Nobody reviews a dev branch and nothing merges from it directly, so there is no pressure to keep it clean.</p>
 <p>When some of that work is ready to contribute back to <code>main</code>:</p>
@@ -425,23 +458,23 @@
 <li>Cherry-pick the commits you want to contribute from the dev branch onto the feature branch.</li>
 <li>Open a pull request from the feature branch onto <code>main</code> as usual.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="co"># one-time setup: create your personal dev branch from current main</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="fu">git</span> switch <span class="at">-c</span> dev-ezra origin/main</span>
-<span id="cb3-3"><a aria-label="3"></a><span class="fu">git</span> push <span class="at">-u</span> origin dev-ezra</span>
-<span id="cb3-4"><a aria-label="4"></a></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="co"># daily work: push freely</span></span>
-<span id="cb3-6"><a aria-label="6"></a><span class="fu">git</span> switch dev-ezra</span>
-<span id="cb3-7"><a aria-label="7"></a></span>
-<span id="cb3-8"><a aria-label="8"></a><span class="co"># ready to contribute: branch from current main ...</span></span>
-<span id="cb3-9"><a aria-label="9"></a><span class="fu">git</span> fetch origin</span>
-<span id="cb3-10"><a aria-label="10"></a><span class="fu">git</span> switch <span class="at">-c</span> feat-cleaning-helpers origin/main</span>
-<span id="cb3-11"><a aria-label="11"></a></span>
-<span id="cb3-12"><a aria-label="12"></a><span class="co"># ... pull over just the commits that belong in this contribution</span></span>
-<span id="cb3-13"><a aria-label="13"></a><span class="fu">git</span> log <span class="at">--oneline</span> dev-ezra           <span class="co"># find the commit hashes</span></span>
-<span id="cb3-14"><a aria-label="14"></a><span class="fu">git</span> cherry-pick <span class="op">&lt;</span>hash1<span class="op">&gt;</span> <span class="op">&lt;</span>hash2<span class="op">&gt;</span></span>
-<span id="cb3-15"><a aria-label="15"></a></span>
-<span id="cb3-16"><a aria-label="16"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat-cleaning-helpers</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co"># then open the PR from feat-cleaning-helpers onto main</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="co"># one-time setup: create your personal dev branch from current main</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">git</span> switch <span class="at">-c</span> dev-ezra origin/main</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">git</span> push <span class="at">-u</span> origin dev-ezra</span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co"># daily work: push freely</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="fu">git</span> switch dev-ezra</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co"># ready to contribute: branch from current main ...</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb4-10"><a aria-label="10"></a><span class="fu">git</span> switch <span class="at">-c</span> feat-cleaning-helpers origin/main</span>
+<span id="cb4-11"><a aria-label="11"></a></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="co"># ... pull over just the commits that belong in this contribution</span></span>
+<span id="cb4-13"><a aria-label="13"></a><span class="fu">git</span> log <span class="at">--oneline</span> dev-ezra           <span class="co"># find the commit hashes</span></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="fu">git</span> cherry-pick <span class="op">&lt;</span>hash1<span class="op">&gt;</span> <span class="op">&lt;</span>hash2<span class="op">&gt;</span></span>
+<span id="cb4-15"><a aria-label="15"></a></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat-cleaning-helpers</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co"># then open the PR from feat-cleaning-helpers onto main</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>(<code>git switch</code> is the modern, branch-only successor to <code>git checkout</code>; <code>git checkout dev-ezra</code> and <code>git checkout -b feat-cleaning-helpers origin/main</code>, matching the commands used elsewhere in this chapter, do the same thing.)</p>
 <p>This way you can flow naturally while working — no stopping to plan a minimal, modular pull request in advance — and still deliver PRs that are minimal and modular, because the scoping happens at cherry-pick time instead.</p>
 <p>Two habits make the cherry-picking step painless:</p>
@@ -450,8 +483,8 @@
 <li><strong>Sync the dev branch with <code>main</code> periodically</strong> (<code>git merge origin/main</code>), so your experiments build on current code and your cherry-picks transplant cleanly.</li>
 </ul>
 </section>
-<section id="sec-example-workflow" class="slide level2" data-number="7">
-<h2><span class="header-section-number">7</span> Example Workflow</h2>
+<section id="sec-example-workflow" class="slide level2" data-number="8">
+<h2><span class="header-section-number">8</span> Example Workflow</h2>
 <p>A standard workflow when starting on a new project and contributing code looks like this:</p>
 <div id="tbl-git-workflow" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
@@ -521,12 +554,12 @@ Table&nbsp;1: Standard Git workflow for new projects
 </figure>
 </div>
 </section>
-<section id="sec-pull-request-roles-and-protocol" class="slide level2" data-number="8">
-<h2><span class="header-section-number">8</span> Pull Request Roles and Protocol</h2>
+<section id="sec-pull-request-roles-and-protocol" class="slide level2" data-number="9">
+<h2><span class="header-section-number">9</span> Pull Request Roles and Protocol</h2>
 <p>Recommended pull request roles, author and reviewer expectations, <a href="../chapters/collaborative-software-development.html#sec-stacked-pull-requests">stacked pull requests</a>, and review-response protocol are consolidated in <a href="../chapters/collaborative-software-development.html#sec-collab-dev">Collaborative Software Development</a>. This GitHub chapter focuses on Git mechanics and GitHub-specific platform features.</p>
 </section>
-<section id="sec-commonly-used-git-commands" class="slide level2" data-number="9">
-<h2><span class="header-section-number">9</span> Commonly Used Git Commands</h2>
+<section id="sec-commonly-used-git-commands" class="slide level2" data-number="10">
+<h2><span class="header-section-number">10</span> Commonly Used Git Commands</h2>
 <div id="tbl-git-commands" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-git-commands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -623,8 +656,8 @@ Table&nbsp;2: Commonly used Git commands
 </figure>
 </div>
 </section>
-<section id="sec-how-often-should-i-commit" class="slide level2" data-number="10">
-<h2><span class="header-section-number">10</span> How often should I commit?</h2>
+<section id="sec-how-often-should-i-commit" class="slide level2" data-number="11">
+<h2><span class="header-section-number">11</span> How often should I commit?</h2>
 <p>It is good practice to commit every 15 minutes, or every time you make a significant change. It is better to commit more rather than less.</p>
 <ul>
 <li><strong>When in doubt, commit.</strong> A commit is a point you can return to.</li>
@@ -632,8 +665,8 @@ Table&nbsp;2: Commonly used Git commands
 <li><strong>Push your branch at least once a day.</strong> A commit that you have not pushed exists only on your computer. If you are building up one commit with the <a href="#/sec-repeated-amend-workflow">Repeated Amend workflow</a>, push when that commit is finished.</li>
 </ul>
 </section>
-<section id="sec-repeated-amend-workflow" class="slide level2 scrollable" data-number="11">
-<h2><span class="header-section-number">11</span> Repeated Amend Workflow</h2>
+<section id="sec-repeated-amend-workflow" class="slide level2 scrollable" data-number="12">
+<h2><span class="header-section-number">12</span> Repeated Amend Workflow</h2>
 <p>When working on a complex task, you may want to make frequent incremental commits to protect your progress, but avoid cluttering your Git history with many tiny “work in progress” commits. The <strong>Repeated Amend</strong> pattern lets you build up a polished commit gradually.</p>
 <h3 id="basic-workflow">Basic Workflow</h3>
 <p>Start with a clean working tree in a functional state. Then:</p>
@@ -658,13 +691,68 @@ Table&nbsp;2: Commonly used Git commands
 </ul>
 <p>For more details and troubleshooting scenarios, see the <a href="https://happygitwithr.com/repeated-amend.html">Repeated Amend chapter</a> of Happy Git and GitHub for the useR <span class="citation" data-cites="bryan2023happygit">(<a href="#/sec-removing-sensitive-data" role="doc-biblioref" onclick="">Bryan 2023</a>, ch.&nbsp;“Repeated amend”)</span>.</p>
 </section>
-<section id="sec-what-should-be-pushed-to-github" class="slide level2" data-number="12">
-<h2><span class="header-section-number">12</span> What should be pushed to Github?</h2>
+<section id="sec-what-should-be-pushed-to-github" class="slide level2" data-number="13">
+<h2><span class="header-section-number">13</span> What should be pushed to Github?</h2>
 <p>Never push .Rout files! If someone else runs an R script and creates an .Rout file at the same time and both of you try to push to github, it is incredibly difficult to reconcile these two logs. If you run logs, keep them on your own system or (preferably) set up a shared directory where all logs are name and date timestamped.</p>
 <p>There is a standardized <code>.gitignore</code> for <code>R</code> which you <a href="https://github.com/github/gitignore/blob/main/R.gitignore">can download</a> and add to your project. This ensures you’re not committing log files or things that would otherwise best be left ignored to GitHub. This is a <a href="https://tidyverse.org/blog/2017/12/workflow-vs-script/">great discussion of project-oriented workflows</a>, extolling the virtues of self-contained, portable projects, for your reference.</p>
 </section>
-<section id="sec-gitlab" class="slide level2" data-number="13">
-<h2><span class="header-section-number">13</span> GitLab</h2>
+<section id="sec-git-submodules" class="slide level2" data-number="14">
+<h2><span class="header-section-number">14</span> Git Submodules</h2>
+<p>A submodule is a Git repository inside another Git repository. Use one when several projects need the same files and you want each project to choose when it takes a new version. For example, this site keeps its shared math macros in a submodule called <a href="https://github.com/Morrison-Lab/macros"><code>macros</code></a>.</p>
+<p>The outer repository does not store the submodule’s files. It stores only the submodule’s address and the ID of one commit. This design explains most of the surprises below.</p>
+<h3 id="everyday-commands">Everyday Commands</h3>
+<div id="tbl-git-submodules" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-git-submodules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Git submodule commands
+</figcaption>
+<div aria-describedby="tbl-git-submodules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clone a repository and its submodules</td>
+<td><code>git clone --recurse-submodules &lt;url&gt;</code></td>
+</tr>
+<tr class="even">
+<td>Fill in empty submodule folders, or match the recorded commits after a pull</td>
+<td><code>git submodule update --init --recursive</code></td>
+</tr>
+<tr class="odd">
+<td>Move a submodule to the newest commit on its remote branch</td>
+<td><code>git submodule update --remote &lt;path&gt;</code></td>
+</tr>
+<tr class="even">
+<td>Add a submodule</td>
+<td><code>git submodule add &lt;url&gt; &lt;path&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<h3 id="common-surprises">Common Surprises</h3>
+<ul>
+<li><strong>The folder is empty.</strong> A plain <code>git clone</code> creates the submodule’s folder but does not fill it. Run <code>git submodule update --init --recursive</code>.</li>
+<li><strong><code>git submodule update</code> does not bring in new work.</strong> It checks out the commit that the outer repository records, even if the submodule has newer ones. To move to the newest commit, add <code>--remote</code>, and then commit the changed submodule folder in the outer repository.</li>
+<li><strong>A pull leaves the submodule looking modified.</strong> <code>git pull</code> can change the recorded commit without changing the submodule’s files. Run <code>git submodule update --init --recursive</code> before you commit anything, or you could set the submodule back to its old version by accident.</li>
+<li><strong>Your changes belong to the other repository.</strong> When you edit a file inside the submodule, commit and push it from inside that folder.</li>
+<li><strong>Commits inside a submodule can get left behind.</strong> <code>git submodule update</code> leaves the submodule on no branch. If you commit there and then update again, Git moves to the recorded commit and no branch holds your work. Create or switch to a branch inside the submodule before you commit. If you have already lost track of a commit, <code>git reflog</code> inside the submodule lists it.</li>
+<li><strong>Other people cannot get the commit.</strong> If you push the outer repository before you push the submodule, the outer one points to a commit that nobody else can download. Push the submodule first. <code>git push --recurse-submodules=check</code> refuses to push if you forgot.</li>
+</ul>
+<p>For the full reference, see the <a href="https://git-scm.com/docs/git-submodule"><code>git submodule</code> manual page</a>.</p>
+</section>
+<section id="sec-gitlab" class="slide level2" data-number="15">
+<h2><span class="header-section-number">15</span> GitLab</h2>
 <p>This guide focuses on GitHub, but you may encounter <a href="https://about.gitlab.com/">GitLab</a> — most often when collaborating with a group that self-hosts its own GitLab instance.</p>
 <p>The two platforms support the same core workflow (clone, branch, push, review, merge), with a few differences worth knowing:</p>
 <ul>
@@ -679,8 +767,8 @@ Table&nbsp;2: Commonly used Git commands
 <li><a href="https://github.com/d-morrison/pr.helpers"><code>{pr.helpers}</code></a>, an experimental package from the Morrison Lab, provides helpers for common pull/merge request workflows from a local Git repository — creating and switching branches, fetching requests by number, generating request URLs, and syncing with the default branch — and works across both GitHub and GitLab remotes.</li>
 </ul>
 </section>
-<section id="sec-gitattributes" class="slide level2" data-number="14">
-<h2><span class="header-section-number">14</span> Customizing How Files Appear on GitHub</h2>
+<section id="sec-gitattributes" class="slide level2" data-number="16">
+<h2><span class="header-section-number">16</span> Customizing How Files Appear on GitHub</h2>
 <p>GitHub uses a tool called <a href="https://github.com/github-linguist/linguist/">Linguist</a> to detect languages in your repository and generate language statistics. You can customize how certain files are treated by GitHub using a <code>.gitattributes</code> file in the root of your repository. This is particularly useful for marking generated files, documentation, or vendored code that shouldn’t count toward your repository’s language statistics.</p>
 <h3 id="the-linguist-generated-attribute">The <code>linguist-generated</code> Attribute</h3>
 <p>One of the most useful attributes is <code>linguist-generated</code>, which marks files as generated code. Files marked this way are:</p>
@@ -698,17 +786,17 @@ Table&nbsp;2: Commonly used Git commands
 <p>For more details, see the <a href="https://github.com/github-linguist/linguist/blob/main/docs/overrides.md#generated-code">Generated code documentation</a>.</p>
 <h3 id="using-.gitattributes">Using <code>.gitattributes</code></h3>
 <p>Create a <code>.gitattributes</code> file in the root of your repository and add patterns for files you want to mark as generated:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a># Mark minified JavaScript as generated</span>
-<span id="cb4-2"><a aria-label="2"></a>*.min.js linguist-generated</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a># Mark search index as generated</span>
-<span id="cb4-5"><a aria-label="5"></a>search/index.json linguist-generated</span>
-<span id="cb4-6"><a aria-label="6"></a></span>
-<span id="cb4-7"><a aria-label="7"></a># Mark compiled CSS as generated</span>
-<span id="cb4-8"><a aria-label="8"></a>dist/styles.css linguist-generated</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a># Mark minified JavaScript as generated</span>
+<span id="cb5-2"><a aria-label="2"></a>*.min.js linguist-generated</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a># Mark search index as generated</span>
+<span id="cb5-5"><a aria-label="5"></a>search/index.json linguist-generated</span>
+<span id="cb5-6"><a aria-label="6"></a></span>
+<span id="cb5-7"><a aria-label="7"></a># Mark compiled CSS as generated</span>
+<span id="cb5-8"><a aria-label="8"></a>dist/styles.css linguist-generated</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To unmark a file that would normally be considered generated:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a># Don't treat bootstrap as generated</span>
-<span id="cb5-2"><a aria-label="2"></a>bootstrap.min.css -linguist-generated</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a># Don't treat bootstrap as generated</span>
+<span id="cb6-2"><a aria-label="2"></a>bootstrap.min.css -linguist-generated</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>.gitattributes</code> file uses the same pattern matching rules as <code>.gitignore</code>. For more details, see the <a href="https://www.git-scm.com/docs/gitignore#_pattern_format">pattern format documentation</a> and the <a href="https://github.com/github-linguist/linguist/blob/main/docs/overrides.md#using-gitattributes">Using gitattributes guide</a>.</p>
 <h3 id="other-useful-linguist-attributes">Other Useful Linguist Attributes</h3>
 <p>Beyond <code>linguist-generated</code>, you can use several other attributes:</p>
@@ -719,22 +807,22 @@ Table&nbsp;2: Commonly used Git commands
 <li><code>linguist-language=&lt;name&gt;</code> - Overrides the detected language for syntax highlighting (<a href="https://github.com/github-linguist/linguist/blob/main/docs/overrides.md#using-gitattributes">documentation</a>)</li>
 </ul>
 <p><strong>Example <code>.gitattributes</code> file:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a># Exclude vendored dependencies</span>
-<span id="cb6-2"><a aria-label="2"></a>vendor/* linguist-vendored</span>
-<span id="cb6-3"><a aria-label="3"></a></span>
-<span id="cb6-4"><a aria-label="4"></a># Exclude generated files</span>
-<span id="cb6-5"><a aria-label="5"></a>*.generated.ts linguist-generated</span>
-<span id="cb6-6"><a aria-label="6"></a>dist/* linguist-generated</span>
-<span id="cb6-7"><a aria-label="7"></a></span>
-<span id="cb6-8"><a aria-label="8"></a># Mark documentation</span>
-<span id="cb6-9"><a aria-label="9"></a>docs/* linguist-documentation</span>
-<span id="cb6-10"><a aria-label="10"></a></span>
-<span id="cb6-11"><a aria-label="11"></a># Force R Markdown files to be detected</span>
-<span id="cb6-12"><a aria-label="12"></a>*.Rmd linguist-detectable</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a># Exclude vendored dependencies</span>
+<span id="cb7-2"><a aria-label="2"></a>vendor/* linguist-vendored</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a># Exclude generated files</span>
+<span id="cb7-5"><a aria-label="5"></a>*.generated.ts linguist-generated</span>
+<span id="cb7-6"><a aria-label="6"></a>dist/* linguist-generated</span>
+<span id="cb7-7"><a aria-label="7"></a></span>
+<span id="cb7-8"><a aria-label="8"></a># Mark documentation</span>
+<span id="cb7-9"><a aria-label="9"></a>docs/* linguist-documentation</span>
+<span id="cb7-10"><a aria-label="10"></a></span>
+<span id="cb7-11"><a aria-label="11"></a># Force R Markdown files to be detected</span>
+<span id="cb7-12"><a aria-label="12"></a>*.Rmd linguist-detectable</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For complete documentation, see <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/customizing-how-changed-files-appear-on-github">Customizing how changed files appear on GitHub</a> and the <a href="https://github.com/github-linguist/linguist/blob/main/docs/overrides.md">Linguist overrides documentation</a>.</p>
 </section>
-<section id="sec-export-conversations" class="slide level2" data-number="15">
-<h2><span class="header-section-number">15</span> Exporting Issue and Pull Request Conversations</h2>
+<section id="sec-export-conversations" class="slide level2" data-number="17">
+<h2><span class="header-section-number">17</span> Exporting Issue and Pull Request Conversations</h2>
 <p>Issue threads and pull request reviews hold a lot of the reasoning behind a project: why an approach was rejected, what a reviewer worried about, which alternative was tried first. That record lives on GitHub’s servers, not in your Git history, so <code>git clone</code> does not capture any of it.</p>
 <p>Reasons to pull it out:</p>
 <ul>
@@ -782,34 +870,34 @@ Table&nbsp;2: Commonly used Git commands
 <h3 id="sec-export-gh">Exporting with <code>gh</code></h3>
 <p>The GitHub CLI (<a href="#/sec-cli-tools" class="quarto-xref">Section&nbsp;4</a>) is the shortest route for a handful of repositories. Its <code>--json</code> flag will assemble the separate streams for you.</p>
 <p>Issues, with their comment threads inline:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a aria-label="1"></a><span class="ex">gh</span> issue list <span class="at">--repo</span> UCD-SERG/serocalculator <span class="at">--state</span> all <span class="at">--limit</span> 1000 <span class="dt">\</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="at">--json</span> number,title,state,author,createdAt,closedAt,labels,body,comments <span class="dt">\</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="op">&gt;</span> issues.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a aria-label="1"></a><span class="ex">gh</span> issue list <span class="at">--repo</span> UCD-SERG/serocalculator <span class="at">--state</span> all <span class="at">--limit</span> 1000 <span class="dt">\</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="at">--json</span> number,title,state,author,createdAt,closedAt,labels,body,comments <span class="dt">\</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="op">&gt;</span> issues.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pull requests need all three streams named explicitly:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a aria-label="1"></a><span class="ex">gh</span> pr list <span class="at">--repo</span> UCD-SERG/serocalculator <span class="at">--state</span> all <span class="at">--limit</span> 1000 <span class="dt">\</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="at">--json</span> number <span class="at">--jq</span> <span class="st">'.[].number'</span> <span class="kw">|</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="cf">while</span> <span class="bu">read</span> <span class="at">-r</span> <span class="va">n</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="ex">gh</span> pr view <span class="st">"</span><span class="va">$n</span><span class="st">"</span> <span class="at">--repo</span> UCD-SERG/serocalculator <span class="dt">\</span></span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="at">--json</span> number,title,state,author,createdAt,mergedAt,body,comments,reviews,reviewThreads <span class="dt">\</span></span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="op">&gt;</span> <span class="st">"pr-</span><span class="va">${n}</span><span class="st">.json"</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a aria-label="1"></a><span class="ex">gh</span> pr list <span class="at">--repo</span> UCD-SERG/serocalculator <span class="at">--state</span> all <span class="at">--limit</span> 1000 <span class="dt">\</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="at">--json</span> number <span class="at">--jq</span> <span class="st">'.[].number'</span> <span class="kw">|</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="cf">while</span> <span class="bu">read</span> <span class="at">-r</span> <span class="va">n</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="ex">gh</span> pr view <span class="st">"</span><span class="va">$n</span><span class="st">"</span> <span class="at">--repo</span> UCD-SERG/serocalculator <span class="dt">\</span></span>
+<span id="cb9-5"><a aria-label="5"></a>    <span class="at">--json</span> number,title,state,author,createdAt,mergedAt,body,comments,reviews,reviewThreads <span class="dt">\</span></span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="op">&gt;</span> <span class="st">"pr-</span><span class="va">${n}</span><span class="st">.json"</span></span>
+<span id="cb9-7"><a aria-label="7"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>reviewThreads</code> is the one to watch: it nests the inline comments under the thread they belong to and reports whether the thread was resolved, which a flat list of review comments cannot tell you.</p>
 <p>Note that <code>--limit</code> defaults to 30. Set it above your repository’s issue count, or you will get a partial export with no warning.</p>
 <h3 id="sec-export-rest">Exporting with the REST API</h3>
 <p>When you need a field <code>gh</code>’s <code>--json</code> flag does not expose, call the API directly. <code>gh api</code> handles authentication and pagination for you:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a aria-label="1"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/issues/123/comments</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/pulls/123/comments</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/pulls/123/reviews</span>
-<span id="cb9-4"><a aria-label="4"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/issues/123/timeline</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a aria-label="1"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/issues/123/comments</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/pulls/123/comments</span>
+<span id="cb10-3"><a aria-label="3"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/pulls/123/reviews</span>
+<span id="cb10-4"><a aria-label="4"></a><span class="ex">gh</span> api <span class="at">--paginate</span> /repos/OWNER/REPO/issues/123/timeline</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Without <code>--paginate</code> you get the first 30 records and nothing to indicate more exist.</p>
 <p>The same endpoints work from R via the <a href="https://gh.r-lib.org/"><code>gh</code> package</a>, which is convenient if the export feeds directly into an analysis:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>comments <span class="ot">&lt;-</span> gh<span class="sc">::</span><span class="fu">gh</span>(</span>
-<span id="cb10-2"><a aria-label="2"></a>  <span class="st">"/repos/{owner}/{repo}/issues/{number}/comments"</span>,</span>
-<span id="cb10-3"><a aria-label="3"></a>  <span class="at">owner =</span> <span class="st">"UCD-SERG"</span>,</span>
-<span id="cb10-4"><a aria-label="4"></a>  <span class="at">repo =</span> <span class="st">"serocalculator"</span>,</span>
-<span id="cb10-5"><a aria-label="5"></a>  <span class="at">number =</span> <span class="dv">123</span>,</span>
-<span id="cb10-6"><a aria-label="6"></a>  <span class="at">.limit =</span> <span class="cn">Inf</span></span>
-<span id="cb10-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>comments <span class="ot">&lt;-</span> gh<span class="sc">::</span><span class="fu">gh</span>(</span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="st">"/repos/{owner}/{repo}/issues/{number}/comments"</span>,</span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="at">owner =</span> <span class="st">"UCD-SERG"</span>,</span>
+<span id="cb11-4"><a aria-label="4"></a>  <span class="at">repo =</span> <span class="st">"serocalculator"</span>,</span>
+<span id="cb11-5"><a aria-label="5"></a>  <span class="at">number =</span> <span class="dv">123</span>,</span>
+<span id="cb11-6"><a aria-label="6"></a>  <span class="at">.limit =</span> <span class="cn">Inf</span></span>
+<span id="cb11-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>.limit = Inf</code> is that package’s equivalent of <code>--paginate</code>.</p>
 <h3 id="sec-export-graphql">Exporting with GraphQL</h3>
 <p>REST costs three or four requests per pull request. Across several hundred pull requests that is thousands of requests against a limit of 5000 per hour. GitHub’s GraphQL API can return the comments, reviews, and review threads for a pull request in a single request, which is worth the extra complexity once a repository is large enough that the REST approach runs into the rate limit. Use <code>gh api graphql</code> to issue the query.</p>
@@ -828,8 +916,8 @@ Table&nbsp;2: Commonly used Git commands
 </ul>
 <p>Whatever route you take, commit the export to a repository or deposit it somewhere durable. An archive that lives only on the laptop of whoever ran the script has not solved the problem it was made to solve.</p>
 </section>
-<section id="sec-removing-sensitive-data" class="slide level2 smaller scrollable" data-number="16">
-<h2><span class="header-section-number">16</span> Removing Sensitive Data from a Repository</h2>
+<section id="sec-removing-sensitive-data" class="slide level2 smaller scrollable" data-number="18">
+<h2><span class="header-section-number">18</span> Removing Sensitive Data from a Repository</h2>
 <p>Accidentally committing credentials, API tokens, private keys, or sensitive patient data to a Git repository is a security incident that requires prompt remediation.</p>
 <p>Simply deleting the file in a subsequent commit does not remove it from Git history, as the data remains accessible in earlier commit snapshots.</p>
 <h3 id="immediate-steps">Immediate steps</h3>
