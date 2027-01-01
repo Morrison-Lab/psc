@@ -8,7 +8,9 @@
 # than a pinned release tag.
 version: 2
 updates:
-  - package-ecosystem: "gitsubmodule"
+  # No cooldown here: the only submodule is the lab's own macros, so a wait
+  # would only delay our own changes.
+  - package-ecosystem: "gitsubmodule"  # zizmor: ignore[dependabot-cooldown]
     directory: "/"
     schedule:
       interval: "weekly"
@@ -24,3 +26,8 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(actions)"
+    # Wait before adopting a new release, so a compromised or broken one is
+    # not pulled in the hour it ships. `default-days` only: the semver-*
+    # variants are rejected for this ecosystem.
+    cooldown:
+      default-days: 7

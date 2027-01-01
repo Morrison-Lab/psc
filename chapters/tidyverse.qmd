@@ -1,0 +1,15 @@
+---
+title: "Tidyverse"
+format:
+  html: default
+  revealjs:
+    output-file: tidyverse-slides.html
+  pdf:
+    output-file: tidyverse-handout.pdf
+  docx:
+    output-file: tidyverse.docx
+---
+
+[]{#sec-tidyverse}
+
+{{< include tidyverse/_tidyverse.qmd >}}

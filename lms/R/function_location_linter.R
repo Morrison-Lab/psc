@@ -68,7 +68,7 @@ function_location_linter <- function(allowed_dirs = c("R", "tests")) {
         "file), not in this file; see",
         paste0(
           "https://morrison-lab.github.io/psc/chapters/",
-          "coding-practices.html#sec-r-workflow"
+          "r-packages.html#sec-r-workflow"
         )
       ),
       type = "warning"

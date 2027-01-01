@@ -1,3 +1,9 @@
+# lms (development version)
+
+- The messages of `function_length_linter()` and `function_location_linter()`
+  link to the pages that now hold their rules, after the Coding Practices page was split
+  ([#299](https://github.com/Morrison-Lab/psc/issues/299)).
+
 # lms 0.5.0
 
 No default linter changed, so code that passed with 0.4.0 still passes.
