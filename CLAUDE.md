@@ -29,7 +29,10 @@ Write for a general audience: these pages serve SERG and non-SERG projects alike
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes).
   The choice is saved under `lds-theme`, and `mln-theme` is read as a fallback for older visits.
   It is shared with the slides and with the other sites on this origin
-- `page-navigation.html` --- HTML include (`format.html.include-after-body`) that highlights the navbar item holding the page and adds floating previous/next arrows in the page margins; vendored from `Morrison-Lab/lbt` (a private repo, so not linked)
+- `page-navigation.html` --- HTML include (`format.html.include-after-body`)
+  that highlights the navbar item holding the page
+  and adds floating previous/next arrows in the page margins.
+  It is vendored from `Morrison-Lab/lbt` (a private repo, so not linked)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/images/` --- images for the pages (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
@@ -45,7 +48,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Lists of 3+ items**: use bullet lists rather than comma-separated prose. Always leave a blank line before a markdown bullet list (especially in `.qmd` files).
 - **Code chunks**: HTML output folds code by default: `_quarto-website.yml` sets `code-fold: true` (with `code-tools: true`, so readers can show all code at once), as rme does. Keep the default when the *output* (plot, table) is the point and the code is incidental. Set `#| code-fold: false` on tutorial code, short examples, code that is the main focus, and chunks where the console output is the main content.
 - **R style**: respect `.lintr.R`. Run `lintr::lint_dir()` before declaring R changes done.
-- **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar. Add each new page to both the navbar and the sidebar, in the same order. The include `page-navigation.html` corrects the navbar highlighting, so keep it in `include-after-body`.
+- **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar.
+  Add each new page to both the navbar and the sidebar, in the same order.
+  The include `page-navigation.html` corrects the navbar highlighting,
+  so keep it in `include-after-body`.
 - **Quarto chunks**: prefer chunk options as YAML-style `#|` directives, not as inline `r, opt = val` arguments.
 
 ## Working in this repo
