@@ -80,6 +80,10 @@ not in the source files,
 so they are a good place to explain *this change*
 without cluttering the code with temporary rationale.
 
+For help with the wording of titles, descriptions, and review comments,
+see ["Writing for code review and software"](https://morrison-lab.github.io/psw/chapters/software-text.html)
+in *Principles of Scientific Writing*.
+
 #### Explain technical reasoning up front
 
 For non-obvious technical decisions,

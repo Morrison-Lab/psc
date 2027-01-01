@@ -17,6 +17,10 @@ opening pull requests,
 reviewing each other's work,
 and responding to review feedback.
 
+When an AI coding agent writes or reviews some of the code,
+see also ["Pull-Request Workflow with Agents"](https://morrison-lab.github.io/wai/chapters/pr-workflow-with-agents.html)
+in *Working with AI*.
+
 ## Pull Requests {#sec-pull-requests}
 
 ### Pull request roles {#sec-pr-roles}
