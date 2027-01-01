@@ -299,7 +299,8 @@ format:
     df-print: tibble
     prefer-html: true
   revealjs:
-    output-file: "{stem}-slides.html"
+    # Each page names its own deck with `output-file` in its front matter:
+    # Quarto fills in no `{stem}` here (Morrison-Lab/qwt#321).
     search: false # decks duplicate the HTML pages, so the search indexes only the HTML format
     theme: [simple, styles-reveal.scss]
     include-in-header: qwt-reveal-toggle.html
