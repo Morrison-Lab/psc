@@ -1,0 +1,7 @@
+# Configuration for crate-ci/typos, read by the check-typos workflow
+# (.github/workflows/check-typos.yml). https://github.com/crate-ci/typos
+# Each entry is a word typos reads as a misspelling that psc uses on purpose.
+
+[default.extend-words]
+# Quarto theorem cross-reference prefix (#thm-, @thm-), as in psw's _typos.toml.
+thm = "thm"
