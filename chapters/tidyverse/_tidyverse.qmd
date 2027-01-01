@@ -1,5 +1,5 @@
-Throughout this document there have been references to the Tidyverse,
-but this section is to explicitly show you how to transform your Base R tendencies to Tidyverse
+Many pages of this guide refer to the Tidyverse.
+This page explicitly shows you how to transform your Base R tendencies to Tidyverse
 (or Data.Table, Tidyverse's performance-optimized competitor).
 Unless your dataset is very large,
 we recommend that you code in Tidyverse rather than Base R.
@@ -75,7 +75,7 @@ while still cleanly failing when data unexpectedly changes.
 by providing a complete and consistent set of tools for working with functions and vectors.
 Once you master the basic concepts,
 purrr allows you to replace many for loops with code that is easier to write and more expressive.
-See @sec-iteration for more details on using purrr.
+See the [Iterative Operations](iteration.qmd#sec-iteration) section for more details on using purrr. <!-- check-forward-crossrefs: allow: the linked section only adds detail, and nothing here depends on it -->
 
 ### [tibble](https://tibble.tidyverse.org/) {#sec-tibble}
 

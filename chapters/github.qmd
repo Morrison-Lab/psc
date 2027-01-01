@@ -25,7 +25,7 @@ format:
 - Git opens a text editor
   when it needs a message from you.
   To choose which one, use the [table of editor commands](https://swcarpentry.github.io/git-novice/02-setup.html) in Software Carpentry's Git lesson.
-- To use one repository inside another, see the [Git Submodules](coding-practices.qmd#sec-git-submodules) section.
+- To use one repository inside another, see the [Git Submodules](#sec-git-submodules) section.
 
 ## GitHub Education and Copilot Access {#sec-github-education}
 
@@ -61,6 +61,15 @@ Branches allow you to keep track of multiple versions of your work simultaneousl
 * You are working with others and don't want to mix up your current work with theirs, even if you want to bring your work together later in the future.
 
 A detailed tutorial on Git Branching can be found [here](https://sp19.datastructur.es/materials/guides/using-git#e-git-branching-advanced-git-optional). You can also find instructions on how to handle merge conflicts when joining branches together.
+
+<!-- This page had 16 level-2 sections before two more moved here (psc#299).
+     check-heading-siblings: allow -->
+
+[]{#sec-r-version-control}
+
+## Git Branches and Tags {#sec-git-branches-and-tags}
+
+{{< include github/_sec-branches-and-tags.qmd >}}
 
 ## Personal Dev Branches {#sec-dev-branches}
 
@@ -172,6 +181,10 @@ For more details and troubleshooting scenarios, see the [Repeated Amend chapter]
 Never push .Rout files! If someone else runs an R script and creates an .Rout file at the same time and both of you try to push to github, it is incredibly difficult to reconcile these two logs. If you run logs, keep them on your own system or (preferably) set up a shared directory where all logs are name and date timestamped. 
 
 There is a standardized `.gitignore` for `R` which you [can download](https://github.com/github/gitignore/blob/main/R.gitignore) and add to your project. This ensures you're not committing log files or things that would otherwise best be left ignored to GitHub. This is a [great discussion of project-oriented workflows](https://tidyverse.org/blog/2017/12/workflow-vs-script/), extolling the virtues of self-contained, portable projects, for your reference.
+
+## Git Submodules {#sec-git-submodules}
+
+{{< include github/_sec-submodules.qmd >}}
 
 ## GitLab {#sec-gitlab}
 

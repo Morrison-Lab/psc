@@ -37,6 +37,10 @@ in *Working with AI*.
 
 ## Code Review {#sec-code-review}
 
+### Check the code and give feedback {#sec-reviewing-code}
+
+{{< include collaborative-software-development/_reviewing-code.qmd >}}
+
 ### Reviewing pull requests {#sec-reviewing-pull-requests}
 
 {{< include collaborative-software-development/_reviewing-pull-requests.qmd >}}

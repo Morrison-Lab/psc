@@ -55,6 +55,8 @@ Follow these code style guidelines for all R code:
 
 ## Name Function Arguments {#sec-name-arguments}
 
+[]{#sec-function-calls}
+
 {{< include coding-style/_name-arguments.qmd >}}
 
 ## Comments {#sec-comments}
@@ -97,9 +99,13 @@ Always use Quarto/markdown link syntax instead.
 
 ## Object Naming {#sec-object-naming}
 
+[]{#sec-coding-practices-object-naming}
+
 {{< include coding-style/_object-naming.qmd >}}
 
 ## Automated Tools for Style and Project Workflow {#sec-style-auto-style}
+
+[]{#sec-auto-styling}
 
 {{< include coding-style/_automated-tools.qmd >}}
 

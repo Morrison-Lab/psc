@@ -1,0 +1,15 @@
+---
+title: "Repeated Computations"
+format:
+  html: default
+  revealjs:
+    output-file: iteration-slides.html
+  pdf:
+    output-file: iteration-handout.pdf
+  docx:
+    output-file: iteration.docx
+---
+
+# Iterative Operations {#sec-iteration}
+
+{{< include iteration/_iterative-operations.qmd >}}

@@ -101,7 +101,7 @@ so tell your collaborators if you leave a development version there.
 
 ## pkgdown: Package Websites
 
-`pkgdown` builds beautiful documentation websites from your package:
+`pkgdown` builds a documentation website from your package:
 
 ```r
 # Install pkgdown
