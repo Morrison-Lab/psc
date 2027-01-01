@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Principles of Scientific Computing – Documenting Code</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  -->
+  <style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+  <script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Documenting Code</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-31 16:05:03 (PST)</p>
+</section>
+<section class="slide level2">
+
+<p><span id="sec-documenting-code"></span></p>
+</section>
+<section>
+<section id="function-headers" class="title-slide slide level1 center" data-number="1">
+<h1><span class="header-section-number">1</span> Function headers</h1>
+
+</section>
+<section class="slide level2">
+
+<p>Every function you write must include documentation to describe its purpose, inputs, and outputs. For any reproducible workflows, this is essential, because R is dynamically typed. This means you can pass a <code>string</code> into an argument that is meant to be a <code>data.table</code>, or a <code>list</code> into an argument meant for a <code>tibble</code>. It is the responsibility of a function’s author to document what each argument is meant to do and its basic type.</p>
+<p>We recommend <a href="https://roxygen2.r-lib.org/"><code>{roxygen2}</code></a> <span class="citation" data-cites="R-roxygen2">(<a href="#/sec-adr-vs-pr" role="doc-biblioref" onclick="">Wickham et al. 2024</a>)</span> for function documentation. Roxygen2 allows you to describe your functions in special comments next to their definitions, and automatically generates R documentation files (<code>.Rd</code> files) and helps manage your package <code>NAMESPACE</code>. The roxygen2 format uses <code>#'</code> comments placed immediately before the function definition.</p>
+<p>Here is an example of documenting a function using roxygen2:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co">#' Calculate flu season means by site</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co">#' Make a dataframe with rows for flu season and site</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="co">#' containing the number of patients with an outcome, the total patients,</span></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">#' and the percent of patients with the outcome.</span></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="co">#'</span></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co">#' @param data A data frame with variables flu_season, site, studyID, and yname</span></span>
+<span id="cb1-8"><a aria-label="8"></a><span class="co">#' @param yname A string for the outcome name</span></span>
+<span id="cb1-9"><a aria-label="9"></a><span class="co">#' @param silent A boolean specifying whether to suppress console output </span></span>
+<span id="cb1-10"><a aria-label="10"></a><span class="co">#'   (default: TRUE)</span></span>
+<span id="cb1-11"><a aria-label="11"></a><span class="co">#'</span></span>
+<span id="cb1-12"><a aria-label="12"></a><span class="co">#' @returns A dataframe as described above</span></span>
+<span id="cb1-13"><a aria-label="13"></a><span class="co">#'</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#' @examples</span></span>
+<span id="cb1-15"><a aria-label="15"></a><span class="co">#' calc_fluseas_mean(my_data, "hospitalized", silent = FALSE)</span></span>
+<span id="cb1-16"><a aria-label="16"></a><span class="co">#'</span></span>
+<span id="cb1-17"><a aria-label="17"></a>calc_fluseas_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(data, yname, <span class="at">silent =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb1-18"><a aria-label="18"></a>  <span class="do">### function code here</span></span>
+<span id="cb1-19"><a aria-label="19"></a>  </span>
+<span id="cb1-20"><a aria-label="20"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The roxygen2 header tells you what the function does, its various inputs, and how you might use it. Also notice that all optional arguments (i.e.&nbsp;ones with pre-specified defaults) follow arguments that require user input.</p>
+<p>For more information on roxygen2 syntax and features, see <a href="https://roxygen2.r-lib.org/" class="uri">https://roxygen2.r-lib.org/</a>.</p>
+</section>
+<section id="using-...-dots-and-inheritdotparams" class="slide level2 scrollable" data-number="1.1">
+<h2><span class="header-section-number">1.1</span> Using <code>...</code> (dots) and <code>@inheritDotParams</code></h2>
+<p>The <code>...</code> argument (pronounced “dots” or “ellipsis”) is a special R construct that allows functions to accept additional arguments that are passed to other functions. This is particularly useful when creating wrapper functions that call other functions internally.</p>
+<p><strong>When to use <code>...</code>:</strong></p>
+<ul>
+<li>You’re creating a wrapper function that calls another function</li>
+<li>You want to allow users to pass additional arguments to an internal function</li>
+<li>You want to provide flexibility without explicitly listing all possible arguments</li>
+</ul>
+<p><strong>Basic example with <code>...</code>:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">#' Additional arguments are passed to ggplot2::geom_point().</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co">#'</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="co">#' @param ... Additional arguments passed to ggplot2::geom_point()</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="co">#'</span></span>
+<span id="cb2-11"><a aria-label="11"></a><span class="co">#' @returns A ggplot2 object</span></span>
+<span id="cb2-12"><a aria-label="12"></a><span class="co">#'</span></span>
+<span id="cb2-13"><a aria-label="13"></a><span class="co">#' @examples</span></span>
+<span id="cb2-14"><a aria-label="14"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
+<span id="cb2-16"><a aria-label="16"></a><span class="co">#'</span></span>
+<span id="cb2-17"><a aria-label="17"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
+<span id="cb2-18"><a aria-label="18"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb2-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>      <span class="at">x =</span> .data[[x]],</span>
+<span id="cb2-22"><a aria-label="22"></a>      <span class="at">y =</span> .data[[y]]</span>
+<span id="cb2-23"><a aria-label="23"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
+<span id="cb2-26"><a aria-label="26"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>While the example above documents <code>...</code> with a simple description, roxygen2 provides <code>@inheritDotParams</code> to automatically inherit parameter documentation from the function you’re calling. This is more robust and maintainable because it automatically stays synchronized with the target function’s documentation.</p>
+<p><strong>Using <code>@inheritDotParams</code>:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co">#' Plot data with custom ggplot2 styling</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="co">#' A wrapper function that creates a scatter plot with custom theme settings.</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="co">#' @param data A data frame containing the variables to plot</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co">#' @param x A string specifying the x-axis variable name</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co">#' @param y A string specifying the y-axis variable name</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="co">#' @inheritDotParams ggplot2::geom_point -mapping -data -stat -position</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="co">#'</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="co">#' @returns A ggplot2 object</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#'</span></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="co">#' @examples</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#' # Pass color and size arguments to geom_point</span></span>
+<span id="cb3-14"><a aria-label="14"></a><span class="co">#' plot_with_style(my_data, "age", "height", color = "blue", size = 3)</span></span>
+<span id="cb3-15"><a aria-label="15"></a><span class="co">#'</span></span>
+<span id="cb3-16"><a aria-label="16"></a>plot_with_style <span class="ot">&lt;-</span> <span class="cf">function</span>(data, x, y, ...) {</span>
+<span id="cb3-17"><a aria-label="17"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb3-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-20"><a aria-label="20"></a>      <span class="at">x =</span> .data[[x]],</span>
+<span id="cb3-21"><a aria-label="21"></a>      <span class="at">y =</span> .data[[y]]</span>
+<span id="cb3-22"><a aria-label="22"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(...) <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()  <span class="co"># Apply a minimal theme</span></span>
+<span id="cb3-25"><a aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>@inheritDotParams</code> tag:</p>
+<ul>
+<li>Automatically imports parameter documentation from <code>ggplot2::geom_point()</code></li>
+<li>Uses <code>-mapping -data -stat -position</code> to exclude parameters that don’t make sense in this context</li>
+<li>Keeps documentation synchronized if the underlying function changes</li>
+<li>Makes it clear which function receives the <code>...</code> arguments</li>
+</ul>
+<p><strong>Best practices for <code>...</code>:</strong></p>
+<ol type="1">
+<li><p><strong>Always document what receives the dots</strong>: Use <code>@inheritDotParams</code> when passing to a specific function, or clearly describe where the arguments go</p></li>
+<li><p><strong>Exclude irrelevant parameters</strong>: Use the <code>-param_name</code> syntax to exclude parameters that don’t apply</p></li>
+<li><!-- no-figure: ellipsis is a package name here, not a shape -->
+<p><strong>Validate unexpected arguments</strong>: Use <a href="https://rlang.r-lib.org/reference/check_dots_used.html"><code>rlang::check_dots_used()</code></a> to catch misspelled argument names (<a href="https://rlang.r-lib.org/"><code>{rlang}</code></a> replaces the older <a href="https://ellipsis.r-lib.org/"><code>{ellipsis}</code></a> package):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>my_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, ...) {</span>
+<span id="cb4-2"><a aria-label="2"></a>  rlang<span class="sc">::</span><span class="fu">check_dots_used</span>()</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="fu">mean</span>(x, ...)</span>
+<span id="cb4-4"><a aria-label="4"></a>}</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a><span class="fu">my_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">NA</span>), <span class="at">na.rmm =</span> <span class="cn">TRUE</span>) <span class="co"># an error: nothing used `na.rmm`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Without the check, the misspelled call returns <code>NA</code> and says nothing about the typing error.</p></li>
+<li><p><strong>Consider alternatives</strong>: If you’re only passing a few specific arguments, it may be clearer to list them explicitly rather than using <code>...</code></p></li>
+<li><p><strong>Name only the arguments your function works with</strong>: Name an argument when your function reads it, changes it, or gives it a different default. Leave an argument in <code>...</code> when your function only hands it to the inner function. A named copy has its own default and its own description, and either one can come to disagree with the inner function’s.</p></li>
+<li><p><strong>Validate an argument in the function that uses it</strong>: The inner function knows which values it accepts. A second check in the wrapper repeats the rule, and it goes out of date when the inner function changes. Check early in the wrapper only when slow work comes before the inner call, so that a bad value fails before the wait.</p></li>
+</ol>
+<p>For more details on <code>@inheritDotParams</code>, see the <a href="https://roxygen2.r-lib.org/articles/rd.html#inheriting-documentation">roxygen2 documentation on inheriting parameters</a>.</p>
+</section>
+<section id="documenting-internal-helpers-keywords-internal-over-nord" class="slide level2" data-number="1.2">
+<h2><span class="header-section-number">1.2</span> Documenting internal helpers: <code>@keywords internal</code> over <code>@noRd</code></h2>
+<p>Document every function you write, including internal helpers that only your other package functions call. The question is <em>how</em> the documentation is exposed, not whether it exists.</p>
+<p>A helper is kept internal by omitting <code>@export</code>, which leaves it out of the <code>export()</code> directives in <code>NAMESPACE</code> (the function is still in the package namespace, which is why <code>pkg:::fn</code> works). Once the function is non-exported, two roxygen tags control how its documentation is generated and indexed, and they behave differently:</p>
+<div id="tbl-keywords-internal-vs-nord" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-keywords-internal-vs-nord-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Comparison of <code>@noRd</code> and <code>@keywords internal</code> roxygen tags
+</figcaption>
+<div aria-describedby="tbl-keywords-internal-vs-nord-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 32%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th style="text-align: center;">Generates an <code>.Rd</code> file?</th>
+<th style="text-align: center;">Appears in pkgdown reference index?</th>
+<th style="text-align: center;">Accessible via <code>?pkg:::fn</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@noRd</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td><code>@keywords internal</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Prefer <code>@keywords internal</code> for any helper that isn’t part of the package’s public API.</strong></p>
+<p>For more on these tags, see the <a href="https://roxygen2.r-lib.org/articles/rd.html">roxygen2 documentation</a> and <a href="https://r-pkgs.org/man.html">R Packages (2e): Function documentation</a>. You still get a real <code>.Rd</code> file — so future maintainers (or future-you) can run <code>?pkg:::internal_helper</code> and see the documentation — but the function stays out of the pkgdown reference and the package’s main help page.</p>
+<p><code>@noRd</code> is for cases where you genuinely don’t want documentation to exist at all (e.g., a one-line internal shim where the docstring would be longer than the function). Reach for it sparingly.</p>
+<p><strong>Example:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co">#' Compute the per-row score</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">#'</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="co">#' Internal worker for [public_summary()].</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">#'</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co">#' @param row A one-row data frame.</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="co">#' @returns A numeric scalar.</span></span>
+<span id="cb5-7"><a aria-label="7"></a><span class="co">#'</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="co">#' @keywords internal</span></span>
+<span id="cb5-9"><a aria-label="9"></a>score_one_row <span class="ot">&lt;-</span> <span class="cf">function</span>(row) {</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="do">### function code here</span></span>
+<span id="cb5-11"><a aria-label="11"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>As someone trying to call a function, it is possible to access a function’s documentation (and internal code) by <code>CMD-Left-Click</code>ing the function’s name in RStudio</p>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Depending on how important your function is, the complexity of your function code, and the complexity of different types of data in your project, you can also add “type-checking” to your function with the <code>assertthat::assert_that()</code> function. You can, for example, <code>assert_that(is.data.frame(statistical_input))</code>, which will ensure that collaborators or reviewers of your project attempting to use your function are using it in the way that it is intended by calling it with (at the minimum) the correct type of arguments. You can extend this to ensure that certain assumptions regarding the inputs are fulfilled as well (i.e.&nbsp;that <code>time_column</code>, <code>location_column</code>, <code>value_column</code>, and <code>population_column</code> all exist within the <code>statistical_input</code> tibble).</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="script-headers" class="title-slide slide level1 center" data-number="2">
+<h1><span class="header-section-number">2</span> Script headers</h1>
+
+</section>
+<section class="slide level2">
+
+<p>Every file in a project that doesn’t have roxygen function documentation should at least have a header that allows it to be interpreted on its own. It should include the name of the project and a short description for what this file (among the many in your project) does specifically. You may optionally wish to include the inputs and outputs of the script as well, though the next section makes this significantly less necessary.</p>
+<pre><code>################################################################################
+# @Organization - Example Organization
+# @Project - Example Project
+# @Description - This file is responsible for [...]
+################################################################################
+</code></pre>
+</section></section>
+<section>
+<section id="sections-and-subsections" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Sections and subsections</h1>
+
+</section>
+<section class="slide level2">
+
+<p>RStudio (<a href="https://blog.rstudio.com/2020/12/02/rstudio-v1-4-preview-little-things/">v1.4 or more recent</a>) supports the use of sections and subsections. You can easily navigate through longer scripts using the navigation pane in RStudio. Create sections and subsections with comment lines like these:</p>
+<pre><code># Section -------
+
+## Subsection -------
+
+### Sub-subsection -------</code></pre>
+</section></section>
+<section>
+<section id="code-folding" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Code folding</h1>
+
+</section>
+<section class="slide level2">
+
+<p>Consider using RStudio’s <a href="https://support.posit.co/hc/en-us/articles/200484568-Code-Folding-and-Sections">code folding</a> feature to collapse and expand different sections of your code. Any comment line with at least four trailing dashes (-), equal signs (=), or pound signs (#) automatically creates a code section. The section headers shown above are examples.</p>
+</section></section>
+<section>
+<section id="comments-in-the-body-of-your-code" class="title-slide slide level1 center" data-number="5">
+<h1><span class="header-section-number">5</span> Comments in the body of your code</h1>
+
+</section>
+<section class="slide level2">
+
+<p>Commenting your code is an important part of reproducibility and helps document your code for the future. When things change or break, you’ll be thankful for comments. There’s no need to comment excessively or unnecessarily, but a comment describing what a large or complex chunk of code does is always helpful. See <a href="https://github.com/kmishra9/Flu-Absenteeism/blob/master/Master's%20Thesis%20-%20Spatial%20Epidemiology%20of%20Influenza/1b%20-%20Map-Management.R">this file</a> for an example of how to comment your code and notice that comments are always in the form of:</p>
+<pre><code># This is a comment -- first letter is capitalized and spaced away from the pound sign</code></pre>
+</section></section>
+<section>
+<section id="sec-variable-labels" class="title-slide slide level1 center" data-number="6">
+<h1><span class="header-section-number">6</span> Variable labels</h1>
+
+</section>
+<section id="sec-create-labels" class="slide level2" data-number="6.1">
+<h2><span class="header-section-number">6.1</span> Label each key variable when you create it</h2>
+<p>Add a descriptive label as soon as you create each key variable (any variable that might end up in a figure, table, or output model). The label should explicitly include measurement units where applicable.</p>
+<p>In R, prefer the <a href="https://larmarange.github.io/labelled/"><code>{labelled}</code></a> package over raw base R attributes. <code>{labelled}</code> integrates seamlessly with tidyverse pipelines:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">library</span>(labelled)</span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="co"># Set variable labels directly in a pipeline</span></span>
+<span id="cb9-4"><a aria-label="4"></a>data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="at">blood_lead_level =</span> <span class="st">"Blood lead concentration (ug/dL)"</span>,</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="at">pm25_exposure =</span> <span class="st">"Annual average PM2.5 exposure (ug/m^3)"</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  )</span>
+<span id="cb9-9"><a aria-label="9"></a></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="co"># Set a single variable label using var_label()</span></span>
+<span id="cb9-11"><a aria-label="11"></a><span class="fu">var_label</span>(data<span class="sc">$</span>blood_lead_level) <span class="ot">&lt;-</span> <span class="st">"Blood lead concentration (ug/dL)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Labeling key variables at the point of creation ensures that downstream table generators (such as <a href="https://www.danieldsjoberg.com/gtsummary/"><code>{gtsummary}</code></a>) can automatically display human-readable descriptions and correct units without error-prone manual relabeling.</p>
+</section>
+<section id="sec-labels-from-data" class="slide level2" data-number="6.2">
+<h2><span class="header-section-number">6.2</span> Read labels from the data in plots and tables</h2>
+<p>Set each label once, on the data, in preprocessing, and let every plot and table read it from there. Don’t type a variable’s label again while building a plot or table: a second copy can drift from the first, and the next plot of the same variable needs a third.</p>
+<p>ggplot2 (version 4.0.0 and later) titles each axis and legend with the label of the variable mapped to it, so a plot of labeled data needs no <code>labs()</code> call:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Preprocessing</span></span>
+<span id="cb10-2"><a aria-label="2"></a>wages <span class="ot">&lt;-</span> wages <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a aria-label="3"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb10-4"><a aria-label="4"></a>    <span class="at">age =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb10-5"><a aria-label="5"></a>    <span class="at">wage =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
+<span id="cb10-6"><a aria-label="6"></a>  )</span>
+<span id="cb10-7"><a aria-label="7"></a></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co"># Plotting: the axis titles come from the labels</span></span>
+<span id="cb10-9"><a aria-label="9"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb10-12"><a aria-label="12"></a>    <span class="at">x =</span> age,</span>
+<span id="cb10-13"><a aria-label="13"></a>    <span class="at">y =</span> wage</span>
+<span id="cb10-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Not:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="at">x =</span> age,</span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="at">y =</span> wage</span>
+<span id="cb11-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb11-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb11-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb11-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span></span>
+<span id="cb11-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A variable that a layer computes, such as the <code>count</code> of a histogram, is not a column of the data, so it has no label attribute. Name its label in a vector made in preprocessing, and pass that vector as the plot’s <code>dictionary</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>wage_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">count =</span> <span class="st">"Number of workers"</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a></span>
+<span id="cb12-3"><a aria-label="3"></a>wages <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> wage) <span class="sc">+</span></span>
+<span id="cb12-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb12-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">dictionary =</span> wage_labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A table function that does not read the label attribute takes the labels from the data:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>wage_names <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">var_label</span>(</span>
+<span id="cb13-2"><a aria-label="2"></a>  wages,</span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="at">unlist =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-4"><a aria-label="4"></a>  <span class="at">null_action =</span> <span class="st">"fill"</span></span>
+<span id="cb13-5"><a aria-label="5"></a>)</span>
+<span id="cb13-6"><a aria-label="6"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(wages, <span class="at">col.names =</span> wage_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A plot’s <code>title</code>, <code>subtitle</code>, <code>caption</code>, and <code>alt</code> text describe the plot, not a variable, so they stay in the plotting code.</p>
+<p><code>lms::hardcoded_label_linter()</code> flags a string literal given as a variable’s label in <code>labs()</code>, <code>xlab()</code>, <code>ylab()</code>, a scale’s <code>name</code>, a guide’s <code>title</code>, a base graphics <code>xlab</code> or <code>ylab</code>, <code>knitr::kable(col.names = )</code>, <code>DT::datatable(colnames = )</code>, <code>gt::cols_label()</code>, or <code>flextable::set_header_labels()</code> (see <a href="https://github.com/Morrison-Lab/psc/tree/main/lms"><code>lms</code></a>).</p>
+<p><em>See also <a href="../chapters/coding-style.html#sec-function-docs">Function Structure and Documentation</a> for function documentation style guidelines.</em></p>
+</section></section>
+<section>
+<section id="sec-adrs" class="title-slide slide level1 center" data-number="7">
+<h1><span class="header-section-number">7</span> Design Documentation with ADRs</h1>
+
+</section>
+<section class="slide level2">
+
+<p>An Architecture Decision Record (ADR) is a short, versioned document that captures a significant design decision: the context that forced the choice, the alternatives considered, the decision itself, and its consequences. Function-level documentation and inline comments explain <em>code</em>; an ADR explains a <em>decision</em> that shapes many files at once and would otherwise live only in someone’s memory or a long-merged pull request thread.</p>
+</section>
+<section id="sec-adr-when" class="slide level2" data-number="7.1">
+<h2><span class="header-section-number">7.1</span> Decide when to write one</h2>
+<p>Write an ADR for a non-obvious design choice that affects multiple files or systems: a concurrency or security trade-off, a data layout or dependency choice with long-term consequences, or a naming convention that needs justification. Routine choices that any reader would make the same way do not need one.</p>
+</section>
+<section id="sec-adr-format" class="slide level2" data-number="7.2">
+<h2><span class="header-section-number">7.2</span> Recommended format</h2>
+<p>Use the four-part template from <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael Nygard’s “Documenting Architecture Decisions”</a>:</p>
+<ul>
+<li><strong>Status</strong>: proposed, accepted, deprecated, or superseded (with a pointer to the successor).</li>
+<li><strong>Context</strong>: the forces at play — what problem existed and what constraints applied.</li>
+<li><strong>Decision</strong>: what was chosen, stated in full sentences with an active voice (“We will …”).</li>
+<li><strong>Consequences</strong>: what becomes easier, what becomes harder, and what future work the decision commits you to.</li>
+</ul>
+</section>
+<section id="sec-adr-storage" class="slide level2" data-number="7.3">
+<h2><span class="header-section-number">7.3</span> Store them with the code</h2>
+<p>Keep ADRs in the repository they describe, as <code>docs/adr-&lt;topic&gt;.md</code> files (or a <code>docs/decisions/</code> directory once there are more than a few), so they are versioned, reviewable, and greppable alongside the code.</p>
+</section>
+<section id="sec-adr-code-pointers" class="slide level2" data-number="7.4">
+<h2><span class="header-section-number">7.4</span> Reference them from code</h2>
+<p>Point to the ADR with a terse inline comment — <code># see docs/adr-&lt;topic&gt;.md, "&lt;section&gt;" section</code> — instead of duplicating the rationale in comments. This keeps scripts readable while making the full reasoning one hop away, and it means the rationale has one home to update when the decision changes.</p>
+</section>
+<section id="sec-adr-vs-pr" class="slide level2 smaller scrollable" data-number="7.5">
+<h2><span class="header-section-number">7.5</span> Relationship to pull request descriptions</h2>
+<p>A PR description explains <em>why this change, now</em>, and effectively disappears from view once the PR merges; an ADR persists in the repository and keeps answering “why is it built this way?” long after the merge. When a PR implements a significant decision, write the ADR in that PR and let the PR description summarize and link to it.</p>
+
+
+<script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-R-roxygen2" class="csl-entry" role="listitem">
+Wickham, Hadley, Peter Danenberg, Gábor Csárdi, and Manuel Eugster. 2024. <em>Roxygen2: In-Line Documentation for r</em>. <a href="https://roxygen2.r-lib.org/">https://roxygen2.r-lib.org/</a>.
+</div>
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': true,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/psc\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
