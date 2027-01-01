@@ -314,11 +314,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:33:02 (PST)</p>
-</section><section class="slide level2"><p><span id="sec-pipelines"></span></p>
+  <p class="date">Last modified: 2026-12-31 19:05:38 (PST)</p>
 </section><section><section id="sec-pipeline-benefits" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Benefits of a pipeline tool</h1>
-
+<p><span id="sec-pipelines"></span></p>
 </section><section class="slide level2"><p>An analysis usually has several steps: read the data, clean it, fit models, and make tables and figures. You can run the steps from numbered scripts or a <a href="../chapters/code-repositories.html">Bash script</a>, but then you have to remember which steps to run again after each change. If you skip one, your results no longer match your code. If you run everything to be safe, you wait for steps that did not change.</p>
 <p>A pipeline tool records which steps depend on which, and it runs only the steps that are out of date. In R, we recommend <a href="https://docs.ropensci.org/targets/"><code>{targets}</code></a>, which the next sections cover. In Python or Julia, or in a project that mixes languages, we recommend Snakemake (<a href="#/sec-snakemake" class="quarto-xref">Section&nbsp;6</a>).</p>
 <p>A pipeline is worth setting up when:</p>
