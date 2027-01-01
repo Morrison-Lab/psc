@@ -35,7 +35,7 @@ function_length_linter <- function(length_limit = 150L) {
         paste0(
           "Function spans more than %d lines; consider decomposing it (see ",
           "https://morrison-lab.github.io/psc/chapters/",
-          "coding-practices.html#sec-function-length-limits)."
+          "software-design.html#sec-function-length-limits)."
         ),
         length_limit
       ),
