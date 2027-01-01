@@ -347,6 +347,12 @@ r-programming:
       note: 'Roger Peng, Sean Kross, and Brooke Anderson'
       about: |
         how to write functions, build packages, and make new kinds of graphics
+    - name: 'Writing Your Own Functions'
+      url: https://github.com/d-rug/2025_writing_functions
+      note: 'Davis R Users'' Group'
+      about: |
+        a 2025 tutorial on planning, writing, testing, and documenting an R function,
+        with a link to the slides
     - name: 'Software Engineering and R Programming: A Call for Research'
       url: https://journal.r-project.org/articles/RJ-2021-108/
       note: 'Melina Vidoni'
