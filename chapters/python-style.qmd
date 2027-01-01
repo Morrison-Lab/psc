@@ -63,6 +63,40 @@ Name every argument, including those inside `aes()`,
 as the [name-arguments rule](coding-style.qmd#sec-name-arguments) says for R.
 Convert existing Matplotlib figures in their own PRs, not in unrelated ones.
 
+# Rules and their checks {#sec-python-rules-and-checks}
+
+@tbl-python-rules lists the main Python rules and what checks each one. <!-- check-term-links: allow: a style rule, not a Snakemake rule -->
+A code such as `F401` is the name of a
+[Ruff rule](https://docs.astral.sh/ruff/rules/),
+and a letter alone is a whole family of rules.
+The R page has [the same kind of table](coding-style.qmd#tbl-rules-default) for R.
+
+{{< slidebreak >}}
+
+::: {#tbl-python-rules tbl-colwidths="[55,45]"}
+
+| Rule <!-- check-term-links: allow: a style rule, not a Snakemake rule --> | Checked by |
+|:-----|:-----------|
+| Keep lines to 80 characters | Ruff, `E501` |
+| Write docstrings in Google's format | Ruff, `D` |
+| Sort and group the imports | Ruff, `I001` |
+| Delete unused imports and variables | Ruff, `F401` and `F841` |
+| Write type hints in the current syntax, such as `int | None` | Ruff, `UP` |
+| Never use a list or dictionary as a default argument | Ruff, `B006` |
+| Write a comprehension, not `list()` around a generator | Ruff, `C4` |
+| Merge an `if` that holds only another `if` | Ruff, `SIM102` |
+| Name a call's result before passing it to another call | [`check-nested-python-calls`](https://morrison-lab.github.io/gha/reference/check-nested-python-calls.html) in `.qmd` pages; a reviewer in `.py` files |
+| Draw 2-D figures with plotnine and 3-D figures with plotly | A reviewer |
+| Name every argument | A reviewer |
+
+Main Python rules and what checks each one <!-- check-term-links: allow: a style rule, not a Snakemake rule -->
+:::
+
+In the Python chunks of a `.qmd` page,
+Ruff does not ask for docstrings or sorted imports.
+It also allows an unused import there,
+because a later chunk may use it.
+
 # Keeping up with Google's guide {#sec-python-upstream}
 
 Google changes its guide from time to time,
