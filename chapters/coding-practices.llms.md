@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:21:40 (PST)
+Last modified: 2027-01-01 00:30:13 (PST)
 
 These parts of coding practice have pages of their own:
 
@@ -93,6 +93,7 @@ R skips your personal `.Rprofile` in a project that has its own, as projects tha
 ### 5.1 Learning R
 
 - R for Data Science ([Wickham et al. 2023](#ref-wickham2023r4ds)) - learn data science with the tidyverse
+- Modern Data Science with R ([Baumer et al. 2021](#ref-baumer2021mdsr)) - a data science course in R, from graphics and data wrangling to modeling, SQL, and reproducible workflows. The authors also have a [draft of the third edition](https://mdsr-book.github.io/mdsr3e/) online
 - [R for Epidemiology](https://www.r4epi.com/) - an introduction to R, with epidemiology examples
 - [The Epidemiologist R Handbook](https://epirhandbook.com/) - task-oriented reference for applied epidemiology
 - [R Graphics Cookbook](https://r-graphics.org/) - recipes for common `{ggplot2}` figures
@@ -177,6 +178,8 @@ Norm Matloff argues for starting with base R (see the [A Skeptical View](../chap
 Back to top
 
 ## References
+
+Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton. 2021. *Modern Data Science with R*. 2nd ed. Chapman; Hall/CRC. <https://doi.org/10.1201/9780429200717>.
 
 Bryan, Jennifer. 2023. *Happy Git and GitHub for the useR*. <https://happygitwithr.com/>.
 
