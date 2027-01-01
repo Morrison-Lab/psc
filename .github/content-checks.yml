@@ -19,6 +19,10 @@ checks:
   # The pinned macros/ has no data/equivalent-forms.csv, the table this
   # check reads; turn it on when a submodule bump brings it.
   check-mixed-macro-forms: false
+  # Fails a pull request that adds to a page with more words than this, so no
+  # page grows back to the size that Coding Practices had (#299).
+  check-page-length:
+    max-words: '10000'
   # That record is for course notes (gha#2509); this site is lab guidance.
   check-sources-record: false
   check-submodule-includes:
