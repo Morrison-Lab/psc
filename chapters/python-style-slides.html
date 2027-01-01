@@ -247,7 +247,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 06:56:00 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:18:17 (PST)</p>
 </section>
 <section>
 <section id="sec-python-base-guide" class="title-slide slide level1 center" data-number="1">
@@ -283,8 +283,88 @@
 <p>Draw 2-D figures with <a href="https://plotnine.org/">plotnine</a>, a Python implementation of the grammar of graphics. Its calls mirror the lab’s <code>ggplot2</code> code, so a figure reads the same in R and in Python, and the lab’s <code>qnp</code> theme carries over. Draw 3-D figures with <a href="https://plotly.com/python/">plotly</a>, because plotnine draws no 3-D graphics. Do not use Matplotlib directly for figures in new code. Name every argument, including those inside <code>aes()</code>, as the <a href="../chapters/coding-style.html#sec-name-arguments">name-arguments rule</a> says for R. Convert existing Matplotlib figures in their own PRs, not in unrelated ones.</p>
 </section></section>
 <section>
-<section id="sec-python-upstream" class="title-slide slide level1 center" data-number="3">
-<h1><span class="header-section-number">3</span> Keeping up with Google’s guide</h1>
+<section id="sec-python-rules-and-checks" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Rules and their checks</h1>
+
+</section>
+<section class="slide level2">
+
+<p><a href="#/tbl-python-rules" class="quarto-xref">Table&nbsp;1</a> lists the main Python rules and what checks each one. <!-- check-term-links: allow: a style rule, not a Snakemake rule --> A code such as <code>F401</code> is the name of a <a href="https://docs.astral.sh/ruff/rules/">Ruff rule</a>, and a letter alone is a whole family of rules. The R page has <a href="../chapters/coding-style.html#tbl-rules-default">the same kind of table</a> for R.</p>
+</section>
+<section class="slide level2">
+
+<div id="tbl-python-rules" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[55,45]">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-python-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Main Python rules and what checks each one <!-- check-term-links: allow: a style rule, not a Snakemake rule -->
+</figcaption>
+<div aria-describedby="tbl-python-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 55%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule <!-- check-term-links: allow: a style rule, not a Snakemake rule --></th>
+<th style="text-align: left;">Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Keep lines to 80 characters</td>
+<td style="text-align: left;">Ruff, <code>E501</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Write docstrings in Google’s format</td>
+<td style="text-align: left;">Ruff, <code>D</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sort and group the imports</td>
+<td style="text-align: left;">Ruff, <code>I001</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Delete unused imports and variables</td>
+<td style="text-align: left;">Ruff, <code>F401</code> and <code>F841</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Write type hints in the current syntax, such as <code>int | None</code></td>
+<td style="text-align: left;">Ruff, <code>UP</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Never use a list or dictionary as a default argument</td>
+<td style="text-align: left;">Ruff, <code>B006</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Write a comprehension, not <code>list()</code> around a generator</td>
+<td style="text-align: left;">Ruff, <code>C4</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Merge an <code>if</code> that holds only another <code>if</code></td>
+<td style="text-align: left;">Ruff, <code>SIM102</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Name a call’s result before passing it to another call</td>
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/gha/reference/check-nested-python-calls.html"><code>check-nested-python-calls</code></a> in <code>.qmd</code> pages; a reviewer in <code>.py</code> files</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Draw 2-D figures with plotnine and 3-D figures with plotly</td>
+<td style="text-align: left;">A reviewer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Name every argument</td>
+<td style="text-align: left;">A reviewer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In the Python chunks of a <code>.qmd</code> page, Ruff does not ask for docstrings or sorted imports. It also allows an unused import there, because a later chunk may use it.</p>
+</section></section>
+<section>
+<section id="sec-python-upstream" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Keeping up with Google’s guide</h1>
 
 </section>
 <section class="slide level2">
