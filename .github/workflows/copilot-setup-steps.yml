@@ -77,7 +77,7 @@ jobs:
       # Checkout code - Copilot will do this automatically if we don't,
       # but we need it for any repository-specific setup
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # zizmor: ignore[artipacked] Copilot setup file, left as the Copilot agent expects it  # v7.0.1
         with:
           submodules: true
 
