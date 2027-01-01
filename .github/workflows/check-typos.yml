@@ -22,6 +22,8 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-typos.yml@v3
     with:
+      # These are git pathspecs, not shell globs: `*.qmd` also matches every page
+      # in a folder, such as chapters/coding-style/_pipes.qmd.
       # The data files hold text that the pages print, such as the notes on resources.
       globs: '*.qmd *.md chapters/data/*.yml chapters/data/*.csv'
       # Vendored and submodule files are not ours to edit.
