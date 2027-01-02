@@ -19,6 +19,12 @@ checks:
   # The pinned macros/ has no data/equivalent-forms.csv, the table this
   # check reads; turn it on when a submodule bump brings it.
   check-mixed-macro-forms: false
+  # The check reads only *.md unless told otherwise, and the pages are *.qmd.
+  # The markers also warn when an added line runs on past a word that opens
+  # a clause, such as "because", since the reviewer blocks on those lines.
+  check-new-line-breaks:
+    globs: '*.md *.qmd *.Rmd'
+    clause-markers: 'true'
   # Fails a pull request that adds to a page with more words than this, so no
   # page grows back to the size that Coding Practices had (#299).
   check-page-length:
