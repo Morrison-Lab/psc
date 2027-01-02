@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:23:44 (PST)
+Last modified: 2027-01-01 23:11:48 (PST)
 
 Many pages of this guide refer to the Tidyverse. This page explicitly shows you how to transform your Base R tendencies to Tidyverse (or Data.Table, Tidyverse’s performance-optimized competitor). Unless your dataset is very large, we recommend that you code in Tidyverse rather than Base R. Tidyverse is quickly becoming [the gold standard](https://rviews.rstudio.com/2017/06/08/what-is-the-tidyverse/) in R data analysis and modern data science packages and code should use Tidyverse style and packages unless there’s a significant reason not to (i.e. big data pipelines that would benefit from Data.Table’s performance optimizations). Note that [`{dtplyr}`](https://dtplyr.tidyverse.org/) provides a data.table backend for dplyr, enabling you to use most of dplyr’s tidy syntax with data.table’s performance optimizations.
 

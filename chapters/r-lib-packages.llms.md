@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:23:44 (PST)
+Last modified: 2027-01-01 23:11:48 (PST)
 
 The [r-lib](https://github.com/r-lib) GitHub organization, maintained primarily by the Posit team, hosts a collection of foundational R packages for package development, infrastructure, and general programming. These packages underpin much of the modern R ecosystem.
 
