@@ -6,7 +6,7 @@
 #
 # Why it exists: this book states those rules, and lds, mds, pds, psw and sds
 # run this check, but psc's own new code did not have to pass it (#120).
-# lint-changed-files.yaml stays: it applies .lintr.R to whole changed files.
+# lint-project.yaml stays: it applies .lintr.R to every file.
 # lms/ is excluded in .lintr.R, and lint-project.yaml lints it as a package.
 
 name: Lint changed lines
